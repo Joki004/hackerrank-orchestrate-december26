@@ -2,7 +2,9 @@
 import csv
 import re
 
+from agent.tools.ab_tests import list_ab_tests
 from agent.tools.db import DATASET, query, query_in
+from agent.tools.video import list_video_deliveries
 
 # sample_output.csv holds known answers and is deliberately not listed.
 REQUEST_FILES = ("marketing_requests.csv", "sample_marketing_requests.csv")
@@ -48,6 +50,9 @@ def build_pack(case_id):
         "campaign_brief": _load_brief(campaign_id),
         "scopes": scopes,
         "ads": ads,
+        # Pointers for the agent's tools: what extra evidence exists for this case.
+        "ab_tests_available": list_ab_tests(delivery_ids, as_of),
+        "video_segments_available": list_video_deliveries(delivery_ids, as_of),
     }
 
 
