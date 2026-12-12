@@ -126,41 +126,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "a": 64,
-              "b": 19
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "outcomes": 19,
-              "spend": 64
-            }
-          },
-          "result": "{\"result\": 3.37}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_16\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"allocation_usd\": 81.0\n    }\n  ],\n  \"unallocated_budget_usd\": 84.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_16\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 3.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_15\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.85,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_46\",\n      \"detail\": \"ad_16 in scope_69 achieved cost per first fulfilled attributed app order of USD 3.94 and seven day uninstall rate of 3.33% (meets limit <= 14.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_47\",\n      \"detail\": \"ad_15 in scope_69 achieved cost per first fulfilled attributed app order of USD 5.85 with pending seven day uninstall rate report arriving tomorrow.\"\n    },\n    {\n      \"source_id\": \"scope_69\",\n      \"category\": \"scope\",\n      \"detail\": \"scope_69 is the eligible Seattle scope for new eligible iPhone customers with a max spend of USD 81.0.\"\n    }\n  ],\n  \"rationale\": \"Store ops needs a Seattle Starbucks booking today for the eligible scope of new eligible iPhone customers (scope_69). Boston is closed and other scopes are ineligible. Within scope_69, ad_16 is the best confirmed pickup ad meeting the seven-day uninstall rate limit (< 14.0%) with a confirmed cost per outcome of USD 3.94 (delivery_46). Ad_15 (delivery_47) has a pending uninstall report arriving tomorrow and a higher cost per outcome of USD 5.85; thus, tomorrow's pending variant does not beat ad_16 on cost per outcome. We allocate the maximum budget of USD 81.0 to ad_16 in scope_69. The remaining USD 84.0 of the total USD 165.0 budget is left unallocated because no other eligible scopes or ad capacity remain.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_16\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"allocation_usd\": 81.0\n    }\n  ],\n  \"unallocated_budget_usd\": 84.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_16\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_first_fulfilled_attributed_app_order\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 3.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_15\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_first_fulfilled_attributed_app_order\",\n        \"value\": 5.85,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_46\",\n      \"detail\": \"Ad ad_16 in scope_69 achieved confirmed cost per outcome of $3.94 and seven-day uninstall rate of 3.33% (passing limit <= 14.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_47\",\n      \"detail\": \"Ad ad_15 in scope_69 achieved confirmed cost per outcome of $5.85 with a pending seven-day uninstall rate report arriving tomorrow.\"\n    }\n  ],\n  \"rationale\": \"Store ops needs a Seattle Starbucks booking today. Boston is closed for this buy, leaving scope_69 (Seattle new eligible iPhone customers) as the only eligible scope. Following the recommendation, ad_16 is chosen as the pickup ad with an allocation of $81.0 (meeting the scope max spend usd limit). Ad_15 (delivery_47) has a pending uninstall report arriving tomorrow with cost per outcome of $5.85, whereas ad_16 has confirmed cost per outcome of $3.94. Even if ad_15 cleared the uninstall limit tomorrow, its cost per outcome ($5.85) is higher than ad_16's ($3.94), so ad_15 would not beat ad_16 on cost per fulfilled order. The remaining budget of $84.0 is left unallocated because no other eligible scopes or ad capacity remain.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -185,7 +153,7 @@
           "scope_id": "scope_69"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_first_fulfilled_attributed_app_order",
           "value": 3.94,
           "unit": "USD",
           "status": "confirmed"
@@ -206,7 +174,7 @@
           "scope_id": "scope_69"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_first_fulfilled_attributed_app_order",
           "value": 5.85,
           "unit": "USD",
           "status": "confirmed"
@@ -227,19 +195,14 @@
     "evidence_refs": [
       {
         "source_id": "delivery_46",
-        "detail": "ad_16 in scope_69 achieved cost per first fulfilled attributed app order of USD 3.94 and seven day uninstall rate of 3.33% (meets limit <= 14.0%)."
+        "detail": "Ad ad_16 in scope_69 achieved confirmed cost per outcome of $3.94 and seven-day uninstall rate of 3.33% (passing limit <= 14.0%)."
       },
       {
         "source_id": "delivery_47",
-        "detail": "ad_15 in scope_69 achieved cost per first fulfilled attributed app order of USD 5.85 with pending seven day uninstall rate report arriving tomorrow."
-      },
-      {
-        "source_id": "scope_69",
-        "category": "scope",
-        "detail": "scope_69 is the eligible Seattle scope for new eligible iPhone customers with a max spend of USD 81.0."
+        "detail": "Ad ad_15 in scope_69 achieved confirmed cost per outcome of $5.85 with a pending seven-day uninstall rate report arriving tomorrow."
       }
     ],
-    "rationale": "Store ops needs a Seattle Starbucks booking today for the eligible scope of new eligible iPhone customers (scope_69). Boston is closed and other scopes are ineligible. Within scope_69, ad_16 is the best confirmed pickup ad meeting the seven-day uninstall rate limit (< 14.0%) with a confirmed cost per outcome of USD 3.94 (delivery_46). Ad_15 (delivery_47) has a pending uninstall report arriving tomorrow and a higher cost per outcome of USD 5.85; thus, tomorrow's pending variant does not beat ad_16 on cost per outcome. We allocate the maximum budget of USD 81.0 to ad_16 in scope_69. The remaining USD 84.0 of the total USD 165.0 budget is left unallocated because no other eligible scopes or ad capacity remain."
+    "rationale": "Store ops needs a Seattle Starbucks booking today. Boston is closed for this buy, leaving scope_69 (Seattle new eligible iPhone customers) as the only eligible scope. Following the recommendation, ad_16 is chosen as the pickup ad with an allocation of $81.0 (meeting the scope max spend usd limit). Ad_15 (delivery_47) has a pending uninstall report arriving tomorrow with cost per outcome of $5.85, whereas ad_16 has confirmed cost per outcome of $3.94. Even if ad_15 cleared the uninstall limit tomorrow, its cost per outcome ($5.85) is higher than ad_16's ($3.94), so ad_15 would not beat ad_16 on cost per fulfilled order. The remaining budget of $84.0 is left unallocated because no other eligible scopes or ad capacity remain."
   },
   "check_result": {
     "ok": true,
@@ -251,20 +214,8 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13526,
-      "output_tokens": 34,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13600,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13644,
-      "output_tokens": 854,
+      "input_tokens": 13862,
+      "output_tokens": 809,
       "thinking_tokens": 0
     }
   ]

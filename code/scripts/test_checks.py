@@ -63,6 +63,11 @@ def main():
     if result["warnings"]:
         print("  warnings:", result["warnings"])
 
+    suggested = {(a["ad_variant_id"], s["scope_id"], a["allocation_usd"])
+                 for s in pack["recommendation"]["fill_order"] for a in s["suggested_allocations"]}
+    worked = {(a["ad_variant_id"], a["scope"]["scope_id"], a["allocation_usd"]) for a in plan["allocations"]}
+    ok &= expect("recommendation reproduces case_01's allocation", suggested == worked)
+
     broken = copy.deepcopy(plan)
     broken["unallocated_budget_usd"] += 10
     r = check_plan(broken, pack)

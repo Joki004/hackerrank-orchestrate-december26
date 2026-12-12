@@ -13,9 +13,13 @@ Rules
   goal, audience and measurement window are comparable.
 - Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad.
 - allocations + unallocated_budget_usd = budget_usd.
-- For each eligible scope, fund the best ad that passes the secondary limit on confirmed
-  evidence, up to the binding constraint: min(scope cap, latest ad limit, remaining budget).
-  Leave money unallocated only when no supported ad or capacity remains, and say why in the
+- The pack's "recommendation" ranks each scope's passing ads for the client's objective and
+  suggests amounts, best scope first. Follow its suggested_allocations unless the question or
+  the evidence gives a reason not to (for example a stock limit, an approval condition or a
+  creative that names another place); then say why in the rationale.
+- Don't split a scope across ads unless a limit forces it. When the budget is short, fill the
+  best (ad, scope) pairs first, as the suggested amounts do.
+- Leave money unallocated only when no supported ad or capacity remains, and say why in the
   rationale, including what would change the plan.
 - Every funded (ad, scope) pair needs a decision_metrics entry whose secondary value and
   meets_limit are the ones in that delivery's "computed" block (or the pooled result of that

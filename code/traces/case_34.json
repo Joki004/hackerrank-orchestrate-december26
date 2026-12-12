@@ -69,11 +69,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\"allocations\":[],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[],\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"Opening visual/hook\",\"proposed_change\":\"Edit the opening hook to feature the later pickup-time selector or prepend pickup-time context before the opening frame.\",\"reference\":\"00:00–00:03\"}],\"comparisons\":[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current opening (00:00–00:03)\",\"Later pickup-time selector opening\"],\"varied\":[\"Opening visual or initial frame content (feature pickup time selector earlier)\"],\"held_fixed\":[\"Audience (new eligible iPhone customers in Seattle), platform (Facebook), CTA (Install Now), ad copy, and media length\"],\"decision_rule\":\"If the later pickup-time selector opening achieves a lower cost per first fulfilled attributed app order while keeping the 7-day uninstall rate below 10.0%, adopt the edit.\"}],\"evidence_refs\":[{\"source_id\":\"video-segment_443\",\"detail\":\"CTA clicks per 100 playbacks at the start of delivery_520 (00:00–00:03) is 0.71.\"},{\"source_id\":\"video-segment_473\",\"detail\":\"CTA clicks per 100 playbacks at the later pickup-time selector segment (00:04–00:07) is 5.28.\"},{\"source_id\":\"outcome-report_1040\",\"detail\":\"Confirmed first fulfilled attributed app orders for delivery_520 is 9.\"},{\"source_id\":\"secondary-report_581\",\"detail\":\"Confirmed 7-day uninstall rate for delivery_520 is 7.14% (3/42).\"}],\"rationale\":\"Seattle's Starbucks budget is already assigned (budget_usd = 0). Comparing CTA clicks per 100 playbacks between the start (00:00–00:03, 0.71 clicks per 100 playbacks) and the later pickup-time selector segment (00:04–00:07, 5.28 clicks per 100 playbacks) in delivery_520 shows significantly higher engagement later in the video. We recommend a future test editing the opening to feature the pickup-time selector earlier, evaluated on fulfilled first paid orders from new customers who installed after clicking the ad, ensuring the 7-day uninstall rate remains under 10.0%.\"}"
+            "ad_id": "ad_13"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:09\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium shot, slightly angled\", \"on_screen\": \"a smiling woman holds out a green Starbucks drink to someone off-camera\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Coffee break?\", \"We've got you.\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:01\", \"end\": \"00:03\", \"framing\": \"medium close-up, outdoors\", \"on_screen\": \"a person's hands holding a smartphone and keys while wearing a denim jacket\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Order ahead in the app\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:03\", \"end\": \"00:05\", \"framing\": \"extreme close-up\", \"on_screen\": \"macro view of coffee swirling with crema and bubbles\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Pick the time that works for you\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:05\", \"end\": \"00:07\", \"framing\": \"extreme close-up\", \"on_screen\": \"coffee background with a mobile app pickup time menu overlay\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:07\", \"end\": \"00:09\", \"framing\": \"extreme close-up\", \"on_screen\": \"coffee background with fine print and download call to action\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"All narrative information, instructions, and calls to action are presented clearly through on-screen text.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"Star"
         }
       ]
     },
@@ -81,9 +81,21 @@
       "round": 3,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_125\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening\",\n      \"proposed_change\": \"Move the pickup-time selector from the later timestamp (00:04–00:07) to the start of the opening (00:00–00:03) to test if higher initial engagement carries through to final orders.\",\n      \"reference\": \"00:00–00:03\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Opening)\",\n        \"Variant (Moved Pickup-Time Selector)\"\n      ],\n      \"varied\": [\n        \"Position of the pickup-time selector (start of opening 00:00–00:03 vs later timestamp 00:04–00:07)\"\n      ],\n      \"held_fixed\": [\n        \"Ad copy\",\n        \"CTA\",\n        \"Media path\",\n        \"Audience\",\n        \"Platform\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the variant achieves a lower cost per fulfilled first paid order from new customers who installed after clicking the ad while maintaining a 7-day uninstall rate below 10%, adopt the opening edit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"video-segment_443\",\n      \"detail\": \"At the start of the current opening (00:00–00:03), CTA clicks per 100 playbacks was 0.71.\"\n    },\n    {\n      \"source_id\": \"video-segment_473\",\n      \"detail\": \"At the later pickup-time selector (00:04–00:07), CTA clicks per 100 playbacks was 5.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1040\",\n      \"detail\": \"Confirmed first fulfilled attributed app orders for delivery_520 was 9.\"\n    },\n    {\n      \"source_id\": \"secondary-report_581\",\n      \"detail\": \"Confirmed seven-day uninstall rate for delivery_520 was 7.14% (3 out of 42).\"\n    }\n  ],\n  \"rationale\": \"Seattle spend is already assigned (scope max spend is 0.0). Comparing CTA clicks per 100 playbacks between the start of the current opening (00:00–00:03, 0.71 clicks per 100 playbacks) and the later pickup-time selector segment (00:04–00:07, 5.28 clicks per 100 playbacks) shows that the later segment drove higher CTA engagement. We recommend an opening edit for a future test moving the pickup-time selector to the start of the video. The test will be evaluated on fulfilled first paid orders from new customers who installed after clicking the ad, ensuring the 7-day uninstall rate remains below 10.0% once settled.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"allocations\":[],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[],\"creative_recommendations\":[{\"ad_variant_id\":null,\"element\":\"Opening visual/hook\",\"proposed_change\":\"Edit the opening hook to feature the later pickup-time selector or prepend pickup-time context before the opening frame.\",\"reference\":\"00:00–00:03\"}],\"comparisons\":[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current opening (00:00–00:03)\",\"Later pickup-time selector opening\"],\"varied\":[\"Opening visual or initial frame content (feature pickup time selector earlier)\"],\"held_fixed\":[\"Audience (new eligible iPhone customers in Seattle), platform (Facebook), CTA (Install Now), ad copy, and media length\"],\"decision_rule\":\"If the later pickup-time selector opening achieves a lower cost per first fulfilled attributed app order while keeping the 7-day uninstall rate below 10.0%, adopt the edit.\"}],\"evidence_refs\":[{\"source_id\":\"video-segment_443\",\"detail\":\"CTA clicks per 100 playbacks at the start of delivery_520 (00:00–00:03) is 0.71.\"},{\"source_id\":\"video-segment_473\",\"detail\":\"CTA clicks per 100 playbacks at the later pickup-time selector segment (00:04–00:07) is 5.28.\"},{\"source_id\":\"outcome-report_1040\",\"detail\":\"Confirmed first fulfilled attributed app orders for delivery_520 is 9.\"},{\"source_id\":\"secondary-report_581\",\"detail\":\"Confirmed 7-day uninstall rate for delivery_520 is 7.14% (3/42).\"}],\"rationale\":\"Seattle's Starbucks budget is already assigned (budget_usd = 0). Comparing CTA clicks per 100 playbacks between the start (00:00–00:03, 0.71 clicks per 100 playbacks) and the later pickup-time selector segment (00:04–00:07, 5.28 clicks per 100 playbacks) in delivery_520 shows significantly higher engagement later in the video. We recommend a future test editing the opening to feature the pickup-time selector earlier, evaluated on fulfilled first paid orders from new customers who installed after clicking the ad, ensuring the 7-day uninstall rate remains under 10.0%.\"}"
+            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_125\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening\",\n      \"proposed_change\": \"Move the pickup-time selector from the later timestamp (00:04–00:07) to the start of the opening (00:00–00:03) to test if higher initial engagement carries through to final orders.\",\n      \"reference\": \"00:00–00:03\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Opening)\",\n        \"Variant (Moved Pickup-Time Selector)\"\n      ],\n      \"varied\": [\n        \"Position of the pickup-time selector (start of opening 00:00–00:03 vs later timestamp 00:04–00:07)\"\n      ],\n      \"held_fixed\": [\n        \"Ad copy\",\n        \"CTA\",\n        \"Media path\",\n        \"Audience\",\n        \"Platform\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the variant achieves a lower cost per fulfilled first paid order from new customers who installed after clicking the ad while maintaining a 7-day uninstall rate below 10%, adopt the opening edit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"video-segment_443\",\n      \"detail\": \"At the start of the current opening (00:00–00:03), CTA clicks per 100 playbacks was 0.71.\"\n    },\n    {\n      \"source_id\": \"video-segment_473\",\n      \"detail\": \"At the later pickup-time selector (00:04–00:07), CTA clicks per 100 playbacks was 5.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1040\",\n      \"detail\": \"Confirmed first fulfilled attributed app orders for delivery_520 was 9.\"\n    },\n    {\n      \"source_id\": \"secondary-report_581\",\n      \"detail\": \"Confirmed seven-day uninstall rate for delivery_520 was 7.14% (3 out of 42).\"\n    }\n  ],\n  \"rationale\": \"Seattle spend is already assigned (scope max spend is 0.0). Comparing CTA clicks per 100 playbacks between the start of the current opening (00:00–00:03, 0.71 clicks per 100 playbacks) and the later pickup-time selector segment (00:04–00:07, 5.28 clicks per 100 playbacks) shows that the later segment drove higher CTA engagement. We recommend an opening edit for a future test moving the pickup-time selector to the start of the video. The test will be evaluated on fulfilled first paid orders from new customers who installed after clicking the ad, ensuring the 7-day uninstall rate remains below 10.0% once settled.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -93,12 +105,34 @@
   "final_plan": {
     "allocations": [],
     "unallocated_budget_usd": 0.0,
-    "decision_metrics": [],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_125"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
     "creative_recommendations": [
       {
-        "ad_variant_id": null,
-        "element": "Opening visual/hook",
-        "proposed_change": "Edit the opening hook to feature the later pickup-time selector or prepend pickup-time context before the opening frame.",
+        "ad_variant_id": "ad_13",
+        "element": "opening",
+        "proposed_change": "Move the pickup-time selector from the later timestamp (00:04–00:07) to the start of the opening (00:00–00:03) to test if higher initial engagement carries through to final orders.",
         "reference": "00:00–00:03"
       }
     ],
@@ -107,37 +141,42 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Current opening (00:00–00:03)",
-          "Later pickup-time selector opening"
+          "Control (Current Opening)",
+          "Variant (Moved Pickup-Time Selector)"
         ],
         "varied": [
-          "Opening visual or initial frame content (feature pickup time selector earlier)"
+          "Position of the pickup-time selector (start of opening 00:00–00:03 vs later timestamp 00:04–00:07)"
         ],
         "held_fixed": [
-          "Audience (new eligible iPhone customers in Seattle), platform (Facebook), CTA (Install Now), ad copy, and media length"
+          "Ad copy",
+          "CTA",
+          "Media path",
+          "Audience",
+          "Platform",
+          "Spend per arm"
         ],
-        "decision_rule": "If the later pickup-time selector opening achieves a lower cost per first fulfilled attributed app order while keeping the 7-day uninstall rate below 10.0%, adopt the edit."
+        "decision_rule": "If the variant achieves a lower cost per fulfilled first paid order from new customers who installed after clicking the ad while maintaining a 7-day uninstall rate below 10%, adopt the opening edit."
       }
     ],
     "evidence_refs": [
       {
         "source_id": "video-segment_443",
-        "detail": "CTA clicks per 100 playbacks at the start of delivery_520 (00:00–00:03) is 0.71."
+        "detail": "At the start of the current opening (00:00–00:03), CTA clicks per 100 playbacks was 0.71."
       },
       {
         "source_id": "video-segment_473",
-        "detail": "CTA clicks per 100 playbacks at the later pickup-time selector segment (00:04–00:07) is 5.28."
+        "detail": "At the later pickup-time selector (00:04–00:07), CTA clicks per 100 playbacks was 5.28."
       },
       {
         "source_id": "outcome-report_1040",
-        "detail": "Confirmed first fulfilled attributed app orders for delivery_520 is 9."
+        "detail": "Confirmed first fulfilled attributed app orders for delivery_520 was 9."
       },
       {
         "source_id": "secondary-report_581",
-        "detail": "Confirmed 7-day uninstall rate for delivery_520 is 7.14% (3/42)."
+        "detail": "Confirmed seven-day uninstall rate for delivery_520 was 7.14% (3 out of 42)."
       }
     ],
-    "rationale": "Seattle's Starbucks budget is already assigned (budget_usd = 0). Comparing CTA clicks per 100 playbacks between the start (00:00–00:03, 0.71 clicks per 100 playbacks) and the later pickup-time selector segment (00:04–00:07, 5.28 clicks per 100 playbacks) in delivery_520 shows significantly higher engagement later in the video. We recommend a future test editing the opening to feature the pickup-time selector earlier, evaluated on fulfilled first paid orders from new customers who installed after clicking the ad, ensuring the 7-day uninstall rate remains under 10.0%."
+    "rationale": "Seattle spend is already assigned (scope max spend is 0.0). Comparing CTA clicks per 100 playbacks between the start of the current opening (00:00–00:03, 0.71 clicks per 100 playbacks) and the later pickup-time selector segment (00:04–00:07, 5.28 clicks per 100 playbacks) shows that the later segment drove higher CTA engagement. We recommend an opening edit for a future test moving the pickup-time selector to the start of the video. The test will be evaluated on fulfilled first paid orders from new customers who installed after clicking the ad, ensuring the 7-day uninstall rate remains below 10.0% once settled."
   },
   "check_result": {
     "ok": true,
@@ -149,20 +188,26 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6189,
+      "input_tokens": 6322,
       "output_tokens": 24,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6734,
-      "output_tokens": 573,
+      "input_tokens": 6867,
+      "output_tokens": 21,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7325,
-      "output_tokens": 573,
+      "input_tokens": 7574,
+      "output_tokens": 959,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8551,
+      "output_tokens": 959,
       "thinking_tokens": 0
     }
   ]

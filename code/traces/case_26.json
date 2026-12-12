@@ -131,77 +131,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "b": 25,
-              "a": 162
-            },
-            "operation": "difference"
-          },
-          "result": "{\"result\": 137.0}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 56.0\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 81.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_06\",\n      \"detail\": \"Ad limit for ad_120 in scope_70 restricts additional spend to 25.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_70\",\n      \"detail\": \"Florida scope_70 eligible with max spend 105.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_113\",\n      \"detail\": \"California scope_113 eligible with max spend 87.0 USD.\"\n    },\n    {\n      \"source_id\": \"delivery_430\",\n      \"detail\": \"Ad ad_120 in scope_70 had confirmed cost per outcome 4.50 USD and return rate 5.88%.\"\n    },\n    {\n      \"source_id\": \"delivery_424\",\n      \"detail\": \"Ad ad_118 in scope_113 had confirmed cost per outcome 5.09 USD and return rate 8.33%.\"\n    },\n    {\n      \"source_id\": \"delivery_422\",\n      \"detail\": \"Ad ad_120 in scope_113 had confirmed cost per outcome 4.82 USD and return rate 5.56%.\"\n    }\n  ],\n  \"rationale\": \"Following the spending order: 1) Uses the Florida ad cap once for ad_120 in scope_70, allocating 25.0 USD up to the ad limit of 25.0 USD. 2) Fills the best California slot (scope_113, ad_118 delivery_424) with 56.0 USD (its historical spend). 3) Identifies the remaining Florida/California delivery that can take the balance (81.0 USD out of remaining budget 81.0 USD) in scope_113 with ad_120 (delivery_422), which meets the return rate limit.\"\n}"
-          },
-          "result": "{\"ok\": false, \"errors\": [\"scope_113: total 137.00 exceeds scope cap 87.0\"], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "difference",
-            "args": {
-              "a": 87,
-              "b": 56
-            }
-          },
-          "result": "{\"result\": 31.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 56.0\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 31.0\n    }\n  ],\n  \"unallocated_budget_usd\": 50.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_06\",\n      \"detail\": \"Ad limit for ad_120 in scope_70 restricts additional spend to 25.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_70\",\n      \"detail\": \"Florida scope_70 eligible with max spend 105.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_113\",\n      \"detail\": \"California scope_113 eligible with max spend 87.0 USD.\"\n    },\n    {\n      \"source_id\": \"delivery_430\",\n      \"detail\": \"Ad ad_120 in scope_70 had confirmed cost per outcome 4.50 USD and return rate 5.88%.\"\n    },\n    {\n      \"source_id\": \"delivery_424\",\n      \"detail\": \"Ad ad_118 in scope_113 had confirmed cost per outcome 5.09 USD and return rate 8.33%.\"\n    },\n    {\n      \"source_id\": \"delivery_422\",\n      \"detail\": \"Ad ad_120 in scope_113 had confirmed cost per outcome 4.82 USD and return rate 5.56%.\"\n    }\n  ],\n  \"rationale\": \"Following the spending order: 1) Uses the Florida ad cap once for ad_120 in scope_70, allocating 25.0 USD up to the ad limit of 25.0 USD. 2) Fills the best California slot (scope_113, ad_118 delivery_424) with 56.0 USD. 3) Identifies the remaining delivery in California (scope_113, ad_120 delivery_422) that can take the remaining scope capacity of 31.0 USD. The remaining 50.0 USD of budget is unallocated because California scope_113 has reached its max spend cap of 87.0 USD and no other eligible scope capacity remains.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 56.0\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 31.0\n    }\n  ],\n  \"unallocated_budget_usd\": 50.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_06\",\n      \"detail\": \"Ad limit for ad_120 in scope_70 restricts additional spend to 25.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_70\",\n      \"detail\": \"Florida scope_70 eligible with max spend 105.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_113\",\n      \"detail\": \"California scope_113 eligible with max spend 87.0 USD.\"\n    },\n    {\n      \"source_id\": \"delivery_430\",\n      \"detail\": \"Ad ad_120 in scope_70 had confirmed cost per outcome 4.50 USD and return rate 5.88%.\"\n    },\n    {\n      \"source_id\": \"delivery_424\",\n      \"detail\": \"Ad ad_118 in scope_113 had confirmed cost per outcome 5.09 USD and return rate 8.33%.\"\n    },\n    {\n      \"source_id\": \"delivery_422\",\n      \"detail\": \"Ad ad_120 in scope_113 had confirmed cost per outcome 4.82 USD and return rate 5.56%.\"\n    }\n  ],\n  \"rationale\": \"Following the spending order: 1) Uses the Florida ad cap once for ad_120 in scope_70, allocating 25.0 USD up to the ad limit of 25.0 USD. 2) Fills the best California slot (scope_113, ad_118 delivery_424) with 56.0 USD. 3) Identifies the remaining delivery in California (scope_113, ad_120 delivery_422) that can take the remaining scope capacity of 31.0 USD. The remaining 50.0 USD of budget is unallocated because California scope_113 has reached its max spend cap of 87.0 USD and no other eligible scope capacity remains.\"\n}"
-          },
-          "result": "{\"error\": \"Budget and capacity remain for ads that pass the secondary limit: scope_70: up to USD 50 (ad_117)\", \"hint\": \"Fund them and submit again, or submit again with a rationale that justifies holding back.\"}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"allocation_usd\": 50.0\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 56.0\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 31.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.11,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_06\",\n      \"detail\": \"Ad limit for ad_120 in scope_70 restricts additional spend to 25.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_70\",\n      \"detail\": \"Florida scope_70 eligible with max spend 105.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_113\",\n      \"detail\": \"California scope_113 eligible with max spend 87.0 USD.\"\n    },\n    {\n      \"source_id\": \"delivery_430\",\n      \"detail\": \"Ad ad_120 in scope_70 had confirmed cost per outcome 4.50 USD and return rate 5.88%.\"\n    },\n    {\n      \"source_id\": \"delivery_432\",\n      \"detail\": \"Ad ad_117 in scope_70 had confirmed cost per outcome 7.11 USD and return rate 10.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_424\",\n      \"detail\": \"Ad ad_118 in scope_113 had confirmed cost per outcome 5.09 USD and return rate 8.33%.\"\n    },\n    {\n      \"source_id\": \"delivery_422\",\n      \"detail\": \"Ad ad_120 in scope_113 had confirmed cost per outcome 4.82 USD and return rate 5.56%.\"\n    }\n  ],\n  \"rationale\": \"Following the spending order: 1) Uses the Florida ad cap once for ad_120 in scope_70, allocating 25.0 USD up to the ad limit of 25.0 USD. 2) Fills the best California slot (scope_113, ad_118 delivery_424) with 56.0 USD. 3) Identifies the remaining Florida delivery (scope_70, ad_117 delivery_432) and California delivery (scope_113, ad_120 delivery_422) that can take the remaining balance of 81.0 USD, allocating 50.0 USD to Florida (ad_117) and 31.0 USD to California (ad_120) to fully utilize the budget and scope capacities while meeting return rate limits.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"allocation_usd\": 87.0\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_70\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.11,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_120\",\n      \"scope\": {\n        \"scope_id\": \"scope_113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"soundgear_clips_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_06\",\n      \"detail\": \"Ad limit restricts ad_120 in Florida (scope_70) to $25.0 max spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_860\",\n      \"detail\": \"Confirmed outcome count for ad_120 in scope_70 delivery_430.\"\n    },\n    {\n      \"source_id\": \"secondary-report_480\",\n      \"detail\": \"Confirmed secondary return rate for ad_120 in scope_70 delivery_430 meeting the <12% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_864\",\n      \"detail\": \"Confirmed outcome count for ad_117 in scope_70 delivery_432.\"\n    },\n    {\n      \"source_id\": \"secondary-report_483\",\n      \"detail\": \"Confirmed secondary return rate for ad_117 in scope_70 delivery_432 meeting the <12% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_844\",\n      \"detail\": \"Confirmed outcome count for ad_120 in California scope_113 delivery_422.\"\n    },\n    {\n      \"source_id\": \"secondary-report_471\",\n      \"detail\": \"Confirmed secondary return rate for ad_120 in California scope_113 delivery_422 meeting the <12% limit.\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation and spending order: first, we allocate $25.0 to ad_120 in Florida (scope_70), hitting its stock limit cap. Next, to accommodate the buyer's request to move funds to California (scope_113), we fill the best California slot with ad_120 up to the scope cap of $87.0. Finally, we use the remaining Florida delivery (ad_117 in scope_70) to take the balance of $50.0 (totaling the $162.0 budget), ensuring all funded ads meet the return rate limit of <=12.0%.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -218,25 +150,18 @@
         "allocation_usd": 25.0
       },
       {
+        "ad_variant_id": "ad_120",
+        "scope": {
+          "scope_id": "scope_113"
+        },
+        "allocation_usd": 87.0
+      },
+      {
         "ad_variant_id": "ad_117",
         "scope": {
           "scope_id": "scope_70"
         },
         "allocation_usd": 50.0
-      },
-      {
-        "ad_variant_id": "ad_118",
-        "scope": {
-          "scope_id": "scope_113"
-        },
-        "allocation_usd": 56.0
-      },
-      {
-        "ad_variant_id": "ad_120",
-        "scope": {
-          "scope_id": "scope_113"
-        },
-        "allocation_usd": 31.0
       }
     ],
     "unallocated_budget_usd": 0.0,
@@ -284,27 +209,6 @@
         }
       },
       {
-        "ad_variant_id": "ad_118",
-        "scope": {
-          "scope_id": "scope_113"
-        },
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 5.09,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "soundgear_clips_return_rate",
-          "value": 8.33,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 12.0,
-          "meets_limit": true
-        }
-      },
-      {
         "ad_variant_id": "ad_120",
         "scope": {
           "scope_id": "scope_113"
@@ -331,34 +235,34 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_06",
-        "detail": "Ad limit for ad_120 in scope_70 restricts additional spend to 25.0 USD."
+        "detail": "Ad limit restricts ad_120 in Florida (scope_70) to $25.0 max spend."
       },
       {
-        "source_id": "scope_70",
-        "detail": "Florida scope_70 eligible with max spend 105.0 USD."
+        "source_id": "outcome-report_860",
+        "detail": "Confirmed outcome count for ad_120 in scope_70 delivery_430."
       },
       {
-        "source_id": "scope_113",
-        "detail": "California scope_113 eligible with max spend 87.0 USD."
+        "source_id": "secondary-report_480",
+        "detail": "Confirmed secondary return rate for ad_120 in scope_70 delivery_430 meeting the <12% limit."
       },
       {
-        "source_id": "delivery_430",
-        "detail": "Ad ad_120 in scope_70 had confirmed cost per outcome 4.50 USD and return rate 5.88%."
+        "source_id": "outcome-report_864",
+        "detail": "Confirmed outcome count for ad_117 in scope_70 delivery_432."
       },
       {
-        "source_id": "delivery_432",
-        "detail": "Ad ad_117 in scope_70 had confirmed cost per outcome 7.11 USD and return rate 10.0%."
+        "source_id": "secondary-report_483",
+        "detail": "Confirmed secondary return rate for ad_117 in scope_70 delivery_432 meeting the <12% limit."
       },
       {
-        "source_id": "delivery_424",
-        "detail": "Ad ad_118 in scope_113 had confirmed cost per outcome 5.09 USD and return rate 8.33%."
+        "source_id": "outcome-report_844",
+        "detail": "Confirmed outcome count for ad_120 in California scope_113 delivery_422."
       },
       {
-        "source_id": "delivery_422",
-        "detail": "Ad ad_120 in scope_113 had confirmed cost per outcome 4.82 USD and return rate 5.56%."
+        "source_id": "secondary-report_471",
+        "detail": "Confirmed secondary return rate for ad_120 in California scope_113 delivery_422 meeting the <12% limit."
       }
     ],
-    "rationale": "Following the spending order: 1) Uses the Florida ad cap once for ad_120 in scope_70, allocating 25.0 USD up to the ad limit of 25.0 USD. 2) Fills the best California slot (scope_113, ad_118 delivery_424) with 56.0 USD. 3) Identifies the remaining Florida delivery (scope_70, ad_117 delivery_432) and California delivery (scope_113, ad_120 delivery_422) that can take the remaining balance of 81.0 USD, allocating 50.0 USD to Florida (ad_117) and 31.0 USD to California (ad_120) to fully utilize the budget and scope capacities while meeting return rate limits."
+    "rationale": "Following the campaign recommendation and spending order: first, we allocate $25.0 to ad_120 in Florida (scope_70), hitting its stock limit cap. Next, to accommodate the buyer's request to move funds to California (scope_113), we fill the best California slot with ad_120 up to the scope cap of $87.0. Finally, we use the remaining Florida delivery (ad_117 in scope_70) to take the balance of $50.0 (totaling the $162.0 budget), ensuring all funded ads meet the return rate limit of <=12.0%."
   },
   "check_result": {
     "ok": true,
@@ -366,42 +270,12 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": true,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14054,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14093,
-      "output_tokens": 1224,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15359,
-      "output_tokens": 26,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15396,
-      "output_tokens": 1246,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 16660,
-      "output_tokens": 1246,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 17971,
-      "output_tokens": 1551,
+      "input_tokens": 14495,
+      "output_tokens": 1275,
       "thinking_tokens": 0
     }
   ]

@@ -2,6 +2,7 @@
 import csv
 import re
 
+from agent.recommend import recommend
 from agent.tools.ab_tests import list_ab_tests
 from agent.tools.calculate import cost_per_outcome, meets_limit, rate_pct
 from agent.tools.db import DATASET, query, query_in
@@ -52,7 +53,7 @@ def build_pack(case_id):
     for delivery in deliveries + peers:
         delivery["computed"] = _computed(delivery, request)
 
-    return {
+    pack = {
         "request": request,
         "campaign_brief": _load_brief(campaign_id),
         "scopes": scopes,
@@ -63,6 +64,8 @@ def build_pack(case_id):
         "ab_tests_available": list_ab_tests(delivery_ids, as_of),
         "video_segments_available": list_video_deliveries(delivery_ids + peer_ids, as_of),
     }
+    pack["recommendation"] = recommend(pack)
+    return pack
 
 
 def _computed(delivery, request):

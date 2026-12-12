@@ -119,11 +119,15 @@
       "round": 1,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 63.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 80.0\n    }\n  ],\n  \"unallocated_budget_usd\": 11.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"ad_92 in California (scope_68) cost per retained order $3.94, return rate 5.88% (meets limit <= 10.0%) with 16 retained orders and spend of $63.0.\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"ad_94 in New York (scope_08) cost per retained order $4.71, return rate 5.56% (meets limit <= 10.0%) with 17 retained orders and spend of $80.0.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_92 in California (scope_68) with $63.0 (retained return rate 5.88%, cushion 4.11 percentage points) and ad_94 in New York (scope_08) with $80.0 (retained return rate 5.56%, cushion 4.44 percentage points). Both ads are campaign-source, meet the return rate limit (<= 10.0%), and have confirmed primary and secondary metrics. Remaining budget of $11.0 is left unallocated because neither scope has remaining capacity under max spend limits or eligible ads with settled confirmed metrics.\"\n}"
+            "args": {
+              "b": 5.88,
+              "a": 10
+            },
+            "operation": "difference"
           },
-          "result": "{\"error\": \"scope_08: total 80.00 exceeds scope cap 71.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
+          "result": "{\"result\": 4.12}"
         }
       ]
     },
@@ -131,11 +135,15 @@
       "round": 2,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 63.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 71.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"ad_92 in California (scope_68) return rate is 5.88% (meets limit <= 10.0%), cushion is 4.12 percentage points.\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"ad_94 in New York (scope_08) return rate is 5.56% (meets limit <= 10.0%), cushion is 4.44 percentage points.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_92 in California (scope_68) with $63.0 (return rate 5.88%, cushion 4.12 percentage points) and ad_94 in New York (scope_08) with $71.0 up to scope cap (return rate 5.56%, cushion 4.44 percentage points). Both ads are campaign-source and meet the secondary return rate limit (<= 10.0%) with confirmed metrics. Unallocated budget is $20.0 due to scope max spend binding constraints.\"\n}"
+            "args": {
+              "a": 10,
+              "b": 5.56
+            },
+            "operation": "difference"
           },
-          "result": "{\"error\": \"Budget and capacity remain for ads that pass the secondary limit: scope_68: up to USD 20 (ad_92, ad_94)\", \"hint\": \"Fund them and submit again, or submit again with a rationale that justifies holding back.\"}"
+          "result": "{\"result\": 4.44}"
         }
       ]
     },
@@ -143,9 +151,21 @@
       "round": 3,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 99.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ad copy for California repeat buy.\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ad copy for New York repeat buy.\",\n      \"reference\": \"Get the gear that goes hard on and off the field. Nike Air Monarch IV\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"Ad ad_92 in California (scope_68) achieved a confirmed air_monarch_return_rate of 5.88%.\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"Ad ad_94 in New York (scope_08) achieved a confirmed air_monarch_return_rate of 5.56%.\"\n    }\n  ],\n  \"rationale\": \"In California (scope_68), the recommended ad is ad_92, which achieved an air_monarch_return_rate of 5.88% against a return ceiling limit of 10.0%, giving a percentage-point cushion of 4.12 percentage points. In New York (scope_08), the recommended ad is ad_94, which achieved an air_monarch_return_rate of 5.56% against a return ceiling limit of 10.0%, giving a percentage-point cushion of 4.44 percentage points. Allocations follow the recommendation fill order up to the budget and scope caps.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 71.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"ad_92 in California (scope_68) return rate is 5.88% (meets limit <= 10.0%), cushion is 4.12 percentage points.\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"ad_94 in New York (scope_08) return rate is 5.56% (meets limit <= 10.0%), cushion is 4.44 percentage points.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_92 in California (scope_68) with $83.0 (exhausting the remaining budget of $154.0 total minus $71.0 for New York; return rate 5.88%, cushion 4.12 percentage points) and ad_94 in New York (scope_08) with $71.0 (scope cap; return rate 5.56%, cushion 4.44 percentage points). Both ads are campaign-source and meet the secondary return rate limit (<= 10.0%) with confirmed metrics. All budget is fully allocated.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 99.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ad copy for California repeat buy.\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ad copy for New York repeat buy.\",\n      \"reference\": \"Get the gear that goes hard on and off the field. Nike Air Monarch IV\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"Ad ad_92 in California (scope_68) achieved a confirmed air_monarch_return_rate of 5.88%.\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"Ad ad_94 in New York (scope_08) achieved a confirmed air_monarch_return_rate of 5.56%.\"\n    }\n  ],\n  \"rationale\": \"In California (scope_68), the recommended ad is ad_92, which achieved an air_monarch_return_rate of 5.88% against a return ceiling limit of 10.0%, giving a percentage-point cushion of 4.12 percentage points. In New York (scope_08), the recommended ad is ad_94, which achieved an air_monarch_return_rate of 5.56% against a return ceiling limit of 10.0%, giving a percentage-point cushion of 4.44 percentage points. Allocations follow the recommendation fill order up to the budget and scope caps.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -159,14 +179,14 @@
         "scope": {
           "scope_id": "scope_68"
         },
-        "allocation_usd": 83.0
+        "allocation_usd": 99.0
       },
       {
         "ad_variant_id": "ad_94",
         "scope": {
           "scope_id": "scope_08"
         },
-        "allocation_usd": 71.0
+        "allocation_usd": 55.0
       }
     ],
     "unallocated_budget_usd": 0.0,
@@ -214,19 +234,32 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "ad_copy",
+        "proposed_change": "Maintain ad copy for California repeat buy.",
+        "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV."
+      },
+      {
+        "ad_variant_id": "ad_94",
+        "element": "ad_copy",
+        "proposed_change": "Maintain ad copy for New York repeat buy.",
+        "reference": "Get the gear that goes hard on and off the field. Nike Air Monarch IV"
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "delivery_338",
-        "detail": "ad_92 in California (scope_68) return rate is 5.88% (meets limit <= 10.0%), cushion is 4.12 percentage points."
+        "detail": "Ad ad_92 in California (scope_68) achieved a confirmed air_monarch_return_rate of 5.88%."
       },
       {
         "source_id": "delivery_346",
-        "detail": "ad_94 in New York (scope_08) return rate is 5.56% (meets limit <= 10.0%), cushion is 4.44 percentage points."
+        "detail": "Ad ad_94 in New York (scope_08) achieved a confirmed air_monarch_return_rate of 5.56%."
       }
     ],
-    "rationale": "We fund ad_92 in California (scope_68) with $83.0 (exhausting the remaining budget of $154.0 total minus $71.0 for New York; return rate 5.88%, cushion 4.12 percentage points) and ad_94 in New York (scope_08) with $71.0 (scope cap; return rate 5.56%, cushion 4.44 percentage points). Both ads are campaign-source and meet the secondary return rate limit (<= 10.0%) with confirmed metrics. All budget is fully allocated."
+    "rationale": "In California (scope_68), the recommended ad is ad_92, which achieved an air_monarch_return_rate of 5.88% against a return ceiling limit of 10.0%, giving a percentage-point cushion of 4.12 percentage points. In New York (scope_08), the recommended ad is ad_94, which achieved an air_monarch_return_rate of 5.56% against a return ceiling limit of 10.0%, giving a percentage-point cushion of 4.44 percentage points. Allocations follow the recommendation fill order up to the budget and scope caps."
   },
   "check_result": {
     "ok": true,
@@ -234,24 +267,30 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": true,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12744,
-      "output_tokens": 838,
+      "input_tokens": 13154,
+      "output_tokens": 30,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13629,
-      "output_tokens": 794,
+      "input_tokens": 13195,
+      "output_tokens": 28,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14492,
-      "output_tokens": 804,
+      "input_tokens": 13236,
+      "output_tokens": 940,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 14194,
+      "output_tokens": 940,
       "thinking_tokens": 0
     }
   ]

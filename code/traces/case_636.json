@@ -42,53 +42,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "difference",
-            "args": {
-              "b": 50,
-              "a": 150
-            }
-          },
-          "result": "{\"result\": 100.0}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 100.0\n    }\n  ],\n  \"unallocated_budget_usd\": 50.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test adding a sentence about verification (e.g., 'Verify the assigned workflow result before finishing the exercise.') to draft a controlled test comparing ad_139 and ad_187.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_187\"\n      ],\n      \"varied\": [\n        \"ad_copy sentence about verification\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"cta\",\n        \"brand\",\n        \"audience\",\n        \"scope\"\n      ],\n      \"decision_rule\": \"Select the arm with lower cost per first verified completed workflow while meeting the 6.0% maximum workflow verification failure rate after $25 of media per arm.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_810\",\n      \"detail\": \"Delivery details for ad_139 showing confirmed cost per outcome of $4.21 and workflow verification failure rate of 5.0% meeting the <=6.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Ad limit for ad_139 in scope_327 setting max spend at 90.0 USD, but scope max spend is 150.0 USD and total budget is 150.0 USD, leaving room above the $25 experiment minimum.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1620\",\n      \"detail\": \"Confirmed outcome report for delivery_810.\"\n    },\n    {\n      \"source_id\": \"secondary-report_879\",\n      \"detail\": \"Confirmed secondary report for delivery_810.\"\n    },\n    {\n      \"source_id\": \"ad_187\",\n      \"detail\": \"Ad variant containing the sentence about verification for the proposed test.\"\n    }\n  ],\n  \"rationale\": \"We booked the current Copilot ad with mature results (ad_139) in scope_327 (Northeast rollout cap of $150.0 max spend, ad limit $90.0, but with $150.0 total budget and a $25 experiment reserve for the release-notes team, we allocate $100.0 to ad_139 so that $50.0 remains unallocated for the two $25 experiment arms). Ad_139 has confirmed mature results with a cost per outcome of $4.21 and a workflow verification failure rate of 5.0%, which successfully meets the <=6.0% limit. We drafted a controlled test comparing ad_139 and ad_187 (which adds the sentence about verification) at $25 of media per arm, and reported that $50.0 remains unallocated above the experiment's $50 total minimum ($25 per arm).\"\n}\n"
-          },
-          "result": "{\"error\": \"ad_139 in scope_327: 100.0 exceeds ad limit 90.0 (ad-limit_69)\", \"hint\": \"Fix these and call submit_plan again.\"}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "a": 150,
-              "b": 90
-            },
-            "operation": "difference"
-          },
-          "result": "{\"result\": 60.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test adding a sentence about verification (e.g., 'Verify the assigned workflow result before finishing the exercise.') to draft a controlled test comparing ad_139 and ad_187.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_187\"\n      ],\n      \"varied\": [\n        \"ad_copy sentence about verification\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"cta\",\n        \"brand\",\n        \"audience\",\n        \"scope\"\n      ],\n      \"decision_rule\": \"Select the arm with lower cost per first verified completed workflow while meeting the 6.0% maximum workflow verification failure rate after $25 of media per arm.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_810\",\n      \"detail\": \"Delivery details for ad_139 showing confirmed cost per outcome of $4.21 and workflow verification failure rate of 5.0% meeting the <=6.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Ad limit for ad_139 in scope_327 setting max spend at 90.0 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1620\",\n      \"detail\": \"Confirmed outcome report for delivery_810.\"\n    },\n    {\n      \"source_id\": \"secondary-report_879\",\n      \"detail\": \"Confirmed secondary report for delivery_810.\"\n    },\n    {\n      \"source_id\": \"ad_187\",\n      \"detail\": \"Ad variant containing the sentence about verification for the proposed test.\"\n    }\n  ],\n  \"rationale\": \"We booked the current Copilot ad with mature results (ad_139) in scope_327 up to its latest ad limit of $90.0 (ad-limit_69). Ad_139 has confirmed mature results with a cost per outcome of $4.21 and a workflow verification failure rate of 5.0%, which successfully meets the <=6.0% limit. We left $60.0 unallocated to reserve $50.0 for the release-notes team's experiment ($25 per arm for two arms: ad_139 and ad_187) and reported the remaining room above the experiment's minimum.\"\n}\n"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test adding the sentence about verification to draft a controlled test.\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1620\",\n      \"detail\": \"Confirmed outcomes for ad_139 in scope_327\"\n    },\n    {\n      \"source_id\": \"secondary-report_879\",\n      \"detail\": \"Confirmed workflow verification failure rate of 5.0% for ad_139 in scope_327 meeting the limit <= 6.0%\"\n    },\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Northeast rollout cap of USD 90.0 for ad_139 in scope_327\"\n    }\n  ],\n  \"rationale\": \"Booked the current passing Copilot ad (ad_139) up to the Northeast rollout cap of $90.0 (ad-limit_69). Total budget is $150.0, leaving $60.0 unallocated after accounting for the $90.0 rollout cap and the $25.0 experiment reserve for each arm of the release-notes team's proposed test ($50 total for 2 arms). Room remaining above the experiment's minimum ($50 total for 2 arms at $25 each) is $10.0 unallocated beyond the experiment and rollout cap.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -133,54 +89,26 @@
       {
         "ad_variant_id": "ad_139",
         "element": "ad_copy",
-        "proposed_change": "Test adding a sentence about verification (e.g., 'Verify the assigned workflow result before finishing the exercise.') to draft a controlled test comparing ad_139 and ad_187.",
-        "reference": "Verify the assigned workflow result before finishing the exercise.\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization."
+        "proposed_change": "Test adding the sentence about verification to draft a controlled test.",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization."
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "ad_139",
-          "ad_187"
-        ],
-        "varied": [
-          "ad_copy sentence about verification"
-        ],
-        "held_fixed": [
-          "media_path",
-          "cta",
-          "brand",
-          "audience",
-          "scope"
-        ],
-        "decision_rule": "Select the arm with lower cost per first verified completed workflow while meeting the 6.0% maximum workflow verification failure rate after $25 of media per arm."
-      }
-    ],
+    "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_810",
-        "detail": "Delivery details for ad_139 showing confirmed cost per outcome of $4.21 and workflow verification failure rate of 5.0% meeting the <=6.0% limit."
-      },
-      {
-        "source_id": "ad-limit_69",
-        "detail": "Ad limit for ad_139 in scope_327 setting max spend at 90.0 USD."
-      },
-      {
         "source_id": "outcome-report_1620",
-        "detail": "Confirmed outcome report for delivery_810."
+        "detail": "Confirmed outcomes for ad_139 in scope_327"
       },
       {
         "source_id": "secondary-report_879",
-        "detail": "Confirmed secondary report for delivery_810."
+        "detail": "Confirmed workflow verification failure rate of 5.0% for ad_139 in scope_327 meeting the limit <= 6.0%"
       },
       {
-        "source_id": "ad_187",
-        "detail": "Ad variant containing the sentence about verification for the proposed test."
+        "source_id": "ad-limit_69",
+        "detail": "Northeast rollout cap of USD 90.0 for ad_139 in scope_327"
       }
     ],
-    "rationale": "We booked the current Copilot ad with mature results (ad_139) in scope_327 up to its latest ad limit of $90.0 (ad-limit_69). Ad_139 has confirmed mature results with a cost per outcome of $4.21 and a workflow verification failure rate of 5.0%, which successfully meets the <=6.0% limit. We left $60.0 unallocated to reserve $50.0 for the release-notes team's experiment ($25 per arm for two arms: ad_139 and ad_187) and reported the remaining room above the experiment's minimum."
+    "rationale": "Booked the current passing Copilot ad (ad_139) up to the Northeast rollout cap of $90.0 (ad-limit_69). Total budget is $150.0, leaving $60.0 unallocated after accounting for the $90.0 rollout cap and the $25.0 experiment reserve for each arm of the release-notes team's proposed test ($50 total for 2 arms). Room remaining above the experiment's minimum ($50 total for 2 arms at $25 each) is $10.0 unallocated beyond the experiment and rollout cap."
   },
   "check_result": {
     "ok": true,
@@ -192,26 +120,8 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 4696,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 4735,
-      "output_tokens": 1068,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5864,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5902,
-      "output_tokens": 970,
+      "input_tokens": 4910,
+      "output_tokens": 689,
       "thinking_tokens": 0
     }
   ]

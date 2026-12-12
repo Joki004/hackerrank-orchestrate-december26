@@ -139,8 +139,8 @@
           "args": {
             "operation": "cost_per_outcome",
             "args": {
-              "b": 62,
-              "a": 36
+              "b": 55,
+              "a": 31
             }
           },
           "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
@@ -153,13 +153,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "cost_per_outcome",
             "args": {
-              "outcomes": 36,
-              "spend": 62
-            }
+              "outcomes": 22,
+              "spend": 53
+            },
+            "operation": "cost_per_outcome"
           },
-          "result": "{\"result\": 1.72}"
+          "result": "{\"result\": 2.41}"
         }
       ]
     },
@@ -169,13 +169,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "rate_pct",
             "args": {
-              "numerator": 9,
-              "denominator": 36
-            }
+              "outcomes": 22,
+              "spend": 77
+            },
+            "operation": "cost_per_outcome"
           },
-          "result": "{\"result\": 25.0}"
+          "result": "{\"result\": 3.5}"
         }
       ]
     },
@@ -183,11 +183,16 @@
       "round": 4,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 53.0\n    }\n  ],\n  \"unallocated_budget_usd\": 55.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_136\",\n      \"detail\": \"Confirmed eligible gift claims for ad_18 in scope_88\"\n    },\n    {\n      \"source_id\": \"secondary-report_76\",\n      \"detail\": \"Gift claim rejection rate for ad_18 in scope_88\"\n    },\n    {\n      \"source_id\": \"outcome-report_152\",\n      \"detail\": \"Confirmed eligible gift claims for ad_21 in scope_117\"\n    },\n    {\n      \"source_id\": \"secondary-report_84\",\n      \"detail\": \"Gift claim rejection rate for ad_21 in scope_117\"\n    }\n  ],\n  \"rationale\": \"We fund the eligible scopes scope_88 (Greater London) and scope_117 (West Midlands) where ad booking caps apply. For scope_88, ad_18 meets the secondary limit of <=11.0% with a rejection rate of 5.56% and spend is allocated up to the max_spend_usd cap of 74.0 USD. For scope_117, ad_21 meets the secondary limit with 4.35% rejection rate and is allocated its delivery cost of 53.0 USD (within the 87.0 USD cap). Remaining budget (55.0 USD) is unallocated because eligible scopes have binding caps or no further valid ads.\"\n}"
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 182,
+              "hist_spend": 0,
+              "hist_outcomes": 0
+            }
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"no result: missing value or zero denominator\", \"hint\": \"Report the value as null.\"}"
         }
       ]
     },
@@ -195,11 +200,15 @@
       "round": 5,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 53.0\n    }\n  ],\n  \"unallocated_budget_usd\": 55.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_136\",\n      \"detail\": \"Confirmed eligible gift claims for ad_18 in scope_88\"\n    },\n    {\n      \"source_id\": \"secondary-report_76\",\n      \"detail\": \"Gift claim rejection rate for ad_18 in scope_88\"\n    },\n    {\n      \"source_id\": \"outcome-report_152\",\n      \"detail\": \"Confirmed eligible gift claims for ad_21 in scope_117\"\n    },\n    {\n      \"source_id\": \"secondary-report_84\",\n      \"detail\": \"Gift claim rejection rate for ad_21 in scope_117\"\n    }\n  ],\n  \"rationale\": \"We fund the eligible scopes scope_88 (Greater London) and scope_117 (West Midlands) where ad booking caps apply. For scope_88, ad_18 meets the secondary limit of <=11.0% with a rejection rate of 5.56% and spend is allocated up to the max_spend_usd cap of 74.0 USD. For scope_117, ad_21 meets the secondary limit with 4.35% rejection rate and is allocated its delivery cost of 53.0 USD (within the 87.0 USD cap). Remaining budget (55.0 USD) is unallocated because eligible scopes have binding caps or no further valid ads.\"\n}"
+            "operation": "rate_pct",
+            "args": {
+              "spend": 53,
+              "numerator": 1
+            }
           },
-          "result": "{\"error\": \"Budget and capacity remain for ads that pass the secondary limit: scope_117: up to USD 34 (ad_18, ad_21, ad_22)\", \"hint\": \"Fund them and submit again, or submit again with a rationale that justifies holding back.\"}"
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['numerator', 'spend']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
         }
       ]
     },
@@ -209,7 +218,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 53.0\n    },\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 34.0\n    }\n  ],\n  \"unallocated_budget_usd\": 21.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_18\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_136\",\n      \"detail\": \"Confirmed eligible gift claims for ad_18 in scope_88\"\n    },\n    {\n      \"source_id\": \"secondary-report_76\",\n      \"detail\": \"Gift claim rejection rate for ad_18 in scope_88\"\n    },\n    {\n      \"source_id\": \"outcome-report_152\",\n      \"detail\": \"Confirmed eligible gift claims for ad_21 in scope_117\"\n    },\n    {\n      \"source_id\": \"secondary-report_84\",\n      \"detail\": \"Gift claim rejection rate for ad_21 in scope_117\"\n    },\n    {\n      \"source_id\": \"outcome-report_156\",\n      \"detail\": \"Confirmed eligible gift claims for ad_18 in scope_117\"\n    },\n    {\n      \"source_id\": \"secondary-report_87\",\n      \"detail\": \"Gift claim rejection rate for ad_18 in scope_117\"\n    }\n  ],\n  \"rationale\": \"We fund the eligible scopes scope_88 (Greater London) and scope_117 (West Midlands) where ad booking caps apply. For scope_88, ad_18 meets the secondary limit of <=11.0% with a rejection rate of 5.56% and spend is allocated up to the max_spend_usd cap of 74.0 USD. For scope_117, ad_21 is funded with 53.0 USD and ad_18 is partially funded with 34.0 USD up to the remaining max_spend_usd cap of 87.0 USD. Remaining budget of 21.0 USD is unallocated because all eligible scope capacity is exhausted.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 87.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 74.0\n    }\n  ],\n  \"unallocated_budget_usd\": 21.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_152\",\n      \"detail\": \"Confirmed eligible gift claims count of 22 for delivery_76 in scope_117 with ad_21.\"\n    },\n    {\n      \"source_id\": \"secondary-report_84\",\n      \"detail\": \"Gift claim rejection rate of 4.35% for delivery_76 in scope_117 with ad_21.\"\n    },\n    {\n      \"source_id\": \"outcome-report_132\",\n      \"detail\": \"Confirmed eligible gift claims count of 22 for delivery_66 in scope_88 with ad_23.\"\n    },\n    {\n      \"source_id\": \"secondary-report_73\",\n      \"detail\": \"Gift claim rejection rate of 4.35% for delivery_66 in scope_88 with ad_23.\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, we fund scope_117 (West Midlands) with ad_21 up to its cap of $87.0 USD and scope_88 (Greater London) with ad_23 up to its cap of $74.0 USD. Both selected placements meet the secondary limit for gift claim rejection rate (4.35% vs 11.0% limit). The remaining $21.0 USD of the $182.0 USD total budget is left unallocated because all eligible scopes and booking caps are fully funded.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -219,50 +228,22 @@
   "final_plan": {
     "allocations": [
       {
-        "ad_variant_id": "ad_18",
-        "scope": {
-          "scope_id": "scope_88"
-        },
-        "allocation_usd": 74.0
-      },
-      {
         "ad_variant_id": "ad_21",
         "scope": {
           "scope_id": "scope_117"
         },
-        "allocation_usd": 53.0
+        "allocation_usd": 87.0
       },
       {
-        "ad_variant_id": "ad_18",
+        "ad_variant_id": "ad_23",
         "scope": {
-          "scope_id": "scope_117"
+          "scope_id": "scope_88"
         },
-        "allocation_usd": 34.0
+        "allocation_usd": 74.0
       }
     ],
     "unallocated_budget_usd": 21.0,
     "decision_metrics": [
-      {
-        "ad_variant_id": "ad_18",
-        "scope": {
-          "scope_id": "scope_88"
-        },
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 4.18,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "gift_claim_rejection_rate",
-          "value": 5.56,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 11.0,
-          "meets_limit": true
-        }
-      },
       {
         "ad_variant_id": "ad_21",
         "scope": {
@@ -285,19 +266,19 @@
         }
       },
       {
-        "ad_variant_id": "ad_18",
+        "ad_variant_id": "ad_23",
         "scope": {
-          "scope_id": "scope_117"
+          "scope_id": "scope_88"
         },
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.0,
+          "value": 3.5,
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "gift_claim_rejection_rate",
-          "value": 5.56,
+          "value": 4.35,
           "unit": "percent",
           "status": "confirmed",
           "operator": "<=",
@@ -310,31 +291,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_136",
-        "detail": "Confirmed eligible gift claims for ad_18 in scope_88"
-      },
-      {
-        "source_id": "secondary-report_76",
-        "detail": "Gift claim rejection rate for ad_18 in scope_88"
-      },
-      {
         "source_id": "outcome-report_152",
-        "detail": "Confirmed eligible gift claims for ad_21 in scope_117"
+        "detail": "Confirmed eligible gift claims count of 22 for delivery_76 in scope_117 with ad_21."
       },
       {
         "source_id": "secondary-report_84",
-        "detail": "Gift claim rejection rate for ad_21 in scope_117"
+        "detail": "Gift claim rejection rate of 4.35% for delivery_76 in scope_117 with ad_21."
       },
       {
-        "source_id": "outcome-report_156",
-        "detail": "Confirmed eligible gift claims for ad_18 in scope_117"
+        "source_id": "outcome-report_132",
+        "detail": "Confirmed eligible gift claims count of 22 for delivery_66 in scope_88 with ad_23."
       },
       {
-        "source_id": "secondary-report_87",
-        "detail": "Gift claim rejection rate for ad_18 in scope_117"
+        "source_id": "secondary-report_73",
+        "detail": "Gift claim rejection rate of 4.35% for delivery_66 in scope_88 with ad_23."
       }
     ],
-    "rationale": "We fund the eligible scopes scope_88 (Greater London) and scope_117 (West Midlands) where ad booking caps apply. For scope_88, ad_18 meets the secondary limit of <=11.0% with a rejection rate of 5.56% and spend is allocated up to the max_spend_usd cap of 74.0 USD. For scope_117, ad_21 is funded with 53.0 USD and ad_18 is partially funded with 34.0 USD up to the remaining max_spend_usd cap of 87.0 USD. Remaining budget of 21.0 USD is unallocated because all eligible scope capacity is exhausted."
+    "rationale": "Following the campaign recommendation, we fund scope_117 (West Midlands) with ad_21 up to its cap of $87.0 USD and scope_88 (Greater London) with ad_23 up to its cap of $74.0 USD. Both selected placements meet the secondary limit for gift claim rejection rate (4.35% vs 11.0% limit). The remaining $21.0 USD of the $182.0 USD total budget is left unallocated because all eligible scopes and booking caps are fully funded."
   },
   "check_result": {
     "ok": true,
@@ -342,42 +315,42 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": true,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14534,
-      "output_tokens": 30,
+      "input_tokens": 15022,
+      "output_tokens": 34,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14608,
+      "input_tokens": 15096,
       "output_tokens": 31,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14652,
-      "output_tokens": 27,
+      "input_tokens": 15140,
+      "output_tokens": 31,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14690,
-      "output_tokens": 865,
+      "input_tokens": 15183,
+      "output_tokens": 38,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15573,
-      "output_tokens": 865,
+      "input_tokens": 15251,
+      "output_tokens": 29,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 16513,
-      "output_tokens": 1177,
+      "input_tokens": 15318,
+      "output_tokens": 873,
       "thinking_tokens": 0
     }
   ]

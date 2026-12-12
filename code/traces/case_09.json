@@ -103,23 +103,9 @@
         {
           "tool": "describe_media",
           "args": {
-            "ad_id": "ad_37"
-          },
-          "result": "{\"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two black smartphones placed side by side, one showing the back with the camera module and Apple logo, and the other showing the front screen with a dark wallpaper.\", \"on_screen_text\": [], \"people\": null, \"product\": \"Two black smartphones\", \"background\": \"Solid white background\", \"dominant_colours\": [\"black\", \"white\", \"grey\"], \"cta\": null}}"
-        },
-        {
-          "tool": "describe_media",
-          "args": {
             "ad_id": "ad_38"
           },
           "result": "{\"media_path\": \"media/apple/iphone-trade-in-1446205074020714.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two white smartphones, one shown from the back featuring a triple-camera setup and Apple logo, and the other shown from the front displaying the screen with wallpaper and Dynamic Island, positioned side-by-side against a plain white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"Apple smartphones\", \"background\": \"solid white\", \"dominant_colours\": [\"white\", \"silver\", \"black\", \"grey\"], \"cta\": null}}"
-        },
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_39"
-          },
-          "result": "{\"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two black smartphones placed side by side, one showing the back with the camera module and Apple logo, and the other showing the front screen with a dark wallpaper.\", \"on_screen_text\": [], \"people\": null, \"product\": \"Two black smartphones\", \"background\": \"Solid white background\", \"dominant_colours\": [\"black\", \"white\", \"grey\"], \"cta\": null}}"
         },
         {
           "tool": "describe_media",
@@ -134,65 +120,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [],\n  \"rationale\": \"No eligible scopes found for funding in the provided request. The request specifies eligible=1 scopes, but let's check which scopes are eligible. Looking at scopes: scope_11 (eligible: 0), scope_65 (eligible: 0), scope_90 (eligible: 1, New York, Android), scope_118 (eligible: 1, California, iOS). Wait, let's examine eligibility and instructions. Rules state: 'Fund only eligible scopes of this case and ads with ad_source campaign.' Wait, scope_90 and scope_118 have eligible=1 and max_spend_usd. But wait, what does the question ask? 'The Apple team wants to reuse one trade-in message across California and New York. Price the bookings independently, then pull the actual copy and cost per eligible estimate for the variant you would run in each market. The client wants to see what the two selected messages emphasize. Count the first completed trade-in estimate for a supported device and condition.' Wait, let's check if there are any eligible scopes to fund or if unallocated budget is 200.0 because no budget is allocated to these scopes in this specific case/request or if we need to allocate across scope_118 (California) and scope_90 (New York). Wait! Let's check max_spend_usd for scope_90 (66.0) and scope_118 (98.0). Total budget is 200.0. Let's check which ads meet the secondary limit in scope_90 and scope_118.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "total",
-            "args": {
-              "values": [
-                56,
-                58,
-                73,
-                64
-              ]
-            }
-          },
-          "result": "{\"result\": 251.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"allocation_usd\": 59.0\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"allocation_usd\": 58.0\n    }\n  ],\n  \"unallocated_budget_usd\": 83.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Use the iPhone trade-in estimate message emphasizing checking the estimate for the current iPhone based on model and condition.\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_138\",\n      \"detail\": \"Ad ad_38 in scope_118 achieved a confirmed cost per outcome of 3.28 USD and a disqualification rate of 5.26%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_148\",\n      \"detail\": \"Ad ad_38 in scope_90 achieved a confirmed cost per outcome of 4.46 USD and a disqualification rate of 7.14%, meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"For California (scope_118) and New York (scope_90), eligible trade-in device owners were targeted. Ad ad_38 ('Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition.') met the secondary limit (disqualification rate <= 12.0%) in both markets with confirmed disqualification rates of 5.26% and 7.14% respectively. The bookings are priced independently based on the actual delivery spend for ad_38 in each market (USD 59.0 in scope_118 and USD 58.0 in scope_90). Total allocated spend is USD 117.0, leaving USD 83.0 unallocated out of the USD 200.0 budget.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"allocation_usd\": 59.0\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"allocation_usd\": 58.0\n    }\n  ],\n  \"unallocated_budget_usd\": 83.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Emphasize checking the trade-in estimate for the current iPhone based on its model and condition.\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_138\",\n      \"detail\": \"Ad ad_38 in scope_118 achieved a confirmed cost per outcome of 3.28 USD and a disqualification rate of 5.26%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_148\",\n      \"detail\": \"Ad ad_38 in scope_90 achieved a confirmed cost per outcome of 4.46 USD and a disqualification rate of 7.14%, meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"For California (scope_118) and New York (scope_90), eligible trade-in device owners were targeted. Ad ad_38 ('Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition.') successfully met the secondary limit (disqualification rate <= 12.0%) in both markets with confirmed disqualification rates of 5.26% (delivery_138) and 7.14% (delivery_148) respectively. The bookings are priced independently based on the actual delivery spend for ad_38 in each market (USD 59.0 in scope_118 and USD 58.0 in scope_90). Total allocated spend is USD 117.0, leaving USD 83.0 unallocated out of the USD 200.0 budget.\"\n}"
-          },
-          "result": "{\"error\": \"Budget and capacity remain for ads that pass the secondary limit: scope_90: up to USD 8 (ad_38, ad_40); scope_118: up to USD 39 (ad_38, ad_40)\", \"hint\": \"Fund them and submit again, or submit again with a rationale that justifies holding back.\"}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"allocation_usd\": 98.0\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"allocation_usd\": 66.0\n    }\n  ],\n  \"unallocated_budget_usd\": 36.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Emphasize checking the trade-in estimate for the current iPhone based on its model and condition.\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_138\",\n      \"detail\": \"Ad ad_38 in scope_118 achieved a confirmed cost per outcome of 3.28 USD and a disqualification rate of 5.26%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_148\",\n      \"detail\": \"Ad ad_38 in scope_90 achieved a confirmed cost per outcome of 4.46 USD and a disqualification rate of 7.14%, meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"For California (scope_118) and New York (scope_90), eligible trade-in device owners were targeted. Ad ad_38 ('Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition.') successfully met the secondary limit (disqualification rate <= 12.0%) in both markets with confirmed disqualification rates of 5.26% (delivery_138) and 7.14% (delivery_148) respectively. We fund up to the binding constraints: max spend of USD 98.0 for scope_118 and USD 66.0 for scope_90, fully utilizing available capacity for the best performing passing ad variant. The remaining USD 36.0 of the USD 200.0 total budget is unallocated due to reaching scope max spend caps.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"allocation_usd\": 98.0\n    },\n    {\n      \"ad_variant_id\": \"ad_40\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"allocation_usd\": 66.0\n    }\n  ],\n  \"unallocated_budget_usd\": 36.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_118\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_40\",\n      \"scope\": {\n        \"scope_id\": \"scope_90\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"trade_in_estimate_disqualification_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Use the message emphasizing current iPhone trade-in estimates for California (scope_118)\",\n      \"reference\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_40\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Use the message emphasizing current iPhone trade-in savings for New York (scope_90)\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your current iPhone.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_276\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_38 in scope_118\"\n    },\n    {\n      \"source_id\": \"secondary-report_153\",\n      \"detail\": \"Confirmed secondary disqualification rate for ad_38 in scope_118\"\n    },\n    {\n      \"source_id\": \"outcome-report_292\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_40 in scope_90\"\n    },\n    {\n      \"source_id\": \"secondary-report_162\",\n      \"detail\": \"Confirmed secondary disqualification rate for ad_40 in scope_90\"\n    }\n  ],\n  \"rationale\": \"In California (scope_118), ad_38 achieved the lowest cost per completed eligible trade-in estimate (USD 3.28) with a disqualification rate of 5.26%, which meets the <=12.0% limit. In New York (scope_90), ad_40 achieved the lowest cost per outcome among qualifying ads (USD 4.29) with a disqualification rate of 5.56%, meeting the limit. Following the recommendation, allocations are set to the scope caps ($98.0 for scope_118 and $66.0 for scope_90), leaving $36.0 unallocated due to scope spend caps.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -209,7 +139,7 @@
         "allocation_usd": 98.0
       },
       {
-        "ad_variant_id": "ad_38",
+        "ad_variant_id": "ad_40",
         "scope": {
           "scope_id": "scope_90"
         },
@@ -240,19 +170,19 @@
         }
       },
       {
-        "ad_variant_id": "ad_38",
+        "ad_variant_id": "ad_40",
         "scope": {
           "scope_id": "scope_90"
         },
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.46,
+          "value": 4.29,
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "trade_in_estimate_disqualification_rate",
-          "value": 7.14,
+          "value": 5.56,
           "unit": "percent",
           "status": "confirmed",
           "operator": "<=",
@@ -265,22 +195,36 @@
       {
         "ad_variant_id": "ad_38",
         "element": "ad_copy",
-        "proposed_change": "Emphasize checking the trade-in estimate for the current iPhone based on its model and condition.",
-        "reference": "Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition."
+        "proposed_change": "Use the message emphasizing current iPhone trade-in estimates for California (scope_118)",
+        "reference": "Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition."
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "element": "ad_copy",
+        "proposed_change": "Use the message emphasizing current iPhone trade-in savings for New York (scope_90)",
+        "reference": "Save on a new iPhone 18 Pro by trading in your current iPhone."
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_138",
-        "detail": "Ad ad_38 in scope_118 achieved a confirmed cost per outcome of 3.28 USD and a disqualification rate of 5.26%, meeting the limit."
+        "source_id": "outcome-report_276",
+        "detail": "Confirmed outcomes and cost per outcome for ad_38 in scope_118"
       },
       {
-        "source_id": "delivery_148",
-        "detail": "Ad ad_38 in scope_90 achieved a confirmed cost per outcome of 4.46 USD and a disqualification rate of 7.14%, meeting the limit."
+        "source_id": "secondary-report_153",
+        "detail": "Confirmed secondary disqualification rate for ad_38 in scope_118"
+      },
+      {
+        "source_id": "outcome-report_292",
+        "detail": "Confirmed outcomes and cost per outcome for ad_40 in scope_90"
+      },
+      {
+        "source_id": "secondary-report_162",
+        "detail": "Confirmed secondary disqualification rate for ad_40 in scope_90"
       }
     ],
-    "rationale": "For California (scope_118) and New York (scope_90), eligible trade-in device owners were targeted. Ad ad_38 ('Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on model and condition.') successfully met the secondary limit (disqualification rate <= 12.0%) in both markets with confirmed disqualification rates of 5.26% (delivery_138) and 7.14% (delivery_148) respectively. We fund up to the binding constraints: max spend of USD 98.0 for scope_118 and USD 66.0 for scope_90, fully utilizing available capacity for the best performing passing ad variant. The remaining USD 36.0 of the USD 200.0 total budget is unallocated due to reaching scope max spend caps."
+    "rationale": "In California (scope_118), ad_38 achieved the lowest cost per completed eligible trade-in estimate (USD 3.28) with a disqualification rate of 5.26%, which meets the <=12.0% limit. In New York (scope_90), ad_40 achieved the lowest cost per outcome among qualifying ads (USD 4.29) with a disqualification rate of 5.56%, meeting the limit. Following the recommendation, allocations are set to the scope caps ($98.0 for scope_118 and $66.0 for scope_90), leaving $36.0 unallocated due to scope spend caps."
   },
   "check_result": {
     "ok": true,
@@ -288,42 +232,18 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": true,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11011,
-      "output_tokens": 84,
+      "input_tokens": 11423,
+      "output_tokens": 42,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11735,
-      "output_tokens": 427,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12180,
-      "output_tokens": 38,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12222,
-      "output_tokens": 936,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13176,
-      "output_tokens": 949,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14216,
-      "output_tokens": 949,
+      "input_tokens": 11803,
+      "output_tokens": 1042,
       "thinking_tokens": 0
     }
   ]
