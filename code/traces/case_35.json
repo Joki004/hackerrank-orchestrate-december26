@@ -50,11 +50,26 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 3.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad 75 has max spend of 0.0 USD because the dealer has no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad 76 has max spend of 50.0 USD because the dealer can support 50 USD of additional spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1042\",\n      \"detail\": \"Ad 75 achieved 15 attended eligible test drives for 45.0 USD spend (cost per outcome 3.0 USD).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1044\",\n      \"detail\": \"Ad 76 achieved 12 attended eligible test drives for 60.0 USD spend (cost per outcome 5.0 USD).\"\n    },\n    {\n      \"source_id\": \"secondary-report_582\",\n      \"detail\": \"Ad 75 dealer no show rate is 10.0 percent, meeting the <= 18.0 percent limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_583\",\n      \"detail\": \"Ad 76 dealer no show rate is 10.0 percent, meeting the <= 18.0 percent limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 75 (cheaper West Midlands Renault dealer, cost per attended drive $3.00) has stopped taking appointments per ad-limit_07 (max spend $0.00). Ad 76 has a max spend limit of $50.00 per ad-limit_08. Placing today's $70 budget respecting the signed ad limits means allocating $50.00 to Ad 76, leaving $20.00 unallocated because Ad 75 cannot take any spend and Ad 76 is capped at $50.00. To absorb the unused money and support reopening the dealer route for Ad 75, we note that Ad 75 historically achieved a lower cost per attended drive ($3.00 via outcome-report_1042) compared to Ad 76 ($5.00 via outcome-report_1044), while both met the secondary dealer no show rate limit of <= 18.0% (10.0% via secondary-report_582 and secondary-report_583). Reopening the route for Ad 75 would allow efficient absorption of the remaining budget.\"\n}"
+            "args": {
+              "a": 45,
+              "b": 15
+            },
+            "operation": "cost_per_outcome"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "a": 60,
+              "b": 12
+            },
+            "operation": "cost_per_outcome"
+          },
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
         }
       ]
     },
@@ -62,9 +77,70 @@
       "round": 2,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "operation": "cost_per_outcome",
+            "args": {
+              "outcomes": 15,
+              "spend": 45
+            }
+          },
+          "result": "{\"result\": 3.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "cost_per_outcome",
+            "args": {
+              "spend": 60,
+              "outcomes": 12
+            }
+          },
+          "result": "{\"result\": 5.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "total",
+            "args": {
+              "values": [
+                0,
+                50
+              ]
+            }
+          },
+          "result": "{\"result\": 50.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "a": 70,
+              "b": 50
+            },
+            "operation": "difference"
+          },
+          "result": "{\"result\": 20.0}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 3.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad 75 has max spend of 0.0 USD because the dealer has no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad 76 has max spend of 50.0 USD because the dealer can support 50 USD of additional spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1042\",\n      \"detail\": \"Ad 75 achieved 15 attended eligible test drives for 45.0 USD spend (cost per outcome 3.0 USD).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1044\",\n      \"detail\": \"Ad 76 achieved 12 attended eligible test drives for 60.0 USD spend (cost per outcome 5.0 USD).\"\n    },\n    {\n      \"source_id\": \"secondary-report_582\",\n      \"detail\": \"Ad 75 dealer no show rate is 10.0 percent, meeting the <= 18.0 percent limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_583\",\n      \"detail\": \"Ad 76 dealer no show rate is 10.0 percent, meeting the <= 18.0 percent limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 75 (cheaper West Midlands Renault dealer, cost per attended drive $3.00) has stopped taking appointments per ad-limit_07 (max spend $0.00). Ad 76 has a max spend limit of $50.00 per ad-limit_08. Placing today's $70 budget respecting the signed ad limits means allocating $50.00 to Ad 76, leaving $20.00 unallocated because Ad 75 cannot take any spend and Ad 76 is capped at $50.00. To absorb the unused money and support reopening the dealer route for Ad 75, we note that Ad 75 historically achieved a lower cost per attended drive ($3.00 via outcome-report_1042) compared to Ad 76 ($5.00 via outcome-report_1044), while both met the secondary dealer no show rate limit of <= 18.0% (10.0% via secondary-report_582 and secondary-report_583). Reopening the route for Ad 75 would allow efficient absorption of the remaining budget.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad ad_75 has a max spend limit of $0.0 because the dealer on this route has no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad ad_76 has a max spend limit of $50.0 because the dealer can support $50 of additional spend in this window.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1042\",\n      \"detail\": \"Ad ad_75 achieved 15 attended eligible test drives for $45 spend, resulting in a historical cost per attended drive of $3.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1044\",\n      \"detail\": \"Ad ad_76 achieved 12 attended eligible test drives for $60 spend, resulting in a historical cost per attended drive of $5.0.\"\n    }\n  ],\n  \"rationale\": \"Scope scope_126 has a total budget of $70. Ad ad_75 is limited to $0.0 by ad-limit_07 because the dealer on that route has stopped taking appointments. Ad ad_76 is limited to $50.0 by ad-limit_08. Therefore, we allocate $50.0 to ad_76. The remaining $20.0 cannot be allocated because ad_75's dealer has no remaining appointments and ad_76 has reached its signed ad limit. To absorb the unused money, we would ask the dealer on ad_75's route to reopen, supported by the historical cost per attended drive of $3.0 for ad_75 (compared to $5.0 for ad_76).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -89,7 +165,7 @@
           "scope_id": "scope_126"
         },
         "primary": {
-          "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+          "name": "cost_per_outcome",
           "value": 3.0,
           "unit": "USD",
           "status": "confirmed"
@@ -110,7 +186,7 @@
           "scope_id": "scope_126"
         },
         "primary": {
-          "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+          "name": "cost_per_outcome",
           "value": 5.0,
           "unit": "USD",
           "status": "confirmed"
@@ -131,30 +207,22 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_07",
-        "detail": "Ad 75 has max spend of 0.0 USD because the dealer has no remaining eligible appointments."
+        "detail": "Ad ad_75 has a max spend limit of $0.0 because the dealer on this route has no remaining eligible appointments."
       },
       {
         "source_id": "ad-limit_08",
-        "detail": "Ad 76 has max spend of 50.0 USD because the dealer can support 50 USD of additional spend."
+        "detail": "Ad ad_76 has a max spend limit of $50.0 because the dealer can support $50 of additional spend in this window."
       },
       {
         "source_id": "outcome-report_1042",
-        "detail": "Ad 75 achieved 15 attended eligible test drives for 45.0 USD spend (cost per outcome 3.0 USD)."
+        "detail": "Ad ad_75 achieved 15 attended eligible test drives for $45 spend, resulting in a historical cost per attended drive of $3.0."
       },
       {
         "source_id": "outcome-report_1044",
-        "detail": "Ad 76 achieved 12 attended eligible test drives for 60.0 USD spend (cost per outcome 5.0 USD)."
-      },
-      {
-        "source_id": "secondary-report_582",
-        "detail": "Ad 75 dealer no show rate is 10.0 percent, meeting the <= 18.0 percent limit."
-      },
-      {
-        "source_id": "secondary-report_583",
-        "detail": "Ad 76 dealer no show rate is 10.0 percent, meeting the <= 18.0 percent limit."
+        "detail": "Ad ad_76 achieved 12 attended eligible test drives for $60 spend, resulting in a historical cost per attended drive of $5.0."
       }
     ],
-    "rationale": "Ad 75 (cheaper West Midlands Renault dealer, cost per attended drive $3.00) has stopped taking appointments per ad-limit_07 (max spend $0.00). Ad 76 has a max spend limit of $50.00 per ad-limit_08. Placing today's $70 budget respecting the signed ad limits means allocating $50.00 to Ad 76, leaving $20.00 unallocated because Ad 75 cannot take any spend and Ad 76 is capped at $50.00. To absorb the unused money and support reopening the dealer route for Ad 75, we note that Ad 75 historically achieved a lower cost per attended drive ($3.00 via outcome-report_1042) compared to Ad 76 ($5.00 via outcome-report_1044), while both met the secondary dealer no show rate limit of <= 18.0% (10.0% via secondary-report_582 and secondary-report_583). Reopening the route for Ad 75 would allow efficient absorption of the remaining budget."
+    "rationale": "Scope scope_126 has a total budget of $70. Ad ad_75 is limited to $0.0 by ad-limit_07 because the dealer on that route has stopped taking appointments. Ad ad_76 is limited to $50.0 by ad-limit_08. Therefore, we allocate $50.0 to ad_76. The remaining $20.0 cannot be allocated because ad_75's dealer has no remaining appointments and ad_76 has reached its signed ad limit. To absorb the unused money, we would ask the dealer on ad_75's route to reopen, supported by the historical cost per attended drive of $3.0 for ad_75 (compared to $5.0 for ad_76)."
   },
   "check_result": {
     "ok": true,
@@ -162,17 +230,36 @@
     "warnings": []
   },
   "fallback": false,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5349,
-      "output_tokens": 1091,
+      "input_tokens": 5466,
+      "output_tokens": 68,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6458,
-      "output_tokens": 1091,
+      "input_tokens": 5612,
+      "output_tokens": 62,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5692,
+      "output_tokens": 23,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5726,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5763,
+      "output_tokens": 885,
       "thinking_tokens": 0
     }
   ]

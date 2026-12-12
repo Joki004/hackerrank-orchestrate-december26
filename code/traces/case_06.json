@@ -104,42 +104,6 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "values": [
-                51,
-                54
-              ]
-            },
-            "operation": "total"
-          },
-          "result": "{\"result\": 105.0}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "values": [
-                18,
-                19
-              ]
-            },
-            "operation": "total"
-          },
-          "result": "{\"result\": 37.0}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
               "denominator": 37,
               "numerator": 105
             },
@@ -150,15 +114,15 @@
       ]
     },
     {
-      "round": 4,
+      "round": 2,
       "calls": [
         {
           "tool": "calculate",
           "args": {
             "operation": "cost_per_outcome",
             "args": {
-              "outcomes": 37,
-              "spend": 105
+              "spend": 105,
+              "outcomes": 37
             }
           },
           "result": "{\"result\": 2.84}"
@@ -166,30 +130,24 @@
       ]
     },
     {
-      "round": 5,
+      "round": 3,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "total",
-            "args": {
-              "values": [
-                30,
-                51
-              ]
-            }
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Renew ad_27 across the United States and Canada as it is the best-performing eligible ad meeting the guide delivery failure rate limit.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_172\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_86 (ad_27 in scope_02) is 18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_95\",\n      \"detail\": \"Confirmed guide delivery failure rate for delivery_86 (ad_27 in scope_02) is 5.26%, meeting the <= 7.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_188\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_94 (ad_27 in scope_104) is 19.\"\n    },\n    {\n      \"source_id\": \"secondary-report_104\",\n      \"detail\": \"Confirmed guide delivery failure rate for delivery_94 (ad_27 in scope_104) is 5.0%, meeting the <= 7.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_171\",\n      \"detail\": \"Confirmed guide form submitted count for delivery_86 (ad_27 in scope_02) is 30.\"\n    },\n    {\n      \"source_id\": \"outcome-report_187\",\n      \"detail\": \"Confirmed guide form submitted count for delivery_94 (ad_27 in scope_104) is 51.\"\n    }\n  ],\n  \"rationale\": \"Across eligible scopes scope_02 (US) and scope_104 (Canada), ad_27 is the only ad that meets the secondary limit of guide_delivery_failure_rate <= 7.0% in both markets (5.26% in US delivery_86 and 5.0% in Canada delivery_94). Pooling the two approved deliveries for ad_27 gives total spend of USD 105.00 ($51.00 + $54.00) and total unique confirmed intended guide downloads of 37 (18 + 19), resulting in a combined cost per download of $2.84. This differs from the form-submission story because form submissions count initial web form completions (30 in US, 51 in Canada; total 81), whereas confirmed downloads account for successful subsequent PDF delivery within 48 hours (18 in US, 19 in Canada; total 37). The $160 budget is split using each market's cap and failed-delivery check: scope_02 (US) is funded up to its max spend of $74.00 with ad_27, and scope_104 (Canada) receives the remaining $86.00 (capped by its max spend of $95.00) funded with ad_27.\"\n}\n"
           },
-          "result": "{\"result\": 81.0}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 6,
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_unique_confirmed_guide_download\",\n        \"value\": 2.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_unique_confirmed_guide_download\",\n        \"value\": 2.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Renew ad_27 across the United States and Canada as it is the only ad meeting the secondary limit in both eligible scopes.\",\n      \"reference\": \"Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt, resulting in multiple implementations to maintain, governance that developers avoid, and breaking changes\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_86\",\n      \"detail\": \"Delivery 86 spend is 51.0 USD and unique confirmed downloads is 18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_95\",\n      \"detail\": \"Delivery 86 guide delivery failure rate is 5.26 percent (1/19), meeting the 7 percent limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_171\",\n      \"detail\": \"Delivery 86 form submissions count is 30.\"\n    },\n    {\n      \"source_id\": \"delivery_94\",\n      \"detail\": \"Delivery 94 spend is 54.0 USD and unique confirmed downloads is 19.\"\n    },\n    {\n      \"source_id\": \"secondary-report_104\",\n      \"detail\": \"Delivery 94 guide delivery failure rate is 5.0 percent (1/20), meeting the 7 percent limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_187\",\n      \"detail\": \"Delivery 94 form submissions count is 51.\"\n    },\n    {\n      \"source_id\": \"scope_02\",\n      \"detail\": \"Scope 02 max spend is 74.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_104\",\n      \"detail\": \"Scope 104 max spend is 95.0 USD.\"\n    }\n  ],\n  \"rationale\": \"Ad 27 is the only ad to successfully pass the guide delivery failure rate limit (<= 7.0%) in both eligible scopes (scope_02 in the US and scope_104 in Canada). Pooling the two approved deliveries for ad_27 (delivery_86 in scope_02 and delivery_94 in scope_104), total spend is 105.0 USD (51.0 + 54.0) and total unique confirmed downloads is 37 (18 + 19), giving a combined cost-per-download of 2.84 USD. This differs from the form-submission story where form submissions totaled 81 (30 in delivery_86 plus 51 in delivery_94), meaning form submissions overstate true completed guide downloads due to drop-offs before PDF delivery. The total budget of 160.0 USD is split using each market's cap: scope_02 is allocated its max spend of 74.0 USD, and scope_104 receives the remainder of 86.0 USD (well within its 95.0 USD cap).\"\n}\n"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Renew ad_27 across the United States and Canada as it is the best-performing eligible ad meeting the guide delivery failure rate limit.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_172\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_86 (ad_27 in scope_02) is 18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_95\",\n      \"detail\": \"Confirmed guide delivery failure rate for delivery_86 (ad_27 in scope_02) is 5.26%, meeting the <= 7.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_188\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_94 (ad_27 in scope_104) is 19.\"\n    },\n    {\n      \"source_id\": \"secondary-report_104\",\n      \"detail\": \"Confirmed guide delivery failure rate for delivery_94 (ad_27 in scope_104) is 5.0%, meeting the <= 7.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_171\",\n      \"detail\": \"Confirmed guide form submitted count for delivery_86 (ad_27 in scope_02) is 30.\"\n    },\n    {\n      \"source_id\": \"outcome-report_187\",\n      \"detail\": \"Confirmed guide form submitted count for delivery_94 (ad_27 in scope_104) is 51.\"\n    }\n  ],\n  \"rationale\": \"Across eligible scopes scope_02 (US) and scope_104 (Canada), ad_27 is the only ad that meets the secondary limit of guide_delivery_failure_rate <= 7.0% in both markets (5.26% in US delivery_86 and 5.0% in Canada delivery_94). Pooling the two approved deliveries for ad_27 gives total spend of USD 105.00 ($51.00 + $54.00) and total unique confirmed intended guide downloads of 37 (18 + 19), resulting in a combined cost per download of $2.84. This differs from the form-submission story because form submissions count initial web form completions (30 in US, 51 in Canada; total 81), whereas confirmed downloads account for successful subsequent PDF delivery within 48 hours (18 in US, 19 in Canada; total 37). The $160 budget is split using each market's cap and failed-delivery check: scope_02 (US) is funded up to its max spend of $74.00 with ad_27, and scope_104 (Canada) receives the remaining $86.00 (capped by its max spend of $95.00) funded with ad_27.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -221,7 +179,7 @@
           "scope_id": "scope_02"
         },
         "primary": {
-          "name": "cost_per_unique_confirmed_guide_download",
+          "name": "cost_per_outcome",
           "value": 2.83,
           "unit": "USD",
           "status": "confirmed"
@@ -242,7 +200,7 @@
           "scope_id": "scope_104"
         },
         "primary": {
-          "name": "cost_per_unique_confirmed_guide_download",
+          "name": "cost_per_outcome",
           "value": 2.84,
           "unit": "USD",
           "status": "confirmed"
@@ -262,46 +220,38 @@
       {
         "ad_variant_id": "ad_27",
         "element": "ad_copy",
-        "proposed_change": "Renew ad_27 across the United States and Canada as it is the only ad meeting the secondary limit in both eligible scopes.",
-        "reference": "Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt, resulting in multiple implementations to maintain, governance that developers avoid, and breaking changes"
+        "proposed_change": "Renew ad_27 across the United States and Canada as it is the best-performing eligible ad meeting the guide delivery failure rate limit.",
+        "reference": null
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_86",
-        "detail": "Delivery 86 spend is 51.0 USD and unique confirmed downloads is 18."
+        "source_id": "outcome-report_172",
+        "detail": "Confirmed unique confirmed intended guide downloads for delivery_86 (ad_27 in scope_02) is 18."
       },
       {
         "source_id": "secondary-report_95",
-        "detail": "Delivery 86 guide delivery failure rate is 5.26 percent (1/19), meeting the 7 percent limit."
+        "detail": "Confirmed guide delivery failure rate for delivery_86 (ad_27 in scope_02) is 5.26%, meeting the <= 7.0% limit."
       },
       {
-        "source_id": "outcome-report_171",
-        "detail": "Delivery 86 form submissions count is 30."
-      },
-      {
-        "source_id": "delivery_94",
-        "detail": "Delivery 94 spend is 54.0 USD and unique confirmed downloads is 19."
+        "source_id": "outcome-report_188",
+        "detail": "Confirmed unique confirmed intended guide downloads for delivery_94 (ad_27 in scope_104) is 19."
       },
       {
         "source_id": "secondary-report_104",
-        "detail": "Delivery 94 guide delivery failure rate is 5.0 percent (1/20), meeting the 7 percent limit."
+        "detail": "Confirmed guide delivery failure rate for delivery_94 (ad_27 in scope_104) is 5.0%, meeting the <= 7.0% limit."
+      },
+      {
+        "source_id": "outcome-report_171",
+        "detail": "Confirmed guide form submitted count for delivery_86 (ad_27 in scope_02) is 30."
       },
       {
         "source_id": "outcome-report_187",
-        "detail": "Delivery 94 form submissions count is 51."
-      },
-      {
-        "source_id": "scope_02",
-        "detail": "Scope 02 max spend is 74.0 USD."
-      },
-      {
-        "source_id": "scope_104",
-        "detail": "Scope 104 max spend is 95.0 USD."
+        "detail": "Confirmed guide form submitted count for delivery_94 (ad_27 in scope_104) is 51."
       }
     ],
-    "rationale": "Ad 27 is the only ad to successfully pass the guide delivery failure rate limit (<= 7.0%) in both eligible scopes (scope_02 in the US and scope_104 in Canada). Pooling the two approved deliveries for ad_27 (delivery_86 in scope_02 and delivery_94 in scope_104), total spend is 105.0 USD (51.0 + 54.0) and total unique confirmed downloads is 37 (18 + 19), giving a combined cost-per-download of 2.84 USD. This differs from the form-submission story where form submissions totaled 81 (30 in delivery_86 plus 51 in delivery_94), meaning form submissions overstate true completed guide downloads due to drop-offs before PDF delivery. The total budget of 160.0 USD is split using each market's cap: scope_02 is allocated its max spend of 74.0 USD, and scope_104 receives the remainder of 86.0 USD (well within its 95.0 USD cap)."
+    "rationale": "Across eligible scopes scope_02 (US) and scope_104 (Canada), ad_27 is the only ad that meets the secondary limit of guide_delivery_failure_rate <= 7.0% in both markets (5.26% in US delivery_86 and 5.0% in Canada delivery_94). Pooling the two approved deliveries for ad_27 gives total spend of USD 105.00 ($51.00 + $54.00) and total unique confirmed intended guide downloads of 37 (18 + 19), resulting in a combined cost per download of $2.84. This differs from the form-submission story because form submissions count initial web form completions (30 in US, 51 in Canada; total 81), whereas confirmed downloads account for successful subsequent PDF delivery within 48 hours (18 in US, 19 in Canada; total 37). The $160 budget is split using each market's cap and failed-delivery check: scope_02 (US) is funded up to its max spend of $74.00 with ad_27, and scope_104 (Canada) receives the remaining $86.00 (capped by its max spend of $95.00) funded with ad_27."
   },
   "check_result": {
     "ok": true,
@@ -309,41 +259,30 @@
     "warnings": []
   },
   "fallback": false,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10786,
-      "output_tokens": 28,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10822,
-      "output_tokens": 24,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10857,
+      "input_tokens": 10903,
       "output_tokens": 31,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10932,
+      "input_tokens": 10978,
       "output_tokens": 32,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10977,
-      "output_tokens": 24,
+      "input_tokens": 11023,
+      "output_tokens": 1254,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11012,
-      "output_tokens": 1264,
+      "input_tokens": 12295,
+      "output_tokens": 1254,
       "thinking_tokens": 0
     }
   ]

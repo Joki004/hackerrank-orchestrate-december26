@@ -3,7 +3,8 @@ import json
 
 from google.genai import types
 
-from agent.checks import check_plan
+from agent.checks import check_plan, headroom
+from agent.config import MAX_ROUNDS
 from agent.tools import calculate as calc
 from agent.tools.ab_tests import get_ab_test
 from agent.tools.media import describe_media
@@ -99,6 +100,8 @@ class Toolbox:
         self.ads = {ad["ad_id"]: ad for ad in pack["ads"]}
         self.accepted = None
         self.check_result = None
+        self.round = 1  # set by the loop
+        self.held_back = None  # (round, plan, check) sent back once for leaving capacity unused
 
     def run(self, name, args):
         handler = getattr(self, f"_tool_{name}", None)
@@ -153,5 +156,18 @@ class Toolbox:
         self.check_result = result
         if not result["ok"]:
             return _error("; ".join(result["errors"]), "Fix these and call submit_plan again.")
+        unused = headroom(plan, self.pack)
+        # Send back once, and never on the last round, where there's no turn to answer.
+        # A second submission counts only from a later round, after the model has read the reply.
+        answered = (self.held_back is not None and self.round > self.held_back[0]
+                    and plan["rationale"].strip())
+        if unused and not answered and self.round < MAX_ROUNDS:
+            if self.held_back is None:
+                self.held_back = (self.round, plan, result)
+            listed = "; ".join(f"{scope}: up to USD {usd:g} ({', '.join(ads)})" for scope, usd, ads in unused)
+            return _error(
+                f"Budget and capacity remain for ads that pass the secondary limit: {listed}",
+                "Fund them and submit again, or submit again with a rationale that justifies holding back.",
+            )
         self.accepted = plan
         return result

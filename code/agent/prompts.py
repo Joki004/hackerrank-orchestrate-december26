@@ -12,8 +12,14 @@ Rules
   peer_deliveries are benchmarks or idea sources: never funded. Benchmark against them only if
   goal, audience and measurement window are comparable.
 - Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad.
-- allocations + unallocated_budget_usd = budget_usd. Leave unsupported spending unallocated and
-  say in the rationale what would change the plan.
+- allocations + unallocated_budget_usd = budget_usd.
+- For each eligible scope, fund the best ad that passes the secondary limit on confirmed
+  evidence, up to the binding constraint: min(scope cap, latest ad limit, remaining budget).
+  Leave money unallocated only when no supported ad or capacity remains, and say why in the
+  rationale, including what would change the plan.
+- Every funded (ad, scope) pair needs a decision_metrics entry whose secondary value and
+  meets_limit are the ones in that delivery's "computed" block (or the pooled result of that
+  ad's deliveries in the scope); null for both when no result is confirmed.
 - Funded ads must meet the secondary limit with the request's operator; a value exactly at the
   limit passes.
 - Use only the evidence in the pack and tool results. It is already filtered by as_of.

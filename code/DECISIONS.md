@@ -129,23 +129,26 @@ Sample cases with known answers in `dataset/sample_output.csv`:
 
 ## 8. Log
 | Time (Sat 12 Dec) | Decision or event |
-|---|---|
-| 13:30 | Challenge started. Repo cloned to `C:\dev` (outside OneDrive). |
-| 16:30 | Phase 1 done: problem understood, 13 sample test cases chosen. `CLAUDE.md` imports `AGENTS.md` so `log.txt` is kept. |
-| 16:50 | Data explored: small dataset, ~10–40 rows per case; join path and `as_of` fields identified. |
-| 17:20 | Design locked: tool-using agent on a fixed starting pack, with code checks (evaluator-optimizer). Compared 7 options (single call, chaining, chaining + evaluator, routing, orchestrator-workers, parallelization, autonomous agent). |
-| 17:25 | Re-read the challenge text: a fully autonomous agent is not required; tools + traces + code verification are. Design confirmed. |
-| 17:40 | Free Gemini tier too small (500 req/day vs ~1,500 per run). Enabled paid tier, hard monthly cap 150 PLN. |
-| 17:45 | Data rules verified on case_01: the as_of filter reproduces the worked answer. Phase 3 (tools) started. |
-| 17:50 | Schedule adjusted: phase 3 (tools) 17:45–19:00, phase 4 (end to end) 19:00–22:00, phase 5 (testing) 22:00–00:30. |
-| 18:05 | Evidence pack built (db.py, evidence.py): as_of rules applied, superseded reports kept with the newest marked "latest", request numbers converted. Builds for all 537 cases. |
-| 18:15 | Build order: calculator and check_plan before media tools, because they're on the critical path to a safe answer. |
-| 18:25 | calculate.py and check_plan built. All 37 worked sample plans pass check_plan with zero errors (checks aren't too strict); 6 kinds of broken plan are all caught. Written in the claude.ai planning chat. |
-| 18:35 | get_ab_test and get_video_segments built, reproducing case_01's worked numbers (arms $6/12% vs $9/4%; best CTA segment 00:03–00:04). The pack lists the available A/B tests and video segments. |
-| 18:50 | Gemini API verified (paid tier, gemini-3.5-flash-lite). llm.py: one shared client, retries on 429/5xx, input/output/thinking tokens logged for the usage report. |
-| 19:10 | describe_media prompt enriched (framing, verbatim text with positions, audio separate, sound-off readability, 2-second opening steps) because several question types depend on them. Timestamps in answers come from video segment reports; descriptions explain what is shown. |
-| 19:15 | Phase 3 done: all 88 media described and cached (~$0.17). requirements.txt added. |
-| 19:25 | Agent loop working (prompts, toolbox, loop, output, trace, main). case_01 matches the worked allocation ($110 / $55 / $15 unallocated); check_plan rejected 2 bad drafts before acceptance. Peer deliveries added to the pack (17 questions name one). Worked examples stripped from the output guide to avoid leaking answers. ~$0.036/case. |
-| 19:30 | Agent loop built. Tool declarations and dispatch live in agent/toolbox.py to keep loop.py small; calculate gained total and difference; the field guide is loaded from output_json.md without its worked examples (they are one case's answer). |
-| 19:30 | Evidence pack adds peer_deliveries (peer ads' deliveries and any delivery named in the question, same as_of rules): benchmarks only, never funded. |
-| 19:50 | First full sample run: 5 of 37 fell back because rounds ran out. Code now computes each delivery's cost per outcome and secondary rate (with meets_limit) in the pack, so calculate is only for totals, differences and projections; from round 6 only submit_plan is allowed; calculate errors name the expected arguments. |
+|-------------------|---|
+| 13:30             | Challenge started. Repo cloned to `C:\dev` (outside OneDrive). |
+| 16:30             | Phase 1 done: problem understood, 13 sample test cases chosen. `CLAUDE.md` imports `AGENTS.md` so `log.txt` is kept. |
+| 16:50             | Data explored: small dataset, ~10–40 rows per case; join path and `as_of` fields identified. |
+| 17:20             | Design locked: tool-using agent on a fixed starting pack, with code checks (evaluator-optimizer). Compared 7 options (single call, chaining, chaining + evaluator, routing, orchestrator-workers, parallelization, autonomous agent). |
+| 17:25             | Re-read the challenge text: a fully autonomous agent is not required; tools + traces + code verification are. Design confirmed. |
+| 17:40             | Free Gemini tier too small (500 req/day vs ~1,500 per run). Enabled paid tier, hard monthly cap 150 PLN. |
+| 17:45             | Data rules verified on case_01: the as_of filter reproduces the worked answer. Phase 3 (tools) started. |
+| 17:50             | Schedule adjusted: phase 3 (tools) 17:45–19:00, phase 4 (end to end) 19:00–22:00, phase 5 (testing) 22:00–00:30. |
+| 18:05             | Evidence pack built (db.py, evidence.py): as_of rules applied, superseded reports kept with the newest marked "latest", request numbers converted. Builds for all 537 cases. |
+| 18:15             | Build order: calculator and check_plan before media tools, because they're on the critical path to a safe answer. |
+| 18:25             | calculate.py and check_plan built. All 37 worked sample plans pass check_plan with zero errors (checks aren't too strict); 6 kinds of broken plan are all caught. Written in the claude.ai planning chat. |
+| 18:35             | get_ab_test and get_video_segments built, reproducing case_01's worked numbers (arms $6/12% vs $9/4%; best CTA segment 00:03–00:04). The pack lists the available A/B tests and video segments. |
+| 18:50             | Gemini API verified (paid tier, gemini-3.5-flash-lite). llm.py: one shared client, retries on 429/5xx, input/output/thinking tokens logged for the usage report. |
+| 19:10             | describe_media prompt enriched (framing, verbatim text with positions, audio separate, sound-off readability, 2-second opening steps) because several question types depend on them. Timestamps in answers come from video segment reports; descriptions explain what is shown. |
+| 19:15             | Phase 3 done: all 88 media described and cached (~$0.17). requirements.txt added. |
+| 19:25             | Agent loop working (prompts, toolbox, loop, output, trace, main). case_01 matches the worked allocation ($110 / $55 / $15 unallocated); check_plan rejected 2 bad drafts before acceptance. Peer deliveries added to the pack (17 questions name one). Worked examples stripped from the output guide to avoid leaking answers. ~$0.036/case. |
+| 19:30             | Agent loop built. Tool declarations and dispatch live in agent/toolbox.py to keep loop.py small; calculate gained total and difference; the field guide is loaded from output_json.md without its worked examples (they are one case's answer). |
+| 19:30             | Evidence pack adds peer_deliveries (peer ads' deliveries and any delivery named in the question, same as_of rules): benchmarks only, never funded. |
+| 19:32             | First full sample run: 5 of 37 fell back because rounds ran out. Code now computes each delivery's cost per outcome and secondary rate (with meets_limit) in the pack, so calculate is only for totals, differences and projections; from round 6 only submit_plan is allowed; calculate errors name the expected arguments. |
+| 19:35             | Second sample run: 36/37 pass, 1 fallback, $0.75 (~$0.020/case, ~$10 per 500). Found: 8 accepted plans allocate nothing. Decision: score against the worked samples before further fixes, so changes target real errors. |
+| 19:36             | Scoring baseline: 12/37 exact allocation matches; main error is under-spending (20 cases). Analysis: 50/59 worked allocations sit exactly at the scope cap or ad limit, the rest mostly at the remaining budget. Decision: "fund supported ads up to the binding constraint" rule in the prompt, an under-spending send-back in submit_plan, and a check that reported limit results match the data. |
+| 20:15 | Sample comparison: 12/37 exact, mostly under-spending. Prompt now states the funding rule (fill each eligible scope with the best passing ad up to min(scope cap, ad limit, budget)); submit_plan sends a plan with unused capacity back once; check_plan rejects funded pairs whose reported secondary result differs from the pack. |

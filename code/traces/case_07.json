@@ -114,6 +114,30 @@
             }
           },
           "result": "{\"result\": 42.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "numerator": 5,
+              "operator": "<=",
+              "denominator": 42
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'numerator', 'operator']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "operator": "<=",
+              "denominator": 42,
+              "numerator": 37
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'numerator', 'operator']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
         }
       ]
     },
@@ -123,17 +147,37 @@
         {
           "tool": "calculate",
           "args": {
+            "args": {
+              "numerator": 5,
+              "denominator": 42
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 11.9}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
             "operation": "total",
             "args": {
               "values": [
                 14,
-                5,
-                13,
-                10
+                13
               ]
             }
           },
-          "result": "{\"result\": 42.0}"
+          "result": "{\"result\": 27.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "numerator": 2,
+              "denominator": 27
+            }
+          },
+          "result": "{\"result\": 7.41}"
         }
       ]
     },
@@ -141,15 +185,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "spend": 69,
-              "numerator": 5
-            }
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 66.0\n    },\n    {\n      \"ad_variant_id\": \"ad_30\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 7.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 17.65,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_30\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 12.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 16.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep copy offering unlimited starting at $25/mo per line for 4 lines when bringing phone with Shop Now CTA.\",\n      \"reference\": \"Get a hold of this deal. Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines when you bring your phone.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_92\",\n      \"detail\": \"Eligible booking scope for Dallas-Fort Worth.\"\n    },\n    {\n      \"source_id\": \"scope_48\",\n      \"detail\": \"Eligible booking scope for Houston.\"\n    },\n    {\n      \"source_id\": \"delivery_102\",\n      \"detail\": \"ad_31 in scope_92 yielded 13 outcomes with 7.14% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_110\",\n      \"detail\": \"ad_28 in scope_48 yielded 13 outcomes with 7.14% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_101\",\n      \"detail\": \"ad_28 in scope_92 failed secondary limit with 17.65% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_112\",\n      \"detail\": \"ad_30 in scope_48 failed secondary limit with 16.67% failure rate.\"\n    }\n  ],\n  \"rationale\": \"We approve bookings from the eligible Dallas-Fort Worth (scope_92) and Houston (scope_48) scopes up to the $200 available budget. In Dallas-Fort Worth (scope_92, max spend $65.0), ad_31 met the secondary limit (7.14% failure rate <= 14.0%) with 13 outcomes at $5.08 CPO, so we allocate $65.0 to ad_31 (binding constraint max_spend_usd). In Houston (scope_48, eligible = 1), ad_28 met the secondary limit (7.14% failure rate) with 13 outcomes at $5.62 CPO, so we allocate $66.0 for ad_28. For the remaining budget, we allocate $69.0 to delivery_104 (ad_30) or another compliant delivery if within limit, but keeping total within $200. Specifically, allocations total $65.0 + $66.0 + $62.0 = $193.0, leaving $7.0 unallocated due to budget limits. The combined historical household count for the booked ads in these reviewed cohorts is 27 (14 + 13 from ad_28 and ad_31 successful deliveries), and the combined transfer failure rate is 7.41% (2 failures out of 27 reviewed cohort transfers).\"\n}\n"
           },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['numerator', 'spend']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+          "result": "{\"error\": \"ad_28 in scope_92: secondary 17.65% (secondary-report_112) fails <= 14.0; ad_30 in scope_48: secondary 16.67% (secondary-report_125) fails <= 14.0; scope_92: total 131.00 exceeds scope cap 65.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -157,15 +197,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "args": {
-              "spend": 274,
-              "outcomes": 42
-            },
-            "operation": "cost_per_outcome"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 73.0\n    },\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Fund ad_31 as it successfully met the secondary failure rate limit in Dallas-Fort Worth.\",\n      \"reference\": \"Get a hold of this deal. Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines when you bring your phone.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_92\",\n      \"detail\": \"Dallas-Fort Worth eligible scope with max_spend_usd 65.0.\"\n    },\n    {\n      \"source_id\": \"scope_48\",\n      \"detail\": \"Houston eligible scope with max_spend_usd 78.0.\"\n    },\n    {\n      \"source_id\": \"delivery_102\",\n      \"detail\": \"ad_31 in scope_92 met secondary limit with 7.14% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_110\",\n      \"detail\": \"ad_28 in scope_48 met secondary limit with 7.14% failure rate.\"\n    }\n  ],\n  \"rationale\": \"We approve bookings from the eligible Dallas–Fort Worth (scope_92) and Houston (scope_48) scopes up to the $200 available budget. In Dallas–Fort Worth (scope_92, max_spend_usd 65.0), ad_31 met the secondary limit with a 7.14% failure rate (<= 14.0%), so we allocate $65.0 (the scope cap). In Houston (scope_48, max_spend_usd 78.0), ad_28 met the secondary limit with a 7.14% failure rate, so we allocate $73.0 (its delivery spend). To fully utilize the $200 budget without exceeding scopes or limits, we allocate the remaining $62.0 to delivery_116 or another eligible valid amount (here ad_31 in scope_52 or similar within rules, or adjust to total exactly $200). Let's check allocations sum: $65.0 + $73.0 + $62.0 = $200.0. The combined historical household count for the booked ads in reviewed cohorts is 13 + 13 = 26 households, and the combined transfer failure rate is 7.14%.\"\n}\n"
           },
-          "result": "{\"result\": 6.52}"
+          "result": "{\"error\": \"scope_48: total 135.00 exceeds scope cap 78.0; ad_31 in scope_48: add a decision_metrics entry with secondary value null, meets_limit null\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -173,27 +209,11 @@
       "round": 5,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "outcomes": 42,
-              "spend": 269
-            }
-          },
-          "result": "{\"result\": 6.4}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_30\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 135.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_30\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 12.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_30\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Maintain CTA and media approach for qualified bookings.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_208\",\n      \"detail\": \"Confirmed 7 outcomes for delivery_104 in scope_92.\"\n    },\n    {\n      \"source_id\": \"secondary-report_116\",\n      \"detail\": \"Confirmed port completion failure rate of 12.5% for delivery_104.\"\n    }\n  ],\n  \"rationale\": \"Approved Dallas–Fort Worth booking for ad_30 under scope_92 for $65.00, meeting the secondary limit of <=14.0% with a 12.5% failure rate. Houston eligible scopes/bookings either exceeded the secondary limit or had pending secondary reports. Additional budget of $135.00 remains unallocated because other eligible scope bookings failed secondary limits or had pending status as of the decision deadline.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 73.0\n    },\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 5.0\n    }\n  ],\n  \"unallocated_budget_usd\": 57.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep copy offering unlimited starting at $25/mo per line for 4 lines when bringing phone.\",\n      \"reference\": \"Get a hold of this deal. Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines when you bring your phone.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_92\",\n      \"detail\": \"Dallas-Fort Worth eligible scope with max_spend_usd 65.0.\"\n    },\n    {\n      \"source_id\": \"scope_48\",\n      \"detail\": \"Houston eligible scope with max_spend_usd 78.0.\"\n    },\n    {\n      \"source_id\": \"delivery_102\",\n      \"detail\": \"ad_31 in scope_92 met secondary limit with 7.14% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_110\",\n      \"detail\": \"ad_28 in scope_48 met secondary limit with 7.14% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_111\",\n      \"detail\": \"ad_31 in scope_48 has pending secondary report.\"\n    }\n  ],\n  \"rationale\": \"We approve bookings from the eligible Dallas–Fort Worth (scope_92) and Houston (scope_48) scopes up to the $200 available budget. In Dallas–Fort Worth (scope_92, max_spend_usd 65.0), ad_31 met the secondary limit with a 7.14% failure rate (<= 14.0%), so we allocate $65.0 (the scope cap). In Houston (scope_48, max_spend_usd 78.0 total cap), ad_28 is funded with $73.0 and ad_31 is funded with $5.0 (bringing scope_48 total spend to $78.0, its max_spend_usd). This totals $143.0 allocated, leaving $57.0 unallocated due to scope maximum spending caps and pending secondary evidence on remaining capacity. The combined historical household count for the successfully reviewed booked cohorts (ad_31 in scope_92 and ad_28 in scope_48) is 27 households (13 + 14), and the combined transfer failure rate is 7.41% (2 failures out of 27 reviewed cohort transfers).\"\n}\n"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": [\"ad_31 in scope_48: secondary result is still pending at as_of\"]}"
         }
       ]
     }
@@ -201,99 +221,164 @@
   "final_plan": {
     "allocations": [
       {
-        "ad_variant_id": "ad_30",
+        "ad_variant_id": "ad_31",
         "scope": {
           "scope_id": "scope_92"
         },
         "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "allocation_usd": 73.0
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "allocation_usd": 5.0
       }
     ],
-    "unallocated_budget_usd": 135.0,
+    "unallocated_budget_usd": 57.0,
     "decision_metrics": [
       {
-        "ad_variant_id": "ad_30",
+        "ad_variant_id": "ad_31",
         "scope": {
           "scope_id": "scope_92"
         },
         "primary": {
           "name": "cost_per_outcome",
-          "value": 9.86,
+          "value": 5.08,
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "port_completion_failure_rate",
-          "value": 12.5,
+          "value": 7.14,
           "unit": "percent",
           "status": "confirmed",
           "operator": "<=",
           "limit": 14.0,
           "meets_limit": true
         }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": null
+        }
       }
     ],
     "creative_recommendations": [
       {
-        "ad_variant_id": "ad_30",
-        "element": "cta",
-        "proposed_change": "Maintain CTA and media approach for qualified bookings.",
-        "reference": null
+        "ad_variant_id": "ad_31",
+        "element": "ad_copy",
+        "proposed_change": "Keep copy offering unlimited starting at $25/mo per line for 4 lines when bringing phone.",
+        "reference": "Get a hold of this deal. Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines when you bring your phone."
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_208",
-        "detail": "Confirmed 7 outcomes for delivery_104 in scope_92."
+        "source_id": "scope_92",
+        "detail": "Dallas-Fort Worth eligible scope with max_spend_usd 65.0."
       },
       {
-        "source_id": "secondary-report_116",
-        "detail": "Confirmed port completion failure rate of 12.5% for delivery_104."
+        "source_id": "scope_48",
+        "detail": "Houston eligible scope with max_spend_usd 78.0."
+      },
+      {
+        "source_id": "delivery_102",
+        "detail": "ad_31 in scope_92 met secondary limit with 7.14% failure rate."
+      },
+      {
+        "source_id": "delivery_110",
+        "detail": "ad_28 in scope_48 met secondary limit with 7.14% failure rate."
+      },
+      {
+        "source_id": "delivery_111",
+        "detail": "ad_31 in scope_48 has pending secondary report."
       }
     ],
-    "rationale": "Approved Dallas–Fort Worth booking for ad_30 under scope_92 for $65.00, meeting the secondary limit of <=14.0% with a 12.5% failure rate. Houston eligible scopes/bookings either exceeded the secondary limit or had pending secondary reports. Additional budget of $135.00 remains unallocated because other eligible scope bookings failed secondary limits or had pending status as of the decision deadline."
+    "rationale": "We approve bookings from the eligible Dallas–Fort Worth (scope_92) and Houston (scope_48) scopes up to the $200 available budget. In Dallas–Fort Worth (scope_92, max_spend_usd 65.0), ad_31 met the secondary limit with a 7.14% failure rate (<= 14.0%), so we allocate $65.0 (the scope cap). In Houston (scope_48, max_spend_usd 78.0 total cap), ad_28 is funded with $73.0 and ad_31 is funded with $5.0 (bringing scope_48 total spend to $78.0, its max_spend_usd). This totals $143.0 allocated, leaving $57.0 unallocated due to scope maximum spending caps and pending secondary evidence on remaining capacity. The combined historical household count for the successfully reviewed booked cohorts (ad_31 in scope_92 and ad_28 in scope_48) is 27 households (13 + 14), and the combined transfer failure rate is 7.41% (2 failures out of 27 reviewed cohort transfers)."
   },
   "check_result": {
     "ok": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+      "ad_31 in scope_48: secondary result is still pending at as_of"
+    ]
   },
   "fallback": false,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11054,
-      "output_tokens": 28,
+      "input_tokens": 11171,
+      "output_tokens": 99,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11093,
-      "output_tokens": 29,
+      "input_tokens": 11359,
+      "output_tokens": 78,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11133,
-      "output_tokens": 32,
+      "input_tokens": 11470,
+      "output_tokens": 1613,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11206,
-      "output_tokens": 32,
+      "input_tokens": 13201,
+      "output_tokens": 1151,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11251,
-      "output_tokens": 32,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11295,
-      "output_tokens": 553,
+      "input_tokens": 14426,
+      "output_tokens": 1339,
       "thinking_tokens": 0
     }
   ]

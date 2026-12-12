@@ -100,39 +100,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "total",
-            "args": {
-              "values": [
-                54,
-                69
-              ]
-            }
-          },
-          "result": "{\"result\": 123.0}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"allocation_usd\": 69.0\n    },\n    {\n      \"ad_variant_id\": \"ad_83\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 40.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_eligible_first_grocery_order\",\n        \"value\": 3.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_83\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_eligible_first_grocery_order\",\n        \"value\": 4.87,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_84\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_eligible_first_grocery_order\",\n        \"value\": 3.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_302\",\n      \"detail\": \"ad_82 in eligible Atlanta scope scope_74 delivered 20 outcomes at 3.45 USD per outcome with 4.76 percent substitution rate, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_304\",\n      \"detail\": \"ad_83 in eligible Atlanta scope scope_74 delivered 15 outcomes at 4.87 USD per outcome with 6.25 percent substitution rate, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_303\",\n      \"detail\": \"ad_84 in eligible Atlanta scope scope_74 has a pending substitution rate report settling on 2026-07-08.\"\n    }\n  ],\n  \"rationale\": \"Chicago scopes (scope_28) have max_spend_usd equal to 0.0, so no dollars can be committed there. For Atlanta eligible first-time Amazon Grocery shoppers (scope_74, max_spend_usd = 81.0), we fund ad_82 (delivery_302, spend 69.0 USD) and partial ad_83 (delivery_304, spend 73.0 -> capped/adjusted or within scope spend limit? Wait, scope_74 max_spend_usd is 81.0 total. Let's check scope limit or total allocation sum). Total budget is 182.0 USD. Scope 74 max spend is 81.0 USD. Allocations totaling 142.0 USD exceed scope_74 max_spend_usd of 81.0 USD? Let's check allocations sum vs scope max_spend_usd.\"\n}"
-          },
-          "result": "{\"error\": \"scope_74: total 142.00 exceeds scope cap 81.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"allocation_usd\": 69.0\n    }\n  ],\n  \"unallocated_budget_usd\": 113.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_eligible_first_grocery_order\",\n        \"value\": 3.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_84\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_eligible_first_grocery_order\",\n        \"value\": 3.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_302\",\n      \"detail\": \"ad_82 in eligible Atlanta scope_74 delivered 20 outcomes at 3.45 USD per outcome with 4.76 percent substitution rate, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_303\",\n      \"detail\": \"ad_84 in eligible Atlanta scope_74 has a pending substitution rate report settling on 2026-07-08.\"\n    }\n  ],\n  \"rationale\": \"Chicago delivery slots are out and Chicago scope_28 has max_spend_usd of 0.0, so no dollars can be spent there. In Atlanta eligible first-time Amazon Grocery shoppers (scope_74), max_spend_usd is 81.0. We fund ad_82 (delivery_302) with 69.0 USD, which has confirmed outcomes and meets the secondary substitution rate limit (4.76% <= 7.0%). The remaining scope capacity (12.0 USD) and total budget (113.0 USD) are left unallocated because ad_84 (delivery_303) has a pending substitution rate report settling on 2026-07-08 (after the as_of date) and cannot be backed yet. If ad_84's substitution rate clears (<= 7.0%) when its report settles on 2026-07-08, it would be worth revisiting and funding since its cost per outcome is 3.18 USD.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"allocation_usd\": 69.0\n    },\n    {\n      \"ad_variant_id\": \"ad_83\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"allocation_usd\": 12.0\n    }\n  ],\n  \"unallocated_budget_usd\": 101.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_83\",\n      \"scope\": {\n        \"scope_id\": \"scope_74\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.87,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_337\",\n      \"detail\": \"ad_82 in scope_74 met the substitution rate limit with 4.76%\"\n    },\n    {\n      \"source_id\": \"outcome-report_604\",\n      \"detail\": \"ad_82 in scope_74 achieved cost per outcome of 3.45 USD\"\n    },\n    {\n      \"source_id\": \"secondary-report_340\",\n      \"detail\": \"ad_83 in scope_74 met the substitution rate limit with 6.25%\"\n    },\n    {\n      \"source_id\": \"outcome-report_608\",\n      \"detail\": \"ad_83 in scope_74 achieved cost per outcome of 4.87 USD\"\n    }\n  ],\n  \"rationale\": \"Chicago scopes (scope_28 and scope_72) are ineligible per request instructions ('Amazon Grocery is out of Chicago delivery slots'). For eligible scope_74 (Atlanta, eligible first-time shoppers), max_spend_usd is 81.0 USD. Ad ad_82 has a confirmed cost per outcome of 3.45 USD and a substitution rate of 4.76% (meeting the <= 7.0% limit); we allocate its full delivery spend of 69.0 USD. Ad ad_83 has a confirmed cost per outcome of 4.87 USD and a substitution rate of 6.25% (meeting the limit); we allocate the remaining 12.0 USD of scope_74's cap (81.0 - 69.0 = 12.0). Scope_43 is ineligible (eligible = 0). Ad ad_84 in scope_74 has a pending substitution rate report settling on 2026-07-08 (after as_of 2026-07-07); if its substitution rate clears (<= 7.0%), ad_84 would be worth revisiting as it achieved a cost per outcome of 3.18 USD.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -147,9 +117,16 @@
           "scope_id": "scope_74"
         },
         "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_83",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "allocation_usd": 12.0
       }
     ],
-    "unallocated_budget_usd": 113.0,
+    "unallocated_budget_usd": 101.0,
     "decision_metrics": [
       {
         "ad_variant_id": "ad_82",
@@ -157,7 +134,7 @@
           "scope_id": "scope_74"
         },
         "primary": {
-          "name": "cost_per_fulfilled_eligible_first_grocery_order",
+          "name": "cost_per_outcome",
           "value": 3.45,
           "unit": "USD",
           "status": "confirmed"
@@ -173,24 +150,24 @@
         }
       },
       {
-        "ad_variant_id": "ad_84",
+        "ad_variant_id": "ad_83",
         "scope": {
           "scope_id": "scope_74"
         },
         "primary": {
-          "name": "cost_per_fulfilled_eligible_first_grocery_order",
-          "value": 3.18,
+          "name": "cost_per_outcome",
+          "value": 4.87,
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "substitution_rate",
-          "value": null,
+          "value": 6.25,
           "unit": "percent",
-          "status": "pending",
+          "status": "confirmed",
           "operator": "<=",
           "limit": 7.0,
-          "meets_limit": null
+          "meets_limit": true
         }
       }
     ],
@@ -198,15 +175,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_302",
-        "detail": "ad_82 in eligible Atlanta scope_74 delivered 20 outcomes at 3.45 USD per outcome with 4.76 percent substitution rate, meeting the limit."
+        "source_id": "secondary-report_337",
+        "detail": "ad_82 in scope_74 met the substitution rate limit with 4.76%"
       },
       {
-        "source_id": "delivery_303",
-        "detail": "ad_84 in eligible Atlanta scope_74 has a pending substitution rate report settling on 2026-07-08."
+        "source_id": "outcome-report_604",
+        "detail": "ad_82 in scope_74 achieved cost per outcome of 3.45 USD"
+      },
+      {
+        "source_id": "secondary-report_340",
+        "detail": "ad_83 in scope_74 met the substitution rate limit with 6.25%"
+      },
+      {
+        "source_id": "outcome-report_608",
+        "detail": "ad_83 in scope_74 achieved cost per outcome of 4.87 USD"
       }
     ],
-    "rationale": "Chicago delivery slots are out and Chicago scope_28 has max_spend_usd of 0.0, so no dollars can be spent there. In Atlanta eligible first-time Amazon Grocery shoppers (scope_74), max_spend_usd is 81.0. We fund ad_82 (delivery_302) with 69.0 USD, which has confirmed outcomes and meets the secondary substitution rate limit (4.76% <= 7.0%). The remaining scope capacity (12.0 USD) and total budget (113.0 USD) are left unallocated because ad_84 (delivery_303) has a pending substitution rate report settling on 2026-07-08 (after the as_of date) and cannot be backed yet. If ad_84's substitution rate clears (<= 7.0%) when its report settles on 2026-07-08, it would be worth revisiting and funding since its cost per outcome is 3.18 USD."
+    "rationale": "Chicago scopes (scope_28 and scope_72) are ineligible per request instructions ('Amazon Grocery is out of Chicago delivery slots'). For eligible scope_74 (Atlanta, eligible first-time shoppers), max_spend_usd is 81.0 USD. Ad ad_82 has a confirmed cost per outcome of 3.45 USD and a substitution rate of 4.76% (meeting the <= 7.0% limit); we allocate its full delivery spend of 69.0 USD. Ad ad_83 has a confirmed cost per outcome of 4.87 USD and a substitution rate of 6.25% (meeting the limit); we allocate the remaining 12.0 USD of scope_74's cap (81.0 - 69.0 = 12.0). Scope_43 is ineligible (eligible = 0). Ad ad_84 in scope_74 has a pending substitution rate report settling on 2026-07-08 (after as_of 2026-07-07); if its substitution rate clears (<= 7.0%), ad_84 would be worth revisiting as it achieved a cost per outcome of 3.18 USD."
   },
   "check_result": {
     "ok": true,
@@ -214,23 +199,12 @@
     "warnings": []
   },
   "fallback": false,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10673,
-      "output_tokens": 28,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10709,
-      "output_tokens": 1100,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11857,
-      "output_tokens": 832,
+      "input_tokens": 10790,
+      "output_tokens": 995,
       "thinking_tokens": 0
     }
   ]

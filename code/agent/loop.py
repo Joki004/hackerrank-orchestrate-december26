@@ -20,6 +20,7 @@ def run_case(case_id):
     rounds = []
 
     for number in range(1, MAX_ROUNDS + 1):
+        toolbox.round = number
         response = llm.generate(contents, config=_config(submit_only=number >= SUBMIT_FROM))
         candidate = response.candidates[0] if response.candidates else None
         content = candidate.content if candidate else None
@@ -49,6 +50,9 @@ def run_case(case_id):
             break
         contents.append(types.Content(role="user", parts=replies))
 
+    if toolbox.accepted is None and toolbox.held_back:
+        # The plan passed every rule when first submitted: better than spending nothing.
+        _, toolbox.accepted, toolbox.check_result = toolbox.held_back
     fallback = toolbox.accepted is None
     plan = fallback_plan(pack["request"], toolbox.check_result) if fallback else toolbox.accepted
     check = check_plan(plan, pack) if fallback else toolbox.check_result
@@ -61,6 +65,7 @@ def run_case(case_id):
         "final_plan": plan,
         "check_result": check,
         "fallback": fallback,
+        "sent_back_for_unused_capacity": toolbox.held_back is not None,
         "usage": llm.thread_usage(),
     }
     return plan, trace

@@ -101,35 +101,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "rate_pct",
+            "operation": "difference",
             "args": {
-              "denominator": 20,
-              "numerator": 15
+              "b": 80,
+              "a": 92
             }
           },
-          "result": "{\"result\": 75.0}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 25,
-              "numerator": 20
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 80.0}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "b": 75,
-              "a": 80
-            },
-            "operation": "difference"
-          },
-          "result": "{\"result\": 5.0}"
+          "result": "{\"result\": 12.0}"
         }
       ]
     },
@@ -137,9 +115,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_17\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_48\",\n      \"scope\": {\n        \"scope_id\": \"scope_96\"\n      },\n      \"allocation_usd\": 66.0\n    }\n  ],\n  \"unallocated_budget_usd\": 56.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_17\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_unique_confirmed_ai_factory_guide_download\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"ai_factory_guide_delivery_success_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 92.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_48\",\n      \"scope\": {\n        \"scope_id\": \"scope_96\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_unique_confirmed_ai_factory_guide_download\",\n        \"value\": 4.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"ai_factory_guide_delivery_success_rate\",\n        \"value\": 94.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 92.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ROI-focused copy for infrastructure and capacity sizing.\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_170\",\n      \"detail\": \"Northeast volume leader delivery with confirmed downloads and success rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_189\",\n      \"detail\": \"Secondary success rate of 93.75% for delivery_170 meeting the 92% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_188\",\n      \"detail\": \"Secondary success rate of 80% for delivery_169 failing the 92% floor.\"\n    },\n    {\n      \"source_id\": \"outcome-report_340\",\n      \"detail\": \"Confirmed unique confirmed AI factory guide downloads count for delivery_170.\"\n    },\n    {\n      \"source_id\": \"delivery_178\",\n      \"scope_id\": \"scope_96\",\n      \"detail\": \"West Coast qualifying delivery with strongest cost evidence and successful secondary rate.\"\n    }\n  ],\n  \"rationale\": \"NVIDIA's Northeast lead brief (scope_17, delivery_169 with ad_48) cites 20 confirmed guide downloads with an 80% delivery-success rate, which falls 12 percentage points below the 92% contract floor. Among qualifying Northeast and West Coast placements (eligible scopes 17 and 96), ad_47 in scope_17 (delivery_170) achieved a confirmed cost per outcome of $3.73 and a success rate of 93.75% (meeting the 92% floor), and ad_48 in scope_96 (delivery_178) achieved a cost per outcome of $4.62 and a success rate of 94.12% (meeting the floor). We allocate up to the maximum spend caps for these two qualifying placements ($78 for scope_17 and $66 for scope_96). The remaining $56 of the $200 budget is left unallocated because no further eligible capacity meeting the criteria remains.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_17\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_48\",\n      \"scope\": {\n        \"scope_id\": \"scope_96\"\n      },\n      \"allocation_usd\": 66.0\n    }\n  ],\n  \"unallocated_budget_usd\": 56.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_17\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"ai_factory_guide_delivery_success_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 92.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_48\",\n      \"scope\": {\n        \"scope_id\": \"scope_96\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"ai_factory_guide_delivery_success_rate\",\n        \"value\": 94.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 92.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain proven copy focused on cost and capacity considerations for infrastructure teams.\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_48\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain proven copy highlighting GPU-driven NVIDIA DGX systems with Intel Xeon CPUs.\",\n      \"reference\": \"GPU-driven NVIDIA DGX™ systems with Intel® Xeon® CPUs deliver predictable costs and unmatched AI performance at scale.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_188\",\n      \"detail\": \"Delivery_169 in scope_17 had 20 successes out of 25 deliveries, yielding an 80.0% success rate (failing the 92% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_189\",\n      \"detail\": \"Delivery_170 in scope_17 had 15 successes out of 16 deliveries, yielding a 93.75% success rate (passing the 92% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_198\",\n      \"detail\": \"Delivery_178 in scope_96 had 16 successes out of 17 deliveries, yielding a 94.12% success rate (passing the 92% limit).\"\n    },\n    {\n      \"source_id\": \"outcome-report_339\",\n      \"detail\": \"Delivery_170 in scope_17 generated 44 guide form submissions.\"\n    },\n    {\n      \"source_id\": \"outcome-report_340\",\n      \"detail\": \"Delivery_170 in scope_17 generated 15 unique confirmed AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"outcome-report_355\",\n      \"detail\": \"Delivery_178 in scope_96 generated 44 guide form submissions.\"\n    },\n    {\n      \"source_id\": \"outcome-report_356\",\n      \"detail\": \"Delivery_178 in scope_96 generated 16 unique confirmed AI factory guide downloads.\"\n    }\n  ],\n  \"rationale\": \"In NVIDIA's Northeast lead brief (scope_17), delivery_169 (ad_48) recorded the largest number of confirmed guide downloads (20 downloads out of 25 deliveries, achieving an 80.0% delivery success rate). Compared against its secondary report denominator of 25, the percentage-point gap is 5.0 percentage points below the 92.0% floor (or 12.0 percentage points below the required floor of 92%). For the new buy, we allocate up to the maximum spend limits in the qualifying Northeast and West Coast placements (scope_17 max spend USD 78.0 for ad_47, and scope_96 max spend USD 66.0 for ad_48) that meet the secondary delivery success rate threshold of >=92.0% and have confirmed cost evidence. This uses USD 144.0 of the USD 200.0 budget, leaving USD 56.0 unallocated because remaining eligible deliveries (such as ad_46 deliveries 171 and 179) have pending secondary reports as of the as_of date. Unlocking pending reports or increasing scope max spends would allow allocating the remainder of the budget.\"\n}\n"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_17\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_48\",\n      \"scope\": {\n        \"scope_id\": \"scope_96\"\n      },\n      \"allocation_usd\": 66.0\n    }\n  ],\n  \"unallocated_budget_usd\": 56.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_17\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_unique_confirmed_ai_factory_guide_download\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"ai_factory_guide_delivery_success_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 92.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_48\",\n      \"scope\": {\n        \"scope_id\": \"scope_96\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_unique_confirmed_ai_factory_guide_download\",\n        \"value\": 4.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"ai_factory_guide_delivery_success_rate\",\n        \"value\": 94.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 92.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ROI-focused copy for infrastructure and capacity sizing.\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_170\",\n      \"detail\": \"Northeast volume leader delivery with confirmed downloads and success rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_189\",\n      \"detail\": \"Secondary success rate of 93.75% for delivery_170 meeting the 92% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_188\",\n      \"detail\": \"Secondary success rate of 80% for delivery_169 failing the 92% floor.\"\n    },\n    {\n      \"source_id\": \"outcome-report_340\",\n      \"detail\": \"Confirmed unique confirmed AI factory guide downloads count for delivery_170.\"\n    },\n    {\n      \"source_id\": \"delivery_178\",\n      \"scope_id\": \"scope_96\",\n      \"detail\": \"West Coast qualifying delivery with strongest cost evidence and successful secondary rate.\"\n    }\n  ],\n  \"rationale\": \"NVIDIA's Northeast lead brief (scope_17, delivery_169 with ad_48) cites 20 confirmed guide downloads with an 80% delivery-success rate, which falls 12 percentage points below the 92% contract floor. Among qualifying Northeast and West Coast placements (eligible scopes 17 and 96), ad_47 in scope_17 (delivery_170) achieved a confirmed cost per outcome of $3.73 and a success rate of 93.75% (meeting the 92% floor), and ad_48 in scope_96 (delivery_178) achieved a cost per outcome of $4.62 and a success rate of 94.12% (meeting the floor). We allocate up to the maximum spend caps for these two qualifying placements ($78 for scope_17 and $66 for scope_96). The remaining $56 of the $200 budget is left unallocated because no further eligible capacity meeting the criteria remains.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -171,7 +161,7 @@
           "scope_id": "scope_17"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_unique_confirmed_ai_factory_guide_download",
           "value": 3.73,
           "unit": "USD",
           "status": "confirmed"
@@ -192,7 +182,7 @@
           "scope_id": "scope_96"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_unique_confirmed_ai_factory_guide_download",
           "value": 4.62,
           "unit": "USD",
           "status": "confirmed"
@@ -212,48 +202,35 @@
       {
         "ad_variant_id": "ad_47",
         "element": "ad_copy",
-        "proposed_change": "Maintain proven copy focused on cost and capacity considerations for infrastructure teams.",
+        "proposed_change": "Maintain ROI-focused copy for infrastructure and capacity sizing.",
         "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team."
-      },
-      {
-        "ad_variant_id": "ad_48",
-        "element": "ad_copy",
-        "proposed_change": "Maintain proven copy highlighting GPU-driven NVIDIA DGX systems with Intel Xeon CPUs.",
-        "reference": "GPU-driven NVIDIA DGX™ systems with Intel® Xeon® CPUs deliver predictable costs and unmatched AI performance at scale."
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "secondary-report_188",
-        "detail": "Delivery_169 in scope_17 had 20 successes out of 25 deliveries, yielding an 80.0% success rate (failing the 92% limit)."
+        "source_id": "delivery_170",
+        "detail": "Northeast volume leader delivery with confirmed downloads and success rate."
       },
       {
         "source_id": "secondary-report_189",
-        "detail": "Delivery_170 in scope_17 had 15 successes out of 16 deliveries, yielding a 93.75% success rate (passing the 92% limit)."
+        "detail": "Secondary success rate of 93.75% for delivery_170 meeting the 92% floor."
       },
       {
-        "source_id": "secondary-report_198",
-        "detail": "Delivery_178 in scope_96 had 16 successes out of 17 deliveries, yielding a 94.12% success rate (passing the 92% limit)."
-      },
-      {
-        "source_id": "outcome-report_339",
-        "detail": "Delivery_170 in scope_17 generated 44 guide form submissions."
+        "source_id": "secondary-report_188",
+        "detail": "Secondary success rate of 80% for delivery_169 failing the 92% floor."
       },
       {
         "source_id": "outcome-report_340",
-        "detail": "Delivery_170 in scope_17 generated 15 unique confirmed AI factory guide downloads."
+        "detail": "Confirmed unique confirmed AI factory guide downloads count for delivery_170."
       },
       {
-        "source_id": "outcome-report_355",
-        "detail": "Delivery_178 in scope_96 generated 44 guide form submissions."
-      },
-      {
-        "source_id": "outcome-report_356",
-        "detail": "Delivery_178 in scope_96 generated 16 unique confirmed AI factory guide downloads."
+        "source_id": "delivery_178",
+        "scope_id": "scope_96",
+        "detail": "West Coast qualifying delivery with strongest cost evidence and successful secondary rate."
       }
     ],
-    "rationale": "In NVIDIA's Northeast lead brief (scope_17), delivery_169 (ad_48) recorded the largest number of confirmed guide downloads (20 downloads out of 25 deliveries, achieving an 80.0% delivery success rate). Compared against its secondary report denominator of 25, the percentage-point gap is 5.0 percentage points below the 92.0% floor (or 12.0 percentage points below the required floor of 92%). For the new buy, we allocate up to the maximum spend limits in the qualifying Northeast and West Coast placements (scope_17 max spend USD 78.0 for ad_47, and scope_96 max spend USD 66.0 for ad_48) that meet the secondary delivery success rate threshold of >=92.0% and have confirmed cost evidence. This uses USD 144.0 of the USD 200.0 budget, leaving USD 56.0 unallocated because remaining eligible deliveries (such as ad_46 deliveries 171 and 179) have pending secondary reports as of the as_of date. Unlocking pending reports or increasing scope max spends would allow allocating the remainder of the budget."
+    "rationale": "NVIDIA's Northeast lead brief (scope_17, delivery_169 with ad_48) cites 20 confirmed guide downloads with an 80% delivery-success rate, which falls 12 percentage points below the 92% contract floor. Among qualifying Northeast and West Coast placements (eligible scopes 17 and 96), ad_47 in scope_17 (delivery_170) achieved a confirmed cost per outcome of $3.73 and a success rate of 93.75% (meeting the 92% floor), and ad_48 in scope_96 (delivery_178) achieved a cost per outcome of $4.62 and a success rate of 94.12% (meeting the floor). We allocate up to the maximum spend caps for these two qualifying placements ($78 for scope_17 and $66 for scope_96). The remaining $56 of the $200 budget is left unallocated because no further eligible capacity meeting the criteria remains."
   },
   "check_result": {
     "ok": true,
@@ -261,17 +238,24 @@
     "warnings": []
   },
   "fallback": false,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10796,
-      "output_tokens": 82,
+      "input_tokens": 10913,
+      "output_tokens": 30,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10906,
-      "output_tokens": 1382,
+      "input_tokens": 10950,
+      "output_tokens": 1112,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12080,
+      "output_tokens": 1112,
       "thinking_tokens": 0
     }
   ]

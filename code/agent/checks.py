@@ -6,6 +6,7 @@ Warnings are worth a second look but don't block the plan.
 from agent.tools.calculate import meets_limit, rate_pct
 
 TOLERANCE = 0.01
+RATE_TOLERANCE = 0.05  # percentage points; allows 95.7 for 95.65
 # Source IDs that are valid citations but aren't rows of the starting pack.
 EXTERNAL_PREFIXES = ("ab-test_", "arm_", "video-segment_", "media/", "campaign_", "case_")
 
@@ -72,7 +73,10 @@ def check_plan(plan, pack):
         if cap is not None and spent > cap + TOLERANCE:
             errors.append(f"{scope_id}: total {spent:.2f} exceeds scope cap {cap}")
 
-    # 3. Citations and rationale.
+    # 3. Reported secondary results of funded pairs must be the pack's figures.
+    _check_reported(plan, allocations, scopes, request, errors)
+
+    # 4. Citations and rationale.
     known = known_ids(pack)
     for ref in plan.get("evidence_refs") or []:
         source_id = ref.get("source_id")
@@ -117,6 +121,93 @@ def _check_secondary(scope, ad_id, request, errors, warnings):
         warnings.append(f"{where}: secondary result is still pending at as_of")
     else:
         warnings.append(f"{where}: no secondary result available at as_of")
+
+
+def _check_reported(plan, allocations, scopes, request, errors):
+    reported = {}
+    for metric in plan.get("decision_metrics") or []:
+        pair = (metric.get("ad_variant_id"), (metric.get("scope") or {}).get("scope_id"))
+        reported.setdefault(pair, []).append(metric.get("secondary") or {})
+
+    for ad_id, scope_id in dict.fromkeys(
+        (a.get("ad_variant_id"), (a.get("scope") or {}).get("scope_id")) for a in allocations
+    ):
+        if scope_id not in scopes:
+            continue  # already an error
+        where = f"{ad_id} in {scope_id}"
+        rates = _pack_rates(scopes[scope_id], ad_id)
+        expected = " or ".join(
+            f"value {rate}, meets_limit {str(meets_limit(rate, request['secondary_operator'], request['secondary_limit_pct'])).lower()}"
+            for rate in rates
+        ) or "value null, meets_limit null"
+        entries = reported.get((ad_id, scope_id))
+        if not entries:
+            errors.append(f"{where}: add a decision_metrics entry with secondary {expected}")
+            continue
+        for entry in entries:
+            if not _matches(entry.get("value"), entry.get("meets_limit"), rates, request):
+                errors.append(
+                    f"{where}: reported secondary value {entry.get('value')!r}, meets_limit "
+                    f"{entry.get('meets_limit')!r} don't match the evidence: {expected}"
+                )
+
+
+def _pack_rates(scope, ad_id):
+    """Confirmed secondary rates of one ad in one scope: per delivery, plus pooled."""
+    results = [
+        d["computed"]["secondary"]
+        for d in scope.get("deliveries", [])
+        if d["ad_id"] == ad_id and d["computed"]["secondary"]["rate_percent"] is not None
+    ]
+    rates = [r["rate_percent"] for r in results]
+    if len(results) > 1:
+        rates.append(rate_pct(sum(r["numerator"] for r in results), sum(r["denominator"] for r in results)))
+    return list(dict.fromkeys(rates))
+
+
+def _matches(value, verdict, rates, request):
+    if not rates:
+        return value is None and verdict is None
+    if not isinstance(value, (int, float)):
+        return False
+    return any(
+        abs(value - rate) <= RATE_TOLERANCE
+        and verdict is meets_limit(rate, request["secondary_operator"], request["secondary_limit_pct"])
+        for rate in rates
+    )
+
+
+def headroom(plan, pack):
+    """Eligible scopes where a passing campaign ad could still take money: (scope_id, usd, ads)."""
+    budget = pack["request"]["budget_usd"] or 0.0
+    allocations = plan.get("allocations") or []
+    remaining = budget - sum(a["allocation_usd"] for a in allocations)
+    campaign_ads = {a["ad_id"] for a in pack["ads"] if a["ad_source"] == "campaign"}
+    found = []
+    for scope in pack["scopes"]:
+        if not scope.get("eligible"):
+            continue
+        in_scope = [a for a in allocations if a["scope"]["scope_id"] == scope["scope_id"]]
+        room, ads = 0.0, []
+        passing = dict.fromkeys(
+            d["ad_id"] for d in scope["deliveries"]
+            if d["ad_id"] in campaign_ads and d["computed"]["secondary"]["meets_limit"]
+        )
+        for ad_id in passing:
+            limit = _latest_ad_limit(scope, ad_id)
+            ceiling = limit["max_spend_usd"] if limit else None
+            given = sum(a["allocation_usd"] for a in in_scope if a["ad_variant_id"] == ad_id)
+            left = remaining if ceiling is None else ceiling - given
+            if left > TOLERANCE:
+                room += left
+                ads.append(ad_id)
+        cap = scope.get("max_spend_usd")
+        if cap is not None:
+            room = min(room, cap - sum(a["allocation_usd"] for a in in_scope))
+        room = round(min(room, remaining), 2)
+        if room > TOLERANCE:
+            found.append((scope["scope_id"], room, ads))
+    return found
 
 
 def known_ids(pack):

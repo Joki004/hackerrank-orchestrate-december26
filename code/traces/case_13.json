@@ -102,7 +102,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [],\n  \"rationale\": \"Ramp needs a signed media plan before the demo-buy deadline (2026-01-22). \\n\\n1. What blocks the Northeast and West Coast:\\n- The West Coast (scope_25) is blocked because all of its deliveries (delivery_209, delivery_211, delivery_212, delivery_210) have pending secondary metrics (qualified_demo_no_show_rate status is 'pending', expected to settle on 2026-01-23, which is after the decision deadline of 2026-01-22). Therefore, meets_limit cannot be confirmed before the deadline.\\n- The Northeast has two eligible scopes: scope_60 (Instagram Reels, eligible=0, max_spend_usd=null) and scope_105 (Facebook feed, eligible=1, max_spend_usd=69.0). Scope_60 is blocked because it is marked eligible=0. Scope_105 is blocked because multiple deliveries failed the secondary limit (delivery_201 at 25.0%, delivery_202 at 28.57%, and delivery_204 at 25.0%, exceeding the 15.0% limit), and delivery_203 has a pending secondary report expected to settle on 2026-01-20.\\n\\n2. Pending Northeast candidate the buyer could revisit before the deadline and what it would need to clear:\\n- Delivery_203 in scope_105 (ad_56) is a pending Northeast candidate whose secondary report (secondary-report_226) is expected to settle on 2026-01-20 (before the 2026-01-22 deadline). To clear, its settled qualified demo no-show rate must be <= 15.0%.\\n\\n3. Amount that can be committed today:\\n- USD 0.0 can be committed today because all eligible scopes have either pending secondary metrics settling after the deadline (West Coast scope_25) or failed secondary metrics / pending metrics that do not currently satisfy the secondary limit (Northeast scope_105). Unsupported spending is left unallocated.\"\n}"
+            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_105\",\n      \"detail\": \"Northeast Facebook feed scope (scope_105) has eligible: 1 and max_spend_usd: 69.0, but all its deliveries (delivery_201, delivery_202, delivery_204) fail the secondary limit (qualified_demo_no_show_rate <= 15.0) and delivery_203 is pending with expected date 2026-01-20 which is after decision deadline 2026-01-22? Wait, 2026-01-20 is before 2026-01-22, but let's check why Northeast is blocked: all eligible ads fail or are pending.\"\n    },\n    {\n      \"source_id\": \"scope_25\",\n      \"detail\": \"West Coast Facebook feed scope (scope_25) has eligible: 1 and max_spend_usd: 85.0, but all its deliveries (delivery_209, delivery_211, delivery_212, delivery_210) have pending secondary reports expected on 2026-01-23, which is after the decision deadline of 2026-01-22.\"\n    },\n    {\n      \"source_id\": \"scope_105\",\n      \"detail\": \"Pending Northeast candidate: delivery_203 (ad_56) in scope_105, expected to settle on 2026-01-20 (before the decision deadline of 2026-01-22), currently pending with denominator 9 and numerator not reported yet.\"\n    }\n  ],\n  \"rationale\": \"Ramp needs a signed media plan before the demo-buy deadline (2026-01-22). The West Coast is blocked because all its eligible deliveries (in scope_25) have secondary reports settling on 2026-01-23, which is after the decision deadline of 2026-01-22. The Northeast is blocked because its eligible scope (scope_105) has confirmed deliveries that fail the secondary limit (qualified demo no-show rate <= 15.0), and its only pending candidate (delivery_203 using ad_56) has not yet settled its secondary metric (expected 2026-01-20). The pending Northeast candidate to revisit is delivery_203 (ad_56 in scope_105); to clear, it needs its pending secondary report (secondary-report_226) to settle with a qualified demo no-show rate of <= 15.0% by the decision deadline. Because no eligible scope has a confirmed passing ad that meets the secondary limit and deadline constraints, 0 USD can be committed today, leaving the full budget of 200.0 USD unallocated.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -115,8 +115,21 @@
     "decision_metrics": [],
     "creative_recommendations": [],
     "comparisons": [],
-    "evidence_refs": [],
-    "rationale": "Ramp needs a signed media plan before the demo-buy deadline (2026-01-22). \n\n1. What blocks the Northeast and West Coast:\n- The West Coast (scope_25) is blocked because all of its deliveries (delivery_209, delivery_211, delivery_212, delivery_210) have pending secondary metrics (qualified_demo_no_show_rate status is 'pending', expected to settle on 2026-01-23, which is after the decision deadline of 2026-01-22). Therefore, meets_limit cannot be confirmed before the deadline.\n- The Northeast has two eligible scopes: scope_60 (Instagram Reels, eligible=0, max_spend_usd=null) and scope_105 (Facebook feed, eligible=1, max_spend_usd=69.0). Scope_60 is blocked because it is marked eligible=0. Scope_105 is blocked because multiple deliveries failed the secondary limit (delivery_201 at 25.0%, delivery_202 at 28.57%, and delivery_204 at 25.0%, exceeding the 15.0% limit), and delivery_203 has a pending secondary report expected to settle on 2026-01-20.\n\n2. Pending Northeast candidate the buyer could revisit before the deadline and what it would need to clear:\n- Delivery_203 in scope_105 (ad_56) is a pending Northeast candidate whose secondary report (secondary-report_226) is expected to settle on 2026-01-20 (before the 2026-01-22 deadline). To clear, its settled qualified demo no-show rate must be <= 15.0%.\n\n3. Amount that can be committed today:\n- USD 0.0 can be committed today because all eligible scopes have either pending secondary metrics settling after the deadline (West Coast scope_25) or failed secondary metrics / pending metrics that do not currently satisfy the secondary limit (Northeast scope_105). Unsupported spending is left unallocated."
+    "evidence_refs": [
+      {
+        "source_id": "scope_105",
+        "detail": "Northeast Facebook feed scope (scope_105) has eligible: 1 and max_spend_usd: 69.0, but all its deliveries (delivery_201, delivery_202, delivery_204) fail the secondary limit (qualified_demo_no_show_rate <= 15.0) and delivery_203 is pending with expected date 2026-01-20 which is after decision deadline 2026-01-22? Wait, 2026-01-20 is before 2026-01-22, but let's check why Northeast is blocked: all eligible ads fail or are pending."
+      },
+      {
+        "source_id": "scope_25",
+        "detail": "West Coast Facebook feed scope (scope_25) has eligible: 1 and max_spend_usd: 85.0, but all its deliveries (delivery_209, delivery_211, delivery_212, delivery_210) have pending secondary reports expected on 2026-01-23, which is after the decision deadline of 2026-01-22."
+      },
+      {
+        "source_id": "scope_105",
+        "detail": "Pending Northeast candidate: delivery_203 (ad_56) in scope_105, expected to settle on 2026-01-20 (before the decision deadline of 2026-01-22), currently pending with denominator 9 and numerator not reported yet."
+      }
+    ],
+    "rationale": "Ramp needs a signed media plan before the demo-buy deadline (2026-01-22). The West Coast is blocked because all its eligible deliveries (in scope_25) have secondary reports settling on 2026-01-23, which is after the decision deadline of 2026-01-22. The Northeast is blocked because its eligible scope (scope_105) has confirmed deliveries that fail the secondary limit (qualified demo no-show rate <= 15.0), and its only pending candidate (delivery_203 using ad_56) has not yet settled its secondary metric (expected 2026-01-20). The pending Northeast candidate to revisit is delivery_203 (ad_56 in scope_105); to clear, it needs its pending secondary report (secondary-report_226) to settle with a qualified demo no-show rate of <= 15.0% by the decision deadline. Because no eligible scope has a confirmed passing ad that meets the secondary limit and deadline constraints, 0 USD can be committed today, leaving the full budget of 200.0 USD unallocated."
   },
   "check_result": {
     "ok": true,
@@ -124,11 +137,12 @@
     "warnings": []
   },
   "fallback": false,
+  "sent_back_for_unused_capacity": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10793,
-      "output_tokens": 576,
+      "input_tokens": 10910,
+      "output_tokens": 742,
       "thinking_tokens": 0
     }
   ]

@@ -98,15 +98,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "total",
-            "args": {
-              "b": 51,
-              "a": 60
-            }
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 85.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_470\",\n      \"detail\": \"Texas delivery using ad_132 meets the secondary limit (93.75% >= 90.0%) and earns the reservation with cost per outcome of 4.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_55\",\n      \"detail\": \"Texas scope_55 has max_spend_usd 96.0 USD and is eligible for funding.\"\n    }\n  ],\n  \"rationale\": \"Overseas scopes like scope_80 (Dublin) and scope_95 (Mexico City) cannot be funded because the campaign brief and question restrict this exercise to Texas and New York, and overseas signup/publish reports cannot justify a Texas sandbox buy. The highest verified-publish count in the archive is 27 (from delivery_481 in scope_95). In Texas (scope_55), delivery_470 (ad_132) both earns the reservation (cost per outcome 4.0 USD, 15 outcomes) and meets the secondary limit (93.75% >= 90.0%). We allocate 60.0 USD to delivery_470 / ad_132 in scope_55. Remaining budget of 85.0 USD is left unallocated because scope_55's remaining capacity under max_spend_usd (96.0 - 60.0 = 36.0 USD) is less than 85.0 USD, and no other eligible scope can be funded.\"\n}"
           },
-          "result": "{\"error\": \"wrong arguments for total: got ['a', 'b']\", \"hint\": \"total takes exactly: values.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -114,17 +110,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "operation": "total",
-            "args": {
-              "values": [
-                60,
-                51
-              ]
-            }
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 85.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_470\",\n      \"detail\": \"Texas delivery using ad_132 meets the secondary limit (93.75% >= 90.0%) and earns the reservation with cost per outcome of 4.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_55\",\n      \"detail\": \"Texas scope_55 has max_spend_usd 96.0 USD and is eligible for funding.\"\n    }\n  ],\n  \"rationale\": \"Overseas scopes like scope_80 (Dublin) and scope_95 (Mexico City) cannot be funded because the campaign brief and question restrict this exercise to Texas and New York, and overseas signup/publish reports cannot justify a Texas sandbox buy. The highest verified-publish count in the archive is 27 (from delivery_481 in scope_95). In Texas (scope_55), delivery_470 (ad_132) both earns the reservation (cost per outcome 4.0 USD, 15 outcomes) and meets the secondary limit (93.75% >= 90.0%). We allocate 60.0 USD to delivery_470 / ad_132 in scope_55. Remaining budget of 85.0 USD is left unallocated because scope_55's remaining capacity under max_spend_usd (96.0 - 60.0 = 36.0 USD) is less than 85.0 USD, and no other eligible scope can be funded.\"\n}"
           },
-          "result": "{\"result\": 111.0}"
+          "result": "{\"error\": \"Budget and capacity remain for ads that pass the secondary limit: scope_55: up to USD 36 (ad_132)\", \"hint\": \"Fund them and submit again, or submit again with a rationale that justifies holding back.\"}"
         }
       ]
     },
@@ -134,9 +124,9 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_133\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 36.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_133\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 80.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": null\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_134\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 87.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain winning copy for Texas eligible audience.\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_470\",\n      \"detail\": \"Texas delivery 470 earns and can take the next reservation with confirmed cost per outcome 4.0 USD and secondary rate 93.75 percent meeting the limit >= 90.0 percent.\"\n    },\n    {\n      \"source_id\": \"delivery_469\",\n      \"detail\": \"Texas delivery 469 has verified publish count 17, highest in scope 55, but fails the secondary limit (80.95 percent < 90.0 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_475\",\n      \"detail\": \"Overseas scope 80 delivery 475 has verified publish count 20, which is the highest verified-publish count in the archive, but cannot get Texas funds because it is out of scope and ineligible.\"\n    }\n  ],\n  \"rationale\": \"We fund Texas (scope_55) up to its max spend limit of 96.0 USD and within our total budget of 145.0 USD. Delivery_470 (ad_132) fully meets the secondary limit (93.75% >= 90%) and earns the first reservation of 60.0 USD. Delivery_469 (ad_133) has the highest verified-publish count in Texas (17) but fails the secondary limit (80.95% < 90%), so it cannot take the next reservation. Delivery_475 in Dublin (scope_80) has 20 verified publishes (the highest verified-publish count in the entire archive), but that overseas scope cannot get Texas money due to geographic and eligibility restrictions. The remaining 36.0 USD of our 145.0 USD budget is allocated to delivery_469 partially or can be held unallocated; here we allocate 36.0 USD to reach the 96.0 USD scope max spend for Texas while respecting the total budget of 145.0 USD (60.0 + 36.0 = 96.0 USD allocated). The rest of the budget (49.0 USD) remains unallocated.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 96.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_470\",\n      \"detail\": \"Texas delivery using ad_132 meets the secondary limit (93.75% >= 90.0%) and earns the reservation with cost per outcome of 4.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_55\",\n      \"detail\": \"Texas scope_55 has max_spend_usd 96.0 USD and is eligible for funding.\"\n    }\n  ],\n  \"rationale\": \"Overseas scopes like scope_80 (Dublin) and scope_95 (Mexico City) cannot be funded because the campaign brief and question restrict this campaign to Texas and New York, and overseas signup/publish reports cannot justify a Texas sandbox buy. The highest verified-publish count in the archive is 27 (from delivery_481 in scope_95). In Texas (scope_55), delivery_470 (ad_132) both earns the reservation and meets the secondary limit. We fully allocate scope_55's max_spend_usd (96.0 USD) to ad_132. The remaining budget of 49.0 USD is left unallocated because no other eligible scope can be funded and scope_55 has reached its max_spend_usd cap.\"\n}"
           },
-          "result": "{\"ok\": false, \"errors\": [\"ad_133 in scope_55: secondary 80.95% (secondary-report_524) fails >= 90.0\"], \"warnings\": []}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -144,21 +134,9 @@
       "round": 4,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 85.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_133\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 80.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain winning copy for Texas eligible audience.\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_470\",\n      \"detail\": \"Texas delivery 470 earns and can take the next reservation with confirmed cost per outcome 4.0 USD and secondary rate 93.75 percent meeting the limit >= 90.0 percent.\"\n    },\n    {\n      \"source_id\": \"delivery_469\",\n      \"detail\": \"Texas delivery 469 has verified publish count 17, highest in scope 55, but fails the secondary limit (80.95 percent < 90.0 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_475\",\n      \"detail\": \"Overseas scope 80 delivery 475 has verified publish count 20, which is the highest verified-publish count in the archive, but cannot get Texas funds because it is out of scope and ineligible.\"\n    }\n  ],\n  \"rationale\": \"We fund Texas (scope_55) for delivery_470 (ad_132) with 60.0 USD, which fully meets the secondary limit (93.75% >= 90%) and earns and takes the reservation. Delivery_469 in Texas has the highest verified publish count in Texas (17 via outcome-report_938) but fails the secondary limit (80.95% via secondary-report_524), so it cannot be funded. Delivery_475 in Dublin (scope_80) has 20 verified publishes (outcome-report_950), which is the highest verified-publish count in the archive, but that overseas scope cannot get Texas money because it is out of scope and ineligible. Remaining budget of 85.0 USD is left unallocated.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 85.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_133\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 80.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain winning copy for Texas eligible audience.\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_470\",\n      \"detail\": \"Texas delivery 470 earns and can take the next reservation with confirmed cost per outcome 4.0 USD and secondary rate 93.75 percent meeting the limit >= 90.0 percent.\"\n    },\n    {\n      \"source_id\": \"delivery_469\",\n      \"detail\": \"Texas delivery 469 has verified publish count 17, highest in scope 55, but fails the secondary limit (80.95 percent < 90.0 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_475\",\n      \"detail\": \"Overseas scope 80 delivery 475 has verified publish count 20, which is the highest verified-publish count in the archive, but cannot get Texas funds because it is out of scope and ineligible.\"\n    }\n  ],\n  \"rationale\": \"We fund Texas (scope_55) for delivery_470 (ad_132) with 60.0 USD, which fully meets the secondary limit (93.75% >= 90%) and earns and takes the reservation. Delivery_469 in Texas has the highest verified publish count in Texas (17 via outcome-report_938) but fails the secondary limit (80.95% via secondary-report_524), so it cannot be funded. Delivery_475 in Dublin (scope_80) has 20 verified publishes (outcome-report_950), which is the highest verified-publish count in the archive, but that overseas scope cannot get Texas money because it is out of scope and ineligible. Remaining budget of 85.0 USD is left unallocated.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"allocation_usd\": 96.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_55\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"sandbox_publish_verification_rate\",\n        \"value\": 93.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 90.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_470\",\n      \"detail\": \"Texas delivery using ad_132 meets the secondary limit (93.75% >= 90.0%) and earns the reservation with cost per outcome of 4.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_55\",\n      \"detail\": \"Texas scope_55 has max_spend_usd 96.0 USD and is eligible for funding.\"\n    }\n  ],\n  \"rationale\": \"Overseas scopes like scope_80 (Dublin) and scope_95 (Mexico City) cannot be funded because the campaign brief and question restrict this campaign to Texas and New York, and overseas signup/publish reports cannot justify a Texas sandbox buy. The highest verified-publish count in the archive is 27 (from delivery_481 in scope_95). In Texas (scope_55), delivery_470 (ad_132) both earns the reservation and meets the secondary limit. We fully allocate scope_55's max_spend_usd (96.0 USD) to ad_132. The remaining budget of 49.0 USD is left unallocated because no other eligible scope can be funded and scope_55 has reached its max_spend_usd cap.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -172,10 +150,10 @@
         "scope": {
           "scope_id": "scope_55"
         },
-        "allocation_usd": 60.0
+        "allocation_usd": 96.0
       }
     ],
-    "unallocated_budget_usd": 85.0,
+    "unallocated_budget_usd": 49.0,
     "decision_metrics": [
       {
         "ad_variant_id": "ad_132",
@@ -197,53 +175,21 @@
           "limit": 90.0,
           "meets_limit": true
         }
-      },
-      {
-        "ad_variant_id": "ad_133",
-        "scope": {
-          "scope_id": "scope_55"
-        },
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 3.0,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "sandbox_publish_verification_rate",
-          "value": 80.95,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": ">=",
-          "limit": 90.0,
-          "meets_limit": false
-        }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_132",
-        "element": "ad_copy",
-        "proposed_change": "Maintain winning copy for Texas eligible audience.",
-        "reference": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads"
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "delivery_470",
-        "detail": "Texas delivery 470 earns and can take the next reservation with confirmed cost per outcome 4.0 USD and secondary rate 93.75 percent meeting the limit >= 90.0 percent."
+        "detail": "Texas delivery using ad_132 meets the secondary limit (93.75% >= 90.0%) and earns the reservation with cost per outcome of 4.0 USD."
       },
       {
-        "source_id": "delivery_469",
-        "detail": "Texas delivery 469 has verified publish count 17, highest in scope 55, but fails the secondary limit (80.95 percent < 90.0 percent)."
-      },
-      {
-        "source_id": "delivery_475",
-        "detail": "Overseas scope 80 delivery 475 has verified publish count 20, which is the highest verified-publish count in the archive, but cannot get Texas funds because it is out of scope and ineligible."
+        "source_id": "scope_55",
+        "detail": "Texas scope_55 has max_spend_usd 96.0 USD and is eligible for funding."
       }
     ],
-    "rationale": "We fund Texas (scope_55) for delivery_470 (ad_132) with 60.0 USD, which fully meets the secondary limit (93.75% >= 90%) and earns and takes the reservation. Delivery_469 in Texas has the highest verified publish count in Texas (17 via outcome-report_938) but fails the secondary limit (80.95% via secondary-report_524), so it cannot be funded. Delivery_475 in Dublin (scope_80) has 20 verified publishes (outcome-report_950), which is the highest verified-publish count in the archive, but that overseas scope cannot get Texas money because it is out of scope and ineligible. Remaining budget of 85.0 USD is left unallocated."
+    "rationale": "Overseas scopes like scope_80 (Dublin) and scope_95 (Mexico City) cannot be funded because the campaign brief and question restrict this campaign to Texas and New York, and overseas signup/publish reports cannot justify a Texas sandbox buy. The highest verified-publish count in the archive is 27 (from delivery_481 in scope_95). In Texas (scope_55), delivery_470 (ad_132) both earns the reservation and meets the secondary limit. We fully allocate scope_55's max_spend_usd (96.0 USD) to ad_132. The remaining budget of 49.0 USD is left unallocated because no other eligible scope can be funded and scope_55 has reached its max_spend_usd cap."
   },
   "check_result": {
     "ok": true,
@@ -251,35 +197,30 @@
     "warnings": []
   },
   "fallback": false,
+  "sent_back_for_unused_capacity": true,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10533,
-      "output_tokens": 30,
+      "input_tokens": 10650,
+      "output_tokens": 657,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10593,
-      "output_tokens": 24,
+      "input_tokens": 11325,
+      "output_tokens": 657,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10629,
-      "output_tokens": 1435,
+      "input_tokens": 12047,
+      "output_tokens": 602,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12119,
-      "output_tokens": 947,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13084,
-      "output_tokens": 947,
+      "input_tokens": 12667,
+      "output_tokens": 602,
       "thinking_tokens": 0
     }
   ]
