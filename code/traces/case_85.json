@@ -1,0 +1,229 @@
+{
+  "case_id": "case_85",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_85",
+    "campaign_id": "campaign_21",
+    "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-17",
+    "decision_deadline": "2026-10-21",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_100",
+    "ad_174",
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_85",
+    "delivery_654",
+    "delivery_655",
+    "delivery_656",
+    "outcome-report_1363",
+    "outcome-report_1364",
+    "outcome-report_1365",
+    "outcome-report_1366",
+    "outcome-report_1367",
+    "outcome-report_1368",
+    "scope_213",
+    "scope_214",
+    "secondary-report_748",
+    "secondary-report_749",
+    "secondary-report_751"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_85"
+          },
+          "result": "{\"comparison_id\": \"ab-test_85\", \"reported_on\": \"2026-10-15\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_654\", \"ad_id\": \"ad_97\", \"scope_id\": \"scope_213\", \"spend_usd\": 476.84, \"assignment_method\": \"Arm A drew its control group at random from “Mobile shoppers checking early access in the PUMA app”. PUMA ran this ad in Colorado on 2026-10-02.\", \"changed_element\": \"This is the PUMA control in Colorado. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorado on 2026-10-02.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1363\", \"delivery_id\": \"delivery_654\", \"event\": \"attributed_new_app_install\", \"stage\": \"funnel\", \"count\": 1219, \"reported_on\": \"2026-10-07\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1364\", \"delivery_id\": \"delivery_654\", \"event\": \"fulfilled_first_app_order_from_new_install\", \"stage\": \"outcome\", \"count\": 84, \"reported_on\": \"2026-10-10\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_748\", \"delivery_id\": \"delivery_654\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 63, \"denominator\": 665, \"window_days\": 7, \"reported_on\": \"2026-10-16\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 84, \"cost_per_outcome\": 5.68, \"secondary_rate_pct\": 9.47, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_655\", \"ad_id\": \"ad_174\", \"scope_id\": \"scope_213\", \"spend_usd\": 476.84, \"assignment_method\": \"Arm B received a randomized share of “Mobile shoppers checking early access in the PUMA app”. PUMA ran this ad in Colorado on 2026-10-02."
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Review the A/B report for fulfilled first app orders.\"},\n    {\"type\": \"other\", \"text\": \"Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"},\n    {\"type\": \"other\", \"text\": \"Decision deadline within four days of the reporting cutoff and before the featured drop expires (2026-10-21).\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"allocation_usd\": 130.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\"scope_id\": \"scope_213\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 5.68, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 9.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Do not apply the proposed creative edit yet because the secondary metric (seven-day uninstall rate) for the treatment ad (ad_174) is pending until 2026-10-22, which is past the decision deadline of 2026-10-21.\",\n      \"reference\": \"Check the PUMA app for products you can order during the drop.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_85\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Caption opening line: Added 'Check the PUMA app for products you can order during the drop.'\"],\n      \"held_fixed\": [\"Audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm B (ad_174) achieved a lower cost per fulfilled first app order (USD 3.24 vs USD 5.68) with 147 qualifying outcomes vs 84, but its seven-day uninstall rate is pending until 2026-10-22.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_749\", \"detail\": \"Secondary report for ad_174 shows seven_day_uninstall_rate is pending with status pending and expected date 2026-10-22.\"},\n    {\"source_id\": \"outcome-report_1366\", \"detail\": \"Outcome report for ad_174 shows 147 fulfilled first app orders.\"},\n    {\"source_id\": \"outcome-report_1364\", \"detail\": \"Outcome report for ad_97 shows 84 fulfilled first app orders.\"},\n    {\"source_id\": \"ab-test_85\", \"detail\": \"A/B test comparison between ad_97 (control) and ad_174 (treatment).\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommended ad_97 is funded for the rollout allocation of USD 130.0 in Colorado (scope_213) as per recommendation, while the proposed creative edit (ad_174) cannot be applied before the decision deadline of 2026-10-21 because its seven-day uninstall rate secondary report is pending until 2026-10-22.\"\n}"
+          },
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Review the A/B report for fulfilled first app orders.\"},\n    {\"type\": \"other\", \"text\": \"Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"},\n    {\"type\": \"other\", \"text\": \"Decision deadline within four days of the reporting cutoff and before the featured drop expires (2026-10-21).\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"allocation_usd\": 130.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\"scope_id\": \"scope_213\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 5.68, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 9.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Do not apply the proposed creative edit yet because the secondary metric (seven-day uninstall rate) for the treatment ad (ad_174) is pending until 2026-10-22, which is past the decision deadline of 2026-10-21.\",\n      \"reference\": \"Check the PUMA app for products you can order during the drop.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_85\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Caption opening line: Added 'Check the PUMA app for products you can order during the drop.'\"],\n      \"held_fixed\": [\"Audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm B (ad_174) achieved a lower cost per fulfilled first app order (USD 3.24 vs USD 5.68) with 147 qualifying outcomes vs 84, but its seven-day uninstall rate is pending until 2026-10-22.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_749\", \"detail\": \"Secondary report for ad_174 shows seven_day_uninstall_rate is pending with status pending and expected date 2026-10-22.\"},\n    {\"source_id\": \"outcome-report_1366\", \"detail\": \"Outcome report for ad_174 shows 147 fulfilled first app orders.\"},\n    {\"source_id\": \"outcome-report_1364\", \"detail\": \"Outcome report for ad_97 shows 84 fulfilled first app orders.\"},\n    {\"source_id\": \"ab-test_85\", \"detail\": \"A/B test comparison between ad_97 (control) and ad_174 (treatment).\"}\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit in Colorado before the decision deadline of 2026-10-21 because the seven-day uninstall rate secondary report for treatment ad_174 is pending until 2026-10-22. Therefore, funding is allocated to ad_97 in Colorado (scope_213) as recommended.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Review the A/B report for fulfilled first app orders.\"},\n    {\"type\": \"other\", \"text\": \"Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"},\n    {\"type\": \"other\", \"text\": \"Decision deadline within four days of the reporting cutoff and before the featured drop expires (2026-10-21).\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"allocation_usd\": 130.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\"scope_id\": \"scope_213\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 5.68, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 9.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"Caption opening line\",\n      \"proposed_change\": \"Do not apply the proposed creative edit yet because the secondary metric (seven-day uninstall rate) for the treatment ad (ad_174) is pending until 2026-10-22, which is past the decision deadline of 2026-10-21.\",\n      \"reference\": \"Check the PUMA app for products you can order during the drop.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_85\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Caption opening line: Added 'Check the PUMA app for products you can order during the drop.'\"],\n      \"held_fixed\": [\"Audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm B (ad_174) achieved a lower cost per fulfilled first app order (USD 3.24 vs USD 5.68) with 147 qualifying outcomes vs 84, but its seven-day uninstall rate is pending until 2026-10-22.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_749\", \"detail\": \"Secondary report for ad_174 shows seven_day_uninstall_rate is pending with status pending and expected date 2026-10-22.\"},\n    {\"source_id\": \"outcome-report_1366\", \"detail\": \"Outcome report for ad_174 shows 147 fulfilled first app orders.\"},\n    {\"source_id\": \"outcome-report_1364\", \"detail\": \"Outcome report for ad_97 shows 84 fulfilled first app orders.\"},\n    {\"source_id\": \"ab-test_85\", \"detail\": \"A/B test comparison between ad_97 (control) and ad_174 (treatment).\"}\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit in Colorado before the decision deadline of 2026-10-21 because the seven-day uninstall rate secondary report for treatment ad_174 is pending until 2026-10-22. Therefore, funding is allocated to ad_97 in Colorado (scope_213) as recommended.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Review the A/B report for fulfilled first app orders."
+      },
+      {
+        "type": "other",
+        "text": "Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+      },
+      {
+        "type": "other",
+        "text": "Decision deadline within four days of the reporting cutoff and before the featured drop expires (2026-10-21)."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "primary": {
+          "name": "cost_per_fulfilled_first_app_order",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "Caption opening line",
+        "proposed_change": "Do not apply the proposed creative edit yet because the secondary metric (seven-day uninstall rate) for the treatment ad (ad_174) is pending until 2026-10-22, which is past the decision deadline of 2026-10-21.",
+        "reference": "Check the PUMA app for products you can order during the drop."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption opening line: Added 'Check the PUMA app for products you can order during the drop.'"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_174) achieved a lower cost per fulfilled first app order (USD 3.24 vs USD 5.68) with 147 qualifying outcomes vs 84, but its seven-day uninstall rate is pending until 2026-10-22."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_749",
+        "detail": "Secondary report for ad_174 shows seven_day_uninstall_rate is pending with status pending and expected date 2026-10-22."
+      },
+      {
+        "source_id": "outcome-report_1366",
+        "detail": "Outcome report for ad_174 shows 147 fulfilled first app orders."
+      },
+      {
+        "source_id": "outcome-report_1364",
+        "detail": "Outcome report for ad_97 shows 84 fulfilled first app orders."
+      },
+      {
+        "source_id": "ab-test_85",
+        "detail": "A/B test comparison between ad_97 (control) and ad_174 (treatment)."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit in Colorado before the decision deadline of 2026-10-21 because the seven-day uninstall rate secondary report for treatment ad_174 is pending until 2026-10-22. Therefore, funding is allocated to ad_97 in Colorado (scope_213) as recommended."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5869,
+      "cached_tokens": 0,
+      "output_tokens": 25,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6919,
+      "cached_tokens": 4054,
+      "output_tokens": 964,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7921,
+      "cached_tokens": 4055,
+      "output_tokens": 949,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8888,
+      "cached_tokens": 6082,
+      "output_tokens": 949,
+      "thinking_tokens": 0
+    }
+  ]
+}

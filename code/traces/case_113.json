@@ -1,0 +1,247 @@
+{
+  "case_id": "case_113",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_113",
+    "campaign_id": "campaign_13",
+    "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-07",
+    "decision_deadline": "2026-04-10",
+    "budget_usd": 174.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "pack_source_ids": [
+    "ad-limit_45",
+    "ad-limit_46",
+    "ad_162",
+    "ad_163",
+    "ad_58",
+    "ad_59",
+    "ad_60",
+    "ad_61",
+    "ad_62",
+    "campaign_13",
+    "case_113",
+    "delivery_786",
+    "delivery_787",
+    "delivery_788",
+    "outcome-report_1571",
+    "outcome-report_1572",
+    "outcome-report_1573",
+    "outcome-report_1574",
+    "outcome-report_1575",
+    "outcome-report_1576",
+    "scope_311",
+    "scope_312",
+    "secondary-report_855",
+    "secondary-report_856",
+    "secondary-report_857"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "per_arm_usd": 24,
+              "one_time_fees_usd": 0,
+              "available_usd": 65,
+              "arms": 2
+            },
+            "operation": "test_budget"
+          },
+          "result": "{\"result\": {\"estimated_cost_usd\": 48.0, \"available_for_test_usd\": 65.0, \"room_usd\": 17.0, \"shortfall_usd\": 0, \"fits_budget\": true}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed placement clearance for the current rollout.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"A useful comparison requires at least $24 of media per arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_311\"\n      },\n      \"allocation_usd\": 45.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_312\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_311\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_312\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Compare ad_58 ('Schedule a test post\\\\nOpen on the calendar') with ad_60 ('Schedule a test post\\\\nOpen on the scheduled post preview') to test text-only workspace prompt variations.\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\"\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Compare with ad_58 in a text-only A/B test.\",\n      \"reference\": \"Schedule a test post\\nOpen on the scheduled post preview\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_60\"\n      ],\n      \"varied\": [\n        \"ad_copy second line: Open on the calendar vs Open on the scheduled post preview\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"device\",\n        \"os\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Switch to ad_60 if its cost per first confirmed two-channel cross-post is lower while its two_channel_publication_failure_rate meets the <=12.0% limit.\",\n      \"estimated_cost_usd\": 48.0,\n      \"available_for_test_usd\": 65.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_46\",\n      \"detail\": \"Ad limit for ad_58 in scope_311 restricting spend to 45.0 USD due to signed placement clearance.\"\n    },\n    {\n      \"source_id\": \"delivery_786\",\n      \"detail\": \"Confirmed metrics for ad_58 in scope_311: cost per outcome 4.19 USD, failure rate 9.43%.\"\n    },\n    {\n      \"source_id\": \"delivery_787\",\n      \"detail\": \"Confirmed metrics for ad_61 in scope_312: cost per outcome 5.45 USD, failure rate 10.0%.\"\n    }\n  ],\n  \"rationale\": \"Funded the approved rollout placements in US Eastern (scope_311) with ad_58 up to its latest limit of $45.00 and US Pacific (scope_312) with ad_61 up to its scope max of $64.00, following the recommendation. Ad_61 in US Eastern failed the secondary failure rate limit (14.75% > 12.0%) and is excluded. The remaining balance of $65.00 in US Eastern allows a proposed text-only A/B test between ad_58 and ad_60 ($48.00 total for two arms at $24.00 each), which fits within the budget and deadline.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed placement clearance for the current rollout.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"A useful comparison requires at least $24 of media per arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_311\"\n      },\n      \"allocation_usd\": 45.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_312\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_311\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_312\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Compare ad_58 ('Schedule a test post\\\\nOpen on the calendar') with ad_60 ('Schedule a test post\\\\nOpen on the scheduled post preview') to test text-only workspace prompt variations.\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\"\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Compare with ad_58 in a text-only A/B test.\",\n      \"reference\": \"Schedule a test post\\nOpen on the scheduled post preview\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_60\"\n      ],\n      \"varied\": [\n        \"ad_copy second line: Open on the calendar vs Open on the scheduled post preview\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"device\",\n        \"os\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Switch to ad_60 if its cost per first confirmed two-channel cross-post is lower while its two_channel_publication_failure_rate meets the <=12.0% limit.\",\n      \"estimated_cost_usd\": 48.0,\n      \"available_for_test_usd\": 65.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_46\",\n      \"detail\": \"Ad limit for ad_58 in scope_311 restricting spend to 45.0 USD due to signed placement clearance.\"\n    },\n    {\n      \"source_id\": \"delivery_786\",\n      \"detail\": \"Confirmed metrics for ad_58 in scope_311: cost per outcome 4.19 USD, failure rate 9.43%.\"\n    },\n    {\n      \"source_id\": \"delivery_787\",\n      \"detail\": \"Confirmed metrics for ad_61 in scope_312: cost per outcome 5.45 USD, failure rate 10.0%.\"\n    }\n  ],\n  \"rationale\": \"Funded the approved rollout placements in US Eastern (scope_311) with ad_58 up to its latest limit of $45.00 and US Pacific (scope_312) with ad_61 up to its scope max of $64.00, following the recommendation. Ad_61 in US Eastern failed the secondary failure rate limit (14.75% > 12.0%) and is excluded. The remaining balance of $65.00 in US Eastern allows a proposed text-only A/B test between ad_58 and ad_60 ($48.00 total for two arms at $24.00 each), which fits within the budget and deadline.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Signed placement clearance for the current rollout."
+      },
+      {
+        "type": "other",
+        "text": "A useful comparison requires at least $24 of media per arm."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "allocation_usd": 45.0
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "allocation_usd": 64.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "proposed_change": "Compare ad_58 ('Schedule a test post\\nOpen on the calendar') with ad_60 ('Schedule a test post\\nOpen on the scheduled post preview') to test text-only workspace prompt variations.",
+        "reference": "Schedule a test post\nOpen on the calendar"
+      },
+      {
+        "ad_variant_id": "ad_60",
+        "element": "ad_copy",
+        "proposed_change": "Compare with ad_58 in a text-only A/B test.",
+        "reference": "Schedule a test post\nOpen on the scheduled post preview"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_60"
+        ],
+        "varied": [
+          "ad_copy second line: Open on the calendar vs Open on the scheduled post preview"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "device",
+          "os",
+          "cta"
+        ],
+        "decision_rule": "Switch to ad_60 if its cost per first confirmed two-channel cross-post is lower while its two_channel_publication_failure_rate meets the <=12.0% limit.",
+        "estimated_cost_usd": 48.0,
+        "available_for_test_usd": 65.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_46",
+        "detail": "Ad limit for ad_58 in scope_311 restricting spend to 45.0 USD due to signed placement clearance."
+      },
+      {
+        "source_id": "delivery_786",
+        "detail": "Confirmed metrics for ad_58 in scope_311: cost per outcome 4.19 USD, failure rate 9.43%."
+      },
+      {
+        "source_id": "delivery_787",
+        "detail": "Confirmed metrics for ad_61 in scope_312: cost per outcome 5.45 USD, failure rate 10.0%."
+      }
+    ],
+    "rationale": "Funded the approved rollout placements in US Eastern (scope_311) with ad_58 up to its latest limit of $45.00 and US Pacific (scope_312) with ad_61 up to its scope max of $64.00, following the recommendation. Ad_61 in US Eastern failed the secondary failure rate limit (14.75% > 12.0%) and is excluded. The remaining balance of $65.00 in US Eastern allows a proposed text-only A/B test between ad_58 and ad_60 ($48.00 total for two arms at $24.00 each), which fits within the budget and deadline."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6137,
+      "cached_tokens": 0,
+      "output_tokens": 48,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6233,
+      "cached_tokens": 4050,
+      "output_tokens": 1338,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7589,
+      "cached_tokens": 4053,
+      "output_tokens": 1338,
+      "thinking_tokens": 0
+    }
+  ]
+}

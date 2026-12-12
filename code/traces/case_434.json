@@ -1,0 +1,143 @@
+{
+  "case_id": "case_434",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_434",
+    "campaign_id": "campaign_14",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-18",
+    "decision_deadline": "2026-09-20",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 5.0
+  },
+  "pack_source_ids": [
+    "ad_164",
+    "ad_165",
+    "ad_63",
+    "ad_64",
+    "ad_65",
+    "ad_66",
+    "campaign_14",
+    "case_434",
+    "delivery_1716",
+    "delivery_1717",
+    "delivery_1718",
+    "delivery_1719",
+    "outcome-report_3606",
+    "outcome-report_3607",
+    "outcome-report_3608",
+    "outcome-report_3609",
+    "outcome-report_3610",
+    "outcome-report_3611",
+    "outcome-report_3612",
+    "outcome-report_3613",
+    "scope_915",
+    "scope_916",
+    "scope_917",
+    "scope_918",
+    "secondary-report_1785",
+    "secondary-report_1786",
+    "secondary-report_1787",
+    "secondary-report_1788"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Only eligible scopes can be funded (eligible=1).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"install_eligibility_rejection_rate\",\n      \"operator\": \"<=\",\n      \"value\": 5.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_eligible_first_app_open\",\n        \"value\": 5.68,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1719\",\n      \"detail\": \"Delivery for ad_64 in scope_918 showing cost per outcome of 5.68 USD and install eligibility rejection rate of 2.63%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3613\",\n      \"detail\": \"Confirmed outcome report for eligible attributed first app opens in scope_918.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1788\",\n      \"detail\": \"Confirmed secondary report for install eligibility rejection rate in scope_918.\"\n    }\n  ],\n  \"rationale\": \"The next spend is funded in scope_918 using ad_64, which achieved the most efficient qualified delivery for eligible attributed first app opens with a cost per outcome of 5.68 USD and an install eligibility rejection rate of 2.63% (meeting the <= 5.0% limit). Scopes 915 and 917 are not eligible (eligible=0). Between the eligible scopes (scope_916 and scope_918), scope_918 with ad_64 provides a lower cost per outcome (5.68 USD vs 9.47 USD for ad_63 in scope_916). The breakdown across scopes and devices/regions matters to identify which target segments are eligible and perform most efficiently.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Only eligible scopes can be funded (eligible=1)."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "install_eligibility_rejection_rate",
+        "operator": "<=",
+        "value": 5.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "primary": {
+          "name": "cost_per_eligible_first_app_open",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1719",
+        "detail": "Delivery for ad_64 in scope_918 showing cost per outcome of 5.68 USD and install eligibility rejection rate of 2.63%."
+      },
+      {
+        "source_id": "outcome-report_3613",
+        "detail": "Confirmed outcome report for eligible attributed first app opens in scope_918."
+      },
+      {
+        "source_id": "secondary-report_1788",
+        "detail": "Confirmed secondary report for install eligibility rejection rate in scope_918."
+      }
+    ],
+    "rationale": "The next spend is funded in scope_918 using ad_64, which achieved the most efficient qualified delivery for eligible attributed first app opens with a cost per outcome of 5.68 USD and an install eligibility rejection rate of 2.63% (meeting the <= 5.0% limit). Scopes 915 and 917 are not eligible (eligible=0). Between the eligible scopes (scope_916 and scope_918), scope_918 with ad_64 provides a lower cost per outcome (5.68 USD vs 9.47 USD for ad_63 in scope_916). The breakdown across scopes and devices/regions matters to identify which target segments are eligible and perform most efficiently."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6710,
+      "cached_tokens": 0,
+      "output_tokens": 726,
+      "thinking_tokens": 0
+    }
+  ]
+}

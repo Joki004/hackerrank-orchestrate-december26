@@ -1,0 +1,158 @@
+{
+  "case_id": "case_99",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_99",
+    "campaign_id": "campaign_15",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_166",
+    "ad_67",
+    "ad_68",
+    "ad_69",
+    "ad_70",
+    "campaign_15",
+    "case_99",
+    "delivery_2001",
+    "delivery_2002",
+    "delivery_2003",
+    "delivery_2004",
+    "outcome-report_4203",
+    "outcome-report_4204",
+    "outcome-report_4205",
+    "outcome-report_4206",
+    "outcome-report_4207",
+    "outcome-report_4208",
+    "outcome-report_4209",
+    "outcome-report_4210",
+    "outcome-report_4211",
+    "scope_1110",
+    "scope_1111",
+    "scope_1112",
+    "secondary-report_2065",
+    "secondary-report_2066",
+    "secondary-report_2067"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 4.44,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2004\",\n      \"detail\": \"Reference extract delivery_2004 shows engagement sessions but has unavailable cost per outcome and secondary rate because outcomes and confirmed orders are not fulfilled multipack orders in that test setup, making it unsuitable as a direct performance benchmark for fulfilled multipack orders.\"\n    },\n    {\n      \"source_id\": \"scope_1111\",\n      \"detail\": \"Eligible scope with max spend USD 145.0 where ad_67 and ad_68 delivered fulfilled multipack orders.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4204\",\n      \"detail\": \"Confirmed fulfilled featured multipack orders count of 252 for ad_67 in scope_1111.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2065\",\n      \"detail\": \"Confirmed stock related cancellation rate of 4.44% for ad_67 in scope_1111.\"\n    }\n  ],\n  \"rationale\": \"delivery_2004 reports engaged and landing page sessions rather than fulfilled featured multipack orders and has an unavailable cost per outcome and secondary rate; therefore, it does not provide a usable quantitative benchmark for fulfilled orders. We spend in scope_1111 (Greater London) where spending is eligible, funding ad_67 up to the scope max spend of USD 145.0 as recommended.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2004 as reference extract for review. Count each paid order for the featured multipack once fulfilled.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 4.44,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2004\",\n      \"detail\": \"Reference extract delivery_2004 shows engaged and landing sessions but yields unavailable cost per outcome and secondary rate for fulfilled featured multipack orders, so it is not a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1111\",\n      \"detail\": \"Eligible scope with max spend USD 145.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4204\",\n      \"detail\": \"Confirmed fulfilled featured multipack orders count for ad_67 in scope_1111.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2065\",\n      \"detail\": \"Confirmed stock related cancellation rate for ad_67 in scope_1111.\"\n    }\n  ],\n  \"rationale\": \"delivery_2004 does not provide a usable benchmark for fulfilled featured multipack orders because its outcome reports measure landing engaged/page sessions rather than fulfilled orders, resulting in unavailable cost per outcome and secondary rate metrics. We spend in the only eligible scope, scope_1111 (Greater London), allocating the full USD 145.0 budget to ad_67 as recommended.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Use delivery_2004 as reference extract for review. Count each paid order for the featured multipack once fulfilled."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2004",
+        "detail": "Reference extract delivery_2004 shows engaged and landing sessions but yields unavailable cost per outcome and secondary rate for fulfilled featured multipack orders, so it is not a usable benchmark."
+      },
+      {
+        "source_id": "scope_1111",
+        "detail": "Eligible scope with max spend USD 145.0."
+      },
+      {
+        "source_id": "outcome-report_4204",
+        "detail": "Confirmed fulfilled featured multipack orders count for ad_67 in scope_1111."
+      },
+      {
+        "source_id": "secondary-report_2065",
+        "detail": "Confirmed stock related cancellation rate for ad_67 in scope_1111."
+      }
+    ],
+    "rationale": "delivery_2004 does not provide a usable benchmark for fulfilled featured multipack orders because its outcome reports measure landing engaged/page sessions rather than fulfilled orders, resulting in unavailable cost per outcome and secondary rate metrics. We spend in the only eligible scope, scope_1111 (Greater London), allocating the full USD 145.0 budget to ad_67 as recommended."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6558,
+      "cached_tokens": 0,
+      "output_tokens": 693,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7269,
+      "cached_tokens": 4056,
+      "output_tokens": 653,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "case_id": "case_145",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_145",
+    "campaign_id": "campaign_20",
+    "question": "The California Nike team has reserved one Air Monarch IV media block. Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it. Count an eligible paid and fulfilled Air Monarch IV order after the return window if it was kept. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 2.0,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_749",
+    "ad-limit_751",
+    "ad_173",
+    "ad_218",
+    "ad_219",
+    "ad_92",
+    "ad_93",
+    "ad_94",
+    "ad_95",
+    "ad_96",
+    "campaign_20",
+    "case_145",
+    "delivery_1977",
+    "delivery_2225",
+    "delivery_738",
+    "delivery_739",
+    "delivery_906",
+    "delivery_907",
+    "delivery_908",
+    "outcome-report_1077",
+    "outcome-report_1078",
+    "outcome-report_1079",
+    "outcome-report_1080",
+    "outcome-report_1840",
+    "outcome-report_1841",
+    "outcome-report_1842",
+    "outcome-report_1843",
+    "outcome-report_1844",
+    "outcome-report_1845",
+    "outcome-report_1846",
+    "outcome-report_4154",
+    "outcome-report_4155",
+    "outcome-report_4676",
+    "outcome-report_4677",
+    "scope_1091",
+    "scope_1270",
+    "scope_275",
+    "scope_276",
+    "scope_389",
+    "scope_390",
+    "secondary-report_600",
+    "secondary-report_601",
+    "secondary-report_975",
+    "secondary-report_976",
+    "secondary-report_977"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_outcomes": 221,
+              "denominator": 1480.87,
+              "value_per_outcome": 26,
+              "incentive": 2,
+              "outcomes": 221,
+              "hist_spend": 1480.87,
+              "spend": 125,
+              "value": 28
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['denominator', 'hist_outcomes', 'hist_spend', 'incentive', 'outcomes', 'spend', 'value', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "hist_spend": 1480.87,
+              "denominator": 1480.87,
+              "hist_outcomes": 289,
+              "incentive": 2,
+              "outcomes": 289,
+              "value": 18,
+              "spend": 125,
+              "value_per_outcome": 16
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['denominator', 'hist_outcomes', 'hist_spend', 'incentive', 'outcomes', 'spend', 'value', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 1480.87,
+              "budget": 125,
+              "hist_outcomes": 221
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 18}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_outcomes": 289,
+              "budget": 125,
+              "hist_spend": 1480.87
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 24}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "incentive": 2,
+              "spend": 125,
+              "outcomes": 18,
+              "value_per_outcome": 28
+            }
+          },
+          "result": "{\"result\": 343.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "value_per_outcome": 18,
+              "spend": 125,
+              "outcomes": 24,
+              "incentive": 2
+            }
+          },
+          "result": "{\"result\": 259.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"other\", \"text\": \"The California Nike team has reserved one Air Monarch IV media block.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_389\"},\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_389\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 343.0, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_749\", \"detail\": \"ad_92 contribution is $28.00 per qualifying order before incentive, max spend $125.0\"},\n    {\"source_id\": \"secondary-report_975\", \"detail\": \"ad_92 return rate is 7.14%, meeting the <= 10.0% limit\"},\n    {\"source_id\": \"outcome-report_1844\", \"detail\": \"ad_92 historical outcomes 221 out of 1480.87 spend\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the prompt requires comparing the signed per-order contribution, expected retained mix, and incentive to fund the ad offering positive net value. Ad 92 projects 18 qualifying outcomes and a net value of USD 343.00 (signed contribution $28.00 - incentive $2.00 = $26.00 per order * 18 outcomes = $468.00 total contribution - $125.00 spend = $343.00 net value), with a confirmed historical secondary return rate of 7.14% meeting the <= 10.0% limit. Ad 93 projects 24 qualifying outcomes and a net value of USD 259.00 (signed contribution $18.00 - incentive $2.00 = $16.00 per order * 24 outcomes = $384.00 total contribution - $125.00 spend = $259.00 net value). Both ads offer positive net value, but ad_92 yields higher net value (USD 343.00 > USD 259.00). Therefore, ad_92 is funded for the full USD 125.00 block.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"other\", \"text\": \"The California Nike team has reserved one Air Monarch IV media block.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_389\"},\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_389\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 343.0, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_749\", \"detail\": \"ad_92 contribution is $28.00 per qualifying order before incentive, max spend $125.0\"},\n    {\"source_id\": \"secondary-report_975\", \"detail\": \"ad_92 return rate is 7.14%, meeting the <= 10.0% limit\"},\n    {\"source_id\": \"outcome-report_1844\", \"detail\": \"ad_92 historical outcomes 221 out of 1480.87 spend\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the prompt requires comparing the signed per-order contribution, expected retained mix, and incentive to fund the ad offering positive net value. Ad 92 projects 18 qualifying outcomes and a net value of USD 343.00 (signed contribution $28.00 - incentive $2.00 = $26.00 per order * 18 outcomes = $468.00 total contribution - $125.00 spend = $343.00 net value), with a confirmed historical secondary return rate of 7.14% meeting the <= 10.0% limit. Ad 93 projects 24 qualifying outcomes and a net value of USD 259.00 (signed contribution $18.00 - incentive $2.00 = $16.00 per order * 24 outcomes = $384.00 total contribution - $125.00 spend = $259.00 net value). Both ads offer positive net value, but ad_92 yields higher net value (USD 343.00 > USD 259.00). Therefore, ad_92 is funded for the full USD 125.00 block.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_92 in scope_389: recommended USD 0, your plan USD 125\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"other\", \"text\": \"The California Nike team has reserved one Air Monarch IV media block.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_389\"},\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_389\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 343.0, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_749\", \"detail\": \"ad_92 contribution is $28.00 per qualifying order before incentive, max spend $125.0\"},\n    {\"source_id\": \"secondary-report_975\", \"detail\": \"ad_92 return rate is 7.14%, meeting the <= 10.0% limit\"},\n    {\"source_id\": \"outcome-report_1844\", \"detail\": \"ad_92 historical outcomes 221 out of 1480.87 spend\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the prompt requires comparing the signed per-order contribution, expected retained mix, and incentive to fund the ad offering positive net value. Ad 92 projects 18 qualifying outcomes and a net value of USD 343.00 (signed contribution $28.00 - incentive $2.00 = $26.00 per order * 18 outcomes = $468.00 total contribution - $125.00 spend = $343.00 net value), with a confirmed historical secondary return rate of 7.14% meeting the <= 10.0% limit. Ad 93 projects 24 qualifying outcomes and a net value of USD 259.00 (signed contribution $18.00 - incentive $2.00 = $16.00 per order * 24 outcomes = $384.00 total contribution - $125.00 spend = $259.00 net value). Both ads offer positive net value, but ad_92 yields higher net value (USD 343.00 > USD 259.00). Therefore, ad_92 is funded for the full USD 125.00 block.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "full_budget_alternatives"
+      },
+      {
+        "type": "other",
+        "text": "The California Nike team has reserved one Air Monarch IV media block."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 343.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_749",
+        "detail": "ad_92 contribution is $28.00 per qualifying order before incentive, max spend $125.0"
+      },
+      {
+        "source_id": "secondary-report_975",
+        "detail": "ad_92 return rate is 7.14%, meeting the <= 10.0% limit"
+      },
+      {
+        "source_id": "outcome-report_1844",
+        "detail": "ad_92 historical outcomes 221 out of 1480.87 spend"
+      }
+    ],
+    "rationale": "Departs from the recommendation because the prompt requires comparing the signed per-order contribution, expected retained mix, and incentive to fund the ad offering positive net value. Ad 92 projects 18 qualifying outcomes and a net value of USD 343.00 (signed contribution $28.00 - incentive $2.00 = $26.00 per order * 18 outcomes = $468.00 total contribution - $125.00 spend = $343.00 net value), with a confirmed historical secondary return rate of 7.14% meeting the <= 10.0% limit. Ad 93 projects 24 qualifying outcomes and a net value of USD 259.00 (signed contribution $18.00 - incentive $2.00 = $16.00 per order * 24 outcomes = $384.00 total contribution - $125.00 spend = $259.00 net value). Both ads offer positive net value, but ad_92 yields higher net value (USD 343.00 > USD 259.00). Therefore, ad_92 is funded for the full USD 125.00 block."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8421,
+      "cached_tokens": 0,
+      "output_tokens": 162,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8735,
+      "cached_tokens": 6089,
+      "output_tokens": 92,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8847,
+      "cached_tokens": 6078,
+      "output_tokens": 88,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8957,
+      "cached_tokens": 6066,
+      "output_tokens": 740,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9715,
+      "cached_tokens": 6066,
+      "output_tokens": 740,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10538,
+      "cached_tokens": 0,
+      "output_tokens": 740,
+      "thinking_tokens": 0
+    }
+  ]
+}

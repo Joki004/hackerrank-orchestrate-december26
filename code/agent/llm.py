@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import errors
 
-from agent.config import ENV_FILE, MODEL_ID
+from agent.config import ENV_FILE, MODEL_ID, PRICE_CACHED_INPUT, PRICE_INPUT, PRICE_OUTPUT
 
 MAX_RETRIES = 3
 
@@ -35,8 +35,15 @@ def generate(contents, config=None):
 
 
 def usage_summary():
-    """One dict per successful call. Thinking tokens are billed as output."""
-    return [dict(entry) for entry in _usage]
+    """One dict per successful call, with its estimated cost. Thinking is billed as output."""
+    return [_with_cost(entry) for entry in _usage]
+
+
+def _with_cost(entry):
+    uncached = entry["input_tokens"] - entry["cached_tokens"]
+    cost = (uncached * PRICE_INPUT + entry["cached_tokens"] * PRICE_CACHED_INPUT
+            + (entry["output_tokens"] + entry["thinking_tokens"]) * PRICE_OUTPUT) / 1_000_000
+    return {**entry, "cost_usd": round(cost, 6)}
 
 
 def start_thread_usage():
@@ -45,7 +52,7 @@ def start_thread_usage():
 
 
 def thread_usage():
-    return [dict(entry) for entry in getattr(_thread, "usage", [])]
+    return [_with_cost(entry) for entry in getattr(_thread, "usage", [])]
 
 
 def _record(metadata):
@@ -53,6 +60,7 @@ def _record(metadata):
         {
             "model": MODEL_ID,
             "input_tokens": getattr(metadata, "prompt_token_count", None) or 0,
+            "cached_tokens": getattr(metadata, "cached_content_token_count", None) or 0,  # part of input
             "output_tokens": getattr(metadata, "candidates_token_count", None) or 0,
             "thinking_tokens": getattr(metadata, "thoughts_token_count", None) or 0,
         }

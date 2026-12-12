@@ -1,0 +1,197 @@
+{
+  "case_id": "case_157",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_157",
+    "campaign_id": "campaign_21",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-16",
+    "decision_deadline": "2026-10-20",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_100",
+    "ad_174",
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_157",
+    "delivery_2044",
+    "delivery_2045",
+    "delivery_2046",
+    "outcome-report_4294",
+    "outcome-report_4295",
+    "outcome-report_4296",
+    "outcome-report_4297",
+    "outcome-report_4298",
+    "outcome-report_4299",
+    "scope_1141",
+    "scope_1142",
+    "secondary-report_2101",
+    "secondary-report_2102",
+    "secondary-report_2103"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_97"
+          },
+          "result": "{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"The image features two models in a vintage-themed room. On the left, a woman stands near a wooden table holding a boombox. On the right, a man wearing Puma gear sits on a speaker. A Puma logo is in the top-left corner, and a cart is in the background on the right.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a dark top, a red plaid skirt, and red shoes, standing near the back wall.\"}, {\"description\": \"A man wearing a dark patterned jacket and trousers with orange stripes, an orange shirt, a dark baseball cap, and red-and-yellow sneakers, sitting on a red speaker.\"}], \"product\": \"Puma clothing and footwear\", \"background\": \"A vintage room with beige walls, a wooden table, a boombox, framed posters, and a metal cart with a fan on top.\", \"dominant_colours\": [\"brown\", \"red\", \"beige\", \"blue\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_98"
+          },
+          "result": "{\"media_path\": \"media/puma/app-exclusive-drops-1080446293931056.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman is looking at her phone while leaning against a white block in a studio setting with purple lighting. A Puma logo is visible in the top right corner.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman with braided hair, wearing a black and white Puma track jacket over a white t-shirt, holding a black smartphone and looking forward.\"}], \"product\": \"Smartphone, Puma jacket\", \"background\": \"Studio setting with white surfaces and purple and pink lighting.\", \"dominant_colours\": [\"purple\", \"black\", \"white\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Placement approval requires the shipped creative to use first app order browsing wording and visual.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep visible wording about browsing what's available and placing your first app order to satisfy placement approval requiring first app order browsing wording and visual.\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4297\",\n      \"detail\": \"Confirmed fulfilled first app order outcome count for ad_98 in scope_1141.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2102\",\n      \"detail\": \"Confirmed seven day uninstall rate for ad_98 in scope_1141.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because placement approval requires the shipped creative to use first app order browsing wording and visual, which ad_98 satisfies with its wording ('Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.') whereas ad_97 mentions checking what's available before placing your first order. Ad_98 achieves a confirmed cost per outcome of $4.50 and a seven-day uninstall rate of 7.02%, meeting the secondary limit of <= 10.0%. Moving the first-order cue earlier cannot be evaluated from the historical delivery evidence as no A/B test data is available for timing variations.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Placement approval requires the shipped creative to use first app order browsing wording and visual.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep visible wording about browsing what's available and placing your first app order to satisfy placement approval requiring first app order browsing wording and visual.\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4297\",\n      \"detail\": \"Confirmed fulfilled first app order outcome count for ad_98 in scope_1141.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2102\",\n      \"detail\": \"Confirmed seven day uninstall rate for ad_98 in scope_1141.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because placement approval requires the shipped creative to use first app order browsing wording and visual, which ad_98 satisfies with its wording ('Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.') whereas ad_97 mentions checking what's available before placing your first order. Ad_98 achieves a confirmed cost per outcome of $4.50 and a seven-day uninstall rate of 7.02%, meeting the secondary limit of <= 10.0%. Moving the first-order cue earlier cannot be evaluated from the historical delivery evidence as no A/B test data is available for timing variations.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_97 in scope_1141: recommended USD 130, your plan USD 0; ad_98 in scope_1141: recommended USD 0, your plan USD 130\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Placement approval requires the shipped creative to use first app order browsing wording and visual.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep visible wording about browsing what's available and placing your first app order to satisfy placement approval requiring first app order browsing wording and visual.\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4297\",\n      \"detail\": \"Confirmed fulfilled first app order outcome count for ad_98 in scope_1141.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2102\",\n      \"detail\": \"Confirmed seven day uninstall rate for ad_98 in scope_1141.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because placement approval requires the shipped creative to use first app order browsing wording and visual, which ad_98 satisfies with its wording ('Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.') whereas ad_97 mentions checking what's available before placing your first order. Ad_98 achieves a confirmed cost per outcome of $4.50 and a seven-day uninstall rate of 7.02%, meeting the secondary limit of <= 10.0%. Moving the first-order cue earlier cannot be evaluated from the historical delivery evidence as no A/B test data is available for timing variations.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Placement approval requires the shipped creative to use first app order browsing wording and visual."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "ad_copy",
+        "proposed_change": "Keep visible wording about browsing what's available and placing your first app order to satisfy placement approval requiring first app order browsing wording and visual.",
+        "reference": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4297",
+        "detail": "Confirmed fulfilled first app order outcome count for ad_98 in scope_1141."
+      },
+      {
+        "source_id": "secondary-report_2102",
+        "detail": "Confirmed seven day uninstall rate for ad_98 in scope_1141."
+      }
+    ],
+    "rationale": "Departs from the recommendation because placement approval requires the shipped creative to use first app order browsing wording and visual, which ad_98 satisfies with its wording ('Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.') whereas ad_97 mentions checking what's available before placing your first order. Ad_98 achieves a confirmed cost per outcome of $4.50 and a seven-day uninstall rate of 7.02%, meeting the secondary limit of <= 10.0%. Moving the first-order cue earlier cannot be evaluated from the historical delivery evidence as no A/B test data is available for timing variations."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5951,
+      "cached_tokens": 0,
+      "output_tokens": 42,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6473,
+      "cached_tokens": 4047,
+      "output_tokens": 691,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7182,
+      "cached_tokens": 4046,
+      "output_tokens": 691,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7982,
+      "cached_tokens": 4046,
+      "output_tokens": 691,
+      "thinking_tokens": 0
+    }
+  ]
+}

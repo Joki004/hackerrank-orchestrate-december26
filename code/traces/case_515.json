@@ -1,0 +1,205 @@
+{
+  "case_id": "case_515",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_515",
+    "campaign_id": "campaign_16",
+    "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $150. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_597",
+    "ad-limit_598",
+    "ad-limit_599",
+    "ad_167",
+    "ad_188",
+    "ad_71",
+    "ad_72",
+    "ad_73",
+    "ad_74",
+    "campaign_16",
+    "case_515",
+    "delivery_2445",
+    "delivery_2446",
+    "outcome-report_5125",
+    "outcome-report_5126",
+    "outcome-report_5127",
+    "outcome-report_5128",
+    "scope_1437",
+    "scope_1438",
+    "secondary-report_2456",
+    "secondary-report_2457"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\n        \"ad_72\",\n        \"ad_71\"\n      ],\n      \"max_usd\": 150.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The test is awaiting approval.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1437\"\n      },\n      \"allocation_usd\": 85.0\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1438\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1437\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.11,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1438\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.65,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test showing the correct parlour name first to check if it reduces location errors.\",\n      \"reference\": \"Visit the Panchvati parlour in Nashik for this campaign.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_71\",\n        \"ad_167\"\n      ],\n      \"varied\": [\n        \"ad_copy starting with correct parlour name first\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"media\",\n        \"brand\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Adopt ad_167 if it lowers the invalid campaign code rate below ad_71 while maintaining cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5126\",\n      \"detail\": \"Confirmed verified eligible in-store purchases and cost per outcome for ad_72 in scope_1437.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2456\",\n      \"detail\": \"Confirmed invalid campaign code rate for ad_72 in scope_1437.\"\n    },\n    {\n      \"source_id\": \"ad-limit_598\",\n      \"detail\": \"Current signed spend clearance max_spend_usd 85.0 for ad_72 in scope_1437.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5128\",\n      \"detail\": \"Confirmed verified eligible in-store purchases and cost per outcome for ad_71 in scope_1438.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2457\",\n      \"detail\": \"Confirmed invalid campaign code rate for ad_71 in scope_1438.\"\n    },\n    {\n      \"source_id\": \"ad-limit_599\",\n      \"detail\": \"Current signed spend clearance max_spend_usd 65.0 for ad_71 in scope_1438.\"\n    }\n  ],\n  \"rationale\": \"The total remaining budget is $150.0. Following the recommendation and current signed ad limits, $85.0 is allocated to ad_72 in scope_1437 and $65.0 is allocated to ad_71 in scope_1438, fully exhausting the $150 budget and satisfying the shared cap of $150.0 effective on 2026-05-18. Both ads meet the secondary limit for invalid campaign code rate. The test for variant ad_167 is proposed to test whether showing the correct parlour name first reduces location errors, pending approval.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "shared_cap",
+        "ads": [
+          "ad_72",
+          "ad_71"
+        ],
+        "max_usd": 150.0
+      },
+      {
+        "type": "other",
+        "text": "The test is awaiting approval."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "ad_copy",
+        "proposed_change": "Test showing the correct parlour name first to check if it reduces location errors.",
+        "reference": "Visit the Panchvati parlour in Nashik for this campaign."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71",
+          "ad_167"
+        ],
+        "varied": [
+          "ad_copy starting with correct parlour name first"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media",
+          "brand",
+          "cta"
+        ],
+        "decision_rule": "Adopt ad_167 if it lowers the invalid campaign code rate below ad_71 while maintaining cost per outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5126",
+        "detail": "Confirmed verified eligible in-store purchases and cost per outcome for ad_72 in scope_1437."
+      },
+      {
+        "source_id": "secondary-report_2456",
+        "detail": "Confirmed invalid campaign code rate for ad_72 in scope_1437."
+      },
+      {
+        "source_id": "ad-limit_598",
+        "detail": "Current signed spend clearance max_spend_usd 85.0 for ad_72 in scope_1437."
+      },
+      {
+        "source_id": "outcome-report_5128",
+        "detail": "Confirmed verified eligible in-store purchases and cost per outcome for ad_71 in scope_1438."
+      },
+      {
+        "source_id": "secondary-report_2457",
+        "detail": "Confirmed invalid campaign code rate for ad_71 in scope_1438."
+      },
+      {
+        "source_id": "ad-limit_599",
+        "detail": "Current signed spend clearance max_spend_usd 65.0 for ad_71 in scope_1438."
+      }
+    ],
+    "rationale": "The total remaining budget is $150.0. Following the recommendation and current signed ad limits, $85.0 is allocated to ad_72 in scope_1437 and $65.0 is allocated to ad_71 in scope_1438, fully exhausting the $150 budget and satisfying the shared cap of $150.0 effective on 2026-05-18. Both ads meet the secondary limit for invalid campaign code rate. The test for variant ad_167 is proposed to test whether showing the correct parlour name first reduces location errors, pending approval."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6126,
+      "cached_tokens": 0,
+      "output_tokens": 1294,
+      "thinking_tokens": 0
+    }
+  ]
+}

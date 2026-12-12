@@ -1,0 +1,139 @@
+{
+  "case_id": "case_502",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_502",
+    "campaign_id": "campaign_01",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests? Use delivery_2294 as the reference extract for this review. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-31",
+    "decision_deadline": "2026-02-03",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "pack_source_ids": [
+    "ad_01",
+    "ad_02",
+    "ad_03",
+    "ad_04",
+    "ad_05",
+    "ad_143",
+    "ad_144",
+    "ad_212",
+    "ad_213",
+    "campaign_01",
+    "case_502",
+    "delivery_2291",
+    "delivery_2292",
+    "delivery_2293",
+    "delivery_2294",
+    "outcome-report_4811",
+    "outcome-report_4812",
+    "outcome-report_4813",
+    "outcome-report_4814",
+    "outcome-report_4815",
+    "outcome-report_4816",
+    "outcome-report_4817",
+    "outcome-report_4818",
+    "outcome-report_4819",
+    "scope_1320",
+    "scope_1321",
+    "scope_1322",
+    "secondary-report_2311",
+    "secondary-report_2312",
+    "secondary-report_2313"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case (scope_1321) and ads with ad_source campaign.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.34,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4812\",\n      \"detail\": \"Confirmed eligible kit requests for ad_01 in scope_1321\"\n    },\n    {\n      \"source_id\": \"secondary-report_2311\",\n      \"detail\": \"Kit eligibility rejection rate for ad_01 in scope_1321\"\n    },\n    {\n      \"source_id\": \"outcome-report_4818\",\n      \"detail\": \"Delivery_2294 reference extract has unavailable outcome status (past campaign report is not a usable benchmark due to partial export/incomplete data)\"\n    }\n  ],\n  \"rationale\": \"The past campaign report (delivery_2294) does not provide a usable benchmark for this client because its outcome metrics are unavailable due to partial/incomplete export data. Spending is allocated entirely to the single eligible scope (scope_1321) using the recommended ad_01, which achieved a confirmed cost per outcome of USD 5.34 and met the secondary kit eligibility rejection rate limit at 9.09% (<= 12.0%).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Fund only eligible scopes of this case (scope_1321) and ads with ad_source campaign."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4812",
+        "detail": "Confirmed eligible kit requests for ad_01 in scope_1321"
+      },
+      {
+        "source_id": "secondary-report_2311",
+        "detail": "Kit eligibility rejection rate for ad_01 in scope_1321"
+      },
+      {
+        "source_id": "outcome-report_4818",
+        "detail": "Delivery_2294 reference extract has unavailable outcome status (past campaign report is not a usable benchmark due to partial export/incomplete data)"
+      }
+    ],
+    "rationale": "The past campaign report (delivery_2294) does not provide a usable benchmark for this client because its outcome metrics are unavailable due to partial/incomplete export data. Spending is allocated entirely to the single eligible scope (scope_1321) using the recommended ad_01, which achieved a confirmed cost per outcome of USD 5.34 and met the secondary kit eligibility rejection rate limit at 9.09% (<= 12.0%)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6939,
+      "cached_tokens": 0,
+      "output_tokens": 620,
+      "thinking_tokens": 0
+    }
+  ]
+}

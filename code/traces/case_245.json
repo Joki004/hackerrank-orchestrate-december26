@@ -1,0 +1,290 @@
+{
+  "case_id": "case_245",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_245",
+    "campaign_id": "campaign_07",
+    "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-05-15",
+    "decision_deadline": "2026-05-17",
+    "budget_usd": 150.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.75,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_743",
+    "ad-limit_745",
+    "ad_153",
+    "ad_32",
+    "ad_33",
+    "ad_34",
+    "ad_35",
+    "ad_36",
+    "campaign_07",
+    "case_245",
+    "delivery_997",
+    "delivery_998",
+    "delivery_999",
+    "outcome-report_2048",
+    "outcome-report_2049",
+    "outcome-report_2050",
+    "outcome-report_2051",
+    "outcome-report_2052",
+    "outcome-report_2053",
+    "outcome-report_2054",
+    "scope_449",
+    "scope_450",
+    "secondary-report_1066",
+    "secondary-report_1067",
+    "secondary-report_1068"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 661.25,
+              "hist_outcomes": 90,
+              "budget": 150
+            }
+          },
+          "result": "{\"result\": 20}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 661.25,
+              "hist_outcomes": 110,
+              "budget": 150
+            }
+          },
+          "result": "{\"result\": 24}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "incentive": 0.75,
+              "spend": 150,
+              "value_per_outcome": 10.5,
+              "outcomes": 20
+            }
+          },
+          "result": "{\"result\": 45.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "value_per_outcome": 7.4,
+              "outcomes": 24,
+              "incentive": 0.75,
+              "spend": 150
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 9.6}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"eligible_case_return_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 45.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2052\",\n      \"detail\": \"Confirmed 90 outcomes for delivery_997 (ad_33).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1066\",\n      \"detail\": \"Settled historical secondary rate (return rate) for delivery_997 (ad_33) is 7.63%, meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_743\",\n      \"detail\": \"Contribution for ad_33 is $10.50 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2051\",\n      \"detail\": \"Confirmed 110 outcomes for delivery_998 (ad_34).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1067\",\n      \"detail\": \"Settled historical secondary rate (return rate) for delivery_998 (ad_34) is 7.25%, meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_745\",\n      \"detail\": \"Contribution for ad_34 is $7.40 per qualifying order before incentive.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the ad limits provide signed contribution values ($10.50 per order for ad_33 and $7.40 per order for ad_34) along with an offer credit incentive of $0.75 per order. For ad_33, projecting whole qualifying outcomes gives 20 outcomes, generating total contribution before incentives of $210.00, minus the $15.00 incentive ($0.75 * 20), minus the $150.00 reservation price, yielding a positive net value of $45.00. For ad_34, projecting outcomes gives 24 outcomes, generating total contribution before incentives of $177.60, minus the $18.00 incentive ($0.75 * 24), minus the $150.00 reservation price, yielding a positive net value of $9.60. Both full placements pay for themselves and contribute more, but ad_33 offers higher net value ($45.00 vs $9.60). Both ads meet the secondary return rate limit. Therefore, ad_33 is funded with the full $150.00 Mumbai budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"eligible_case_return_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 45.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2052\",\n      \"detail\": \"Confirmed 90 outcomes for delivery_997 (ad_33).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1066\",\n      \"detail\": \"Settled historical secondary rate (return rate) for delivery_997 (ad_33) is 7.63%, meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_743\",\n      \"detail\": \"Contribution for ad_33 is $10.50 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2051\",\n      \"detail\": \"Confirmed 110 outcomes for delivery_998 (ad_34).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1067\",\n      \"detail\": \"Settled historical secondary rate (return rate) for delivery_998 (ad_34) is 7.25%, meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_745\",\n      \"detail\": \"Contribution for ad_34 is $7.40 per qualifying order before incentive.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the ad limits provide signed contribution values ($10.50 per order for ad_33 and $7.40 per order for ad_34) along with an offer credit incentive of $0.75 per order. For ad_33, projecting whole qualifying outcomes gives 20 outcomes, generating total contribution before incentives of $210.00, minus the $15.00 incentive ($0.75 * 20), minus the $150.00 reservation price, yielding a positive net value of $45.00. For ad_34, projecting outcomes gives 24 outcomes, generating total contribution before incentives of $177.60, minus the $18.00 incentive ($0.75 * 24), minus the $150.00 reservation price, yielding a positive net value of $9.60. Both full placements pay for themselves and contribute more, but ad_33 offers higher net value ($45.00 vs $9.60). Both ads meet the secondary return rate limit. Therefore, ad_33 is funded with the full $150.00 Mumbai budget.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_33 in scope_449: recommended USD 0, your plan USD 150\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"eligible_case_return_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 45.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2052\",\n      \"detail\": \"Confirmed 90 outcomes for delivery_997 (ad_33).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1066\",\n      \"detail\": \"Settled historical secondary rate (return rate) for delivery_997 (ad_33) is 7.63%, meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_743\",\n      \"detail\": \"Contribution for ad_33 is $10.50 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2051\",\n      \"detail\": \"Confirmed 110 outcomes for delivery_998 (ad_34).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1067\",\n      \"detail\": \"Settled historical secondary rate (return rate) for delivery_998 (ad_34) is 7.25%, meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_745\",\n      \"detail\": \"Contribution for ad_34 is $7.40 per qualifying order before incentive.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the ad limits provide signed contribution values ($10.50 per order for ad_33 and $7.40 per order for ad_34) along with an offer credit incentive of $0.75 per order. For ad_33, projecting whole qualifying outcomes gives 20 outcomes, generating total contribution before incentives of $210.00, minus the $15.00 incentive ($0.75 * 20), minus the $150.00 reservation price, yielding a positive net value of $45.00. For ad_34, projecting outcomes gives 24 outcomes, generating total contribution before incentives of $177.60, minus the $18.00 incentive ($0.75 * 24), minus the $150.00 reservation price, yielding a positive net value of $9.60. Both full placements pay for themselves and contribute more, but ad_33 offers higher net value ($45.00 vs $9.60). Both ads meet the secondary return rate limit. Therefore, ad_33 is funded with the full $150.00 Mumbai budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "single_block"
+      },
+      {
+        "type": "full_budget_alternatives"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "eligible_case_return_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 45.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2052",
+        "detail": "Confirmed 90 outcomes for delivery_997 (ad_33)."
+      },
+      {
+        "source_id": "secondary-report_1066",
+        "detail": "Settled historical secondary rate (return rate) for delivery_997 (ad_33) is 7.63%, meeting the <=10.0% limit."
+      },
+      {
+        "source_id": "ad-limit_743",
+        "detail": "Contribution for ad_33 is $10.50 per qualifying order before incentive."
+      },
+      {
+        "source_id": "outcome-report_2051",
+        "detail": "Confirmed 110 outcomes for delivery_998 (ad_34)."
+      },
+      {
+        "source_id": "secondary-report_1067",
+        "detail": "Settled historical secondary rate (return rate) for delivery_998 (ad_34) is 7.25%, meeting the <=10.0% limit."
+      },
+      {
+        "source_id": "ad-limit_745",
+        "detail": "Contribution for ad_34 is $7.40 per qualifying order before incentive."
+      }
+    ],
+    "rationale": "Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the ad limits provide signed contribution values ($10.50 per order for ad_33 and $7.40 per order for ad_34) along with an offer credit incentive of $0.75 per order. For ad_33, projecting whole qualifying outcomes gives 20 outcomes, generating total contribution before incentives of $210.00, minus the $15.00 incentive ($0.75 * 20), minus the $150.00 reservation price, yielding a positive net value of $45.00. For ad_34, projecting outcomes gives 24 outcomes, generating total contribution before incentives of $177.60, minus the $18.00 incentive ($0.75 * 24), minus the $150.00 reservation price, yielding a positive net value of $9.60. Both full placements pay for themselves and contribute more, but ad_33 offers higher net value ($45.00 vs $9.60). Both ads meet the secondary return rate limit. Therefore, ad_33 is funded with the full $150.00 Mumbai budget."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7248,
+      "cached_tokens": 2031,
+      "output_tokens": 44,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7303,
+      "cached_tokens": 4057,
+      "output_tokens": 45,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7359,
+      "cached_tokens": 4051,
+      "output_tokens": 49,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7419,
+      "cached_tokens": 4046,
+      "output_tokens": 48,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7479,
+      "cached_tokens": 4041,
+      "output_tokens": 974,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8471,
+      "cached_tokens": 0,
+      "output_tokens": 974,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9528,
+      "cached_tokens": 6209,
+      "output_tokens": 974,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "case_id": "case_551",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_551",
+    "campaign_id": "campaign_29",
+    "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "pack_source_ids": [
+    "ad_135",
+    "ad_136",
+    "ad_137",
+    "ad_138",
+    "ad_185",
+    "ad_186",
+    "ad_206",
+    "ad_207",
+    "campaign_29",
+    "case_551",
+    "delivery_1248",
+    "delivery_1249",
+    "delivery_1250",
+    "outcome-report_2617",
+    "outcome-report_2618",
+    "outcome-report_2619",
+    "outcome-report_2620",
+    "outcome-report_2621",
+    "outcome-report_2622",
+    "scope_613",
+    "scope_614",
+    "secondary-report_1317",
+    "secondary-report_1318",
+    "secondary-report_1319"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_exercise_test_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 12.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.03,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep creative ad_136 as recommended because it meets the secondary limit of <=12% (at 10.0%) unlike ad_135 in scope_613 (which failed at 13.0%).\",\n      \"reference\": \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1249\",\n      \"detail\": \"ad_136 in scope_613 achieved confirmed cost per outcome of USD 6.03 and first exercise test failure rate of 10.0%, meeting the <=12% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1248\",\n      \"detail\": \"ad_135 in scope_613 failed the secondary limit with a first exercise test failure rate of 13.0%.\"\n    }\n  ],\n  \"rationale\": \"Funding ad_136 in scope_613 for $125.0 follows the recommendation because ad_136 meets the secondary limit of <=12% test failure rate (achieving 10.0%), whereas ad_135 fails the limit with 13.0%.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "audit_floor",
+        "metric": "first_exercise_test_failure_rate",
+        "operator": "<=",
+        "value": 12.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_136",
+        "element": "ad_copy",
+        "proposed_change": "Keep creative ad_136 as recommended because it meets the secondary limit of <=12% (at 10.0%) unlike ad_135 in scope_613 (which failed at 13.0%).",
+        "reference": "Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review."
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1249",
+        "detail": "ad_136 in scope_613 achieved confirmed cost per outcome of USD 6.03 and first exercise test failure rate of 10.0%, meeting the <=12% limit."
+      },
+      {
+        "source_id": "delivery_1248",
+        "detail": "ad_135 in scope_613 failed the secondary limit with a first exercise test failure rate of 13.0%."
+      }
+    ],
+    "rationale": "Funding ad_136 in scope_613 for $125.0 follows the recommendation because ad_136 meets the secondary limit of <=12% test failure rate (achieving 10.0%), whereas ad_135 fails the limit with 13.0%."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6231,
+      "cached_tokens": 0,
+      "output_tokens": 717,
+      "thinking_tokens": 0
+    }
+  ]
+}

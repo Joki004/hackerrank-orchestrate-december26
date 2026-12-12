@@ -1,0 +1,136 @@
+{
+  "case_id": "case_350",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_350",
+    "campaign_id": "campaign_18",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2195 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-05",
+    "decision_deadline": "2026-07-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_170",
+    "ad_220",
+    "ad_221",
+    "ad_81",
+    "ad_82",
+    "ad_83",
+    "ad_84",
+    "campaign_18",
+    "case_350",
+    "delivery_2192",
+    "delivery_2193",
+    "delivery_2194",
+    "delivery_2195",
+    "outcome-report_4605",
+    "outcome-report_4606",
+    "outcome-report_4607",
+    "outcome-report_4608",
+    "outcome-report_4609",
+    "outcome-report_4610",
+    "outcome-report_4611",
+    "outcome-report_4612",
+    "scope_1248",
+    "scope_1249",
+    "scope_1250",
+    "secondary-report_2227",
+    "secondary-report_2228",
+    "secondary-report_2229"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1249\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1249\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_grocery_order\",\n        \"value\": 3.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4612\",\n      \"detail\": \"Delivery delivery_2195 reports outbound clicks and has unavailable primary/secondary outcomes for fulfilled first grocery orders, so it does not give a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4606\",\n      \"detail\": \"Delivery delivery_2192 confirms 273 fulfilled first grocery orders for ad_81 in scope_1249 with a cost per outcome of $3.52.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2227\",\n      \"detail\": \"Delivery delivery_2192 reports a substitution rate of 6.25% for ad_81, meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Delivery delivery_2195 (the reference extract requested) reports only outbound clicks and has unavailable primary and secondary metrics for fulfilled first grocery orders; therefore, it does not give a usable benchmark for this client. We spend in scope_1249 where eligible=1 and max_spend_usd is $160.0. Ad_81 achieves the lowest cost per outcome ($3.52) and a passing substitution rate (6.25%), so we allocate the full $160.0 budget to ad_81 in scope_1249 following the recommendation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count one paid and fulfilled first grocery order per eligible customer."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "primary": {
+          "name": "cost_per_fulfilled_first_grocery_order",
+          "value": 3.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4612",
+        "detail": "Delivery delivery_2195 reports outbound clicks and has unavailable primary/secondary outcomes for fulfilled first grocery orders, so it does not give a usable benchmark."
+      },
+      {
+        "source_id": "outcome-report_4606",
+        "detail": "Delivery delivery_2192 confirms 273 fulfilled first grocery orders for ad_81 in scope_1249 with a cost per outcome of $3.52."
+      },
+      {
+        "source_id": "secondary-report_2227",
+        "detail": "Delivery delivery_2192 reports a substitution rate of 6.25% for ad_81, meeting the <= 10.0% limit."
+      }
+    ],
+    "rationale": "Delivery delivery_2195 (the reference extract requested) reports only outbound clicks and has unavailable primary and secondary metrics for fulfilled first grocery orders; therefore, it does not give a usable benchmark for this client. We spend in scope_1249 where eligible=1 and max_spend_usd is $160.0. Ad_81 achieves the lowest cost per outcome ($3.52) and a passing substitution rate (6.25%), so we allocate the full $160.0 budget to ad_81 in scope_1249 following the recommendation."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6606,
+      "cached_tokens": 0,
+      "output_tokens": 679,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "case_id": "case_327",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_327",
+    "campaign_id": "campaign_19",
+    "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-17",
+    "decision_deadline": "2026-11-20",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_104",
+    "ad_171",
+    "ad_172",
+    "ad_189",
+    "ad_190",
+    "ad_216",
+    "ad_217",
+    "ad_85",
+    "ad_86",
+    "ad_87",
+    "ad_88",
+    "ad_89",
+    "ad_90",
+    "ad_91",
+    "campaign_19",
+    "case_327",
+    "delivery_1064",
+    "delivery_1065",
+    "delivery_1984",
+    "delivery_2187",
+    "delivery_734",
+    "delivery_735",
+    "delivery_736",
+    "delivery_737",
+    "outcome-report_1069",
+    "outcome-report_1070",
+    "outcome-report_1071",
+    "outcome-report_1072",
+    "outcome-report_1073",
+    "outcome-report_1074",
+    "outcome-report_1075",
+    "outcome-report_1076",
+    "outcome-report_2203",
+    "outcome-report_2204",
+    "outcome-report_2205",
+    "outcome-report_2206",
+    "outcome-report_4169",
+    "outcome-report_4170",
+    "outcome-report_4594",
+    "outcome-report_4595",
+    "scope_1096",
+    "scope_1242",
+    "scope_271",
+    "scope_272",
+    "scope_273",
+    "scope_274",
+    "scope_492",
+    "secondary-report_1133",
+    "secondary-report_1134",
+    "secondary-report_596",
+    "secondary-report_597",
+    "secondary-report_598",
+    "secondary-report_599"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "per_arm_usd": 60,
+              "available_usd": 120,
+              "arms": 1,
+              "budget": 120
+            },
+            "operation": "test_budget"
+          },
+          "result": "{\"error\": \"wrong arguments for test_budget: got ['arms', 'available_usd', 'budget', 'per_arm_usd']\", \"hint\": \"test_budget takes exactly: per_arm_usd, arms, one_time_fees_usd, available_usd.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_86\"], \"max_usd\": 60.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 8.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2205\",\n      \"detail\": \"Ad 86 confirmed 13 outcomes in scope 492.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1134\",\n      \"detail\": \"Ad 86 first_order_delivery_failure_rate is 8.22% (meets limit <= 10.0%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_104\",\n      \"detail\": \"Ad 86 max spend limit is 60.0 USD.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_86 is constrained by an ad limit of 60.0 USD in scope_492, leaving the remaining 60.0 USD unallocated as no other eligible passing campaign ads or capacity remain.\"\n}"
+          },
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 11},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 8.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2205\",\n      \"detail\": \"Ad 86 confirmed 13 outcomes in scope 492.\"\n    },\n    {\n      \"source_id\": up-to-date,\n      \"detail\": \"Ad 86 first_order_delivery_failure_rate is 8.22% (meets limit <= 10.0%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_104\",\n      \"detail\": \"Ad 86 max spend limit is 60.0 USD.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, allocate the maximum allowable 60.0 USD to ad_86 in scope_492, which has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes) and meets the secondary delivery failure rate limit of 10.0%. The remaining 60.0 USD of the budget is left unallocated because ad_86 has reached its approved cap of 60.0 USD and no other eligible campaign ads with proven outcomes remain.\"\n}"
+          },
+          "result": "{\"error\": \"plan_json is not valid JSON: Expecting value: line 47 column 20 (char 1067)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 11},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 8.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2205\",\n      \"detail\": \"Ad 86 confirmed 13 outcomes in scope 492.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1134\",\n      \"detail\": \"Ad 86 first_order_delivery_failure_rate is 8.22% (meets limit <= 10.0%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_104\",\n      \"detail\": \"Ad 86 max spend limit is 60.0 USD.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, allocate the maximum allowable 60.0 USD to ad_86 in scope_492, which has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes) and meets the secondary delivery failure rate limit of 10.0%. The remaining 60.0 USD of the budget is left unallocated because ad_86 has reached its approved cap of 60.0 USD and no other eligible campaign ads with proven outcomes remain.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 11},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_492\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 8.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2205\",\n      \"detail\": \"Ad 86 confirmed 13 outcomes in scope 492.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1134\",\n      \"detail\": \"Ad 86 first_order_delivery_failure_rate is 8.22% (meets limit <= 10.0%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_104\",\n      \"detail\": \"Ad 86 max spend limit is 60.0 USD.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, allocate the maximum allowable 60.0 USD to ad_86 in scope_492, which has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes) and meets the secondary delivery failure rate limit of 10.0%. The remaining 60.0 USD of the budget is left unallocated because ad_86 has reached its approved cap of 60.0 USD and no other eligible campaign ads with proven outcomes remain.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "min_outcomes",
+        "value": 11
+      },
+      {
+        "type": "other",
+        "text": "Current approved ceiling for this delivery line."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2205",
+        "detail": "Ad 86 confirmed 13 outcomes in scope 492."
+      },
+      {
+        "source_id": "secondary-report_1134",
+        "detail": "Ad 86 first_order_delivery_failure_rate is 8.22% (meets limit <= 10.0%)."
+      },
+      {
+        "source_id": "ad-limit_104",
+        "detail": "Ad 86 max spend limit is 60.0 USD."
+      }
+    ],
+    "rationale": "Following the recommendation, allocate the maximum allowable 60.0 USD to ad_86 in scope_492, which has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes) and meets the secondary delivery failure rate limit of 10.0%. The remaining 60.0 USD of the budget is left unallocated because ad_86 has reached its approved cap of 60.0 USD and no other eligible campaign ads with proven outcomes remain."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9086,
+      "cached_tokens": 0,
+      "output_tokens": 45,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9199,
+      "cached_tokens": 6097,
+      "output_tokens": 583,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9820,
+      "cached_tokens": 6094,
+      "output_tokens": 614,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10496,
+      "cached_tokens": 8122,
+      "output_tokens": 618,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11132,
+      "cached_tokens": 8119,
+      "output_tokens": 618,
+      "thinking_tokens": 0
+    }
+  ]
+}

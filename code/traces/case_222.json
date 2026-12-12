@@ -1,0 +1,221 @@
+{
+  "case_id": "case_222",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_222",
+    "campaign_id": "campaign_11",
+    "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_159",
+    "ad_50",
+    "ad_51",
+    "ad_52",
+    "ad_53",
+    "campaign_11",
+    "case_222",
+    "delivery_590",
+    "delivery_591",
+    "delivery_592",
+    "outcome-report_1235",
+    "outcome-report_1236",
+    "outcome-report_1237",
+    "outcome-report_1238",
+    "outcome-report_1239",
+    "outcome-report_1240",
+    "scope_171",
+    "scope_172",
+    "secondary-report_681",
+    "secondary-report_682",
+    "secondary-report_684"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_222"
+          },
+          "result": "{\"comparison_id\": \"ab-test_222\", \"reported_on\": \"2026-12-17\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_590\", \"ad_id\": \"ad_50\", \"scope_id\": \"scope_171\", \"spend_usd\": 742.62, \"assignment_method\": \"Arm A drew its control group at random from “Gift shoppers browsing the Calico Critters playsets”. Barnes & Noble ran this ad in Northeast on 2026-12-05.\", \"changed_element\": \"This is the Barnes & Noble control in Northeast. The caption opens with “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…” The button reads “Shop now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Barnes & Noble control ran on Instagram feed in Northeast on 2026-12-05.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1235\", \"delivery_id\": \"delivery_590\", \"event\": \"playset_order_placed\", \"stage\": \"funnel\", \"count\": 265, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1236\", \"delivery_id\": \"delivery_590\", \"event\": \"retained_eligible_playset_order\", \"stage\": \"outcome\", \"count\": 84, \"reported_on\": \"2026-12-15\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_681\", \"delivery_id\": \"delivery_590\", \"metric\": \"late_gift_delivery_rate\", \"numerator\": 18, \"denominator\": 252, \"window_days\": 3, \"reported_on\": \"2026-12-18\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 84, \"cost_per_outcome\": 8.84, \"secondary_rate_pct\": 7.14, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_591\", \"ad_id\": \"ad_159\", \"scope_id\": \"scope_171\", \"spend_usd\": 742.62, \"assignment_method\": \"Arm B received a randomized share of “Gift shoppers browsing the Calico Critters playsets”. Barnes & Noble ran this ad in Northe"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"As of 2026-12-19, the secondary report for ad_159 has status pending and settles on 2026-12-23, which is after the decision deadline of 2026-12-22.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_159\", \"element\": \"ad copy opening line\", \"proposed_change\": \"Do not apply the proposed creative edit before the next flight because the secondary metric (late_gift_delivery_rate) report is pending until 2026-12-23, which is past the decision deadline of 2026-12-22.\", \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_222\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"ad copy opening line\"], \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"], \"finding\": \"Arm A (ad_50) has confirmed outcomes (84 retained orders, cost per outcome $8.84, late gift delivery rate 7.14% meeting the <=8% limit). Arm B (ad_159) achieved 138 retained orders with cost per outcome $5.38, but its late_gift_delivery_rate report is pending with settlement on 2026-12-23, past the decision deadline of 2026-12-22.\"}], \"evidence_refs\": [{\"source_id\": \"secondary-report_682\", \"detail\": \"Secondary report for ad_159 has status pending and expected settlement date 2026-12-23.\"}, {\"source_id\": \"secondary-report_681\", \"detail\": \"Secondary report for ad_50 is confirmed with rate 7.14% <= 8.0% limit.\"}, {\"source_id\": \"outcome-report_1236\", \"detail\": \"Ad_50 achieved 84 retained eligible playset orders.\"}, {\"source_id\": \"outcome-report_1238\", \"detail\": \"Ad_159 achieved 138 retained eligible playset orders.\"}], \"rationale\": \"Departs from the recommendation because the recommendation's suggested ad_50 allocation overrides the pending decision state for ad_159; however, the question specifically asks whether the team can apply the proposed creative edit (ad_159) in Northeast before the next flight. Because ad_159's secondary metric (late_gift_delivery_rate) report is pending and settles on 2026-12-23, which is after the decision deadline of 2026-12-22, the team cannot apply the edit before the deadline. Therefore, for the rollout allocation, ad_50 is funded according to the recommendation.\"}"
+          },
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"As of 2026-12-19, the secondary report for ad_159 has status pending and settles on 2026-12-23, which is after the decision deadline of 2026-12-22.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_159\", \"element\": \"ad copy opening line\", \"proposed_change\": \"Do not apply the proposed creative edit before the next flight because the secondary metric (late_gift_delivery_rate) report is pending until 2026-12-23, which is past the decision deadline of 2026-12-22.\", \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_222\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"ad copy opening line\"], \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"], \"finding\": \"Arm A (ad_50) has confirmed outcomes (84 retained orders, cost per outcome $8.84, late gift delivery rate 7.14% meeting the <=8% limit). Arm B (ad_159) achieved 138 retained orders with cost per outcome $5.38, but its late_gift_delivery_rate report is pending with settlement on 2026-12-23, past the decision deadline of 2026-12-22.\"}], \"evidence_refs\": [{\"source_id\": \"secondary-report_682\", \"detail\": \"Secondary report for ad_159 has status pending and expected settlement date 2026-12-23.\"}, {\"source_id\": \"secondary-report_681\", \"detail\": \"Secondary report for ad_50 is confirmed with rate 7.14% <= 8.0% limit.\"}, {\"source_id\": \"outcome-report_1236\", \"detail\": \"Ad_50 achieved 84 retained eligible playset orders.\"}, {\"source_id\": \"outcome-report_1238\", \"detail\": \"Ad_159 achieved 138 retained eligible playset orders.\"}], \"rationale\": \"Reviewing the A/B test report for net contribution from retained eligible playsets in Northeast (scope_171), Arm A (ad_50) achieved 84 retained eligible playset orders at a cost per outcome of $8.84 with a confirmed late gift delivery rate of 7.14%, which meets the <=8.0% limit. Arm B (ad_159, the proposed creative edit adding 'Check when the Cozy Cottage playset can arrive before ordering.') achieved 138 retained eligible playset orders at a cost per outcome of $5.38. However, as of the as_of date (2026-12-19), the secondary metric report for Arm B has status pending and is expected to settle on 2026-12-23. Because the decision deadline is 2026-12-22, the secondary report cannot settle in time before the decision deadline. Therefore, the team cannot apply the proposed creative edit in Northeast before the next flight.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"As of 2026-12-19, the secondary report for ad_159 has status pending and settles on 2026-12-23, which is after the decision deadline of 2026-12-22.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_159\", \"element\": \"ad copy opening line\", \"proposed_change\": \"Do not apply the proposed creative edit before the next flight because the secondary metric (late_gift_delivery_rate) report is pending until 2026-12-23, which is past the decision deadline of 2026-12-22.\", \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_222\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"ad copy opening line\"], \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"], \"finding\": \"Arm A (ad_50) has confirmed outcomes (84 retained orders, cost per outcome $8.84, late gift delivery rate 7.14% meeting the <=8% limit). Arm B (ad_159) achieved 138 retained orders with cost per outcome $5.38, but its late_gift_delivery_rate report is pending with settlement on 2026-12-23, past the decision deadline of 2026-12-22.\"}], \"evidence_refs\": [{\"source_id\": \"secondary-report_682\", \"detail\": \"Secondary report for ad_159 has status pending and expected settlement date 2026-12-23.\"}, {\"source_id\": \"secondary-report_681\", \"detail\": \"Secondary report for ad_50 is confirmed with rate 7.14% <= 8.0% limit.\"}, {\"source_id\": \"outcome-report_1236\", \"detail\": \"Ad_50 achieved 84 retained eligible playset orders.\"}, {\"source_id\": \"outcome-report_1238\", \"detail\": \"Ad_159 achieved 138 retained eligible playset orders.\"}], \"rationale\": \"Reviewing the A/B test report for net contribution from retained eligible playsets in Northeast (scope_171), Arm A (ad_50) achieved 84 retained eligible playset orders at a cost per outcome of $8.84 with a confirmed late gift delivery rate of 7.14%, which meets the <=8.0% limit. Arm B (ad_159, the proposed creative edit adding 'Check when the Cozy Cottage playset can arrive before ordering.') achieved 138 retained eligible playset orders at a cost per outcome of $5.38. However, as of the as_of date (2026-12-19), the secondary metric report for Arm B has status pending and is expected to settle on 2026-12-23. Because the decision deadline is 2026-12-22, the secondary report cannot settle in time before the decision deadline. Therefore, the team cannot apply the proposed creative edit in Northeast before the next flight.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "As of 2026-12-19, the secondary report for ad_159 has status pending and settles on 2026-12-23, which is after the decision deadline of 2026-12-22."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "ad copy opening line",
+        "proposed_change": "Do not apply the proposed creative edit before the next flight because the secondary metric (late_gift_delivery_rate) report is pending until 2026-12-23, which is past the decision deadline of 2026-12-22.",
+        "reference": "Check when the Cozy Cottage playset can arrive before ordering."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_50) has confirmed outcomes (84 retained orders, cost per outcome $8.84, late gift delivery rate 7.14% meeting the <=8% limit). Arm B (ad_159) achieved 138 retained orders with cost per outcome $5.38, but its late_gift_delivery_rate report is pending with settlement on 2026-12-23, past the decision deadline of 2026-12-22."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_682",
+        "detail": "Secondary report for ad_159 has status pending and expected settlement date 2026-12-23."
+      },
+      {
+        "source_id": "secondary-report_681",
+        "detail": "Secondary report for ad_50 is confirmed with rate 7.14% <= 8.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1236",
+        "detail": "Ad_50 achieved 84 retained eligible playset orders."
+      },
+      {
+        "source_id": "outcome-report_1238",
+        "detail": "Ad_159 achieved 138 retained eligible playset orders."
+      }
+    ],
+    "rationale": "Reviewing the A/B test report for net contribution from retained eligible playsets in Northeast (scope_171), Arm A (ad_50) achieved 84 retained eligible playset orders at a cost per outcome of $8.84 with a confirmed late gift delivery rate of 7.14%, which meets the <=8.0% limit. Arm B (ad_159, the proposed creative edit adding 'Check when the Cozy Cottage playset can arrive before ordering.') achieved 138 retained eligible playset orders at a cost per outcome of $5.38. However, as of the as_of date (2026-12-19), the secondary metric report for Arm B has status pending and is expected to settle on 2026-12-23. Because the decision deadline is 2026-12-22, the secondary report cannot settle in time before the decision deadline. Therefore, the team cannot apply the proposed creative edit in Northeast before the next flight."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5980,
+      "cached_tokens": 0,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7024,
+      "cached_tokens": 4055,
+      "output_tokens": 893,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7955,
+      "cached_tokens": 4055,
+      "output_tokens": 973,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8946,
+      "cached_tokens": 6082,
+      "output_tokens": 973,
+      "thinking_tokens": 0
+    }
+  ]
+}

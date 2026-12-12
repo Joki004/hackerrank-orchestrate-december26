@@ -1,0 +1,166 @@
+{
+  "case_id": "case_604",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_604",
+    "campaign_id": "campaign_16",
+    "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-21",
+    "decision_deadline": "2026-05-23",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_167",
+    "ad_188",
+    "ad_71",
+    "ad_72",
+    "ad_73",
+    "ad_74",
+    "campaign_16",
+    "case_604",
+    "delivery_1295",
+    "delivery_1296",
+    "delivery_1297",
+    "outcome-report_2722",
+    "outcome-report_2723",
+    "outcome-report_2724",
+    "outcome-report_2725",
+    "outcome-report_2726",
+    "outcome-report_2727",
+    "outcome-report_2728",
+    "scope_643",
+    "scope_644",
+    "scope_645",
+    "secondary-report_1364",
+    "secondary-report_1365",
+    "secondary-report_1366"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"The client asks why parlour directions taps and the final result disagree.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"invalid_campaign_code_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_644\"}, \"allocation_usd\": 150.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\"scope_id\": \"scope_644\"},\n      \"primary\": {\"name\": \"cost_per_verified_in_store_purchase\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_2724\", \"detail\": \"Parlour directions taps count for delivery_1296 (Nashik scope_644) is 225\"},\n    {\"source_id\": \"outcome-report_2725\", \"detail\": \"Verified eligible in-store purchase count for delivery_1296 (Nashik scope_644) is 42\"},\n    {\"source_id\": \"secondary-report_1365\", \"detail\": \"Invalid campaign code rate for delivery_1296 is 6.67% (meets limit <= 10.0)\"},\n    {\"source_id\": \"outcome-report_2726\", \"detail\": \"Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt explaining why direction taps and final purchase results differ.\"}\n  ],\n  \"rationale\": \"The discrepancy between parlour directions taps (e.g. 225 taps in Nashik scope_644) and the final verified in-store purchases (42 purchases) is explained by exclusions such as repeat campaign codes, wrong parlours visited, or missing/invalid eligible store receipts as noted in outcome-report_2726. Nashik (scope_644) is the best-performing eligible scope with a cost per confirmed outcome of $3.93 and an invalid campaign code rate of 6.67% meeting the secondary limit. Following the recommendation, the $150 budget is allocated entirely to ad_71 in scope_644.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"The client asks why parlour directions taps and the final result disagree.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"invalid_campaign_code_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_644\"}, \"allocation_usd\": 150.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\"scope_id\": \"scope_644\"},\n      \"primary\": {\"name\": \"cost_per_verified_in_store_purchase\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_2724\", \"detail\": \"Parlour directions taps count for delivery_1296 (Nashik scope_644) is 225\"},\n    {\"source_id\": \"outcome-report_2725\", \"detail\": \"Verified eligible in-store purchase count for delivery_1296 (Nashik scope_644) is 42\"},\n    {\"source_id\": \"secondary-report_1365\", \"detail\": \"Invalid campaign code rate for delivery_1296 is 6.67% (meets limit <= 10.0)\"},\n    {\"source_id\": \"outcome-report_2726\", \"detail\": \"Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt explaining why direction taps and final purchase results differ.\"}\n  ],\n  \"rationale\": \"The discrepancy between parlour directions taps and the final verified in-store purchases is explained by measurement exclusions such as repeat campaign codes, visits to the wrong parlour, or missing eligible store receipts (outcome-report_2726). Nashik (scope_644) is the best eligible scope with a cost per confirmed outcome of $3.93 and an invalid campaign code rate of 6.67%, which meets the secondary limit. Following the recommendation, the $150 budget is allocated entirely to ad_71 in scope_644.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+      },
+      {
+        "type": "other",
+        "text": "The client asks why parlour directions taps and the final result disagree."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "invalid_campaign_code_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_644"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_644"
+        },
+        "primary": {
+          "name": "cost_per_verified_in_store_purchase",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2724",
+        "detail": "Parlour directions taps count for delivery_1296 (Nashik scope_644) is 225"
+      },
+      {
+        "source_id": "outcome-report_2725",
+        "detail": "Verified eligible in-store purchase count for delivery_1296 (Nashik scope_644) is 42"
+      },
+      {
+        "source_id": "secondary-report_1365",
+        "detail": "Invalid campaign code rate for delivery_1296 is 6.67% (meets limit <= 10.0)"
+      },
+      {
+        "source_id": "outcome-report_2726",
+        "detail": "Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt explaining why direction taps and final purchase results differ."
+      }
+    ],
+    "rationale": "The discrepancy between parlour directions taps and the final verified in-store purchases is explained by measurement exclusions such as repeat campaign codes, visits to the wrong parlour, or missing eligible store receipts (outcome-report_2726). Nashik (scope_644) is the best eligible scope with a cost per confirmed outcome of $3.93 and an invalid campaign code rate of 6.67%, which meets the secondary limit. Following the recommendation, the $150 budget is allocated entirely to ad_71 in scope_644."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6246,
+      "cached_tokens": 2028,
+      "output_tokens": 705,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6969,
+      "cached_tokens": 4055,
+      "output_tokens": 678,
+      "thinking_tokens": 0
+    }
+  ]
+}

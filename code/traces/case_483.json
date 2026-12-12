@@ -1,0 +1,157 @@
+{
+  "case_id": "case_483",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_483",
+    "campaign_id": "campaign_15",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2282 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_166",
+    "ad_67",
+    "ad_68",
+    "ad_69",
+    "ad_70",
+    "campaign_15",
+    "case_483",
+    "delivery_2279",
+    "delivery_2280",
+    "delivery_2281",
+    "delivery_2282",
+    "outcome-report_4786",
+    "outcome-report_4787",
+    "outcome-report_4788",
+    "outcome-report_4789",
+    "outcome-report_4790",
+    "outcome-report_4791",
+    "outcome-report_4792",
+    "outcome-report_4793",
+    "scope_1311",
+    "scope_1312",
+    "scope_1313",
+    "secondary-report_2302",
+    "secondary-report_2303",
+    "secondary-report_2304"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2282 as reference extract; past campaign delivery 2282 has no confirmed cost per outcome or secondary rate, so it is not a usable benchmark.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1312\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1312\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 4.44,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4787\",\n      \"detail\": \"Confirmed fulfilled featured multipack orders count for delivery_2279 in scope_1312.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2302\",\n      \"detail\": \"Confirmed stock-related cancellation rate for delivery_2279 in scope_1312.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4793\",\n      \"detail\": \"Delivery_2282 outcome report has unavailable computed cost per outcome and secondary rate.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2282 does not give a usable benchmark because its cost per outcome and secondary rate are unavailable. Scope_1312 is the only eligible scope and ad_67 is the best-performing ad in that scope with a confirmed cost per outcome of 5.55 USD and a stock-related cancellation rate of 4.44% meeting the limit of <= 8.0%. Allocating the full 145.0 USD budget to ad_67 in scope_1312 matches the recommendation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2282 as reference extract; past campaign delivery 2282 has no confirmed cost per outcome or secondary rate, so it is not a usable benchmark.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1312\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1312\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 4.44,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4787\",\n      \"detail\": \"Confirmed fulfilled featured multipack orders count for delivery_2279 in scope_1312.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2302\",\n      \"detail\": \"Confirmed stock-related cancellation rate for delivery_2279 in scope_1312.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4793\",\n      \"detail\": \"Delivery_2282 outcome report has unavailable computed cost per outcome and secondary rate.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2282 does not give a usable benchmark because its cost per outcome and secondary rate are unavailable. Scope_1312 is the only eligible scope and ad_67 is the best-performing ad in that scope with a confirmed cost per outcome of 5.55 USD and a stock-related cancellation rate of 4.44% meeting the limit of <= 8.0%. Allocating the full 145.0 USD budget to ad_67 in scope_1312 matches the recommendation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Fund only eligible scopes and ads with ad_source campaign."
+      },
+      {
+        "type": "other",
+        "text": "Use delivery_2282 as reference extract; past campaign delivery 2282 has no confirmed cost per outcome or secondary rate, so it is not a usable benchmark."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1312"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1312"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4787",
+        "detail": "Confirmed fulfilled featured multipack orders count for delivery_2279 in scope_1312."
+      },
+      {
+        "source_id": "secondary-report_2302",
+        "detail": "Confirmed stock-related cancellation rate for delivery_2279 in scope_1312."
+      },
+      {
+        "source_id": "outcome-report_4793",
+        "detail": "Delivery_2282 outcome report has unavailable computed cost per outcome and secondary rate."
+      }
+    ],
+    "rationale": "Delivery_2282 does not give a usable benchmark because its cost per outcome and secondary rate are unavailable. Scope_1312 is the only eligible scope and ad_67 is the best-performing ad in that scope with a confirmed cost per outcome of 5.55 USD and a stock-related cancellation rate of 4.44% meeting the limit of <= 8.0%. Allocating the full 145.0 USD budget to ad_67 in scope_1312 matches the recommendation."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6442,
+      "cached_tokens": 0,
+      "output_tokens": 661,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7121,
+      "cached_tokens": 4056,
+      "output_tokens": 661,
+      "thinking_tokens": 0
+    }
+  ]
+}

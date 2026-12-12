@@ -1,0 +1,158 @@
+{
+  "case_id": "case_418",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_418",
+    "campaign_id": "campaign_16",
+    "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_109",
+    "ad_167",
+    "ad_188",
+    "ad_71",
+    "ad_72",
+    "ad_73",
+    "ad_74",
+    "campaign_16",
+    "case_418",
+    "delivery_1139",
+    "delivery_1140",
+    "outcome-report_2373",
+    "outcome-report_2374",
+    "outcome-report_2375",
+    "outcome-report_2376",
+    "outcome-report_2377",
+    "scope_542",
+    "scope_543",
+    "secondary-report_1208",
+    "secondary-report_1209"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 8},\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad_71 in scope_543) is 75.0 USD.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"invalid_campaign_code_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2377\",\n      \"detail\": \"Confirmed 19 verified eligible in-store purchases for ad_72 in scope_542.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1208\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate of 7.56% for delivery_1139 (ad_72 in scope_542), meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"We can commit the full $150 today. Scope_542 (ad_72) has confirmed 19 verified eligible in-store purchases (exceeding the requirement of at least 8 confirmed outcomes) and an invalid campaign code rate of 7.56%, which meets the secondary limit of <=10.0%. Following the recommendation, we allocate the entire $150 budget to ad_72 in scope_542.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 8},\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad_71 in scope_543) is 75.0 USD.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"invalid_campaign_code_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2377\",\n      \"detail\": \"Confirmed 19 verified eligible in-store purchases for ad_72 in scope_542.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1208\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate of 7.56% for delivery_1139 (ad_72 in scope_542), meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"We can commit the full $150 today. Scope_542 (ad_72) has confirmed 19 verified eligible in-store purchases (exceeding the requirement of at least 8 confirmed outcomes) and an invalid campaign code rate of 7.56%, which meets the secondary limit of <=10.0%. Following the recommendation, we allocate the entire $150 budget to ad_72 in scope_542.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "min_outcomes",
+        "value": 8
+      },
+      {
+        "type": "other",
+        "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+      },
+      {
+        "type": "other",
+        "text": "Current approved ceiling for this delivery line (ad_71 in scope_543) is 75.0 USD."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "invalid_campaign_code_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2377",
+        "detail": "Confirmed 19 verified eligible in-store purchases for ad_72 in scope_542."
+      },
+      {
+        "source_id": "secondary-report_1208",
+        "detail": "Confirmed invalid_campaign_code_rate of 7.56% for delivery_1139 (ad_72 in scope_542), meeting the <=10.0% limit."
+      }
+    ],
+    "rationale": "We can commit the full $150 today. Scope_542 (ad_72) has confirmed 19 verified eligible in-store purchases (exceeding the requirement of at least 8 confirmed outcomes) and an invalid campaign code rate of 7.56%, which meets the secondary limit of <=10.0%. Following the recommendation, we allocate the entire $150 budget to ad_72 in scope_542."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5839,
+      "cached_tokens": 0,
+      "output_tokens": 665,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6522,
+      "cached_tokens": 4052,
+      "output_tokens": 665,
+      "thinking_tokens": 0
+    }
+  ]
+}

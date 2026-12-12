@@ -1,0 +1,194 @@
+{
+  "case_id": "case_337",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_337",
+    "campaign_id": "campaign_05",
+    "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-21",
+    "decision_deadline": "2026-02-24",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_149",
+    "ad_150",
+    "ad_210",
+    "ad_211",
+    "ad_24",
+    "ad_25",
+    "ad_26",
+    "ad_27",
+    "campaign_05",
+    "case_337",
+    "delivery_549",
+    "delivery_550",
+    "delivery_551",
+    "outcome-report_1153",
+    "outcome-report_1154",
+    "outcome-report_1155",
+    "outcome-report_1156",
+    "outcome-report_1157",
+    "outcome-report_1158",
+    "scope_144",
+    "scope_145",
+    "secondary-report_639",
+    "secondary-report_640",
+    "secondary-report_641"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_337"
+          },
+          "result": "{\"comparison_id\": \"ab-test_337\", \"reported_on\": \"2026-01-21\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_549\", \"ad_id\": \"ad_24\", \"scope_id\": \"scope_144\", \"spend_usd\": 525.42, \"assignment_method\": \"Arm A drew its control group at random from “Platform engineering leads reviewing API ownership”. Postman ran this ad in United States on 2026-01-12.\", \"changed_element\": \"This is the Postman control in United States. The caption opens with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API…” The button reads “Download”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Postman control ran on LinkedIn feed in United States on 2026-01-12.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1153\", \"delivery_id\": \"delivery_549\", \"event\": \"guide_form_submitted\", \"stage\": \"funnel\", \"count\": 471, \"reported_on\": \"2026-01-13\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1154\", \"delivery_id\": \"delivery_549\", \"event\": \"unique_confirmed_intended_guide_download\", \"stage\": \"outcome\", \"count\": 72, \"reported_on\": \"2026-01-15\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_639\", \"delivery_id\": \"delivery_549\", \"metric\": \"failed_guide_delivery_rate\", \"numerator\": 35, \"denominator\": 470, \"window_days\": 3, \"reported_on\": \"2026-01-22\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 72, \"cost_per_outcome\": 7.3, \"secondary_rate_pct\": 7.45, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_550\", \"ad_id\": \"ad_149\", \"scope_id\": \"scope_144\", \"spend_usd\": 525.42, \"assignment_method\": \"Arm B received a randomized share of “Platform engineering leads reviewing API ownership”. Postman ran this ad in United Stat"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_149\", \"scope\": {\"scope_id\": \"scope_144\"}, \"allocation_usd\": 140.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"scope\": {\"scope_id\": \"scope_144\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.37, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the opening line 'Find out who owns each API before your next platform review.' added to the base copy.\",\n      \"reference\": \"Find out who owns each API before your next platform review.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_337\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy ('Find out who owns each API before your next platform review.')\"],\n      \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\n      \"finding\": \"Arm B (ad_149) with the added opening line achieved a lower cost per unique confirmed guide download ($3.37 vs $7.30) and a lower failed guide delivery rate (7.26% vs 7.45%), both meeting the secondary limit of <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_1156\", \"detail\": \"Confirmed unique confirmed intended guide download count (156) for ad_149 in scope_144.\"},\n    {\"source_id\": \"secondary-report_640\", \"detail\": \"Confirmed failed guide delivery rate (7.26%) for ad_149 in scope_144.\"},\n    {\"source_id\": \"ab-test_337\", \"detail\": \"A/B test comparing ad_24 and ad_149 showing the impact of the single creative edit.\"}\n  ],\n  \"rationale\": \"We fund ad_149 in scope_144 with $140.00 following the recommendation. The A/B test (ab-test_337) confirms that adding the opening line 'Find out who owns each API before your next platform review.' (ad_149) improved unique confirmed intended guide downloads compared to the control ad_24, lowering cost per outcome from $7.30 to $3.37 while maintaining a failed guide delivery rate of 7.26% (well below the 8.0% limit). We can claim this improvement for the single creative edit and repeat this copy element in the US platform engineering audience.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_149\", \"scope\": {\"scope_id\": \"scope_144\"}, \"allocation_usd\": 140.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"scope\": {\"scope_id\": \"scope_144\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.37, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the opening line 'Find out who owns each API before your next platform review.' added to the base copy.\",\n      \"reference\": \"Find out who owns each API before your next platform review.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_337\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy ('Find out who owns each API before your next platform review.')\"],\n      \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\n      \"finding\": \"Arm B (ad_149) with the added opening line achieved a lower cost per unique confirmed guide download ($3.37 vs $7.30) and a lower failed guide delivery rate (7.26% vs 7.45%), both meeting the secondary limit of <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_1156\", \"detail\": \"Confirmed unique confirmed intended guide download count (156) for ad_149 in scope_144.\"},\n    {\"source_id\": \"secondary-report_640\", \"detail\": \"Confirmed failed guide delivery rate (7.26%) for ad_149 in scope_144.\"},\n    {\"source_id\": \"ab-test_337\", \"detail\": \"A/B test comparing ad_24 and ad_149 showing the impact of the single creative edit.\"}\n  ],\n  \"rationale\": \"We fund ad_149 in scope_144 with $140.00 following the recommendation. The A/B test (ab-test_337) confirms that adding the opening line 'Find out who owns each API before your next platform review.' (ad_149) improved unique confirmed intended guide downloads compared to the control ad_24, lowering cost per outcome from $7.30 to $3.37 while maintaining a failed guide delivery rate of 7.26% (well below the 8.0% limit). We can claim this improvement for the single creative edit and repeat this copy element in the US platform engineering audience.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Credit one download per eligible person when delivery of the guide advertised to them is confirmed."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_149",
+        "element": "ad_copy",
+        "proposed_change": "Keep the opening line 'Find out who owns each API before your next platform review.' added to the base copy.",
+        "reference": "Find out who owns each API before your next platform review."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy ('Find out who owns each API before your next platform review.')"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm B (ad_149) with the added opening line achieved a lower cost per unique confirmed guide download ($3.37 vs $7.30) and a lower failed guide delivery rate (7.26% vs 7.45%), both meeting the secondary limit of <= 8.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1156",
+        "detail": "Confirmed unique confirmed intended guide download count (156) for ad_149 in scope_144."
+      },
+      {
+        "source_id": "secondary-report_640",
+        "detail": "Confirmed failed guide delivery rate (7.26%) for ad_149 in scope_144."
+      },
+      {
+        "source_id": "ab-test_337",
+        "detail": "A/B test comparing ad_24 and ad_149 showing the impact of the single creative edit."
+      }
+    ],
+    "rationale": "We fund ad_149 in scope_144 with $140.00 following the recommendation. The A/B test (ab-test_337) confirms that adding the opening line 'Find out who owns each API before your next platform review.' (ad_149) improved unique confirmed intended guide downloads compared to the control ad_24, lowering cost per outcome from $7.30 to $3.37 while maintaining a failed guide delivery rate of 7.26% (well below the 8.0% limit). We can claim this improvement for the single creative edit and repeat this copy element in the US platform engineering audience."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6223,
+      "cached_tokens": 0,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7250,
+      "cached_tokens": 4056,
+      "output_tokens": 860,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8128,
+      "cached_tokens": 6084,
+      "output_tokens": 860,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "case_id": "case_58",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_58",
+    "campaign_id": "campaign_28",
+    "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+    "as_of": "2026-08-28",
+    "decision_deadline": "2026-08-31",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_131",
+    "ad_132",
+    "ad_133",
+    "ad_134",
+    "ad_184",
+    "campaign_28",
+    "case_58",
+    "delivery_697",
+    "delivery_698",
+    "delivery_699",
+    "delivery_700",
+    "outcome-report_1449",
+    "outcome-report_1450",
+    "outcome-report_1451",
+    "outcome-report_1452",
+    "outcome-report_1453",
+    "outcome-report_1454",
+    "outcome-report_1455",
+    "outcome-report_1456",
+    "outcome-report_5213",
+    "outcome-report_5215",
+    "scope_241",
+    "scope_242",
+    "scope_243",
+    "secondary-report_795",
+    "secondary-report_796",
+    "secondary-report_797",
+    "secondary-report_798"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_58"
+          },
+          "result": "{\"comparison_id\": \"ab-test_58\", \"reported_on\": \"2026-08-28\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_697\", \"ad_id\": \"ad_131\", \"scope_id\": \"scope_241\", \"spend_usd\": 615.9, \"assignment_method\": \"Main control delivery. The draft-to-publish dashboard keys completion rows to browser sessions. Primary outcome review uses the verified sandbox campaign ID. The publisher check for both treatment batches is still open at the booking cutoff, including migrated draft IDs.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1449\", \"delivery_id\": \"delivery_697\", \"event\": \"sandbox_campaign_draft_created\", \"stage\": \"funnel\", \"count\": 354, \"reported_on\": \"2026-05-26\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1450\", \"delivery_id\": \"delivery_697\", \"event\": \"verified_first_sandbox_campaign_published\", \"stage\": \"outcome\", \"count\": 55, \"reported_on\": \"2026-05-29\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_795\", \"delivery_id\": \"delivery_697\", \"metric\": \"first_sandbox_publish_failure_rate\", \"numerator\": 28, \"denominator\": 315, \"window_days\": 3, \"reported_on\": \"2026-06-04\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 55, \"cost_per_outcome\": 11.2, \"secondary_rate_pct\": 8.89, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_698\", \"ad_id\": \"ad_184\", \"scope_id\": \"scope_241\", \"spend_usd\": 369.55, \"assignment_method\": \"First treatment delivery. The draft-to-publish dashboard keys completion rows to browser sessions. Primary outcome review uses the verified sandbox campaign ID. The publisher check for both treatment batches is still open at the booking cutoff,"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Wait for outcome settlement before funding the newer variant, as publication outcomes for ad_184 are pending until 2026-09-01.\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_58\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"ad_copy addition: 'Create a draft in the sandbox, then publish your first test campaign.'\"],\n      \"held_fixed\": [\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\n      \"finding\": \"Arm 1 (ad_131) has confirmed primary outcomes (cost per verified first campaign published is USD 11.20) and confirmed secondary failure rate (8.89%, meeting the <=10% limit). Arm 2 (ad_184) has pending verified first sandbox campaign publication outcomes (settling on 2026-09-01), so its primary cost per outcome cannot yet be confirmed.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_697\",\n      \"detail\": \"ad_131 delivery in scope_241 with confirmed cost per outcome of USD 11.20 and confirmed secondary failure rate of 8.89%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1450\",\n      \"detail\": \"Confirmed verified first sandbox campaign published count of 55 for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_795\",\n      \"detail\": \"Confirmed first_sandbox_publish_failure_rate of 8.89% for ad_131.\"\n    },\n    {\n      \"source_id\": \"delivery_698\",\n      \"detail\": \"ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_699\",\n      \"detail\": \"ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5213\",\n      \"detail\": \"Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5215\",\n      \"detail\": \"Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01.\"\n    },\n    {\n      \"source_id\": \"ab-test_58\",\n      \"comparison_id\": \"ab-test_58\",\n      \"detail\": \"A/B test comparing incumbent ad_131 (arm_01) and newer variant ad_184 (arm_02).\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because no departure is made: we follow the recommendation to allocate the full USD 120.00 budget to the incumbent ad_131 in Texas (scope_241), which has confirmed outcomes and meets the secondary limit. The newer LinkedIn sandbox ad (ad_184, tested in deliveries 698 and 699) cannot be funded yet because its verified first sandbox campaign publication outcomes are pending until settlement on 2026-09-01.\"\n}"
+          },
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Wait for outcome settlement before funding the newer variant, as publication outcomes for ad_184 are pending until 2026-09-01.\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_58\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"ad_copy addition: 'Create a draft in the sandbox, then publish your first test campaign.'\"],\n      \"held_fixed\": [\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\n      \"finding\": \"Arm 1 (ad_131) has confirmed primary outcomes (cost per verified first campaign published is USD 11.20) and confirmed secondary failure rate (8.89%, meeting the <=10% limit). Arm 2 (ad_184) has pending verified first sandbox campaign publication outcomes (settling on 2026-09-01), so its primary cost per outcome cannot yet be confirmed.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_697\",\n      \"detail\": \"ad_131 delivery in scope_241 with confirmed cost per outcome of USD 11.20 and confirmed secondary failure rate of 8.89%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1450\",\n      \"detail\": \"Confirmed verified first sandbox campaign published count of 55 for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_795\",\n      \"detail\": \"Confirmed first_sandbox_publish_failure_rate of 8.89% for ad_131.\"\n    },\n    {\n      \"source_id\": \"delivery_698\",\n      \"detail\": \"ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_699\",\n      \"detail\": \"ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5213\",\n      \"detail\": \"Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5215\",\n      \"detail\": \"Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01.\"\n    },\n    {\n      \"source_id\": \"ab-test_58\",\n      \"comparison_id\": \"ab-test_58\",\n      \"detail\": \"A/B test comparing incumbent ad_131 (arm_01) and newer variant ad_184 (arm_02).\"\n    }\n  ],\n  \"rationale\": \"Follows the recommendation to allocate the full USD 120.00 budget to the incumbent ad_131 in Texas (scope_241), which has confirmed outcomes and meets the secondary limit. The newer LinkedIn sandbox ad (ad_184, tested in deliveries 698 and 699) cannot be funded yet because its verified first sandbox campaign publication outcomes are pending until settlement on 2026-09-01.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Wait for outcome settlement before funding the newer variant, as publication outcomes for ad_184 are pending until 2026-09-01.\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_58\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"ad_copy addition: 'Create a draft in the sandbox, then publish your first test campaign.'\"],\n      \"held_fixed\": [\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\n      \"finding\": \"Arm 1 (ad_131) has confirmed primary outcomes (cost per verified first campaign published is USD 11.20) and confirmed secondary failure rate (8.89%, meeting the <=10% limit). Arm 2 (ad_184) has pending verified first sandbox campaign publication outcomes (settling on 2026-09-01), so its primary cost per outcome cannot yet be confirmed.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_697\",\n      \"detail\": \"ad_131 delivery in scope_241 with confirmed cost per outcome of USD 11.20 and confirmed secondary failure rate of 8.89%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1450\",\n      \"detail\": \"Confirmed verified first sandbox campaign published count of 55 for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_795\",\n      \"detail\": \"Confirmed first_sandbox_publish_failure_rate of 8.89% for ad_131.\"\n    },\n    {\n      \"source_id\": \"delivery_698\",\n      \"detail\": \"ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_699\",\n      \"detail\": \"ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5213\",\n      \"detail\": \"Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5215\",\n      \"detail\": \"Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01.\"\n    },\n    {\n      \"source_id\": \"ab-test_58\",\n      \"comparison_id\": \"ab-test_58\",\n      \"detail\": \"A/B test comparing incumbent ad_131 (arm_01) and newer variant ad_184 (arm_02).\"\n    }\n  ],\n  \"rationale\": \"Follows the recommendation to allocate the full USD 120.00 budget to the incumbent ad_131 in Texas (scope_241), which has confirmed outcomes and meets the secondary limit. The newer LinkedIn sandbox ad (ad_184, tested in deliveries 698 and 699) cannot be funded yet because its verified first sandbox campaign publication outcomes are pending until settlement on 2026-09-01.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "first_sandbox_publish_failure_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "ad_copy",
+        "proposed_change": "Wait for outcome settlement before funding the newer variant, as publication outcomes for ad_184 are pending until 2026-09-01.",
+        "reference": "Create a draft in the sandbox, then publish your first test campaign."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_58",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy addition: 'Create a draft in the sandbox, then publish your first test campaign.'"
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Arm 1 (ad_131) has confirmed primary outcomes (cost per verified first campaign published is USD 11.20) and confirmed secondary failure rate (8.89%, meeting the <=10% limit). Arm 2 (ad_184) has pending verified first sandbox campaign publication outcomes (settling on 2026-09-01), so its primary cost per outcome cannot yet be confirmed."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_697",
+        "detail": "ad_131 delivery in scope_241 with confirmed cost per outcome of USD 11.20 and confirmed secondary failure rate of 8.89%."
+      },
+      {
+        "source_id": "outcome-report_1450",
+        "detail": "Confirmed verified first sandbox campaign published count of 55 for ad_131."
+      },
+      {
+        "source_id": "secondary-report_795",
+        "detail": "Confirmed first_sandbox_publish_failure_rate of 8.89% for ad_131."
+      },
+      {
+        "source_id": "delivery_698",
+        "detail": "ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome."
+      },
+      {
+        "source_id": "delivery_699",
+        "detail": "ad_184 delivery in scope_241 with pending verified first sandbox campaign published outcome."
+      },
+      {
+        "source_id": "outcome-report_5213",
+        "detail": "Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01."
+      },
+      {
+        "source_id": "outcome-report_5215",
+        "detail": "Pending verified first sandbox campaign published report for ad_184 settling on 2026-09-01."
+      },
+      {
+        "source_id": "ab-test_58",
+        "comparison_id": "ab-test_58",
+        "detail": "A/B test comparing incumbent ad_131 (arm_01) and newer variant ad_184 (arm_02)."
+      }
+    ],
+    "rationale": "Follows the recommendation to allocate the full USD 120.00 budget to the incumbent ad_131 in Texas (scope_241), which has confirmed outcomes and meets the secondary limit. The newer LinkedIn sandbox ad (ad_184, tested in deliveries 698 and 699) cannot be funded yet because its verified first sandbox campaign publication outcomes are pending until settlement on 2026-09-01."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6680,
+      "cached_tokens": 0,
+      "output_tokens": 25,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8281,
+      "cached_tokens": 6092,
+      "output_tokens": 1275,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9594,
+      "cached_tokens": 6093,
+      "output_tokens": 1264,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10876,
+      "cached_tokens": 8124,
+      "output_tokens": 1264,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "case_id": "case_118",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_118",
+    "campaign_id": "campaign_08",
+    "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-04",
+    "decision_deadline": "2026-11-08",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad-limit_81",
+    "ad_154",
+    "ad_155",
+    "ad_214",
+    "ad_215",
+    "ad_37",
+    "ad_38",
+    "ad_39",
+    "ad_40",
+    "campaign_08",
+    "case_118",
+    "delivery_885",
+    "delivery_886",
+    "outcome-report_1790",
+    "outcome-report_1791",
+    "outcome-report_1792",
+    "outcome-report_1793",
+    "scope_376",
+    "secondary-report_954",
+    "secondary-report_955"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 8\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_376\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_376\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.39,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.49,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1792\",\n      \"detail\": \"Confirmed 10 outcomes for ad_38 in scope_376\"\n    },\n    {\n      \"source_id\": \"secondary-report_955\",\n      \"detail\": \"Confirmed invalid_estimate_rate of 5.49% for ad_38 in scope_376\"\n    },\n    {\n      \"source_id\": \"ad-limit_81\",\n      \"detail\": \"Max spend limit of 77.0 USD for ad_38 in scope_376\"\n    }\n  ],\n  \"rationale\": \"We allocate 77.0 USD to ad_38 in scope_376, which is the maximum spend limit for ad_38. ad_38 meets the secondary limit of <=8.0% with a rate of 5.49% and has 10 confirmed outcomes, satisfying the requirement of at least 8 confirmed outcomes. ad_37 has a pending outcome status (settles on 2026-11-09) and cannot be funded. The remaining 78.0 USD is left unallocated because no other supported ad or capacity remains within the budget of 155.0 USD.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 8\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_376\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_376\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.39,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.49,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1792\",\n      \"detail\": \"Confirmed 10 outcomes for ad_38 in scope_376\"\n    },\n    {\n      \"source_id\": \"secondary-report_955\",\n      \"detail\": \"Confirmed invalid_estimate_rate of 5.49% for ad_38 in scope_376\"\n    },\n    {\n      \"source_id\": \"ad-limit_81\",\n      \"detail\": \"Max spend limit of 77.0 USD for ad_38 in scope_376\"\n    }\n  ],\n  \"rationale\": \"We allocate 77.0 USD to ad_38 in scope_376, which is the maximum spend limit for ad_38. ad_38 meets the secondary limit of <=8.0% with a rate of 5.49% and has 10 confirmed outcomes, satisfying the requirement of at least 8 confirmed outcomes. ad_37 has a pending outcome status (settles on 2026-11-09) and cannot be funded. The remaining 78.0 USD is left unallocated because no other supported ad or capacity remains within the budget of 155.0 USD.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline."
+      },
+      {
+        "type": "min_outcomes",
+        "value": 8
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1792",
+        "detail": "Confirmed 10 outcomes for ad_38 in scope_376"
+      },
+      {
+        "source_id": "secondary-report_955",
+        "detail": "Confirmed invalid_estimate_rate of 5.49% for ad_38 in scope_376"
+      },
+      {
+        "source_id": "ad-limit_81",
+        "detail": "Max spend limit of 77.0 USD for ad_38 in scope_376"
+      }
+    ],
+    "rationale": "We allocate 77.0 USD to ad_38 in scope_376, which is the maximum spend limit for ad_38. ad_38 meets the secondary limit of <=8.0% with a rate of 5.49% and has 10 confirmed outcomes, satisfying the requirement of at least 8 confirmed outcomes. ad_37 has a pending outcome status (settles on 2026-11-09) and cannot be funded. The remaining 78.0 USD is left unallocated because no other supported ad or capacity remains within the budget of 155.0 USD."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5645,
+      "cached_tokens": 2026,
+      "output_tokens": 670,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6333,
+      "cached_tokens": 4051,
+      "output_tokens": 670,
+      "thinking_tokens": 0
+    }
+  ]
+}

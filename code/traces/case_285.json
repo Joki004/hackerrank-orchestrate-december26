@@ -1,0 +1,233 @@
+{
+  "case_id": "case_285",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_285",
+    "campaign_id": "campaign_26",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2147 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-21",
+    "decision_deadline": "2026-06-24",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_125",
+    "ad_126",
+    "ad_182",
+    "campaign_26",
+    "case_285",
+    "delivery_2144",
+    "delivery_2145",
+    "delivery_2146",
+    "delivery_2147",
+    "outcome-report_4502",
+    "outcome-report_4503",
+    "outcome-report_4504",
+    "outcome-report_4505",
+    "outcome-report_4506",
+    "outcome-report_4507",
+    "outcome-report_4508",
+    "outcome-report_4509",
+    "scope_1212",
+    "scope_1213",
+    "scope_1214",
+    "secondary-report_2188",
+    "secondary-report_2189",
+    "secondary-report_2190"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "value_per_outcome": 42,
+              "hist_outcomes": 190,
+              "hist_spend": 817.8,
+              "budget": 155
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 190,
+              "budget": 155,
+              "hist_spend": 817.8
+            }
+          },
+          "result": "{\"result\": 36}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "incentive": 0,
+              "value_per_outcome": 42,
+              "spend": 155,
+              "outcomes": 36
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 1357.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1357.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2147\",\n      \"detail\": \"Delivery_2147 is an outbound click event from 2026-05-20 without conversion or return tracking, so it does not provide a usable benchmark for retained Coastal Collection orders.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4503\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123 in scope_1213.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2188\",\n      \"detail\": \"Confirmed coastal collection return rate of 4.55% for ad_123 in scope_1213.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2147 measures outbound clicks only and lacks conversion or return data for retained Coastal Collection orders, so it does not provide a usable benchmark for this client. We spend the full budget of 155.0 USD on ad_123 in scope_1213, which achieved a cost per outcome of 4.3 USD and a return rate of 4.55% (meeting the <= 8.0% limit), yielding a projected net value of 1357.0 USD.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1357.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2147\",\n      \"detail\": \"Delivery_2147 is an outbound click event from 2026-05-20 without conversion or return tracking, so it does not provide a usable benchmark for retained Coastal Collection orders.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4503\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123 in scope_1213.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2188\",\n      \"detail\": \"Confirmed coastal collection return rate of 4.55% for ad_123 in scope_1213.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2147 measures outbound clicks only and lacks conversion or return data for retained Coastal Collection orders, so it does not provide a usable benchmark for this client. We spend the full budget of 155.0 USD on ad_123 in scope_1213, which achieved a cost per outcome of 4.3 USD and a return rate of 4.55% (meeting the <= 8.0% limit), yielding a projected net value of 1357.0 USD.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "coastal_collection_return_rate",
+        "operator": "<=",
+        "value": 8.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 1357.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2147",
+        "detail": "Delivery_2147 is an outbound click event from 2026-05-20 without conversion or return tracking, so it does not provide a usable benchmark for retained Coastal Collection orders."
+      },
+      {
+        "source_id": "outcome-report_4503",
+        "detail": "Confirmed retained eligible coastal collection orders for ad_123 in scope_1213."
+      },
+      {
+        "source_id": "secondary-report_2188",
+        "detail": "Confirmed coastal collection return rate of 4.55% for ad_123 in scope_1213."
+      }
+    ],
+    "rationale": "Delivery_2147 measures outbound clicks only and lacks conversion or return data for retained Coastal Collection orders, so it does not provide a usable benchmark for this client. We spend the full budget of 155.0 USD on ad_123 in scope_1213, which achieved a cost per outcome of 4.3 USD and a return rate of 4.55% (meeting the <= 8.0% limit), yielding a projected net value of 1357.0 USD."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6482,
+      "cached_tokens": 0,
+      "output_tokens": 53,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6599,
+      "cached_tokens": 4053,
+      "output_tokens": 44,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6654,
+      "cached_tokens": 4047,
+      "output_tokens": 44,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6711,
+      "cached_tokens": 4041,
+      "output_tokens": 696,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7425,
+      "cached_tokens": 4041,
+      "output_tokens": 696,
+      "thinking_tokens": 0
+    }
+  ]
+}

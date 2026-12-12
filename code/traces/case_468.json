@@ -1,0 +1,179 @@
+{
+  "case_id": "case_468",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_468",
+    "campaign_id": "campaign_26",
+    "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-18",
+    "decision_deadline": "2026-06-21",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad-limit_364",
+    "ad-limit_365",
+    "ad-limit_367",
+    "ad_123",
+    "ad_124",
+    "ad_125",
+    "ad_126",
+    "ad_182",
+    "campaign_26",
+    "case_468",
+    "delivery_1764",
+    "delivery_1765",
+    "outcome-report_3706",
+    "outcome-report_3707",
+    "outcome-report_3708",
+    "outcome-report_3709",
+    "scope_947",
+    "scope_948",
+    "secondary-report_1833",
+    "secondary-report_1834"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_123"
+          },
+          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Availability is local and cannot be transferred.\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_947 max spend is 155.0 USD.\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_948 ad_124 limit is 77.0 USD.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_947\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_947\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_1764\", \"detail\": \"Delivery for ad_123 in scope_947\"},\n    {\"source_id\": \"outcome-report_3707\", \"detail\": \"Confirmed outcomes for ad_123\"},\n    {\"source_id\": \"secondary-report_1833\", \"detail\": \"Confirmed secondary return rate for ad_123\"},\n    {\"source_id\": \"ad-limit_365\", \"detail\": \"Updated operations approval for ad_123 in scope_947 with max_spend_usd 155.0\"}\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the full 155.0 USD budget to ad_123 in scope_947 (New York), as availability is local and cannot be transferred. Ad_123 meets the secondary return rate limit of 4.76% <= 8.0%. Scope_948 (Massachusetts) is not funded because the client request budget is 155.0 USD and scope_947 absorbs the entire budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Availability is local and cannot be transferred.\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_947 max spend is 155.0 USD.\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_948 ad_124 limit is 77.0 USD.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_947\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_947\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_1764\", \"detail\": \"Delivery for ad_123 in scope_947\"},\n    {\"source_id\": \"outcome-report_3707\", \"detail\": \"Confirmed outcomes for ad_123\"},\n    {\"source_id\": \"secondary-report_1833\", \"detail\": \"Confirmed secondary return rate for ad_123\"},\n    {\"source_id\": \"ad-limit_365\", \"detail\": \"Updated operations approval for ad_123 in scope_947 with max_spend_usd 155.0\"}\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the full 155.0 USD budget to ad_123 in scope_947 (New York), as availability is local and cannot be transferred. Ad_123 meets the secondary return rate limit of 4.76% <= 8.0%. Scope_948 (Massachusetts) is not funded because the client request budget is 155.0 USD and scope_947 absorbs the entire budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Availability is local and cannot be transferred."
+      },
+      {
+        "type": "other",
+        "text": "Scope scope_947 max spend is 155.0 USD."
+      },
+      {
+        "type": "other",
+        "text": "Scope scope_948 ad_124 limit is 77.0 USD."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1764",
+        "detail": "Delivery for ad_123 in scope_947"
+      },
+      {
+        "source_id": "outcome-report_3707",
+        "detail": "Confirmed outcomes for ad_123"
+      },
+      {
+        "source_id": "secondary-report_1833",
+        "detail": "Confirmed secondary return rate for ad_123"
+      },
+      {
+        "source_id": "ad-limit_365",
+        "detail": "Updated operations approval for ad_123 in scope_947 with max_spend_usd 155.0"
+      }
+    ],
+    "rationale": "Following the recommendation, we allocate the full 155.0 USD budget to ad_123 in scope_947 (New York), as availability is local and cannot be transferred. Ad_123 meets the secondary return rate limit of 4.76% <= 8.0%. Scope_948 (Massachusetts) is not funded because the client request budget is 155.0 USD and scope_947 absorbs the entire budget."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5794,
+      "cached_tokens": 2027,
+      "output_tokens": 22,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6129,
+      "cached_tokens": 4049,
+      "output_tokens": 595,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6742,
+      "cached_tokens": 4047,
+      "output_tokens": 595,
+      "thinking_tokens": 0
+    }
+  ]
+}

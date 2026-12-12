@@ -1,0 +1,197 @@
+{
+  "case_id": "case_574",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_574",
+    "campaign_id": "campaign_07",
+    "question": "Which additional spend can we actually use for retained eligible case orders before the next operating cutoff? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-14",
+    "decision_deadline": "2026-05-16",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_446",
+    "ad-limit_447",
+    "ad-limit_449",
+    "ad_153",
+    "ad_32",
+    "ad_33",
+    "ad_34",
+    "ad_35",
+    "ad_36",
+    "campaign_07",
+    "case_574",
+    "delivery_1875",
+    "delivery_1876",
+    "outcome-report_3941",
+    "outcome-report_3942",
+    "outcome-report_3943",
+    "outcome-report_3944",
+    "scope_1027",
+    "scope_1028",
+    "secondary-report_1944",
+    "secondary-report_1945"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 150,
+              "values": [
+                150
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"error\": \"wrong arguments for total: got ['budget', 'values']\", \"hint\": \"total takes exactly: values.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "total",
+            "args": {
+              "values": [
+                150
+              ]
+            }
+          },
+          "result": "{\"result\": 150.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Availability is local and cannot be transferred.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_case_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1027\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1027\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 5.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1875\",\n      \"detail\": \"Delivery for ad_33 in scope_1027 with cost per outcome 4.55 USD and secondary return rate 5.71% meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3942\",\n      \"detail\": \"Confirmed outcomes (retained eligible stack case orders) for delivery_1875.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1944\",\n      \"detail\": \"Confirmed secondary report for eligible_case_return_rate for delivery_1875.\"\n    },\n    {\n      \"source_id\": \"ad-limit_447\",\n      \"detail\": \"Updated operations approval for ad_33 in scope_1027 setting max spend to 150.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_1027\",\n      \"detail\": \"Scope details for Mumbai scope_1027.\"\n    }\n  ],\n  \"rationale\": \"We allocate the full budget of 150.0 USD to ad_33 in scope_1027 (Mumbai) following the recommendation. Ad_33 has a confirmed cost per outcome of 4.55 USD and an eligible case return rate of 5.71%, which satisfies the secondary limit of <= 10.0%. Scope_1028 (Delhi NCR) is not funded because the total budget is fully utilized by the top-ranked scope_1027 and availability is local and cannot be transferred.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+      },
+      {
+        "type": "other",
+        "text": "Availability is local and cannot be transferred."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "eligible_case_return_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1875",
+        "detail": "Delivery for ad_33 in scope_1027 with cost per outcome 4.55 USD and secondary return rate 5.71% meeting the limit."
+      },
+      {
+        "source_id": "outcome-report_3942",
+        "detail": "Confirmed outcomes (retained eligible stack case orders) for delivery_1875."
+      },
+      {
+        "source_id": "secondary-report_1944",
+        "detail": "Confirmed secondary report for eligible_case_return_rate for delivery_1875."
+      },
+      {
+        "source_id": "ad-limit_447",
+        "detail": "Updated operations approval for ad_33 in scope_1027 setting max spend to 150.0 USD."
+      },
+      {
+        "source_id": "scope_1027",
+        "detail": "Scope details for Mumbai scope_1027."
+      }
+    ],
+    "rationale": "We allocate the full budget of 150.0 USD to ad_33 in scope_1027 (Mumbai) following the recommendation. Ad_33 has a confirmed cost per outcome of 4.55 USD and an eligible case return rate of 5.71%, which satisfies the secondary limit of <= 10.0%. Scope_1028 (Delhi NCR) is not funded because the total budget is fully utilized by the top-ranked scope_1027 and availability is local and cannot be transferred."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6664,
+      "cached_tokens": 0,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6726,
+      "cached_tokens": 4053,
+      "output_tokens": 22,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6760,
+      "cached_tokens": 4048,
+      "output_tokens": 808,
+      "thinking_tokens": 0
+    }
+  ]
+}

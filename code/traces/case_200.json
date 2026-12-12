@@ -1,0 +1,197 @@
+{
+  "case_id": "case_200",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_200",
+    "campaign_id": "campaign_18",
+    "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-04",
+    "decision_deadline": "2026-07-08",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_170",
+    "ad_220",
+    "ad_221",
+    "ad_81",
+    "ad_82",
+    "ad_83",
+    "ad_84",
+    "campaign_18",
+    "case_200",
+    "delivery_634",
+    "delivery_635",
+    "delivery_636",
+    "outcome-report_1323",
+    "outcome-report_1324",
+    "outcome-report_1325",
+    "outcome-report_1326",
+    "outcome-report_1327",
+    "outcome-report_1328",
+    "scope_200",
+    "scope_201",
+    "secondary-report_727",
+    "secondary-report_728",
+    "secondary-report_730"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_200"
+          },
+          "result": "{\"comparison_id\": \"ab-test_200\", \"reported_on\": \"2026-07-02\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_634\", \"ad_id\": \"ad_81\", \"scope_id\": \"scope_200\", \"spend_usd\": 790.32, \"assignment_method\": \"Amazon ran this ad in Atlanta on 2026-06-19. Arm A drew its control group at random from “New Amazon Grocery customers checking ZIP-code delivery”.\", \"changed_element\": \"This is the Amazon control in Atlanta. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” The button reads “Shop Now”.\", \"held_fixed\": \"The Amazon control ran on Instagram feed in Atlanta on 2026-06-19. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1323\", \"delivery_id\": \"delivery_634\", \"event\": \"first_grocery_cart_started\", \"stage\": \"funnel\", \"count\": 738, \"reported_on\": \"2026-06-24\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1324\", \"delivery_id\": \"delivery_634\", \"event\": \"fulfilled_eligible_first_grocery_order\", \"stage\": \"outcome\", \"count\": 78, \"reported_on\": \"2026-06-27\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_727\", \"delivery_id\": \"delivery_634\", \"metric\": \"substitution_rate\", \"numerator\": 60, \"denominator\": 678, \"window_days\": 3, \"reported_on\": \"2026-07-03\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 78, \"cost_per_outcome\": 10.13, \"secondary_rate_pct\": 8.85, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_635\", \"ad_id\": \"ad_170\", \"scope_id\": \"scope_200\", \"spend_usd\": 790.32, \"assignment_method\": \"Amazon ran this ad in Atlanta on 2026-06-19. Arm B received a randomized share of “New Amazon Grocery customers checking ZIP-code delivery”.\", \"ch"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_200\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_200\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.85,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Hold off on applying the proposed creative edit in Atlanta before the next flight because the secondary metric (substitution_rate) is pending settlement until 2026-07-09, which is past the decision deadline of 2026-07-08.\",\n      \"reference\": \"Check grocery delivery for your ZIP code before building a basket.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_200\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy (\\\"Check grocery delivery for your ZIP code before building a basket.\\\") vs control.\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"\n      ],\n      \"finding\": \"Arm B (ad_170) achieved a lower cost per outcome ($5.99 vs $10.13), but its secondary metric (substitution_rate) is pending and settles on 2026-07-09, missing the decision deadline of 2026-07-08.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_200\",\n      \"detail\": \"A/B test comparison between ad_81 (arm_01) and ad_170 (arm_02) in Atlanta showing pending secondary metric settlement date of 2026-07-09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_728\",\n      \"detail\": \"Secondary report for ad_170 showing substitution_rate status as pending with settlement on 2026-07-09.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1324\",\n      \"detail\": \"Outcome report for ad_81 showing 78 confirmed outcomes at $10.13 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1326\",\n      \"detail\": \"Outcome report for ad_170 showing 132 confirmed outcomes at $5.99 cost per outcome.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation suggests allocating budget to ad_81, but the question asks whether the team can apply the proposed creative edit (ad_170) in Atlanta before the next flight. While ad_170 outperformed ad_81 on cost per fulfilled first grocery order ($5.99 vs $10.13), its secondary metric (substitution_rate) is pending and scheduled to settle on 2026-07-09, which is after the decision deadline of 2026-07-08. Therefore, the team cannot confirm that the creative edit meets the secondary limit before the deadline, and the proposed edit cannot be applied yet.\"\n}\n"
+          },
+          "result": "{\"error\": \"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\", \"hint\": \"Fix these and call submit_plan again.\"}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_200\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_200\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.85,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Hold off on applying the proposed creative edit in Atlanta before the next flight because the secondary metric (substitution_rate) is pending settlement until 2026-07-09, which is past the decision deadline of 2026-07-08.\",\n      \"reference\": \"Check grocery delivery for your ZIP code before building a basket.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_200\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy (\\\"Check grocery delivery for your ZIP code before building a basket.\\\") vs control.\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"\n      ],\n      \"finding\": \"Arm B (ad_170) achieved a lower cost per outcome ($5.99 vs $10.13), but its secondary metric (substitution_rate) is pending and settles on 2026-07-09, missing the decision deadline of 2026-07-08.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_200\",\n      \"detail\": \"A/B test comparison between ad_81 (arm_01) and ad_170 (arm_02) in Atlanta showing pending secondary metric settlement date of 2026-07-09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_728\",\n      \"detail\": \"Secondary report for ad_170 showing substitution_rate status as pending with settlement on 2026-07-09.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1324\",\n      \"detail\": \"outcome report for ad_81 showing 78 confirmed outcomes at $10.13 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1326\",\n      \"detail\": \"Outcome report for ad_170 showing 132 confirmed outcomes at $5.99 cost per outcome.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, budget is allocated to ad_81 in Atlanta (scope_200). However, regarding whether the team can apply the proposed creative edit (ad_170) before the next flight: while ad_170 achieved a lower cost per outcome ($5.99 vs $10.13), its secondary metric (substitution_rate) is pending settlement until 2026-07-09. Because this settlement date is after the decision deadline of 2026-07-08, the team cannot apply the creative edit before verifying that it meets the secondary limit.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_170",
+        "element": "ad copy opening line",
+        "proposed_change": "Hold off on applying the proposed creative edit in Atlanta before the next flight because the secondary metric (substitution_rate) is pending settlement until 2026-07-09, which is past the decision deadline of 2026-07-08.",
+        "reference": "Check grocery delivery for your ZIP code before building a basket."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_200",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy (\"Check grocery delivery for your ZIP code before building a basket.\") vs control."
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm B (ad_170) achieved a lower cost per outcome ($5.99 vs $10.13), but its secondary metric (substitution_rate) is pending and settles on 2026-07-09, missing the decision deadline of 2026-07-08."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_200",
+        "detail": "A/B test comparison between ad_81 (arm_01) and ad_170 (arm_02) in Atlanta showing pending secondary metric settlement date of 2026-07-09."
+      },
+      {
+        "source_id": "secondary-report_728",
+        "detail": "Secondary report for ad_170 showing substitution_rate status as pending with settlement on 2026-07-09."
+      },
+      {
+        "source_id": "outcome-report_1324",
+        "detail": "outcome report for ad_81 showing 78 confirmed outcomes at $10.13 cost per outcome."
+      },
+      {
+        "source_id": "outcome-report_1326",
+        "detail": "Outcome report for ad_170 showing 132 confirmed outcomes at $5.99 cost per outcome."
+      }
+    ],
+    "rationale": "Following the recommendation, budget is allocated to ad_81 in Atlanta (scope_200). However, regarding whether the team can apply the proposed creative edit (ad_170) before the next flight: while ad_170 achieved a lower cost per outcome ($5.99 vs $10.13), its secondary metric (substitution_rate) is pending settlement until 2026-07-09. Because this settlement date is after the decision deadline of 2026-07-08, the team cannot apply the creative edit before verifying that it meets the secondary limit."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6015,
+      "cached_tokens": 0,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7036,
+      "cached_tokens": 4055,
+      "output_tokens": 1108,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8189,
+      "cached_tokens": 6084,
+      "output_tokens": 1092,
+      "thinking_tokens": 0
+    }
+  ]
+}

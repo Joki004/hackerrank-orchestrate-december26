@@ -1,0 +1,130 @@
+{
+  "case_id": "case_510",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_510",
+    "campaign_id": "campaign_28",
+    "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-29",
+    "decision_deadline": "2026-09-01",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_131",
+    "ad_132",
+    "ad_133",
+    "ad_134",
+    "ad_184",
+    "campaign_28",
+    "case_510",
+    "delivery_1212",
+    "delivery_1213",
+    "delivery_1214",
+    "outcome-report_2535",
+    "outcome-report_2536",
+    "outcome-report_2537",
+    "outcome-report_2538",
+    "outcome-report_2539",
+    "outcome-report_2540",
+    "scope_590",
+    "scope_591",
+    "secondary-report_1281",
+    "secondary-report_1282",
+    "secondary-report_1283"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"First sandbox publish failure rate must be <= 10.0%\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_591 is not eligible\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1213\",\n      \"detail\": \"ad_132 meets the secondary limit with an 8.0% failure rate and cost per outcome of $6.05 in scope_590.\"\n    },\n    {\n      \"source_id\": \"delivery_1212\",\n      \"detail\": \"ad_131 fails the secondary limit with an 11.0% failure rate in scope_590.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, ad_132 is funded for the full budget of $120.0 in scope_590 because it meets the secondary limit of <= 10% first sandbox publish failure rate (achieving 8.0%), whereas ad_131 fails the secondary limit with an 11.0% failure rate. Scope_591 is ineligible.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "First sandbox publish failure rate must be <= 10.0%"
+      },
+      {
+        "type": "other",
+        "text": "Scope scope_591 is not eligible"
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1213",
+        "detail": "ad_132 meets the secondary limit with an 8.0% failure rate and cost per outcome of $6.05 in scope_590."
+      },
+      {
+        "source_id": "delivery_1212",
+        "detail": "ad_131 fails the secondary limit with an 11.0% failure rate in scope_590."
+      }
+    ],
+    "rationale": "Following the recommendation, ad_132 is funded for the full budget of $120.0 in scope_590 because it meets the secondary limit of <= 10% first sandbox publish failure rate (achieving 8.0%), whereas ad_131 fails the secondary limit with an 11.0% failure rate. Scope_591 is ineligible."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5840,
+      "cached_tokens": 0,
+      "output_tokens": 588,
+      "thinking_tokens": 0
+    }
+  ]
+}

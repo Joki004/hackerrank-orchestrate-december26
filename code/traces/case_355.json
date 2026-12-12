@@ -1,0 +1,238 @@
+{
+  "case_id": "case_355",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_355",
+    "campaign_id": "campaign_30",
+    "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+    "as_of": "2026-11-14",
+    "decision_deadline": "2026-11-17",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "pack_source_ids": [
+    "ad_139",
+    "ad_140",
+    "ad_141",
+    "ad_142",
+    "ad_187",
+    "ad_202",
+    "ad_203",
+    "campaign_30",
+    "case_355",
+    "delivery_707",
+    "delivery_708",
+    "delivery_709",
+    "delivery_710",
+    "outcome-report_1469",
+    "outcome-report_1470",
+    "outcome-report_1471",
+    "outcome-report_1472",
+    "outcome-report_1473",
+    "outcome-report_1474",
+    "outcome-report_1475",
+    "outcome-report_1476",
+    "scope_248",
+    "scope_249",
+    "secondary-report_805",
+    "secondary-report_806",
+    "secondary-report_807",
+    "secondary-report_808"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_355"
+          },
+          "result": "{\"comparison_id\": \"ab-test_355\", \"reported_on\": \"2026-11-14\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_707\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_248\", \"spend_usd\": 425.85, \"assignment_method\": \"Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1469\", \"delivery_id\": \"delivery_707\", \"event\": \"attributed_new_copilot_app_install\", \"stage\": \"funnel\", \"count\": 317, \"reported_on\": \"2026-10-26\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1470\", \"delivery_id\": \"delivery_707\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 65, \"reported_on\": \"2026-10-28\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_805\", \"delivery_id\": \"delivery_707\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 30, \"denominator\": 276, \"window_days\": 3, \"reported_on\": \"2026-11-03\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 65, \"cost_per_outcome\": 6.55, \"secondary_rate_pct\": 10.87, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_708\", \"ad_id\": \"ad_187\", \"scope_id\": \"scope_248\", \"spend_usd\": 255.5, \"assignment_method\": \"First treatment delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoi"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "denominator": 360,
+              "numerator": 120
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 33.33}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Credit a developer’s first verified result for the assigned workflow after installation.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"value\": 12.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.48,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"opening line / opening-line experiment design\",\n      \"proposed_change\": \"Maintain ad_187 as recommended by the pack, but if the opening-line experiment is inconclusive due to delivery variance, redesign the experiment with balanced delivery weights across batches and pre-registered assignment windows.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_355\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The opening-line experiment compared incumbent ad_139 (arm_01, delivery_707) against treatment ad_187 across two delivery batches (delivery_708 and delivery_709). Pooled across deliveries 708 and 709, ad_187 achieved 120 outcomes on $425.85 spend (cost per outcome $3.55, failure rate 10.48%), outperforming ad_139 (65 outcomes on $425.85 spend, cost per outcome $6.55, failure rate 10.87%). However, batch delivery instability (delivery_708 cost per outcome $8.52 vs delivery_709 cost per outcome $1.89) makes individual batch performance inconclusive, even though the pooled result improves verified completion cost.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1470\",\n      \"detail\": \"Ad 139 confirmed 65 outcomes in delivery 707.\"\n    },\n    {\n      \"source_id\": \"secondary-report_805\",\n      \"detail\": \"Ad 139 secondary workflow verification failure rate is 10.87% (numerator 30, denominator 276) in delivery 707.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1472\",\n      \"detail\": \"Ad 187 confirmed 30 outcomes in delivery 708.\"\n    },\n    {\n      \"source_id\": \"secondary-report_806\",\n      \"detail\": \"Ad 187 secondary workflow verification failure rate is 11.11% in delivery 708.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1474\",\n      \"detail\": \"Ad 187 confirmed 90 outcomes in delivery 709.\"\n    },\n    {\n      \"source_id\": \"secondary-report_807\",\n      \"detail\": \"Ad 187 secondary workflow verification failure rate is 9.8% in delivery 709.\"\n    }\n  ],\n  \"rationale\": \"The opening-line experiment compares control ad_139 (delivery_707) with treatment ad_187 (deliveries 708 and 709). While the pooled treatment result for ad_187 improves cost per outcome ($3.55 vs $6.55 for ad_139) and meets the secondary failure rate limit (10.48% <= 12.0%), individual delivery batches for ad_187 show severe variance (delivery_708 cost per outcome $8.52 vs delivery_709 cost per outcome $1.89), rendering the single-batch evidence inconclusive. If the evidence is deemed inconclusive due to delivery instability, the experiment design should be changed to enforce balanced delivery weights and strict pre-registered assignment windows across batches. Following the recommendation, we allocate the full $130.00 budget to ad_187 in scope_248.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Credit a developer’s first verified result for the assigned workflow after installation.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"value\": 12.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.48,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"opening line / opening-line experiment design\",\n      \"proposed_change\": \"Maintain ad_187 as recommended by the pack, but if the opening-line experiment is inconclusive due to delivery variance, redesign the experiment with balanced delivery weights across batches and pre-registered assignment windows.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_355\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The opening-line experiment compared incumbent ad_139 (arm_01, delivery_707) against treatment ad_187 across two delivery batches (delivery_708 and delivery_709). Pooled across deliveries 708 and 709, ad_187 achieved 120 outcomes on $425.85 spend (cost per outcome $3.55, failure rate 10.48%), outperforming ad_139 (65 outcomes on $425.85 spend, cost per outcome $6.55, failure rate 10.87%). However, batch delivery instability (delivery_708 cost per outcome $8.52 vs delivery_709 cost per outcome $1.89) makes individual batch performance inconclusive, even though the pooled result improves verified completion cost.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1470\",\n      \"detail\": \"Ad 139 confirmed 65 outcomes in delivery 707.\"\n    },\n    {\n      \"source_id\": \"secondary-report_805\",\n      \"detail\": \"Ad 139 secondary workflow verification failure rate is 10.87% (numerator 30, denominator 276) in delivery 707.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1472\",\n      \"detail\": \"Ad 187 confirmed 30 outcomes in delivery 708.\"\n    },\n    {\n      \"source_id\": \"secondary-report_806\",\n      \"detail\": \"Ad 187 secondary workflow verification failure rate is 11.11% in delivery 708.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1474\",\n      \"detail\": \"Ad 187 confirmed 90 outcomes in delivery 709.\"\n    },\n    {\n      \"source_id\": \"secondary-report_807\",\n      \"detail\": \"Ad 187 secondary workflow verification failure rate is 9.8% in delivery 709.\"\n    }\n  ],\n  \"rationale\": \"The opening-line experiment compares control ad_139 (delivery_707) with treatment ad_187 (deliveries 708 and 709). While the pooled treatment result for ad_187 improves cost per outcome ($3.55 vs $6.55 for ad_139) and meets the secondary failure rate limit (10.48% <= 12.0%), individual delivery batches for ad_187 show severe variance (delivery_708 cost per outcome $8.52 vs delivery_709 cost per outcome $1.89), rendering the single-batch evidence inconclusive. If the evidence is deemed inconclusive due to delivery instability, the experiment design should be changed to enforce balanced delivery weights and strict pre-registered assignment windows across batches. Following the recommendation, we allocate the full $130.00 budget to ad_187 in scope_248.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Credit a developer’s first verified result for the assigned workflow after installation."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "workflow_verification_failure_rate",
+        "operator": "<=",
+        "value": 12.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "opening line / opening-line experiment design",
+        "proposed_change": "Maintain ad_187 as recommended by the pack, but if the opening-line experiment is inconclusive due to delivery variance, redesign the experiment with balanced delivery weights across batches and pre-registered assignment windows.",
+        "reference": "Verify the assigned workflow result before finishing the exercise."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "The opening-line experiment compared incumbent ad_139 (arm_01, delivery_707) against treatment ad_187 across two delivery batches (delivery_708 and delivery_709). Pooled across deliveries 708 and 709, ad_187 achieved 120 outcomes on $425.85 spend (cost per outcome $3.55, failure rate 10.48%), outperforming ad_139 (65 outcomes on $425.85 spend, cost per outcome $6.55, failure rate 10.87%). However, batch delivery instability (delivery_708 cost per outcome $8.52 vs delivery_709 cost per outcome $1.89) makes individual batch performance inconclusive, even though the pooled result improves verified completion cost."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1470",
+        "detail": "Ad 139 confirmed 65 outcomes in delivery 707."
+      },
+      {
+        "source_id": "secondary-report_805",
+        "detail": "Ad 139 secondary workflow verification failure rate is 10.87% (numerator 30, denominator 276) in delivery 707."
+      },
+      {
+        "source_id": "outcome-report_1472",
+        "detail": "Ad 187 confirmed 30 outcomes in delivery 708."
+      },
+      {
+        "source_id": "secondary-report_806",
+        "detail": "Ad 187 secondary workflow verification failure rate is 11.11% in delivery 708."
+      },
+      {
+        "source_id": "outcome-report_1474",
+        "detail": "Ad 187 confirmed 90 outcomes in delivery 709."
+      },
+      {
+        "source_id": "secondary-report_807",
+        "detail": "Ad 187 secondary workflow verification failure rate is 9.8% in delivery 709."
+      }
+    ],
+    "rationale": "The opening-line experiment compares control ad_139 (delivery_707) with treatment ad_187 (deliveries 708 and 709). While the pooled treatment result for ad_187 improves cost per outcome ($3.55 vs $6.55 for ad_139) and meets the secondary failure rate limit (10.48% <= 12.0%), individual delivery batches for ad_187 show severe variance (delivery_708 cost per outcome $8.52 vs delivery_709 cost per outcome $1.89), rendering the single-batch evidence inconclusive. If the evidence is deemed inconclusive due to delivery instability, the experiment design should be changed to enforce balanced delivery weights and strict pre-registered assignment windows across batches. Following the recommendation, we allocate the full $130.00 budget to ad_187 in scope_248."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6583,
+      "cached_tokens": 2029,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7982,
+      "cached_tokens": 4060,
+      "output_tokens": 30,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8026,
+      "cached_tokens": 4055,
+      "output_tokens": 1343,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9387,
+      "cached_tokens": 6085,
+      "output_tokens": 1343,
+      "thinking_tokens": 0
+    }
+  ]
+}

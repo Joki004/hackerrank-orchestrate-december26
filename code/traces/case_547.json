@@ -1,0 +1,207 @@
+{
+  "case_id": "case_547",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_547",
+    "campaign_id": "campaign_26",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-20",
+    "decision_deadline": "2026-06-23",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_125",
+    "ad_126",
+    "ad_182",
+    "campaign_26",
+    "case_547",
+    "delivery_1852",
+    "delivery_1853",
+    "delivery_1854",
+    "delivery_1855",
+    "delivery_1856",
+    "delivery_1857",
+    "outcome-report_3892",
+    "outcome-report_3893",
+    "outcome-report_3894",
+    "outcome-report_3895",
+    "outcome-report_3896",
+    "outcome-report_3897",
+    "outcome-report_3898",
+    "outcome-report_3899",
+    "outcome-report_3900",
+    "outcome-report_3901",
+    "outcome-report_3902",
+    "outcome-report_3903",
+    "scope_1010",
+    "scope_1011",
+    "scope_1012",
+    "secondary-report_1921",
+    "secondary-report_1922",
+    "secondary-report_1923",
+    "secondary-report_1924",
+    "secondary-report_1925",
+    "secondary-report_1926"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 155,
+              "hist_outcomes": 208,
+              "hist_spend": 673.28
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 47}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 47,
+              "incentive": 0,
+              "value_per_outcome": 42,
+              "spend": 155
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 1819.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible scopes only: scope_1010 has max_spend_usd 0; scope_1012 has eligible 0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"primary\": {\n        \"name\": \"net_contribution\",\n        \"value\": 1819.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3899\",\n      \"detail\": \"Confirmed outcomes (208 retained eligible coastal collection orders) for ad_124 in scope_1011.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1924\",\n      \"detail\": \"Confirmed return rate (5.0%) for ad_124 in scope_1011.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be placed in New York desktop (scope_1011) using ad_124, which achieved the most efficient qualified delivery with a cost per outcome of USD 3.24 and return rate of 5.0% (meeting the <= 8.0% limit). The breakdown that matters is device/os (mobile vs desktop in New York), where desktop users on web (scope_1011) significantly outperformed mobile users on iOS (scope_1010) for ad_124. Allocating the full USD 155.0 budget to ad_124 in scope_1011 projects 47 outcomes and a net value of USD 1819.0.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible scopes only: scope_1010 has max_spend_usd 0; scope_1012 has eligible 0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"primary\": {\n        \"name\": \"net_contribution\",\n        \"value\": 1819.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3899\",\n      \"detail\": \"Confirmed outcomes (208 retained eligible coastal collection orders) for ad_124 in scope_1011.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1924\",\n      \"detail\": \"Confirmed return rate (5.0%) for ad_124 in scope_1011.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be placed in New York desktop (scope_1011) using ad_124, which achieved the most efficient qualified delivery with a cost per outcome of USD 3.24 and return rate of 5.0% (meeting the <= 8.0% limit). The breakdown that matters is device/os (mobile vs desktop in New York), where desktop users on web (scope_1011) significantly outperformed mobile users on iOS (scope_1010) for ad_124. Allocating the full USD 155.0 budget to ad_124 in scope_1011 projects 47 outcomes and a net value of USD 1819.0.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Eligible scopes only: scope_1010 has max_spend_usd 0; scope_1012 has eligible 0."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "primary": {
+          "name": "net_contribution",
+          "value": 1819.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3899",
+        "detail": "Confirmed outcomes (208 retained eligible coastal collection orders) for ad_124 in scope_1011."
+      },
+      {
+        "source_id": "secondary-report_1924",
+        "detail": "Confirmed return rate (5.0%) for ad_124 in scope_1011."
+      }
+    ],
+    "rationale": "The next spend should be placed in New York desktop (scope_1011) using ad_124, which achieved the most efficient qualified delivery with a cost per outcome of USD 3.24 and return rate of 5.0% (meeting the <= 8.0% limit). The breakdown that matters is device/os (mobile vs desktop in New York), where desktop users on web (scope_1011) significantly outperformed mobile users on iOS (scope_1010) for ad_124. Allocating the full USD 155.0 budget to ad_124 in scope_1011 projects 47 outcomes and a net value of USD 1819.0."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7447,
+      "cached_tokens": 0,
+      "output_tokens": 47,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7503,
+      "cached_tokens": 4058,
+      "output_tokens": 44,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7560,
+      "cached_tokens": 4053,
+      "output_tokens": 643,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8221,
+      "cached_tokens": 6077,
+      "output_tokens": 643,
+      "thinking_tokens": 0
+    }
+  ]
+}

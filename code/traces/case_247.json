@@ -1,0 +1,250 @@
+{
+  "case_id": "case_247",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_247",
+    "campaign_id": "campaign_28",
+    "question": "LinkedIn can buy one Texas placement block for the next Campaign Manager exercise. Which signed block should it reserve to get more organizations to their first verified sandbox publish? Count each eligible organization once when its first sandbox campaign is verified as published. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-08-27",
+    "decision_deadline": "2026-08-30",
+    "budget_usd": 120.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_731",
+    "ad-limit_732",
+    "ad-limit_733",
+    "ad_131",
+    "ad_132",
+    "ad_133",
+    "ad_134",
+    "ad_184",
+    "campaign_28",
+    "case_247",
+    "delivery_1000",
+    "delivery_1001",
+    "delivery_1002",
+    "outcome-report_2055",
+    "outcome-report_2056",
+    "outcome-report_2057",
+    "outcome-report_2058",
+    "outcome-report_2060",
+    "outcome-report_2061",
+    "scope_451",
+    "scope_452",
+    "secondary-report_1069",
+    "secondary-report_1070",
+    "secondary-report_1071"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 53,
+              "hist_outcomes": 140,
+              "hist_spend": 590.1
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 12}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 590.1,
+              "hist_outcomes": 98,
+              "budget": 107
+            }
+          },
+          "result": "{\"result\": 17}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"}, {\"type\": \"shared_cap\", \"ads\": [\"ad_131\", \"ad_132\"], \"max_usd\": 120.0}, {\"type\": \"other\", \"text\": \"Scope 452 is not eligible\"}], \"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_451\"}, \"allocation_usd\": 53.0}], \"unallocated_budget_usd\": 67.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_451\"}, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 12, \"unit\": \"outcomes\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.92, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"ad-limit_731\", \"detail\": \"Signed indivisible booking for ad_131: $53 total.\"}, {\"source_id\": \"delivery_1000\", \"detail\": \"Historical outcomes and spend for ad_131 in scope_451.\"}, {\"source_id\": \"secondary-report_1069\", \"detail\": \"Historical secondary rate for ad_131 meeting the limit.\"}], \"rationale\": \"Departs from the recommendation because the question specifies to buy one Texas placement block (signed block) as a complete block with no partial blocks and no splitting across ads. Ad_131 has a signed block quote of $53 (ad-limit_731), meeting the secondary rate limit of 7.92% <= 10.0% (secondary-report_1069), projecting 12 outcomes (delivery_1000). Ad_132 has a quote of $107 (ad-limit_733). Since budget_usd is 120.0, booking ad_132 ($107) leaves $13.0 unallocated, but the rule states 'No partial blocks. Book at most one complete block at its signed amount', meaning we must reserve the entire block price ($53 for ad_131 or $107 for ad_132). Comparing total outcomes projected: ad_131 projects 12 outcomes for $53, while ad_132 projects 17 outcomes for $107. However, the recommendation suggests splitting across ad_132 and ad_131 ($107 + $13), which violates the no-partial-blocks rule for indivisible bookings ('This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement'). Booking ad_131 in full takes $53, leaving $67 unallocated.\"} друз"
+          },
+          "result": "{\"error\": \"plan_json is not valid JSON: Extra data: line 1 column 2241 (char 2240)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_131\", \"ad_132\"], \"max_usd\": 120.0},\n    {\"type\": \"other\", \"text\": \"Scope 452 is not eligible\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_451\"\n      },\n      \"allocation_usd\": 107.0\n    }\n  ],\n  \"unallocated_budget_usd\": 13.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_451\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 17,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.04,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_733\",\n      \"detail\": \"Signed indivisible booking for ad_132: $107 total.\"\n    },\n    {\n      \"source_id\": \"delivery_1001\",\n      \"detail\": \"Historical outcomes and spend for ad_132 in scope_451.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1070\",\n      \"detail\": \"Historical secondary rate for ad_132 meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation suggests splitting the scope across ad_132 and ad_131 ($107 + $13), but the prompt and ad limits specify 'Signed indivisible booking for the next flight: $107 total, one market and ad. No partial placement.' Ad_132 requires $107, which fits within the $120 budget, leaving $13 unallocated because no partial blocks are allowed and no other block can fit in the remaining $13. Ad_132 yields 17 projected outcomes with a failure rate of 7.04%, meeting the secondary limit.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_131\", \"ad_132\"], \"max_usd\": 120.0},\n    {\"type\": \"other\", \"text\": \"Scope 452 is not eligible\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_451\"\n      },\n      \"allocation_usd\": 107.0\n    }\n  ],\n  \"unallocated_budget_usd\": 13.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_451\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 17,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.04,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_733\",\n      \"detail\": \"Signed indivisible booking for ad_132: $107 total.\"\n    },\n    {\n      \"source_id\": \"delivery_1001\",\n      \"detail\": \"Historical outcomes and spend for ad_132 in scope_451.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1070\",\n      \"detail\": \"Historical secondary rate for ad_132 meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation suggests splitting the scope across ad_132 and ad_131 ($107 + $13), but the prompt and ad limits specify 'Signed indivisible booking for the next flight: $107 total, one market and ad. No partial placement.' Ad_132 requires $107, which fits within the $120 budget, leaving $13 unallocated because no partial blocks are allowed and no other block can fit in the remaining $13. Ad_132 yields 17 projected outcomes with a failure rate of 7.04%, meeting the secondary limit.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_131 in scope_451: recommended USD 13, your plan USD 0\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_131\", \"ad_132\"], \"max_usd\": 120.0},\n    {\"type\": \"other\", \"text\": \"Scope 452 is not eligible\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_451\"\n      },\n      \"allocation_usd\": 107.0\n    }\n  ],\n  \"unallocated_budget_usd\": 13.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_451\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 17,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.04,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_733\",\n      \"detail\": \"Signed indivisible booking for ad_132: $107 total.\"\n    },\n    {\n      \"source_id\": \"delivery_1001\",\n      \"detail\": \"Historical outcomes and spend for ad_132 in scope_451.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1070\",\n      \"detail\": \"Historical secondary rate for ad_132 meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation allocates $13 to ad_131, but the evidence states that ad_131 has a signed indivisible booking of $53 and ad_132 has a signed indivisible booking of $107 with no partial placements allowed ('Signed indivisible booking for the next flight: $107 total, one market and ad. No partial placement'). Booking a partial block of ad_131 for $13 violates the no-partial-blocks rule. Therefore, we book the single complete block for ad_132 at $107, leaving $13 unallocated from the $120 budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Book at most one complete block at its signed amount. No partial blocks."
+      },
+      {
+        "type": "shared_cap",
+        "ads": [
+          "ad_131",
+          "ad_132"
+        ],
+        "max_usd": 120.0
+      },
+      {
+        "type": "other",
+        "text": "Scope 452 is not eligible"
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "allocation_usd": 107.0
+      }
+    ],
+    "unallocated_budget_usd": 13.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 17,
+          "unit": "outcomes",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_733",
+        "detail": "Signed indivisible booking for ad_132: $107 total."
+      },
+      {
+        "source_id": "delivery_1001",
+        "detail": "Historical outcomes and spend for ad_132 in scope_451."
+      },
+      {
+        "source_id": "secondary-report_1070",
+        "detail": "Historical secondary rate for ad_132 meeting the limit."
+      }
+    ],
+    "rationale": "Departs from the recommendation because the recommendation allocates $13 to ad_131, but the evidence states that ad_131 has a signed indivisible booking of $53 and ad_132 has a signed indivisible booking of $107 with no partial placements allowed ('Signed indivisible booking for the next flight: $107 total, one market and ad. No partial placement'). Booking a partial block of ad_131 for $13 violates the no-partial-blocks rule. Therefore, we book the single complete block for ad_132 at $107, leaving $13 unallocated from the $120 budget."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6412,
+      "cached_tokens": 0,
+      "output_tokens": 45,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6466,
+      "cached_tokens": 4052,
+      "output_tokens": 43,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6520,
+      "cached_tokens": 4046,
+      "output_tokens": 739,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7321,
+      "cached_tokens": 4046,
+      "output_tokens": 685,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8024,
+      "cached_tokens": 4045,
+      "output_tokens": 685,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8792,
+      "cached_tokens": 0,
+      "output_tokens": 690,
+      "thinking_tokens": 0
+    }
+  ]
+}

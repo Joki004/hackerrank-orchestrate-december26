@@ -1,0 +1,184 @@
+{
+  "case_id": "case_448",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_448",
+    "campaign_id": "campaign_21",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2255 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-18",
+    "decision_deadline": "2026-10-22",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_100",
+    "ad_174",
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_448",
+    "delivery_2252",
+    "delivery_2253",
+    "delivery_2254",
+    "delivery_2255",
+    "outcome-report_4732",
+    "outcome-report_4733",
+    "outcome-report_4734",
+    "outcome-report_4735",
+    "outcome-report_4736",
+    "outcome-report_4737",
+    "outcome-report_4738",
+    "outcome-report_4739",
+    "scope_1291",
+    "scope_1292",
+    "scope_1293",
+    "secondary-report_2278",
+    "secondary-report_2279",
+    "secondary-report_2280"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "denominator": 470,
+              "numerator": 40
+            }
+          },
+          "result": "{\"result\": 8.51}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use delivery_2255 as the reference extract for this review.\"},\n    {\"type\": \"other\", \"text\": \"Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"},\n    {\"type\": \"other\", \"text\": \"Turn interest in early access and app exclusives into first PUMA app orders from mobile shoppers in Colorado and Texas who have yet to place an order through the app.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4733\",\n      \"detail\": \"Confirmed outcome count for ad_97 in scope_1292.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2278\",\n      \"detail\": \"Confirmed seven day uninstall rate for ad_97 in scope_1292.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4739\",\n      \"detail\": \"Reference extract delivery_2255 showing outbound clicks for past campaign report.\"\n    }\n  ],\n  \"rationale\": \"delivery_2255 is from a past campaign report (Colorado, iOS) measuring outbound clicks rather than fulfilled first app orders, so it does not measure the success event and is not a usable benchmark for this client. We fund scope_1292 with ad_97 at USD 130.0 following the recommendation, achieving a cost per outcome of USD 5.88 and a seven-day uninstall rate of 8.51% (meeting the limit <= 10.0%).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use delivery_2255 as the reference extract for this review.\"},\n    {\"type\": \"other\", \"text\": \"Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"},\n    {\"type\": \"other\", \"text\": \"Turn interest in early access and app exclusives into first PUMA app orders from mobile shoppers in Colorado and Texas who have yet to place an order through the app.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4733\",\n      \"detail\": \"Confirmed outcome count for ad_97 in scope_1292.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2278\",\n      \"detail\": \"Confirmed seven day uninstall rate for ad_97 in scope_1292.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4739\",\n      \"detail\": \"Reference extract delivery_2255 showing outbound clicks for past campaign report.\"\n    }\n  ],\n  \"rationale\": \"delivery_2255 is from a past campaign report (Colorado, iOS) measuring outbound clicks rather than fulfilled first app orders, so it does not measure the success event and is not a usable benchmark for this client. We fund scope_1292 with ad_97 at USD 130.0 following the recommendation, achieving a cost per outcome of USD 5.88 and a seven-day uninstall rate of 8.51% (meeting the limit <= 10.0%).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Use delivery_2255 as the reference extract for this review."
+      },
+      {
+        "type": "other",
+        "text": "Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+      },
+      {
+        "type": "other",
+        "text": "Turn interest in early access and app exclusives into first PUMA app orders from mobile shoppers in Colorado and Texas who have yet to place an order through the app."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4733",
+        "detail": "Confirmed outcome count for ad_97 in scope_1292."
+      },
+      {
+        "source_id": "secondary-report_2278",
+        "detail": "Confirmed seven day uninstall rate for ad_97 in scope_1292."
+      },
+      {
+        "source_id": "outcome-report_4739",
+        "detail": "Reference extract delivery_2255 showing outbound clicks for past campaign report."
+      }
+    ],
+    "rationale": "delivery_2255 is from a past campaign report (Colorado, iOS) measuring outbound clicks rather than fulfilled first app orders, so it does not measure the success event and is not a usable benchmark for this client. We fund scope_1292 with ad_97 at USD 130.0 following the recommendation, achieving a cost per outcome of USD 5.88 and a seven-day uninstall rate of 8.51% (meeting the limit <= 10.0%)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6444,
+      "cached_tokens": 0,
+      "output_tokens": 29,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6486,
+      "cached_tokens": 4052,
+      "output_tokens": 675,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7179,
+      "cached_tokens": 4050,
+      "output_tokens": 675,
+      "thinking_tokens": 0
+    }
+  ]
+}

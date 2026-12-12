@@ -1,0 +1,155 @@
+{
+  "case_id": "case_38",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_38",
+    "campaign_id": "campaign_15",
+    "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_166",
+    "ad_67",
+    "ad_68",
+    "ad_69",
+    "ad_70",
+    "campaign_15",
+    "case_38",
+    "delivery_814",
+    "delivery_815",
+    "delivery_816",
+    "outcome-report_1627",
+    "outcome-report_1628",
+    "outcome-report_1629",
+    "outcome-report_1630",
+    "outcome-report_1631",
+    "outcome-report_1632",
+    "scope_329",
+    "scope_330",
+    "secondary-report_883",
+    "secondary-report_884",
+    "secondary-report_885"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Client is optimizing for fulfilled featured multipack orders\"},\n    {\"type\": \"audit_floor\", \"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_verified_multipack_order\",\n        \"value\": 2.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_814\",\n      \"detail\": \"Ad ad_67 in scope_329 achieves cost per outcome of 2.62 USD and stock-related cancellation rate of 8.0% meeting the limit <= 8.0%\"\n    },\n    {\n      \"source_id\": \"outcome-report_1628\",\n      \"detail\": \"Confirmed fulfilled_featured_multipack_order outcomes for delivery_814\"\n    },\n    {\n      \"source_id\": \"secondary-report_883\",\n      \"detail\": \"Confirmed stock_related_cancellation_rate secondary report for delivery_814\"\n    }\n  ],\n  \"rationale\": \"Ad_67 in scope_329 meets the secondary limit (stock-related cancellation rate 8.0% <= 8.0%) and has the lowest cost per outcome (2.62 USD), matching the recommendation to allocate the 145.00 USD budget to ad_67.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Client is optimizing for fulfilled featured multipack orders\"},\n    {\"type\": \"audit_floor\", \"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_verified_multipack_order\",\n        \"value\": 2.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_814\",\n      \"detail\": \"Ad ad_67 in scope_329 achieves cost per outcome of 2.62 USD and stock-related cancellation rate of 8.0% meeting the limit <= 8.0%\"\n    },\n    {\n      \"source_id\": \"outcome-report_1628\",\n      \"detail\": \"Confirmed fulfilled_featured_multipack_order outcomes for delivery_814\"\n    },\n    {\n      \"source_id\": \"secondary-report_883\",\n      \"detail\": \"Confirmed stock_related_cancellation_rate secondary report for delivery_814\"\n    }\n  ],\n  \"rationale\": \"Ad_67 in scope_329 meets the secondary limit (stock-related cancellation rate 8.0% <= 8.0%) and has the lowest cost per outcome (2.62 USD), matching the recommendation to allocate the 145.00 USD budget to ad_67.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Client is optimizing for fulfilled featured multipack orders"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "stock_related_cancellation_rate",
+        "operator": "<=",
+        "value": 8.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "primary": {
+          "name": "cost_per_verified_multipack_order",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_814",
+        "detail": "Ad ad_67 in scope_329 achieves cost per outcome of 2.62 USD and stock-related cancellation rate of 8.0% meeting the limit <= 8.0%"
+      },
+      {
+        "source_id": "outcome-report_1628",
+        "detail": "Confirmed fulfilled_featured_multipack_order outcomes for delivery_814"
+      },
+      {
+        "source_id": "secondary-report_883",
+        "detail": "Confirmed stock_related_cancellation_rate secondary report for delivery_814"
+      }
+    ],
+    "rationale": "Ad_67 in scope_329 meets the secondary limit (stock-related cancellation rate 8.0% <= 8.0%) and has the lowest cost per outcome (2.62 USD), matching the recommendation to allocate the 145.00 USD budget to ad_67."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5888,
+      "cached_tokens": 0,
+      "output_tokens": 613,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6519,
+      "cached_tokens": 4052,
+      "output_tokens": 613,
+      "thinking_tokens": 0
+    }
+  ]
+}

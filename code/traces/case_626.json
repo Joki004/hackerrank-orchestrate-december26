@@ -1,0 +1,256 @@
+{
+  "case_id": "case_626",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_626",
+    "campaign_id": "campaign_18",
+    "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": 160.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 1.25,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_758",
+    "ad-limit_760",
+    "ad_170",
+    "ad_220",
+    "ad_221",
+    "ad_81",
+    "ad_82",
+    "ad_83",
+    "ad_84",
+    "campaign_18",
+    "case_626",
+    "delivery_1304",
+    "delivery_1305",
+    "delivery_1306",
+    "outcome-report_2744",
+    "outcome-report_2745",
+    "outcome-report_2746",
+    "outcome-report_2747",
+    "outcome-report_2748",
+    "outcome-report_2749",
+    "outcome-report_2750",
+    "scope_649",
+    "scope_650",
+    "secondary-report_1373",
+    "secondary-report_1374",
+    "secondary-report_1375"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 96,
+              "budget": 160,
+              "hist_spend": 589.6
+            }
+          },
+          "result": "{\"result\": 26}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 128,
+              "budget": 160,
+              "hist_spend": 589.6
+            }
+          },
+          "result": "{\"result\": 34}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "value_per_outcome": 11.6,
+              "incentive": 1.25,
+              "spend": 160,
+              "outcomes": 26
+            }
+          },
+          "result": "{\"result\": 109.1}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "spend": 160,
+              "incentive": 1.25,
+              "outcomes": 34,
+              "value_per_outcome": 6.75
+            }
+          },
+          "result": "{\"result\": 27.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first paid and fulfilled grocery order once per eligible customer.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the settled historical secondary rate to check eligibility.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 109.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2748\",\n      \"detail\": \"Historical outcomes (96 fulfilled first grocery orders) for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1373\",\n      \"detail\": \"Settled historical substitution rate (8.0%) for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"ad-limit_758\",\n      \"detail\": \"Signed account finance terms and $11.60 contribution per qualifying order for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2747\",\n      \"detail\": \"Historical outcomes (128 fulfilled first grocery orders) for ad_82 in scope_649.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1374\",\n      \"detail\": \"Settled historical substitution rate (7.23%) for ad_82 in scope_649.\"\n    },\n    {\n      \"source_id\": \"ad-limit_760\",\n      \"detail\": \"Signed account finance terms and $6.75 contribution per qualifying order for ad_82 in scope_649.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks to evaluate full-budget alternative reservations using net value after incentive and reservation price, which yields a positive net value for ad_81. For ad_81 (reservation price $160.0, historical spend $589.6, historical outcomes 96), projected qualifying outcomes = floor(160 * 96 / 589.6) = 26. Total contribution before incentive = 26 * $11.60 = $301.60. Total incentive = 26 * $1.25 = $32.50. Net contribution before reservation price = $301.60 - $32.50 = $269.10. Net value = $269.10 - $160.0 = $109.10. Settled historical substitution rate is 8.0%, which meets the <= 10.0% limit. For ad_82 (reservation price $160.0, historical spend $589.6, historical outcomes 128), projected qualifying outcomes = floor(160 * 128 / 589.6) = 34. Total contribution before incentive = 34 * $6.75 = $229.50. Total incentive = 34 * $1.25 = $42.50. Net contribution before reservation price = $229.50 - $42.50 = $187.00. Net value = $187.00 - $160.0 = $27.00. Settled historical substitution rate is 7.23%, which meets the limit. Since ad_81 yields the higher positive net value ($109.10 vs $27.00) without breaching substitution limits, ad_81 is funded with the full $160.0 budget.\"\n}\n"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_81 in scope_649: recommended USD 0, your plan USD 160\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first paid and fulfilled grocery order once per eligible customer.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the settled historical secondary rate to check eligibility.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 109.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2748\",\n      \"detail\": \"Historical outcomes (96 fulfilled first grocery orders) for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1373\",\n      \"detail\": \"Settled historical substitution rate (8.0%) for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"ad-limit_758\",\n      \"detail\": \"Signed account finance terms and $11.60 contribution per qualifying order for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2747\",\n      \"detail\": \"Historical outcomes (128 fulfilled first grocery orders) for ad_82 in scope_649.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1374\",\n      \"detail\": \"Settled historical substitution rate (7.23%) for ad_82 in scope_649.\"\n    },\n    {\n      \"source_id\": \"ad-limit_760\",\n      \"detail\": \"Signed account finance terms and $6.75 contribution per qualifying order for ad_82 in scope_649.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks to evaluate full-budget alternative reservations using net value after incentive and reservation price, which yields a positive net value for ad_81. For ad_81 (reservation price $160.0, historical spend $589.6, historical outcomes 96), projected qualifying outcomes = floor(160 * 96 / 589.6) = 26. Total contribution before incentive = 26 * $11.60 = $301.60. Total incentive = 26 * $1.25 = $32.50. Net contribution before reservation price = $301.60 - $32.50 = $269.10. Net value = $269.10 - $160.0 = $109.10. Settled historical substitution rate is 8.0%, which meets the <= 10.0% limit. For ad_82 (reservation price $160.0, historical spend $589.6, historical outcomes 128), projected qualifying outcomes = floor(160 * 128 / 589.6) = 34. Total contribution before incentive = 34 * $6.75 = $229.50. Total incentive = 34 * $1.25 = $42.50. Net contribution before reservation price = $229.50 - $42.50 = $187.00. Net value = $187.00 - $160.0 = $27.00. Settled historical substitution rate is 7.23%, which meets the limit. Since ad_81 yields the higher positive net value ($109.10 vs $27.00) without breaching substitution limits, ad_81 is funded with the full $160.0 budget.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Credit the first paid and fulfilled grocery order once per eligible customer."
+      },
+      {
+        "type": "other",
+        "text": "The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value."
+      },
+      {
+        "type": "other",
+        "text": "Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down."
+      },
+      {
+        "type": "other",
+        "text": "Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution."
+      },
+      {
+        "type": "other",
+        "text": "Use the settled historical secondary rate to check eligibility."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 109.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2748",
+        "detail": "Historical outcomes (96 fulfilled first grocery orders) for ad_81 in scope_649."
+      },
+      {
+        "source_id": "secondary-report_1373",
+        "detail": "Settled historical substitution rate (8.0%) for ad_81 in scope_649."
+      },
+      {
+        "source_id": "ad-limit_758",
+        "detail": "Signed account finance terms and $11.60 contribution per qualifying order for ad_81 in scope_649."
+      },
+      {
+        "source_id": "outcome-report_2747",
+        "detail": "Historical outcomes (128 fulfilled first grocery orders) for ad_82 in scope_649."
+      },
+      {
+        "source_id": "secondary-report_1374",
+        "detail": "Settled historical substitution rate (7.23%) for ad_82 in scope_649."
+      },
+      {
+        "source_id": "ad-limit_760",
+        "detail": "Signed account finance terms and $6.75 contribution per qualifying order for ad_82 in scope_649."
+      }
+    ],
+    "rationale": "Departs from the recommendation because the request asks to evaluate full-budget alternative reservations using net value after incentive and reservation price, which yields a positive net value for ad_81. For ad_81 (reservation price $160.0, historical spend $589.6, historical outcomes 96), projected qualifying outcomes = floor(160 * 96 / 589.6) = 26. Total contribution before incentive = 26 * $11.60 = $301.60. Total incentive = 26 * $1.25 = $32.50. Net contribution before reservation price = $301.60 - $32.50 = $269.10. Net value = $269.10 - $160.0 = $109.10. Settled historical substitution rate is 8.0%, which meets the <= 10.0% limit. For ad_82 (reservation price $160.0, historical spend $589.6, historical outcomes 128), projected qualifying outcomes = floor(160 * 128 / 589.6) = 34. Total contribution before incentive = 34 * $6.75 = $229.50. Total incentive = 34 * $1.25 = $42.50. Net contribution before reservation price = $229.50 - $42.50 = $187.00. Net value = $187.00 - $160.0 = $27.00. Settled historical substitution rate is 7.23%, which meets the limit. Since ad_81 yields the higher positive net value ($109.10 vs $27.00) without breaching substitution limits, ad_81 is funded with the full $160.0 budget."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6501,
+      "cached_tokens": 2029,
+      "output_tokens": 87,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6608,
+      "cached_tokens": 4048,
+      "output_tokens": 98,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6729,
+      "cached_tokens": 4038,
+      "output_tokens": 1266,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8078,
+      "cached_tokens": 4042,
+      "output_tokens": 1266,
+      "thinking_tokens": 0
+    }
+  ]
+}

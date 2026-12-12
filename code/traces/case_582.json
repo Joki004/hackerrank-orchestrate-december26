@@ -1,0 +1,136 @@
+{
+  "case_id": "case_582",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_582",
+    "campaign_id": "campaign_16",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2331 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-23",
+    "decision_deadline": "2026-05-25",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_167",
+    "ad_188",
+    "ad_71",
+    "ad_72",
+    "ad_73",
+    "ad_74",
+    "campaign_16",
+    "case_582",
+    "delivery_2328",
+    "delivery_2329",
+    "delivery_2330",
+    "delivery_2331",
+    "outcome-report_4888",
+    "outcome-report_4889",
+    "outcome-report_4890",
+    "outcome-report_4891",
+    "outcome-report_4892",
+    "outcome-report_4893",
+    "outcome-report_4894",
+    "outcome-report_4895",
+    "scope_1346",
+    "scope_1347",
+    "scope_1348",
+    "scope_1349",
+    "secondary-report_2344",
+    "secondary-report_2345",
+    "secondary-report_2346"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1347\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1347\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2331\",\n      \"detail\": \"Reference extract delivery_2331 has an unavailable cost per outcome and secondary rate, so it does not provide a usable performance benchmark for this client.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4889\",\n      \"detail\": \"Confirmed verified eligible in-store purchases for delivery_2328 in scope_1347.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2344\",\n      \"detail\": \"Confirmed invalid campaign code rate of 7.5% for delivery_2328 in scope_1347, meeting the limit of <= 10.0%.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2331 does not provide a usable benchmark for this client because its computed cost per outcome and secondary rate are unavailable (only outbound clicks were reported). For spending, scope_1347 (Parbhani with ad_72) is eligible, meets the secondary metric limit with an invalid campaign code rate of 7.5% (<= 10.0%), and has a lower cost per outcome (USD 5.63) than scope_1348 (Nashik with ad_71 at USD 7.68). Following the recommendation, the full USD 150.0 budget is allocated to ad_72 in scope_1347.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2331",
+        "detail": "Reference extract delivery_2331 has an unavailable cost per outcome and secondary rate, so it does not provide a usable performance benchmark for this client."
+      },
+      {
+        "source_id": "outcome-report_4889",
+        "detail": "Confirmed verified eligible in-store purchases for delivery_2328 in scope_1347."
+      },
+      {
+        "source_id": "secondary-report_2344",
+        "detail": "Confirmed invalid campaign code rate of 7.5% for delivery_2328 in scope_1347, meeting the limit of <= 10.0%."
+      }
+    ],
+    "rationale": "Delivery_2331 does not provide a usable benchmark for this client because its computed cost per outcome and secondary rate are unavailable (only outbound clicks were reported). For spending, scope_1347 (Parbhani with ad_72) is eligible, meets the secondary metric limit with an invalid campaign code rate of 7.5% (<= 10.0%), and has a lower cost per outcome (USD 5.63) than scope_1348 (Nashik with ad_71 at USD 7.68). Following the recommendation, the full USD 150.0 budget is allocated to ad_72 in scope_1347."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6713,
+      "cached_tokens": 0,
+      "output_tokens": 684,
+      "thinking_tokens": 0
+    }
+  ]
+}

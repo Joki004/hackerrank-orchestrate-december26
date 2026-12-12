@@ -1,0 +1,177 @@
+{
+  "case_id": "case_198",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_198",
+    "campaign_id": "campaign_18",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2082 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-05",
+    "decision_deadline": "2026-07-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_170",
+    "ad_220",
+    "ad_221",
+    "ad_81",
+    "ad_82",
+    "ad_83",
+    "ad_84",
+    "campaign_18",
+    "case_198",
+    "delivery_2079",
+    "delivery_2080",
+    "delivery_2081",
+    "delivery_2082",
+    "outcome-report_4367",
+    "outcome-report_4368",
+    "outcome-report_4369",
+    "outcome-report_4370",
+    "outcome-report_4371",
+    "outcome-report_4372",
+    "outcome-report_4373",
+    "outcome-report_4374",
+    "outcome-report_4375",
+    "scope_1166",
+    "scope_1167",
+    "scope_1168",
+    "secondary-report_2131",
+    "secondary-report_2132",
+    "secondary-report_2133"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_81"
+          },
+          "result": "{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium long shot, woman walking out of a house\", \"on_screen\": \"A woman walks out of a house with her phone in her hand towards a doormat with three brown grocery bags with \\\"amazon grocery\\\" written on them in black.\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"With Amazon Grocery you can finally spend less on all those vultures who eat your food,\", \"other\": \"music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"close-up, woman holding phone\", \"on_screen\": \"A woman's hand holding a phone displaying the Amazon page with a paper bag full of groceries, tomatoes, and other things on a green background.\", \"on_screen_text\": [\"amazon\", \"Low prices, every day.\", \"amazon grocery\"], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, woman and three kids at a table with food\", \"on_screen\": \"A woman standing behind a table full of food, with three kids eating.\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"like your kids and a bunch of other people's kids.\", \"other\": \"music\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"The ad features a woman with kids and Amazon grocery bags, clearly communicating grocery delivery service.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"amazon grocery bags\"}, \"offer_first_appears\": {\"time\": \"00:03\", \"what\": \"Low prices, every day.\"}, \"cta_first_appears\": {\"time\": \"00:11\", \"what\": \"Spend less. Smile more.\"}}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2082 as the reference extract for this review.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1167\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1167\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.99,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4368\",\n      \"detail\": \"Confirmed 315 fulfilled eligible first grocery orders for delivery_2079 (ad_81 in scope_1167).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2131\",\n      \"detail\": \"Confirmed substitution rate of 6.25% for delivery_2079 (ad_81 in scope_1167), meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"delivery_2082 (scope_1166) has an eligible status of 0 and has incomplete/unavailable outcome data (incomplete landing page sessions), so it is not a usable benchmark or funding target. Scope_1167 is eligible and has confirmed outcomes for ad_81 with a cost per outcome of $3.99 and a substitution rate of 6.25% (meeting the <=10% secondary limit). We allocate the full $160 budget to ad_81 in scope_1167 following the recommendation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2082 as the reference extract for this review.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1167\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1167\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.99,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4368\",\n      \"detail\": \"Confirmed 315 fulfilled eligible first grocery orders for delivery_2079 (ad_81 in scope_1167).\"\n    },\n    {\n      \"source_id\": \"secondary-rect_2131\",\n      \"detail\": \"Confirmed substitution rate of 6.25% for delivery_2079 (ad_81 in scope_1167), meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"delivery_2082 (scope_1166) has an eligible status of 0 and unavailable outcome metrics (incomplete session reporting), so it does not provide a usable benchmark for this client. Scope_1167 is eligible and active, with ad_81 achieving a cost per fulfilled first grocery order of $3.99 and a substitution rate of 6.25%, comfortably meeting the secondary limit of <= 10.0%. We allocate the full $160 budget to ad_81 in scope_1167 as suggested.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": [\"Cited source 'secondary-rect_2131' is not in the evidence pack\"]}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count one paid and fulfilled first grocery order per eligible customer."
+      },
+      {
+        "type": "other",
+        "text": "Use delivery_2082 as the reference extract for this review."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1167"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1167"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4368",
+        "detail": "Confirmed 315 fulfilled eligible first grocery orders for delivery_2079 (ad_81 in scope_1167)."
+      },
+      {
+        "source_id": "secondary-rect_2131",
+        "detail": "Confirmed substitution rate of 6.25% for delivery_2079 (ad_81 in scope_1167), meeting the <= 10.0% limit."
+      }
+    ],
+    "rationale": "delivery_2082 (scope_1166) has an eligible status of 0 and unavailable outcome metrics (incomplete session reporting), so it does not provide a usable benchmark for this client. Scope_1167 is eligible and active, with ad_81 achieving a cost per fulfilled first grocery order of $3.99 and a substitution rate of 6.25%, comfortably meeting the secondary limit of <= 10.0%. We allocate the full $160 budget to ad_81 in scope_1167 as suggested."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "Cited source 'secondary-rect_2131' is not in the evidence pack"
+    ]
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6709,
+      "cached_tokens": 2029,
+      "output_tokens": 21,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7237,
+      "cached_tokens": 4056,
+      "output_tokens": 622,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7877,
+      "cached_tokens": 4054,
+      "output_tokens": 623,
+      "thinking_tokens": 0
+    }
+  ]
+}

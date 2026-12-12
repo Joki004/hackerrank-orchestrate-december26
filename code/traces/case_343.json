@@ -1,0 +1,247 @@
+{
+  "case_id": "case_343",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_343",
+    "campaign_id": "campaign_18",
+    "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": 160.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.8,
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_755",
+    "ad-limit_757",
+    "ad_170",
+    "ad_220",
+    "ad_221",
+    "ad_81",
+    "ad_82",
+    "ad_83",
+    "ad_84",
+    "campaign_18",
+    "case_343",
+    "delivery_1075",
+    "delivery_1076",
+    "delivery_1077",
+    "outcome-report_2229",
+    "outcome-report_2230",
+    "outcome-report_2231",
+    "outcome-report_2232",
+    "outcome-report_2234",
+    "outcome-report_2235",
+    "scope_500",
+    "scope_501",
+    "secondary-report_1144",
+    "secondary-report_1145",
+    "secondary-report_1146"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 160,
+              "hist_outcomes": 176,
+              "hist_spend": 683.04
+            }
+          },
+          "result": "{\"result\": 41}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 160,
+              "hist_outcomes": 128,
+              "hist_spend": 683.04
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 29}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "value_per_outcome": 6.1,
+              "incentive": 0.8,
+              "spend": 160,
+              "outcomes": 41
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 57.3}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "value_per_outcome": 9.4,
+              "incentive": 0.8,
+              "spend": 160,
+              "outcomes": 29
+            }
+          },
+          "result": "{\"result\": 89.4}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"substitution_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 89.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.23,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2230\",\n      \"detail\": \"Ad 81 historical outcomes (176) and spend ($683.04)\"\n    },\n    {\n      \"source_id\": \"outcome-report_2232\",\n      \"detail\": \"Ad 82 historical outcomes (128) and spend ($683.04)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1144\",\n      \"detail\": \"Ad 81 substitution rate (8.0%) meets the <=10.0% limit\"\n    },\n    {\n      \"source_id\": \"secondary-report_1145\",\n      \"detail\": \"Ad 82 substitution rate (7.23%) meets the <=10.0% limit\"\n    },\n    {\n      \"source_id\": \"ad-limit_755\",\n      \"detail\": \"Ad 81 contribution terms ($6.10 per qualifying order before incentive)\"\n    },\n    {\n      \"source_id\": \"ad-limit_757\",\n      \"detail\": \"Ad 82 contribution terms ($9.40 per qualifying order before incentive)\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the case text and ad limits explicitly provide signed per-basket contributions ($6.10 for ad_81, $9.40 for ad_82) and an incentive ($0.80). Between the two full-budget alternative reservations, ad_82 projects 29 qualifying outcomes (128 / 683.04 * 160 rounded down) with a net value of USD 89.40, while ad_81 projects 41 qualifying outcomes (176 / 683.04 * 160 rounded down) with a net value of USD 57.30. Ad_82 yields the higher net value and meets the substitution rate limit (7.23% <= 10.0%), so ad_82 is funded with the full USD 160 budget.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_82 in scope_500: recommended USD 0, your plan USD 160\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"substitution_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 89.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.23,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2230\",\n      \"detail\": \"Ad 81 historical outcomes (176) and spend ($683.04)\"\n    },\n    {\n      \"source_id\": \"outcome-report_2232\",\n      \"detail\": \"Ad 82 historical outcomes (128) and spend ($683.04)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1144\",\n      \"detail\": \"Ad 81 substitution rate (8.0%) meets the <=10.0% limit\"\n    },\n    {\n      \"source_id\": \"secondary-report_1145\",\n      \"detail\": \"Ad 82 substitution rate (7.23%) meets the <=10.0% limit\"\n    },\n    {\n      \"source_id\": \"ad-limit_755\",\n      \"detail\": \"Ad 81 contribution terms ($6.10 per qualifying order before incentive)\"\n    },\n    {\n      \"source_id\": \"ad-limit_757\",\n      \"detail\": \"Ad 82 contribution terms ($9.40 per qualifying order before incentive)\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the case text and ad limits explicitly provide signed per-basket contributions ($6.10 for ad_81, $9.40 for ad_82) and an incentive ($0.80). Between the two full-budget alternative reservations, ad_82 projects 29 qualifying outcomes (128 / 683.04 * 160 rounded down) with a net value of USD 89.40, while ad_81 projects 41 qualifying outcomes (176 / 683.04 * 160 rounded down) with a net value of USD 57.30. Ad_82 yields the higher net value and meets the substitution rate limit (7.23% <= 10.0%), so ad_82 is funded with the full USD 160 budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "single_block"
+      },
+      {
+        "type": "full_budget_alternatives"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "substitution_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 89.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2230",
+        "detail": "Ad 81 historical outcomes (176) and spend ($683.04)"
+      },
+      {
+        "source_id": "outcome-report_2232",
+        "detail": "Ad 82 historical outcomes (128) and spend ($683.04)"
+      },
+      {
+        "source_id": "secondary-report_1144",
+        "detail": "Ad 81 substitution rate (8.0%) meets the <=10.0% limit"
+      },
+      {
+        "source_id": "secondary-report_1145",
+        "detail": "Ad 82 substitution rate (7.23%) meets the <=10.0% limit"
+      },
+      {
+        "source_id": "ad-limit_755",
+        "detail": "Ad 81 contribution terms ($6.10 per qualifying order before incentive)"
+      },
+      {
+        "source_id": "ad-limit_757",
+        "detail": "Ad 82 contribution terms ($9.40 per qualifying order before incentive)"
+      }
+    ],
+    "rationale": "Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the case text and ad limits explicitly provide signed per-basket contributions ($6.10 for ad_81, $9.40 for ad_82) and an incentive ($0.80). Between the two full-budget alternative reservations, ad_82 projects 29 qualifying outcomes (128 / 683.04 * 160 rounded down) with a net value of USD 89.40, while ad_81 projects 41 qualifying outcomes (176 / 683.04 * 160 rounded down) with a net value of USD 57.30. Ad_82 yields the higher net value and meets the substitution rate limit (7.23% <= 10.0%), so ad_82 is funded with the full USD 160 budget."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6403,
+      "cached_tokens": 0,
+      "output_tokens": 90,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6513,
+      "cached_tokens": 4047,
+      "output_tokens": 94,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6631,
+      "cached_tokens": 4037,
+      "output_tokens": 866,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7580,
+      "cached_tokens": 4039,
+      "output_tokens": 866,
+      "thinking_tokens": 0
+    }
+  ]
+}

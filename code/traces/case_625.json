@@ -1,0 +1,289 @@
+{
+  "case_id": "case_625",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_625",
+    "campaign_id": "campaign_17",
+    "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+    "as_of": "2026-04-24",
+    "decision_deadline": "2026-04-28",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "pack_source_ids": [
+    "ad-limit_691",
+    "ad-limit_692",
+    "ad-limit_694",
+    "ad-limit_695",
+    "ad_168",
+    "ad_169",
+    "ad_75",
+    "ad_76",
+    "ad_77",
+    "ad_78",
+    "ad_79",
+    "ad_80",
+    "campaign_17",
+    "case_625",
+    "delivery_2211",
+    "delivery_2366",
+    "delivery_2367",
+    "delivery_2368",
+    "delivery_730",
+    "delivery_731",
+    "delivery_732",
+    "delivery_733",
+    "outcome-report_1061",
+    "outcome-report_1062",
+    "outcome-report_1063",
+    "outcome-report_1064",
+    "outcome-report_1065",
+    "outcome-report_1066",
+    "outcome-report_1067",
+    "outcome-report_1068",
+    "outcome-report_4646",
+    "outcome-report_4647",
+    "outcome-report_4967",
+    "outcome-report_4968",
+    "outcome-report_4969",
+    "outcome-report_4970",
+    "outcome-report_4971",
+    "outcome-report_4972",
+    "scope_1260",
+    "scope_1375",
+    "scope_1376",
+    "scope_267",
+    "scope_268",
+    "scope_269",
+    "scope_270",
+    "secondary-report_2377",
+    "secondary-report_2378",
+    "secondary-report_2379",
+    "secondary-report_592",
+    "secondary-report_593",
+    "secondary-report_594",
+    "secondary-report_595"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_75"
+          },
+          "result": "{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The white Renault Kangoo van is centered in the upper-middle section, angled towards the left. The top-left corner features the white text 'RENAULT KANGOO VAN', and the bottom right features the large white Renault logo. The background is a gradient of grey.\", \"on_screen_text\": [{\"text\": \"RENAULT\\nKANGOO VAN\", \"position\": \"top\", \"from_top_pct\": 15}], \"people\": null, \"product\": \"Renault Kangoo Van\", \"background\": \"Studio background with a gradient from light grey at the top to darker grey at the bottom, and a spotlight effect under the van.\", \"dominant_colours\": [\"white\", \"grey\", \"black\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_76"
+          },
+          "result": "{\"media_path\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A white Renault van is parked on a street between a green wall on the left and a blue brick building on the right, under a clear blue sky. On the top left, white text reads 'RENAULT KANGOO E-TECH ELECTRIC'. On the bottom right, the Renault diamond logo is visible in white. The lower portion of the image is in deep shadow.\", \"on_screen_text\": [{\"text\": \"RENAULT KANGOO E-TECH ELECTRIC\", \"position\": \"top\", \"from_top_pct\": 15}], \"people\": null, \"product\": \"Renault Kangoo E-Tech Electric white van\", \"background\": \"An outdoor street setting with a green building wall on the left and a blue brick building on the right under a bright blue sky.\", \"dominant_colours\": [\"blue\", \"white\", \"green\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 376.3,
+              "budget": 155,
+              "hist_outcomes": 60
+            }
+          },
+          "result": "{\"result\": 24}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 24,
+              "spend": 155,
+              "value_per_outcome": 6.27,
+              "incentive": 0
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": -4.52}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Book the Renault dealer-calendar placement in Greater London today.\"},\n    {\"type\": \"other\", \"text\": \"This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim.\"},\n    {\"type\": \"other\", \"text\": \"Count one attended test drive in the featured electric trim per eligible business.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1375\"\n      },\n      \"allocation_usd\": 128.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1375\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.27,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 14.29,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"artwork\",\n      \"proposed_change\": \"Keep the E-Tech Electric trim clearly displayed in the artwork itself with the Book Now CTA and participating-dealer invitation.\",\n      \"reference\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_692\",\n      \"detail\": \"Ad ad_76 limit enforces a max spend of USD 128.0 and specifies that this direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4970\",\n      \"detail\": \"Confirmed outcomes for ad_76 in scope_1375.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2378\",\n      \"detail\": \"Confirmed dealer_no_show_rate of 14.29% for ad_76 in scope_1375.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_76 has a revised ad limit cap of USD 128.0 and satisfies the signed condition requiring the exact E-Tech Electric trim in the artwork itself and a Book Now CTA. Ad_75 ('ad_75') features 'Renault Kangoo Van' in the artwork and a 'Learn More' CTA, failing the direct-booking flight requirement. Unallocated budget of USD 27.0 remains because ad_76's cap is USD 128.0 against the scope's max spend of USD 155.0 and no other eligible ads remain.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Book the Renault dealer-calendar placement in Greater London today.\"},\n    {\"type\": \"other\", \"text\": \"This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim.\"},\n    {\"type\": \"other\", \"text\": \"Count one attended test drive in the featured electric trim per eligible business.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1375\"\n      },\n      \"allocation_usd\": 128.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1375\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.27,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 14.29,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"artwork\",\n      \"proposed_change\": \"Keep the E-Tech Electric trim clearly displayed in the artwork itself with the Book Now CTA and participating-dealer invitation.\",\n      \"reference\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_692\",\n      \"detail\": \"Ad ad_76 limit enforces a max spend of USD 128.0 and specifies that this direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4970\",\n      \"detail\": \"Confirmed outcomes for ad_76 in scope_1375.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2378\",\n      \"detail\": \"Confirmed dealer_no_show_rate of 14.29% for ad_76 in scope_1375.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_76 has a revised ad limit cap of USD 128.0 and satisfies the signed condition requiring the exact E-Tech Electric trim in the artwork itself and a Book Now CTA. Ad_75 features 'Renault Kangoo Van' in the artwork and a 'Learn More' CTA, failing the direct-booking flight requirement. Unallocated budget of USD 27.0 remains because ad_76's cap is USD 128.0 against the scope's max spend of USD 155.0 and no other eligible ads remain.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_75 in scope_1375: recommended USD 155, your plan USD 0; ad_76 in scope_1375: recommended USD 0, your plan USD 128\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Book the Renault dealer-calendar placement in Greater London today.\"},\n    {\"type\": \"other\", \"text\": \"This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim.\"},\n    {\"type\": \"other\", \"text\": \"Count one attended test drive in the featured electric trim per eligible business.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1375\"\n      },\n      \"allocation_usd\": 128.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1375\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.27,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 14.29,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"artwork\",\n      \"proposed_change\": \"Keep the E-Tech Electric trim clearly displayed in the artwork itself with the Book Now CTA and participating-dealer invitation.\",\n      \"reference\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_692\",\n      \"detail\": \"Ad ad_76 limit enforces a max spend of USD 128.0 and specifies that this direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4970\",\n      \"detail\": \"Confirmed outcomes for ad_76 in scope_1375.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2378\",\n      \"detail\": \"Confirmed dealer_no_show_rate of 14.29% for ad_76 in scope_1375.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_76 has a revised ad limit cap of USD 128.0 and satisfies the signed condition requiring the exact E-Tech Electric trim in the artwork itself and a Book Now CTA. Ad_75 features 'Renault Kangoo Van' in the artwork and a 'Learn More' CTA, failing the direct-booking flight requirement. Unallocated budget of USD 27.0 remains because ad_76's cap is USD 128.0 against the scope's max spend of USD 155.0 and no other eligible ads remain.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Book the Renault dealer-calendar placement in Greater London today."
+      },
+      {
+        "type": "other",
+        "text": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim."
+      },
+      {
+        "type": "other",
+        "text": "Count one attended test drive in the featured electric trim per eligible business."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "allocation_usd": 128.0
+      }
+    ],
+    "unallocated_budget_usd": 27.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_76",
+        "element": "artwork",
+        "proposed_change": "Keep the E-Tech Electric trim clearly displayed in the artwork itself with the Book Now CTA and participating-dealer invitation.",
+        "reference": "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_692",
+        "detail": "Ad ad_76 limit enforces a max spend of USD 128.0 and specifies that this direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself."
+      },
+      {
+        "source_id": "outcome-report_4970",
+        "detail": "Confirmed outcomes for ad_76 in scope_1375."
+      },
+      {
+        "source_id": "secondary-report_2378",
+        "detail": "Confirmed dealer_no_show_rate of 14.29% for ad_76 in scope_1375."
+      }
+    ],
+    "rationale": "Departs from the recommendation because ad_76 has a revised ad limit cap of USD 128.0 and satisfies the signed condition requiring the exact E-Tech Electric trim in the artwork itself and a Book Now CTA. Ad_75 features 'Renault Kangoo Van' in the artwork and a 'Learn More' CTA, failing the direct-booking flight requirement. Unallocated budget of USD 27.0 remains because ad_76's cap is USD 128.0 against the scope's max spend of USD 155.0 and no other eligible ads remain."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8975,
+      "cached_tokens": 2034,
+      "output_tokens": 42,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9507,
+      "cached_tokens": 6094,
+      "output_tokens": 43,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9561,
+      "cached_tokens": 6087,
+      "output_tokens": 46,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9620,
+      "cached_tokens": 6082,
+      "output_tokens": 830,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10468,
+      "cached_tokens": 8108,
+      "output_tokens": 824,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11401,
+      "cached_tokens": 0,
+      "output_tokens": 824,
+      "thinking_tokens": 0
+    }
+  ]
+}

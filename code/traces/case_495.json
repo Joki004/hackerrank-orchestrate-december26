@@ -1,0 +1,226 @@
+{
+  "case_id": "case_495",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_495",
+    "campaign_id": "campaign_28",
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $120. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-25",
+    "decision_deadline": "2026-08-28",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_589",
+    "ad-limit_590",
+    "ad-limit_591",
+    "ad_131",
+    "ad_132",
+    "ad_133",
+    "ad_134",
+    "ad_184",
+    "campaign_28",
+    "case_495",
+    "delivery_2441",
+    "delivery_2442",
+    "outcome-report_5117",
+    "outcome-report_5118",
+    "outcome-report_5119",
+    "outcome-report_5120",
+    "scope_1433",
+    "scope_1434",
+    "secondary-report_2452",
+    "secondary-report_2453"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\"ad_131\", \"ad_132\"],\n      \"max_usd\": 120.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The test is awaiting approval.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1433\"\n      },\n      \"allocation_usd\": 70.0\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1434\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1433\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1434\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 6.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test draft-to-publish step appearing before the high-level benefit\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_184\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"brand\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to ad_184 if it improves the primary cost per verified first campaign published while keeping the first sandbox publish failure rate at or below 10.0 percent.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_590\",\n      \"detail\": \"Ad ad_131 max spend USD 70.0 under current signed spend clearance.\"\n    },\n    {\n      \"source_id\": \"ad-limit_591\",\n      \"detail\": \"Ad ad_132 max spend USD 50.0 under current signed spend clearance.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5118\",\n      \"detail\": \"Confirmed outcomes for ad_131 in scope_1433.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2452\",\n      \"detail\": \"Confirmed secondary rate for ad_131 in scope_1433.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5120\",\n      \"detail\": \"Confirmed outcomes for ad_132 in scope_1434.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2453\",\n      \"detail\": \"Confirmed secondary rate for ad_132 in scope_1434.\"\n    }\n  ],\n  \"rationale\": \"The client has $120 left. Under the shared cap for ad_131 and ad_132 published on 2026-08-24, the total allowable spend is $120. Allocating $70.0 to ad_131 in scope_1433 (ad-limit_590) and $50.0 to ad_132 in scope_1434 (ad-limit_591) fully utilizes the $120 budget without exceeding individual ad limits or the shared cap. Both ads meet the secondary limit for first_sandbox_publish_failure_rate (8.33 percent for ad_131 and 6.94 percent for ad_132, both <= 10.0 percent). To test the second variant (ad_184 featuring the draft-to-publish step before the high-level benefit), a test is proposed comparing ad_131 and ad_184.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\"ad_131\", \"ad_132\"],\n      \"max_usd\": 120.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The test is awaiting approval.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1433\"\n      },\n      \"allocation_usd\": 70.0\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1434\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1433\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1434\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 6.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test draft-to-publish step appearing before the high-level benefit\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_184\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"brand\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to ad_184 if it improves the primary cost per verified first campaign published while keeping the first sandbox publish failure rate at or below 10.0 percent.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_590\",\n      \"detail\": \"Ad ad_131 max spend USD 70.0 under current signed spend clearance.\"\n    },\n    {\n      \"source_id\": \"ad-limit_591\",\n      \"detail\": \"Ad ad_132 max spend USD 50.0 under current signed spend clearance.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5118\",\n      \"detail\": \"Confirmed outcomes for ad_131 in scope_1433.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2452\",\n      \"detail\": \"Confirmed secondary rate for ad_131 in scope_1433.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5120\",\n      \"detail\": \"Confirmed outcomes for ad_132 in scope_1434.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2453\",\n      \"detail\": \"Confirmed secondary rate for ad_132 in scope_1434.\"\n    }\n  ],\n  \"rationale\": \"The client has $120 left. Under the shared cap for ad_131 and ad_132 published on 2026-08-24, the total allowable spend is $120. Allocating $70.0 to ad_131 in scope_1433 (ad-limit_590) and $50.0 to ad_132 in scope_1434 (ad-limit_591) fully utilizes the $120 budget without exceeding individual ad limits or the shared cap. Both ads meet the secondary limit for first_sandbox_publish_failure_rate (8.33 percent for ad_131 and 6.94 percent for ad_132, both <= 10.0 percent). To test the second variant (ad_184 featuring the draft-to-publish step before the high-level benefit), a test is proposed comparing ad_131 and ad_184.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "shared_cap",
+        "ads": [
+          "ad_131",
+          "ad_132"
+        ],
+        "max_usd": 120.0
+      },
+      {
+        "type": "other",
+        "text": "Count each eligible organization once when its first campaign is verified as published in the sandbox."
+      },
+      {
+        "type": "other",
+        "text": "The test is awaiting approval."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "ad_copy",
+        "proposed_change": "Test draft-to-publish step appearing before the high-level benefit",
+        "reference": "Create a draft in the sandbox, then publish your first test campaign."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_184"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "brand",
+          "CTA"
+        ],
+        "decision_rule": "Switch to ad_184 if it improves the primary cost per verified first campaign published while keeping the first sandbox publish failure rate at or below 10.0 percent."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_590",
+        "detail": "Ad ad_131 max spend USD 70.0 under current signed spend clearance."
+      },
+      {
+        "source_id": "ad-limit_591",
+        "detail": "Ad ad_132 max spend USD 50.0 under current signed spend clearance."
+      },
+      {
+        "source_id": "outcome-report_5118",
+        "detail": "Confirmed outcomes for ad_131 in scope_1433."
+      },
+      {
+        "source_id": "secondary-report_2452",
+        "detail": "Confirmed secondary rate for ad_131 in scope_1433."
+      },
+      {
+        "source_id": "outcome-report_5120",
+        "detail": "Confirmed outcomes for ad_132 in scope_1434."
+      },
+      {
+        "source_id": "secondary-report_2453",
+        "detail": "Confirmed secondary rate for ad_132 in scope_1434."
+      }
+    ],
+    "rationale": "The client has $120 left. Under the shared cap for ad_131 and ad_132 published on 2026-08-24, the total allowable spend is $120. Allocating $70.0 to ad_131 in scope_1433 (ad-limit_590) and $50.0 to ad_132 in scope_1434 (ad-limit_591) fully utilizes the $120 budget without exceeding individual ad limits or the shared cap. Both ads meet the secondary limit for first_sandbox_publish_failure_rate (8.33 percent for ad_131 and 6.94 percent for ad_132, both <= 10.0 percent). To test the second variant (ad_184 featuring the draft-to-publish step before the high-level benefit), a test is proposed comparing ad_131 and ad_184."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5983,
+      "cached_tokens": 0,
+      "output_tokens": 1387,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7388,
+      "cached_tokens": 4057,
+      "output_tokens": 1387,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "case_id": "case_535",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_535",
+    "campaign_id": "campaign_14",
+    "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-15",
+    "decision_deadline": "2026-09-17",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 5.0
+  },
+  "pack_source_ids": [
+    "ad-limit_118",
+    "ad_164",
+    "ad_165",
+    "ad_63",
+    "ad_64",
+    "ad_65",
+    "ad_66",
+    "campaign_14",
+    "case_535",
+    "delivery_1235",
+    "delivery_1236",
+    "outcome-report_2587",
+    "outcome-report_2588",
+    "outcome-report_2589",
+    "outcome-report_2590",
+    "outcome-report_2591",
+    "scope_605",
+    "secondary-report_1304",
+    "secondary-report_1305"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope max_spend_usd is 140.0\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_605\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_605\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2591\",\n      \"detail\": \"Confirmed outcomes for ad_63 (21 outcomes)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1304\",\n      \"detail\": \"Confirmed secondary rate for ad_63 (2.31%)\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the entire budget of $140.0 to ad_63 in scope_605. Ad_63 has 21 confirmed outcomes (exceeding the requirement of at least 10 confirmed outcomes) and a secondary rate of 2.31%, which meets the limit of <= 5.0%.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope max_spend_usd is 140.0\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_605\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_605\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2591\",\n      \"detail\": \"Confirmed outcomes for ad_63 (21 outcomes)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1304\",\n      \"detail\": \"Confirmed secondary rate for ad_63 (2.31%)\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the entire budget of $140.0 to ad_63 in scope_605. Ad_63 has 21 confirmed outcomes (exceeding the requirement of at least 10 confirmed outcomes) and a secondary rate of 2.31%, which meets the limit of <= 5.0%.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Require at least 10 confirmed outcomes before funding an unproven option."
+      },
+      {
+        "type": "other",
+        "text": "Scope max_spend_usd is 140.0"
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2591",
+        "detail": "Confirmed outcomes for ad_63 (21 outcomes)"
+      },
+      {
+        "source_id": "secondary-report_1304",
+        "detail": "Confirmed secondary rate for ad_63 (2.31%)"
+      }
+    ],
+    "rationale": "Following the recommendation, we allocate the entire budget of $140.0 to ad_63 in scope_605. Ad_63 has 21 confirmed outcomes (exceeding the requirement of at least 10 confirmed outcomes) and a secondary rate of 2.31%, which meets the limit of <= 5.0%."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5659,
+      "cached_tokens": 2026,
+      "output_tokens": 555,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6232,
+      "cached_tokens": 4050,
+      "output_tokens": 555,
+      "thinking_tokens": 0
+    }
+  ]
+}

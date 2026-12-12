@@ -1,0 +1,147 @@
+{
+  "case_id": "case_453",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_453",
+    "campaign_id": "campaign_21",
+    "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-18",
+    "decision_deadline": "2026-10-22",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_100",
+    "ad_174",
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_453",
+    "delivery_1163",
+    "delivery_1164",
+    "delivery_1165",
+    "outcome-report_2430",
+    "outcome-report_2431",
+    "outcome-report_2432",
+    "outcome-report_2433",
+    "outcome-report_2434",
+    "outcome-report_2435",
+    "scope_558",
+    "scope_559",
+    "secondary-report_1232",
+    "secondary-report_1233",
+    "secondary-report_1234"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_558\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_558\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 5.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_1233\",\n      \"detail\": \"Ad ad_98 in scope_558 has a 7-day uninstall rate of 8.0%, which meets the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2433\",\n      \"detail\": \"Ad ad_98 in scope_558 has a confirmed cost per outcome of 5.1 USD.\"\n    }\n  ],\n  \"rationale\": \"Ad ad_98 meets the secondary constraint (7-day uninstall rate of 8.0% <= 10.0%) and is recommended for scope_558 with an allocation of 130.0 USD.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_558\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_558\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 5.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_1233\",\n      \"detail\": \"Ad ad_98 in scope_558 has a 7-day uninstall rate of 8.0%, which meets the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2433\",\n      \"detail\": \"Ad ad_98 in scope_558 has a confirmed cost per outcome of 5.1 USD.\"\n    }\n  ],\n  \"rationale\": \"Ad ad_98 meets the secondary constraint (7-day uninstall rate of 8.0% <= 10.0%) and is recommended for scope_558 with an allocation of 130.0 USD.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "audit_floor",
+        "metric": "seven_day_uninstall_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "primary": {
+          "name": "cost_per_fulfilled_first_app_order",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_1233",
+        "detail": "Ad ad_98 in scope_558 has a 7-day uninstall rate of 8.0%, which meets the <= 10.0% limit."
+      },
+      {
+        "source_id": "outcome-report_2433",
+        "detail": "Ad ad_98 in scope_558 has a confirmed cost per outcome of 5.1 USD."
+      }
+    ],
+    "rationale": "Ad ad_98 meets the secondary constraint (7-day uninstall rate of 8.0% <= 10.0%) and is recommended for scope_558 with an allocation of 130.0 USD."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5858,
+      "cached_tokens": 0,
+      "output_tokens": 532,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6408,
+      "cached_tokens": 4051,
+      "output_tokens": 532,
+      "thinking_tokens": 0
+    }
+  ]
+}

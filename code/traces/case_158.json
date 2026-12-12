@@ -1,0 +1,237 @@
+{
+  "case_id": "case_158",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_158",
+    "campaign_id": "campaign_26",
+    "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_125",
+    "ad_126",
+    "ad_182",
+    "campaign_26",
+    "case_158",
+    "delivery_2383",
+    "delivery_2384",
+    "outcome-report_5001",
+    "outcome-report_5002",
+    "outcome-report_5003",
+    "outcome-report_5004",
+    "scope_1387",
+    "secondary-report_2394",
+    "secondary-report_2395"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 996.93,
+              "budget": 155,
+              "hist_outcomes": 220
+            }
+          },
+          "result": "{\"result\": 34}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_outcomes": 176,
+              "budget": 155,
+              "hist_spend": 996.93
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 27}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "value_per_outcome": 22,
+              "incentive": 0,
+              "outcomes": 34,
+              "spend": 155
+            }
+          },
+          "result": "{\"result\": 593.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "incentive": 0,
+              "value_per_outcome": 25,
+              "outcomes": 27,
+              "spend": 155
+            }
+          },
+          "result": "{\"result\": 520.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"retained_eligible_coastal_collection_order\", \"value\": 34, \"unit\": \"orders\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Historical performance for ad_123 in scope_1387\"},\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed return rate for ad_123\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"retained_eligible_coastal_collection_order\", \"value\": 34, \"unit\": \"orders\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Historical performance for ad_123 in scope_1387\"},\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed return rate for ad_123\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_123 in scope_1387: recommended USD 0, your plan USD 155\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"retained_eligible_coastal_collection_order\", \"value\": 34, \"unit\": \"orders\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Historical performance for ad_123 in scope_1387\"},\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed return rate for ad_123\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit"
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "primary": {
+          "name": "retained_eligible_coastal_collection_order",
+          "value": 34,
+          "unit": "orders",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2383",
+        "detail": "Historical performance for ad_123 in scope_1387"
+      },
+      {
+        "source_id": "outcome-report_5002",
+        "detail": "Confirmed retained eligible coastal collection orders for ad_123"
+      },
+      {
+        "source_id": "secondary-report_2394",
+        "detail": "Confirmed return rate for ad_123"
+      }
+    ],
+    "rationale": "Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5386,
+      "cached_tokens": 0,
+      "output_tokens": 94,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5496,
+      "cached_tokens": 2019,
+      "output_tokens": 88,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5606,
+      "cached_tokens": 2013,
+      "output_tokens": 533,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6157,
+      "cached_tokens": 4026,
+      "output_tokens": 533,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6775,
+      "cached_tokens": 4027,
+      "output_tokens": 533,
+      "thinking_tokens": 0
+    }
+  ]
+}

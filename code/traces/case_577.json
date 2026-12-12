@@ -1,0 +1,225 @@
+{
+  "case_id": "case_577",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_577",
+    "campaign_id": "campaign_11",
+    "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_159",
+    "ad_50",
+    "ad_51",
+    "ad_52",
+    "ad_53",
+    "campaign_11",
+    "case_577",
+    "delivery_1275",
+    "delivery_1276",
+    "delivery_1277",
+    "outcome-report_2678",
+    "outcome-report_2679",
+    "outcome-report_2680",
+    "outcome-report_2681",
+    "outcome-report_2682",
+    "outcome-report_2683",
+    "scope_630",
+    "scope_631",
+    "secondary-report_1344",
+    "secondary-report_1345",
+    "secondary-report_1346"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 1191.36,
+              "hist_outcomes": 168,
+              "budget": 125,
+              "value_per_outcome": 26
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 1191.36,
+              "hist_outcomes": 168,
+              "budget": 125
+            }
+          },
+          "result": "{\"result\": 17}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 17,
+              "spend": 125,
+              "value_per_outcome": 26,
+              "incentive": 0
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 317.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 317.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2681\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51 in scope_630.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1345\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 in scope_630 is 6.0%, meeting the <= 8% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 51 in scope 630 is the top-ranked eligible ad meeting the late gift delivery rate limit of 8% (its rate is 6.0%). Projecting past performance for delivery_1276 gives 17 outcomes for $125 spend, yielding a net value of $317.00. Therefore, all $125 is allocated to ad_51 in scope_630.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 317.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2681\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51 in scope_630.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1345\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 in scope_630 is 6.0%, meeting the <= 8% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 51 in scope 630 is the top-ranked eligible ad meeting the late gift delivery rate limit of 8% (its rate is 6.0%). Projecting past performance for delivery_1276 gives 17 outcomes for $125 spend, yielding a net value of $317.00. Therefore, all $125 is allocated to ad_51 in scope_630.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "late_gift_delivery_rate",
+        "operator": "<=",
+        "value": 8.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_630"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_630"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 317.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2681",
+        "detail": "Confirmed retained eligible playset orders for ad_51 in scope_630."
+      },
+      {
+        "source_id": "secondary-report_1345",
+        "detail": "Confirmed late gift delivery rate for ad_51 in scope_630 is 6.0%, meeting the <= 8% limit."
+      }
+    ],
+    "rationale": "Ad 51 in scope 630 is the top-ranked eligible ad meeting the late gift delivery rate limit of 8% (its rate is 6.0%). Projecting past performance for delivery_1276 gives 17 outcomes for $125 spend, yielding a net value of $317.00. Therefore, all $125 is allocated to ad_51 in scope_630."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5980,
+      "cached_tokens": 0,
+      "output_tokens": 55,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6099,
+      "cached_tokens": 4049,
+      "output_tokens": 46,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6156,
+      "cached_tokens": 4043,
+      "output_tokens": 44,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6212,
+      "cached_tokens": 4037,
+      "output_tokens": 584,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6814,
+      "cached_tokens": 4036,
+      "output_tokens": 584,
+      "thinking_tokens": 0
+    }
+  ]
+}

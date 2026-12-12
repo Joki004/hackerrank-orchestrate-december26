@@ -52,9 +52,9 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a new install’s first verified assigned workflow if its output matches the expected result.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"correct_practice_org_share_of_workflow_starts\",\n      \"operator\": \">=\",\n      \"value\": 82.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"If the latest audit is pending, defer that ad and use the settled eligible alternative if available.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"Ad 139 correct_practice_org_share_of_workflow_starts rate is 83.33% (confirmed, meets limit >= 82%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"Ad 140 latest secondary report is pending as of as_of date.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1934\",\n      \"detail\": \"Ad 139 cost per outcome is 6.66 USD.\"\n    }\n  ],\n  \"rationale\": \"Ad 140 has a pending latest secondary report (secondary-report_2517) as of the cutoff date, so per the instructions, that ad is deferred. Ad 139 is the settled eligible alternative with a confirmed secondary rate of 83.33% (secondary-report_2516), which satisfies the >= 82% audit floor. Funding ad_139 for scope_415 up to the max spend of 130.0 USD.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"correct_practice_org_share_of_workflow_starts\", \"operator\": \">=\", \"value\": 82.0},\n    {\"type\": \"other\", \"text\": \"If the latest audit is pending, defer that ad and use the settled eligible alternative if available.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"Confirmed audit share for ad_139 in scope_415 is 83.33%, which satisfies the >= 82.0% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"Audit for ad_140 is pending (secondary-report_2517), so ad_140 is deferred per the instruction.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_140 (which has a lower cost per outcome of $5.18) has a pending audit report (secondary-report_2517), so per instructions we defer it and use the settled eligible alternative ad_139, which meets the audit floor of 82% with 83.33% (secondary-report_2516). We allocate the full scope max spend of $130.00 to ad_139 in scope_415.\"\n}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
         }
       ]
     },
@@ -62,9 +62,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"correct_practice_org_share_of_workflow_starts\", \"operator\": \">=\", \"value\": 82.0},\n    {\"type\": \"other\", \"text\": \"If the latest audit is pending, defer that ad and use the settled eligible alternative if available.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"Confirmed audit share for ad_139 in scope_415 is 83.33%, which satisfies the >= 82.0% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"Audit for ad_140 is pending (secondary-report_2517), so ad_140 is deferred per the instruction.\"\n    }\n  ],\n  \"rationale\": \"Funding ad_139 in scope_415 with $130.00 as recommended because its audit report is settled and meets the required >= 82% floor (83.33% in secondary-report_2516), whereas ad_140's latest audit report is pending (secondary-report_2517).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a new install’s first verified assigned workflow if its output matches the expected result.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"correct_practice_org_share_of_workflow_starts\",\n      \"operator\": \">=\",\n      \"value\": 82.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"If the latest audit is pending, defer that ad and use the settled eligible alternative if available.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"Ad 139 correct_practice_org_share_of_workflow_starts rate is 83.33% (confirmed, meets limit >= 82%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"Ad 140 latest secondary report is pending as of as_of date.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1934\",\n      \"detail\": \"Ad 139 cost per outcome is 6.66 USD.\"\n    }\n  ],\n  \"rationale\": \"Ad 140 has a pending latest secondary report (secondary-report_2517) as of the cutoff date, so per the instructions, that ad is deferred. Ad 139 is the settled eligible alternative with a confirmed secondary rate of 83.33% (secondary-report_2516), which satisfies the >= 82% audit floor. Funding ad_139 for scope_415 up to the max spend of 130.0 USD.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"correct_practice_org_share_of_workflow_starts\", \"operator\": \">=\", \"value\": 82.0},\n    {\"type\": \"other\", \"text\": \"If the latest audit is pending, defer that ad and use the settled eligible alternative if available.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"Confirmed audit share for ad_139 in scope_415 is 83.33%, which satisfies the >= 82.0% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"Audit for ad_140 is pending (secondary-report_2517), so ad_140 is deferred per the instruction.\"\n    }\n  ],\n  \"rationale\": \"Funding ad_139 in scope_415 with $130.00 as recommended because its audit report is settled and meets the required >= 82% floor (83.33% in secondary-report_2516), whereas ad_140's latest audit report is pending (secondary-report_2517).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -75,21 +87,13 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending."
-      },
-      {
-        "type": "other",
-        "text": "Count a new install’s first verified assigned workflow if its output matches the expected result."
+        "text": "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion."
       },
       {
         "type": "audit_floor",
         "metric": "correct_practice_org_share_of_workflow_starts",
         "operator": ">=",
         "value": 82.0
-      },
-      {
-        "type": "other",
-        "text": "Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs."
       },
       {
         "type": "other",
@@ -134,18 +138,14 @@
     "evidence_refs": [
       {
         "source_id": "secondary-report_2516",
-        "detail": "Ad 139 correct_practice_org_share_of_workflow_starts rate is 83.33% (confirmed, meets limit >= 82%)."
+        "detail": "Confirmed audit share for ad_139 in scope_415 is 83.33%, which satisfies the >= 82.0% floor."
       },
       {
         "source_id": "secondary-report_2517",
-        "detail": "Ad 140 latest secondary report is pending as of as_of date."
-      },
-      {
-        "source_id": "outcome-report_1934",
-        "detail": "Ad 139 cost per outcome is 6.66 USD."
+        "detail": "Audit for ad_140 is pending (secondary-report_2517), so ad_140 is deferred per the instruction."
       }
     ],
-    "rationale": "Ad 140 has a pending latest secondary report (secondary-report_2517) as of the cutoff date, so per the instructions, that ad is deferred. Ad 139 is the settled eligible alternative with a confirmed secondary rate of 83.33% (secondary-report_2516), which satisfies the >= 82% audit floor. Funding ad_139 for scope_415 up to the max spend of 130.0 USD."
+    "rationale": "Funding ad_139 in scope_415 with $130.00 as recommended because its audit report is settled and meets the required >= 82% floor (83.33% in secondary-report_2516), whereas ad_140's latest audit report is pending (secondary-report_2517)."
   },
   "check_result": {
     "ok": true,
@@ -158,13 +158,22 @@
     {
       "model": "gemini-3.5-flash-lite",
       "input_tokens": 6601,
-      "output_tokens": 811,
+      "cached_tokens": 0,
+      "output_tokens": 674,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7430,
-      "output_tokens": 811,
+      "input_tokens": 7313,
+      "cached_tokens": 4057,
+      "output_tokens": 637,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7968,
+      "cached_tokens": 4055,
+      "output_tokens": 637,
       "thinking_tokens": 0
     }
   ]

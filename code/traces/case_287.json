@@ -1,0 +1,174 @@
+{
+  "case_id": "case_287",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_287",
+    "campaign_id": "campaign_16",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2151 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-23",
+    "decision_deadline": "2026-05-25",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_167",
+    "ad_188",
+    "ad_71",
+    "ad_72",
+    "ad_73",
+    "ad_74",
+    "campaign_16",
+    "case_287",
+    "delivery_2148",
+    "delivery_2149",
+    "delivery_2150",
+    "delivery_2151",
+    "outcome-report_4510",
+    "outcome-report_4511",
+    "outcome-report_4512",
+    "outcome-report_4513",
+    "outcome-report_4514",
+    "outcome-report_4515",
+    "outcome-report_4516",
+    "outcome-report_4517",
+    "outcome-report_4518",
+    "scope_1215",
+    "scope_1216",
+    "scope_1217",
+    "scope_1218",
+    "secondary-report_2191",
+    "secondary-report_2192",
+    "secondary-report_2193"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_campaign_code_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2151\",\n      \"detail\": \"Reference extract for review\"\n    },\n    {\n      \"source_id\": \"scope_1216\",\n      \"detail\": \"Eligible scope in Parbhani\"\n    },\n    {\n      \"source_id\": \"outcome-report_4511\",\n      \"detail\": \"Confirmed outcomes for delivery_2148 in scope_1216\"\n    },\n    {\n      \"source_id\": \"secondary-report_2191\",\n      \"detail\": \"Confirmed invalid campaign code rate for delivery_2148\"\n    }\n  ],\n  \"rationale\": \"delivery_2151 is a past campaign report from a scope marked as not eligible (eligible: 0), so it does not give a usable benchmark for active campaign spending today. We spend in eligible scope_1216 (Parbhani) following the recommendation up to its max spend of USD 150.0, leaving USD 0.0 unallocated.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_campaign_code_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2151\",\n      \"detail\": \"Reference extract for review\"\n    },\n    {\n      \"source_id\": \"scope_1215\",\n      \"detail\": \"Scope 1215 has eligible: 0, making delivery_2151 unsuitable as a benchmark for active spending.\"\n    },\n    {\n      \"source_id\": \"scope_1216\",\n      \"detail\": \"Eligible scope in Parbhani\"\n    },\n    {\n      \"source_id\": \"delivery_2148\",\n      \"detail\": \"Delivery for ad_72 in scope_1216\"\n    },\n    {\n      \"source_id\": \"outcome-report_4511\",\n      \"detail\": \"Confirmed outcomes for delivery_2148\"\n    },\n    {\n      \"source_id\": \"secondary-report_2191\",\n      \"detail\": \"Confirmed invalid campaign code rate for delivery_2148\"\n    }\n  ],\n  \"rationale\": \"delivery_2151 (from scope_1215 where eligible: 0) does not provide a usable benchmark for active campaign spending because its scope is ineligible and its computed outcomes are unavailable. We allocate the full USD 150.0 budget to scope_1216 (Parbhani, ad_72) following the recommendation, as it meets all criteria with a confirmed cost per outcome of USD 5.52 and an invalid campaign code rate of 7.5% (meeting the <= 10.0% limit).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "invalid_campaign_code_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1216"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2151",
+        "detail": "Reference extract for review"
+      },
+      {
+        "source_id": "scope_1215",
+        "detail": "Scope 1215 has eligible: 0, making delivery_2151 unsuitable as a benchmark for active spending."
+      },
+      {
+        "source_id": "scope_1216",
+        "detail": "Eligible scope in Parbhani"
+      },
+      {
+        "source_id": "delivery_2148",
+        "detail": "Delivery for ad_72 in scope_1216"
+      },
+      {
+        "source_id": "outcome-report_4511",
+        "detail": "Confirmed outcomes for delivery_2148"
+      },
+      {
+        "source_id": "secondary-report_2191",
+        "detail": "Confirmed invalid campaign code rate for delivery_2148"
+      }
+    ],
+    "rationale": "delivery_2151 (from scope_1215 where eligible: 0) does not provide a usable benchmark for active campaign spending because its scope is ineligible and its computed outcomes are unavailable. We allocate the full USD 150.0 budget to scope_1216 (Parbhani, ad_72) following the recommendation, as it meets all criteria with a confirmed cost per outcome of USD 5.52 and an invalid campaign code rate of 7.5% (meeting the <= 10.0% limit)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6811,
+      "cached_tokens": 0,
+      "output_tokens": 642,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7471,
+      "cached_tokens": 4057,
+      "output_tokens": 768,
+      "thinking_tokens": 0
+    }
+  ]
+}

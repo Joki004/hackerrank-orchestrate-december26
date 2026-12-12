@@ -1,0 +1,214 @@
+{
+  "case_id": "case_561",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_561",
+    "campaign_id": "campaign_15",
+    "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_166",
+    "ad_67",
+    "ad_68",
+    "ad_69",
+    "ad_70",
+    "campaign_15",
+    "case_561",
+    "delivery_614",
+    "delivery_615",
+    "delivery_616",
+    "outcome-report_1283",
+    "outcome-report_1284",
+    "outcome-report_1285",
+    "outcome-report_1286",
+    "outcome-report_1287",
+    "outcome-report_1288",
+    "scope_187",
+    "scope_188",
+    "secondary-report_706",
+    "secondary-report_707",
+    "secondary-report_709"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_561"
+          },
+          "result": "{\"comparison_id\": \"ab-test_561\", \"reported_on\": \"2026-12-17\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_614\", \"ad_id\": \"ad_67\", \"scope_id\": \"scope_187\", \"spend_usd\": 641.41, \"assignment_method\": \"Arm A drew its control group at random from “Shoppers adding drinks to a festive grocery order”. Red Bull ran this ad in Greater London on 2026-12-05.\", \"changed_element\": \"This is the Red Bull control in Greater London. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-12-05.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1284\", \"delivery_id\": \"delivery_614\", \"event\": \"fulfilled_featured_multipack_order\", \"stage\": \"outcome\", \"count\": 98, \"reported_on\": \"2026-12-13\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1283\", \"delivery_id\": \"delivery_614\", \"event\": \"retailer_order_started\", \"stage\": \"funnel\", \"count\": 906, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_706\", \"delivery_id\": \"delivery_614\", \"metric\": \"stock_related_cancellation_rate\", \"numerator\": 49, \"denominator\": 672, \"window_days\": 3, \"reported_on\": \"2026-12-18\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 98, \"cost_per_outcome\": 6.54, \"secondary_rate_pct\": 7.29, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_615\", \"ad_id\": \"ad_166\", \"scope_id\": \"scope_187\", \"spend_usd\": 641.41, \"assignment_method\": \"Arm B received a randomized share of “Shoppers adding drinks to a festive grocery order”. Red Bull ran this ad in G"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"allocation_usd\": 145.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\"scope_id\": \"scope_187\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Do not apply the proposed creative edit yet because its secondary stock-related cancellation rate report is pending until 2026-12-23, which is after the decision deadline of 2026-12-22.\",\n      \"reference\": \"Check participating retailers for the featured multipack before the holidays.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_561\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy (\\\"Check participating retailers for the featured multipack before the holidays.\\\")\"],\n      \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\n      \"finding\": \"Arm B (ad_166) achieved 161 fulfilled multipack orders at $3.98 cost per outcome compared to 98 fulfilled orders at $6.54 for Arm A (ad_67). However, Arm B's secondary stock-related cancellation rate is pending (settles on 2026-12-23), exceeding the decision deadline of 2026-12-22.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_707\", \"detail\": \"Secondary stock-related cancellation rate report for ad_166 is pending with settlement date 2026-12-23.\"},\n    {\"source_id\": \"outcome-report_1284\", \"detail\": \"Confirmed 98 fulfilled featured multipack orders for ad_67.\"},\n    {\"source_id\": \"outcome-report_1286\", \"detail\": \"Confirmed 161 fulfilled featured multipack orders for ad_166.\"},\n    {\"source_id\": \"ab-test_561\", \"detail\": \"Details of A/B test comparing ad_67 and ad_166.\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_166 has a pending secondary metric report that settles on 2026-12-23, past the decision deadline of 2026-12-22. Therefore, fund ad_67 in Greater London for USD 145.0 as it has confirmed secondary compliance, while the team cannot apply the proposed creative edit before the next flight.\"\n}"
+          },
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"allocation_usd\": 145.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\"scope_id\": \"scope_187\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Do not apply the proposed creative edit yet because its secondary stock-related cancellation rate report is pending until 2026-12-23, which is after the decision deadline of 2026-12-22.\",\n      \"reference\": \"Check participating retailers for the featured multipack before the holidays.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_561\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy (\\\"Check participating retailers for the featured multipack before the holidays.\\\")\"],\n      \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\n      \"finding\": \"Arm B (ad_166) achieved 161 fulfilled multipack orders at $3.98 cost per outcome compared to 98 fulfilled orders at $6.54 for Arm A (ad_67). However, Arm B's secondary stock-related cancellation rate is pending (settles on 2026-12-23), exceeding the decision deadline of 2026-12-22.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_707\", \"detail\": \"Secondary stock-related cancellation rate report for ad_166 is pending with settlement date 2026-12-23.\"},\n    {\"source_id\": \"outcome-report_1284\", \"detail\": \"Confirmed 98 fulfilled featured multipack orders for ad_67.\"},\n    {\"source_id\": \"outcome-report_1286\", \"detail\": \"Confirmed 161 fulfilled featured multipack orders for ad_166.\"},\n    {\"source_id\": \"ab-test_561\", \"detail\": \"Details of A/B test comparing ad_67 and ad_166.\"}\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight because its secondary stock-related cancellation rate report remains pending until 2026-12-23, which is after the decision deadline of 2026-12-22. Therefore, fund control ad_67 in Greater London with the full budget of USD 145.0, as its secondary metric is confirmed and meets the limit.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"allocation_usd\": 145.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\"scope_id\": \"scope_187\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Do not apply the proposed creative edit yet because its secondary stock-related cancellation rate report is pending until 2026-12-23, which is after the decision deadline of 2026-12-22.\",\n      \"reference\": \"Check participating retailers for the featured multipack before the holidays.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_561\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy (\\\"Check participating retailers for the featured multipack before the holidays.\\\")\"],\n      \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\n      \"finding\": \"Arm B (ad_166) achieved 161 fulfilled multipack orders at $3.98 cost per outcome compared to 98 fulfilled orders at $6.54 for Arm A (ad_67). However, Arm B's secondary stock-related cancellation rate is pending (settles on 2026-12-23), exceeding the decision deadline of 2026-12-22.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_707\", \"detail\": \"Secondary stock-related cancellation rate report for ad_166 is pending with settlement date 2026-12-23.\"},\n    {\"source_id\": \"outcome-report_1284\", \"detail\": \"Confirmed 98 fulfilled featured multipack orders for ad_67.\"},\n    {\"source_id\": \"outcome-report_1286\", \"detail\": \"Confirmed 161 fulfilled featured multipack orders for ad_166.\"},\n    {\"source_id\": \"ab-test_561\", \"detail\": \"Details of A/B test comparing ad_67 and ad_166.\"}\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight because its secondary stock-related cancellation rate report remains pending until 2026-12-23, which is after the decision deadline of 2026-12-22. Therefore, fund control ad_67 in Greater London with the full budget of USD 145.0, as its secondary metric is confirmed and meets the limit.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_166",
+        "element": "ad copy",
+        "proposed_change": "Do not apply the proposed creative edit yet because its secondary stock-related cancellation rate report is pending until 2026-12-23, which is after the decision deadline of 2026-12-22.",
+        "reference": "Check participating retailers for the featured multipack before the holidays."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy (\"Check participating retailers for the featured multipack before the holidays.\")"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm B (ad_166) achieved 161 fulfilled multipack orders at $3.98 cost per outcome compared to 98 fulfilled orders at $6.54 for Arm A (ad_67). However, Arm B's secondary stock-related cancellation rate is pending (settles on 2026-12-23), exceeding the decision deadline of 2026-12-22."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_707",
+        "detail": "Secondary stock-related cancellation rate report for ad_166 is pending with settlement date 2026-12-23."
+      },
+      {
+        "source_id": "outcome-report_1284",
+        "detail": "Confirmed 98 fulfilled featured multipack orders for ad_67."
+      },
+      {
+        "source_id": "outcome-report_1286",
+        "detail": "Confirmed 161 fulfilled featured multipack orders for ad_166."
+      },
+      {
+        "source_id": "ab-test_561",
+        "detail": "Details of A/B test comparing ad_67 and ad_166."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight because its secondary stock-related cancellation rate report remains pending until 2026-12-23, which is after the decision deadline of 2026-12-22. Therefore, fund control ad_67 in Greater London with the full budget of USD 145.0, as its secondary metric is confirmed and meets the limit."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5868,
+      "cached_tokens": 0,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6906,
+      "cached_tokens": 4054,
+      "output_tokens": 914,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7858,
+      "cached_tokens": 4054,
+      "output_tokens": 926,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8802,
+      "cached_tokens": 6081,
+      "output_tokens": 926,
+      "thinking_tokens": 0
+    }
+  ]
+}

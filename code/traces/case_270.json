@@ -1,0 +1,175 @@
+{
+  "case_id": "case_270",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_270",
+    "campaign_id": "campaign_22",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-25",
+    "decision_deadline": "2026-07-27",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_101",
+    "ad_102",
+    "ad_103",
+    "ad_104",
+    "ad_105",
+    "ad_106",
+    "ad_175",
+    "ad_176",
+    "campaign_22",
+    "case_270",
+    "delivery_1563",
+    "delivery_1564",
+    "delivery_1565",
+    "delivery_1566",
+    "delivery_1567",
+    "delivery_1568",
+    "delivery_740",
+    "delivery_741",
+    "outcome-report_1081",
+    "outcome-report_1082",
+    "outcome-report_1083",
+    "outcome-report_1084",
+    "outcome-report_3289",
+    "outcome-report_3290",
+    "outcome-report_3291",
+    "outcome-report_3292",
+    "outcome-report_3293",
+    "outcome-report_3294",
+    "outcome-report_3295",
+    "outcome-report_3296",
+    "outcome-report_3297",
+    "outcome-report_3298",
+    "outcome-report_3299",
+    "outcome-report_3300",
+    "scope_277",
+    "scope_278",
+    "scope_812",
+    "scope_813",
+    "scope_814",
+    "secondary-report_1632",
+    "secondary-report_1633",
+    "secondary-report_1634",
+    "secondary-report_1635",
+    "secondary-report_1636",
+    "secondary-report_1637",
+    "secondary-report_602",
+    "secondary-report_603"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"},\n    {\"type\": \"other\", \"text\": \"Secondary metric paid_pickup_cancellation_rate must be <= 8.0%.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_812\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_812\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_drink_order\",\n        \"value\": 8.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3290\",\n      \"detail\": \"105 fulfilled paid featured tiramisu drink orders for ad_102 in scope_812\"\n    },\n    {\n      \"source_id\": \"secondary-report_1632\",\n      \"detail\": \"Paid pickup cancellation rate of 5.08% for ad_102 in scope_812\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by delivery_1563 (ad_102) in scope_812 (Los Angeles, Mobile, iOS), which achieved the most efficient qualified cost per fulfilled featured-drink order of USD 8.92 while meeting the secondary cancellation rate limit of 5.08% <= 8.0%. The breakdown that matters is the scope breakdown (region, platform, device, OS), separating mobile iOS in Los Angeles (scope_812) from desktop web in Los Angeles (scope_813) and Android in Orange County (scope_814).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Secondary metric paid_pickup_cancellation_rate must be <= 8.0%.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_812\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_812\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_drink_order\",\n        \"value\": 8.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3290\",\n      \"detail\": \"105 fulfilled paid featured tiramisu drink orders for ad_102 in scope_812\"\n    },\n    {\n      \"source_id\": \"secondary-report_1632\",\n      \"detail\": \"Paid pickup cancellation rate of 5.08% for ad_102 in scope_812\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by delivery_1563 (ad_102) in scope_812 (Los Angeles, Mobile, iOS), which achieved the most efficient qualified cost per fulfilled featured-drink order of USD 8.92 while meeting the secondary cancellation rate limit of 5.08% <= 8.0%. The breakdown that matters is the scope breakdown (region, platform, device, OS), separating mobile iOS in Los Angeles (scope_812) from desktop web in Los Angeles (scope_813) and Android in Orange County (scope_814).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+      },
+      {
+        "type": "other",
+        "text": "Secondary metric paid_pickup_cancellation_rate must be <= 8.0%."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "primary": {
+          "name": "cost_per_fulfilled_featured_drink_order",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3290",
+        "detail": "105 fulfilled paid featured tiramisu drink orders for ad_102 in scope_812"
+      },
+      {
+        "source_id": "secondary-report_1632",
+        "detail": "Paid pickup cancellation rate of 5.08% for ad_102 in scope_812"
+      }
+    ],
+    "rationale": "The next spend should be backed by delivery_1563 (ad_102) in scope_812 (Los Angeles, Mobile, iOS), which achieved the most efficient qualified cost per fulfilled featured-drink order of USD 8.92 while meeting the secondary cancellation rate limit of 5.08% <= 8.0%. The breakdown that matters is the scope breakdown (region, platform, device, OS), separating mobile iOS in Los Angeles (scope_812) from desktop web in Los Angeles (scope_813) and Android in Orange County (scope_814)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9003,
+      "cached_tokens": 0,
+      "output_tokens": 633,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9654,
+      "cached_tokens": 6099,
+      "output_tokens": 648,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "case_id": "case_296",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_296",
+    "campaign_id": "campaign_26",
+    "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_123",
+    "ad_124",
+    "ad_125",
+    "ad_126",
+    "ad_182",
+    "campaign_26",
+    "case_296",
+    "delivery_2402",
+    "delivery_2403",
+    "outcome-report_5039",
+    "outcome-report_5040",
+    "outcome-report_5041",
+    "outcome-report_5042",
+    "scope_1402",
+    "secondary-report_2413",
+    "secondary-report_2414"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 1090.08,
+              "value_per_outcome": 18,
+              "hist_outcomes": 240
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_outcomes": 192,
+              "hist_spend": 1090.08,
+              "value_per_outcome": 25
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 155,
+              "hist_spend": 1090.08,
+              "hist_outcomes": 240
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 34}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 1090.08,
+              "budget": 155,
+              "hist_outcomes": 192
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 27}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "incentive": 0,
+              "outcomes": 34,
+              "spend": 155,
+              "value_per_outcome": 18
+            }
+          },
+          "result": "{\"result\": 457.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "value_per_outcome": 25,
+              "outcomes": 27,
+              "incentive": 0,
+              "spend": 155
+            }
+          },
+          "result": "{\"result\": 520.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Maximize the contribution from retained eligible units while preserving our service limit.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"primary\":{\"name\":\"net_value\",\"value\":520.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 delivery in scope_1402\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"ad_124 retained eligible coastal collection orders\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"ad_124 coastal collection return rate\"}],\"rationale\":\"Departs from the recommendation because ad_124 yields a higher net value ($520.00 vs $457.00) using the signed contribution per qualifying unit ($25 for ad_124 vs $18 for ad_123).\"}}"
+          },
+          "result": "{\"error\": \"plan_json is not valid JSON: Extra data: line 1 column 1092 (char 1091)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Maximize the contribution from retained eligible units while preserving our service limit.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"primary\":{\"name\":\"net_value\",\"value\":520.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 delivery in scope_1402\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"ad_124 retained eligible coastal collection orders\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"ad_124 coastal collection return rate\"}],\"rationale\":\"Departs from the recommendation because ad_124 yields a higher net value ($520.00 vs $457.00) using the signed contribution per qualifying unit ($25 for ad_124 vs $18 for ad_123).\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Maximize the contribution from retained eligible units while preserving our service limit.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"primary\":{\"name\":\"net_value\",\"value\":520.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 delivery in scope_1402\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"ad_124 retained eligible coastal collection orders\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"ad_124 coastal collection return rate\"}],\"rationale\":\"Departs from the recommendation because ad_124 yields a higher net value ($520.00 vs $457.00) using the signed contribution per qualifying unit ($25 for ad_124 vs $18 for ad_123).\"}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_124 in scope_1402: recommended USD 0, your plan USD 155\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Maximize the contribution from retained eligible units while preserving our service limit.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"primary\":{\"name\":\"net_value\",\"value\":520.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 delivery in scope_1402\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"ad_124 retained eligible coastal collection orders\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"ad_124 coastal collection return rate\"}],\"rationale\":\"Departs from the recommendation because ad_124 yields a higher net value ($520.00 vs $457.00) using the signed contribution per qualifying unit ($25 for ad_124 vs $18 for ad_123).\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Maximize the contribution from retained eligible units while preserving our service limit."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 520.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2403",
+        "detail": "ad_124 delivery in scope_1402"
+      },
+      {
+        "source_id": "outcome-report_5042",
+        "detail": "ad_124 retained eligible coastal collection orders"
+      },
+      {
+        "source_id": "secondary-report_2414",
+        "detail": "ad_124 coastal collection return rate"
+      }
+    ],
+    "rationale": "Departs from the recommendation because ad_124 yields a higher net value ($520.00 vs $457.00) using the signed contribution per qualifying unit ($25 for ad_124 vs $18 for ad_123)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5390,
+      "cached_tokens": 0,
+      "output_tokens": 98,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5608,
+      "cached_tokens": 2019,
+      "output_tokens": 92,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5720,
+      "cached_tokens": 2014,
+      "output_tokens": 88,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5830,
+      "cached_tokens": 2008,
+      "output_tokens": 350,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6242,
+      "cached_tokens": 4016,
+      "output_tokens": 350,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6610,
+      "cached_tokens": 0,
+      "output_tokens": 350,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7045,
+      "cached_tokens": 4140,
+      "output_tokens": 350,
+      "thinking_tokens": 0
+    }
+  ]
+}

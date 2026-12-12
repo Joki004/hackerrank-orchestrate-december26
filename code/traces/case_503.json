@@ -1,0 +1,218 @@
+{
+  "case_id": "case_503",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_503",
+    "campaign_id": "campaign_29",
+    "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-09",
+    "decision_deadline": "2026-10-12",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "pack_source_ids": [
+    "ad_135",
+    "ad_136",
+    "ad_137",
+    "ad_138",
+    "ad_185",
+    "ad_186",
+    "ad_206",
+    "ad_207",
+    "campaign_29",
+    "case_503",
+    "delivery_704",
+    "delivery_705",
+    "delivery_706",
+    "outcome-report_1463",
+    "outcome-report_1464",
+    "outcome-report_1465",
+    "outcome-report_1466",
+    "outcome-report_1467",
+    "outcome-report_1468",
+    "scope_246",
+    "scope_247",
+    "secondary-report_802",
+    "secondary-report_803",
+    "secondary-report_804"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_503"
+          },
+          "result": "{\"comparison_id\": \"ab-test_503\", \"reported_on\": \"2026-08-12\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_704\", \"ad_id\": \"ad_135\", \"scope_id\": \"scope_246\", \"spend_usd\": 324.68, \"assignment_method\": \"Arm A drew its control group at random from “Developers setting up the assigned Cursor starter repo”. Cursor ran this ad in Northeast on 2026-08-03.\", \"changed_element\": \"This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Open the starter exercise” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-08-03.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1464\", \"delivery_id\": \"delivery_704\", \"event\": \"first_submitted_review_of_passing_agent_change\", \"stage\": \"outcome\", \"count\": 48, \"reported_on\": \"2026-08-07\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1463\", \"delivery_id\": \"delivery_704\", \"event\": \"starter_review_opened\", \"stage\": \"funnel\", \"count\": 398, \"reported_on\": \"2026-08-06\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_802\", \"delivery_id\": \"delivery_704\", \"metric\": \"first_exercise_test_failure_rate\", \"numerator\": 33, \"denominator\": 309, \"window_days\": 3, \"reported_on\": \"2026-08-13\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 48, \"cost_per_outcome\": 6.76, \"secondary_rate_pct\": 10.68, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_705\", \"ad_id\": \"ad_186\", \"scope_id\": \"scope_246\", \"spend_usd\": 324.68, \"assignment_method\": \"Arm B received a randomized share of “Developers setting"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_186\", \"scope\": {\"scope_id\": \"scope_246\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_186\", \"scope\": {\"scope_id\": \"scope_246\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 11.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_186\", \"element\": \"ad_copy opening line and CTA\", \"proposed_change\": \"Add the opening line 'Run the starter tests before submitting your first agent-change review.' and set CTA to 'Learn More'\", \"reference\": \"Run the starter tests before submitting your first agent-change review.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_503\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy ('Run the starter tests before submitting your first agent-change review.')\", \"Changed CTA from 'Open the starter exercise' to 'Learn More'\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"], \"finding\": \"Arm B (ad_186) achieved a lower cost per outcome ($3.12 vs $6.76) and more qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (11.46% <= 12.0%). Note that multiple elements varied simultaneously (ad copy opening line and CTA button text), so credit can only be claimed for the combined creative edits.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_1466\", \"detail\": \"104 first submitted reviews of passing agent change for ad_186 in scope_246\"}, {\"source_id\": \"secondary-report_803\", \"detail\": \"first_exercise_test_failure_rate of 11.46% for ad_186 in scope_246\"}, {\"source_id\": \"outcome-report_1464\", \"detail\": \"48 first submitted reviews of passing agent change for ad_135 in scope_246\"}, {\"source_id\": \"secondary-report_802\", \"detail\": \"first_exercise_test_failure_rate of 10.68% for ad_135 in scope_246\"}], \"rationale\": \"We fund ad_186 in scope_246 with USD 125.00 following the recommendation. Ad_186 achieved a cost per outcome of $3.12 with 104 qualifying outcomes and a test failure rate of 11.46%, meeting the secondary limit of <= 12.0%. Because A/B test ab-test_503 varied multiple elements simultaneously (adding an opening ad copy line and changing the CTA), we cannot credit a single creative edit; we must claim the combined effect of the creative edits.\"}}"
+          },
+          "result": "{\"error\": \"plan_json is not valid JSON: Extra data: line 1 column 2761 (char 2760)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"allocation_usd\":125.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}],\"creative_recommendations\":[{\"ad_variant_id\":\"ad_186\",\"element\":\"ad copy opening line and CTA\",\"proposed_change\":\"Add the opening line 'Run the starter tests before submitting your first agent-change review.' and set CTA to 'Learn More'\",\"reference\":\"Run the starter tests before submitting your first agent-change review.\"}],\"comparisons\":[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_503\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy ('Run the starter tests before submitting your first agent-change review.')\",\"Changed CTA from 'Open the starter exercise' to 'Learn More'\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"],\"finding\":\"Arm B (ad_186) achieved a lower cost per outcome ($3.12 vs $6.76) and more qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (11.46% <= 12.0%). Note that multiple elements varied simultaneously (ad copy opening line and CTA button text), so credit can only be claimed for the combined creative edits.\"}],\"evidence_refs\":[{\"source_id\":\"outcome-report_1466\",\"detail\":\"104 first submitted reviews of passing agent change for ad_186 in scope_246\"},{\"source_id\":\"secondary-report_803\",\"detail\":\"first_exercise_test_failure_rate of 11.46% for ad_186 in scope_246\"},{\"source_id\":\"outcome-report_1464\",\"detail\":\"48 first submitted reviews of passing agent change for ad_135 in scope_246\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"first_exercise_test_failure_rate of 10.68% for ad_135 in scope_246\"}],\"rationale\":\"We fund ad_186 in scope_246 with USD 125.00 following the recommendation. Ad_186 achieved a cost per outcome of $3.12 with 104 qualifying outcomes and a test failure rate of 11.46%, meeting the secondary limit of <= 12.0%. Because A/B test ab-test_503 varied multiple elements simultaneously (adding an opening ad copy line and changing the CTA), we cannot credit a single creative edit; we must claim the combined effect of the creative edits.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"allocation_usd\":125.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}],\"creative_recommendations\":[{\"ad_variant_id\":\"ad_186\",\"element\":\"ad copy opening line and CTA\",\"proposed_change\":\"Add the opening line 'Run the starter tests before submitting your first agent-change review.' and set CTA to 'Learn More'\",\"reference\":\"Run the starter tests before submitting your first agent-change review.\"}],\"comparisons\":[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_503\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy ('Run the starter tests before submitting your first agent-change review.')\",\"Changed CTA from 'Open the starter exercise' to 'Learn More'\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"],\"finding\":\"Arm B (ad_186) achieved a lower cost per outcome ($3.12 vs $6.76) and more qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (11.46% <= 12.0%). Note that multiple elements varied simultaneously (ad copy opening line and CTA button text), so credit can only be claimed for the combined creative edits.\"}],\"evidence_refs\":[{\"source_id\":\"outcome-report_1466\",\"detail\":\"104 first submitted reviews of passing agent change for ad_186 in scope_246\"},{\"source_id\":\"secondary-report_803\",\"detail\":\"first_exercise_test_failure_rate of 11.46% for ad_186 in scope_246\"},{\"source_id\":\"outcome-report_1464\",\"detail\":\"48 first submitted reviews of passing agent change for ad_135 in scope_246\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"first_exercise_test_failure_rate of 10.68% for ad_135 in scope_246\"}],\"rationale\":\"We fund ad_186 in scope_246 with USD 125.00 following the recommendation. Ad_186 achieved a cost per outcome of $3.12 with 104 qualifying outcomes and a test failure rate of 11.46%, meeting the secondary limit of <= 12.0%. Because A/B test ab-test_503 varied multiple elements simultaneously (adding an opening ad copy line and changing the CTA), we cannot credit a single creative edit; we must claim the combined effect of the creative edits.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Credit one review per eligible developer once the assigned change passes the tests and they submit the review."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 11.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_186",
+        "element": "ad copy opening line and CTA",
+        "proposed_change": "Add the opening line 'Run the starter tests before submitting your first agent-change review.' and set CTA to 'Learn More'",
+        "reference": "Run the starter tests before submitting your first agent-change review."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_503",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy ('Run the starter tests before submitting your first agent-change review.')",
+          "Changed CTA from 'Open the starter exercise' to 'Learn More'"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend."
+        ],
+        "finding": "Arm B (ad_186) achieved a lower cost per outcome ($3.12 vs $6.76) and more qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (11.46% <= 12.0%). Note that multiple elements varied simultaneously (ad copy opening line and CTA button text), so credit can only be claimed for the combined creative edits."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1466",
+        "detail": "104 first submitted reviews of passing agent change for ad_186 in scope_246"
+      },
+      {
+        "source_id": "secondary-report_803",
+        "detail": "first_exercise_test_failure_rate of 11.46% for ad_186 in scope_246"
+      },
+      {
+        "source_id": "outcome-report_1464",
+        "detail": "48 first submitted reviews of passing agent change for ad_135 in scope_246"
+      },
+      {
+        "source_id": "secondary-report_802",
+        "detail": "first_exercise_test_failure_rate of 10.68% for ad_135 in scope_246"
+      }
+    ],
+    "rationale": "We fund ad_186 in scope_246 with USD 125.00 following the recommendation. Ad_186 achieved a cost per outcome of $3.12 with 104 qualifying outcomes and a test failure rate of 11.46%, meeting the secondary limit of <= 12.0%. Because A/B test ab-test_503 varied multiple elements simultaneously (adding an opening ad copy line and changing the CTA), we cannot credit a single creative edit; we must claim the combined effect of the creative edits."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6255,
+      "cached_tokens": 2028,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7320,
+      "cached_tokens": 4057,
+      "output_tokens": 842,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8224,
+      "cached_tokens": 6084,
+      "output_tokens": 767,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9009,
+      "cached_tokens": 6083,
+      "output_tokens": 767,
+      "thinking_tokens": 0
+    }
+  ]
+}

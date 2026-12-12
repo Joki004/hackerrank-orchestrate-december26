@@ -1,0 +1,157 @@
+{
+  "case_id": "case_467",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_467",
+    "campaign_id": "campaign_03",
+    "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-03",
+    "decision_deadline": "2026-06-05",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_360",
+    "ad-limit_361",
+    "ad-limit_363",
+    "ad_12",
+    "ad_13",
+    "ad_14",
+    "ad_146",
+    "ad_15",
+    "ad_16",
+    "ad_17",
+    "ad_192",
+    "ad_193",
+    "campaign_03",
+    "case_467",
+    "delivery_1762",
+    "delivery_1763",
+    "delivery_2218",
+    "delivery_2348",
+    "delivery_724",
+    "delivery_725",
+    "outcome-report_1049",
+    "outcome-report_1050",
+    "outcome-report_1051",
+    "outcome-report_1052",
+    "outcome-report_3702",
+    "outcome-report_3703",
+    "outcome-report_3704",
+    "outcome-report_3705",
+    "outcome-report_4661",
+    "outcome-report_4662",
+    "outcome-report_4930",
+    "outcome-report_4931",
+    "scope_1265",
+    "scope_1360",
+    "scope_261",
+    "scope_262",
+    "scope_945",
+    "scope_946",
+    "secondary-report_1831",
+    "secondary-report_1832",
+    "secondary-report_586",
+    "secondary-report_587"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_945\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_945\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3703\",\n      \"detail\": \"Confirmed first fulfilled attributed app orders for scope_945 delivery_1762\"\n    },\n    {\n      \"source_id\": \"secondary-report_1831\",\n      \"detail\": \"Confirmed seven day uninstall rate of 7.41% for scope_945 delivery_1762\"\n    },\n    {\n      \"source_id\": \"ad-limit_361\",\n      \"detail\": \"Ad limit of USD 130.0 for ad_13 in scope_945 effective on 2026-06-02\"\n    }\n  ],\n  \"rationale\": \"Follows the recommendation to allocate USD 130.0 to ad_13 in scope_945 (Seattle), which meets the secondary metric limit with a seven_day_uninstall_rate of 7.41% (<= 10.0%) and a confirmed cost per outcome of USD 6.32. Scope 946 (Boston) has an ad limit of USD 65.0 for ad_12, but since the budget of USD 130.0 is fully allocated to Seattle (scope_945) following the recommendation's fill order, Boston receives no allocation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "seven_day_uninstall_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3703",
+        "detail": "Confirmed first fulfilled attributed app orders for scope_945 delivery_1762"
+      },
+      {
+        "source_id": "secondary-report_1831",
+        "detail": "Confirmed seven day uninstall rate of 7.41% for scope_945 delivery_1762"
+      },
+      {
+        "source_id": "ad-limit_361",
+        "detail": "Ad limit of USD 130.0 for ad_13 in scope_945 effective on 2026-06-02"
+      }
+    ],
+    "rationale": "Follows the recommendation to allocate USD 130.0 to ad_13 in scope_945 (Seattle), which meets the secondary metric limit with a seven_day_uninstall_rate of 7.41% (<= 10.0%) and a confirmed cost per outcome of USD 6.32. Scope 946 (Boston) has an ad limit of USD 65.0 for ad_12, but since the budget of USD 130.0 is fully allocated to Seattle (scope_945) following the recommendation's fill order, Boston receives no allocation."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8019,
+      "cached_tokens": 0,
+      "output_tokens": 712,
+      "thinking_tokens": 0
+    }
+  ]
+}

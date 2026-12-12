@@ -1,0 +1,236 @@
+{
+  "case_id": "case_323",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_323",
+    "campaign_id": "campaign_01",
+    "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "pack_source_ids": [
+    "ad_01",
+    "ad_02",
+    "ad_03",
+    "ad_04",
+    "ad_05",
+    "ad_143",
+    "ad_144",
+    "ad_212",
+    "ad_213",
+    "campaign_01",
+    "case_323",
+    "delivery_1061",
+    "delivery_1062",
+    "delivery_1063",
+    "outcome-report_2196",
+    "outcome-report_2197",
+    "outcome-report_2198",
+    "outcome-report_2199",
+    "outcome-report_2200",
+    "outcome-report_2201",
+    "outcome-report_2202",
+    "outcome-report_5211",
+    "scope_490",
+    "scope_491",
+    "secondary-report_1130",
+    "secondary-report_1131",
+    "secondary-report_1132"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "numerator": 13,
+              "values": [
+                111.83,
+                13
+              ],
+              "denominator": 111.83
+            },
+            "operation": "cost_per_outcome"
+          },
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['denominator', 'numerator', 'values']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 13,
+              "spend": 111.83
+            },
+            "operation": "cost_per_outcome"
+          },
+          "result": "{\"result\": 8.6}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "spend": 111.83,
+              "outcomes": 17
+            },
+            "operation": "cost_per_outcome"
+          },
+          "result": "{\"result\": 6.58}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible New York City anchoring kit requests only (scope_490).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.62,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2199\",\n      \"detail\": \"Confirmed eligible kit request count of 17 for ad_05 in scope_490 from signed seven-day reconciliation.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1131\",\n      \"detail\": \"Kit eligibility rejection rate of 9.62% for ad_05 in scope_490.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2200\",\n      \"detail\": \"Latest signed seven-day reconciliation for ad_01 showing 13 confirmed eligible kit requests (replacing earlier count of 23 from outcome-report_2197).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_05 with $120 in New York City (scope_490) because it has the lowest cost per outcome ($6.58 per confirmed eligible kit request) and meets the secondary limit (9.62% <= 12.0%). Ad_01 has a higher cost per outcome ($8.60 based on its latest signed seven-day reconciliation outcome-report_2200 showing 13 confirmed requests, replacing the earlier snapshot outcome-report_2197 of 23). All allocated funds are deployed with no unallocated budget remaining.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible New York City anchoring kit requests only (scope_490).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.62,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2199\",\n      \"detail\": \"Confirmed eligible kit request count of 17 for ad_05 in scope_490 from signed seven-day reconciliation.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1131\",\n      \"detail\": \"Kit eligibility rejection rate of 9.62% for ad_05 in scope_490.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2200\",\n      \"detail\": \"Latest signed seven-day reconciliation for ad_01 showing 13 confirmed eligible kit requests (replacing earlier count of 23 from outcome-report_2197).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_05 with $120 in New York City (scope_490) because it has the lowest cost per outcome ($6.58 per confirmed eligible kit request) and meets the secondary limit (9.62% <= 12.0%). Ad_01 has a higher cost per outcome ($8.60 based on its latest signed seven-day reconciliation outcome-report_2200 showing 13 confirmed requests, replacing the earlier snapshot outcome-report_2197 of 23). All allocated funds are deployed with no unallocated budget remaining.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Eligible New York City anchoring kit requests only (scope_490)."
+      },
+      {
+        "type": "other",
+        "text": "Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
+      },
+      {
+        "type": "other",
+        "text": "For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2199",
+        "detail": "Confirmed eligible kit request count of 17 for ad_05 in scope_490 from signed seven-day reconciliation."
+      },
+      {
+        "source_id": "secondary-report_1131",
+        "detail": "Kit eligibility rejection rate of 9.62% for ad_05 in scope_490."
+      },
+      {
+        "source_id": "outcome-report_2200",
+        "detail": "Latest signed seven-day reconciliation for ad_01 showing 13 confirmed eligible kit requests (replacing earlier count of 23 from outcome-report_2197)."
+      }
+    ],
+    "rationale": "Fund ad_05 with $120 in New York City (scope_490) because it has the lowest cost per outcome ($6.58 per confirmed eligible kit request) and meets the secondary limit (9.62% <= 12.0%). Ad_01 has a higher cost per outcome ($8.60 based on its latest signed seven-day reconciliation outcome-report_2200 showing 13 confirmed requests, replacing the earlier snapshot outcome-report_2197 of 23). All allocated funds are deployed with no unallocated budget remaining."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6655,
+      "cached_tokens": 0,
+      "output_tokens": 48,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6748,
+      "cached_tokens": 4053,
+      "output_tokens": 35,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6795,
+      "cached_tokens": 4048,
+      "output_tokens": 35,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6843,
+      "cached_tokens": 4042,
+      "output_tokens": 739,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7600,
+      "cached_tokens": 4042,
+      "output_tokens": 739,
+      "thinking_tokens": 0
+    }
+  ]
+}

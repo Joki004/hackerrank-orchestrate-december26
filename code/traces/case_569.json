@@ -1,0 +1,233 @@
+{
+  "case_id": "case_569",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_569",
+    "campaign_id": "campaign_11",
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "pack_source_ids": [
+    "ad_159",
+    "ad_50",
+    "ad_51",
+    "ad_52",
+    "ad_53",
+    "campaign_11",
+    "case_569",
+    "delivery_2454",
+    "delivery_2455",
+    "outcome-report_5143",
+    "outcome-report_5144",
+    "outcome-report_5145",
+    "outcome-report_5146",
+    "scope_1444",
+    "secondary-report_2465",
+    "secondary-report_2466"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 125,
+              "hist_spend": 921.05,
+              "hist_outcomes": 260
+            }
+          },
+          "result": "{\"result\": 35}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_outcomes": 208,
+              "hist_spend": 921.05,
+              "budget": 125
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 28}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "spend": 125,
+              "value_per_outcome": 18,
+              "outcomes": 35,
+              "incentive": 0
+            }
+          },
+          "result": "{\"result\": 505.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "spend": 125,
+              "outcomes": 28,
+              "incentive": 0,
+              "value_per_outcome": 25
+            }
+          },
+          "result": "{\"result\": 575.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize the contribution from retained eligible units while preserving service limit\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 575.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51\"\n    },\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 meeting the limit\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly treated the objective value as missing while the question explicitly provides signed contributions ($18 for ad_50 and $25 for ad_51). Projecting outcomes for the $125 block gives 35 outcomes for ad_50 (net value USD 505) and 28 outcomes for ad_51 (net value USD 575). ad_51 yields a higher net contribution (USD 575 vs USD 505) while preserving the service limit (4.84% <= 8.0%). Therefore, ad_51 leads and takes the USD 125 block.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_51 in scope_1444: recommended USD 0, your plan USD 125\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize the contribution from retained eligible units while preserving service limit\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 575.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51\"\n    },\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 meeting the limit\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the question provides signed contributions of $18 for ad_50 and $25 for ad_51. Projecting outcomes for a $125 block gives 35 outcomes for ad_50 (net value USD 505) and 28 outcomes for ad_51 (net value USD 575). ad_51 delivers a higher net contribution while fully preserving the service limit (4.84% <= 8.0%).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize the contribution from retained eligible units while preserving service limit\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 575.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51\"\n    },\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 meeting the limit\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the question provides signed contributions of $18 for ad_50 and $25 for ad_51. Projecting outcomes for a $125 block gives 35 outcomes for ad_50 (net value USD 505) and 28 outcomes for ad_51 (net value USD 575). ad_51 delivers a higher net contribution while fully preserving the service limit (4.84% <= 8.0%).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Maximize the contribution from retained eligible units while preserving service limit"
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 575.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5146",
+        "detail": "Confirmed retained eligible playset orders for ad_51"
+      },
+      {
+        "source_id": "secondary-report_2466",
+        "detail": "Confirmed late gift delivery rate for ad_51 meeting the limit"
+      }
+    ],
+    "rationale": "Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the question provides signed contributions of $18 for ad_50 and $25 for ad_51. Projecting outcomes for a $125 block gives 35 outcomes for ad_50 (net value USD 505) and 28 outcomes for ad_51 (net value USD 575). ad_51 delivers a higher net contribution while fully preserving the service limit (4.84% <= 8.0%)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": true,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5471,
+      "cached_tokens": 2025,
+      "output_tokens": 90,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5581,
+      "cached_tokens": 2019,
+      "output_tokens": 88,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5691,
+      "cached_tokens": 2014,
+      "output_tokens": 585,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6360,
+      "cached_tokens": 4028,
+      "output_tokens": 558,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6936,
+      "cached_tokens": 4028,
+      "output_tokens": 558,
+      "thinking_tokens": 0
+    }
+  ]
+}

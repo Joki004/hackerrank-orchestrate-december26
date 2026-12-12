@@ -1,0 +1,189 @@
+{
+  "case_id": "case_366",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_366",
+    "campaign_id": "campaign_06",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-11",
+    "decision_deadline": "2026-03-15",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad-limit_106",
+    "ad_151",
+    "ad_152",
+    "ad_196",
+    "ad_197",
+    "ad_28",
+    "ad_29",
+    "ad_30",
+    "ad_31",
+    "campaign_06",
+    "case_366",
+    "delivery_1101",
+    "delivery_1102",
+    "delivery_1103",
+    "outcome-report_2288",
+    "outcome-report_2289",
+    "outcome-report_2290",
+    "outcome-report_2291",
+    "outcome-report_2293",
+    "outcome-report_2294",
+    "outcome-report_2295",
+    "scope_517",
+    "scope_518",
+    "secondary-report_1170",
+    "secondary-report_1171",
+    "secondary-report_1172"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "difference",
+            "args": {
+              "b": 72,
+              "a": 145
+            }
+          },
+          "result": "{\"result\": 73.0}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero.\"},\n    {\"type\": \"other\", \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"},\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd and the latest ad limit per ad.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_517\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 73.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_517\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2290\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_29 in scope_517.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1171\",\n      \"detail\": \"Confirmed secondary rate for ad_29 in scope_517 meeting limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_106\",\n      \"detail\": \"Ad limit for ad_29 in scope_517.\"\n    }\n  ],\n  \"rationale\": \"We commit USD 72.0 to ad_29 in scope_517 following the recommendation and ad limit ad-limit_106. The remaining USD 73.0 is left unallocated because scope_518 is ineligible and ad_28 in scope_517 has a pending outcome report (outcome-report_2291) where qualification review is still open, meaning its settled cohort count is not zero at the cutoff; thus, per account notes, no follow-up creative test for ad_28 is recommended now.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero.\"},\n    {\"type\": \"other\", \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"},\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd and the latest ad limit per ad.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_517\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 73.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_517\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2290\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_29 in scope_517.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1171\",\n      \"detail\": \"Confirmed secondary rate for ad_29 in scope_517 meeting limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_106\",\n      \"detail\": \"Ad limit for ad_29 in scope_517.\"\n    }\n  ],\n  \"rationale\": \"We commit USD 72.0 to ad_29 in scope_517 following the recommendation and ad limit ad-limit_106. The remaining USD 73.0 is left unallocated because scope_518 is ineligible and ad_28 in scope_517 has a pending outcome report (outcome-report_2291) where qualification review is still open, meaning its settled cohort count is not zero at the cutoff; thus, per account notes, no follow-up creative test for ad_28 is recommended now.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero."
+      },
+      {
+        "type": "other",
+        "text": "Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+      },
+      {
+        "type": "other",
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+      },
+      {
+        "type": "other",
+        "text": "Respect each scope's max_spend_usd and the latest ad limit per ad."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_517"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2290",
+        "detail": "Confirmed outcomes and cost per outcome for ad_29 in scope_517."
+      },
+      {
+        "source_id": "secondary-report_1171",
+        "detail": "Confirmed secondary rate for ad_29 in scope_517 meeting limit."
+      },
+      {
+        "source_id": "ad-limit_106",
+        "detail": "Ad limit for ad_29 in scope_517."
+      }
+    ],
+    "rationale": "We commit USD 72.0 to ad_29 in scope_517 following the recommendation and ad limit ad-limit_106. The remaining USD 73.0 is left unallocated because scope_518 is ineligible and ad_28 in scope_517 has a pending outcome report (outcome-report_2291) where qualification review is still open, meaning its settled cohort count is not zero at the cutoff; thus, per account notes, no follow-up creative test for ad_28 is recommended now."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6559,
+      "cached_tokens": 0,
+      "output_tokens": 31,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6597,
+      "cached_tokens": 4052,
+      "output_tokens": 709,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7324,
+      "cached_tokens": 4051,
+      "output_tokens": 709,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "case_id": "case_425",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_425",
+    "campaign_id": "campaign_21",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2248 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-18",
+    "decision_deadline": "2026-10-22",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_100",
+    "ad_174",
+    "ad_97",
+    "ad_98",
+    "ad_99",
+    "campaign_21",
+    "case_425",
+    "delivery_2245",
+    "delivery_2246",
+    "delivery_2247",
+    "delivery_2248",
+    "outcome-report_4717",
+    "outcome-report_4718",
+    "outcome-report_4719",
+    "outcome-report_4720",
+    "outcome-report_4721",
+    "outcome-report_4722",
+    "outcome-report_4723",
+    "outcome-report_4724",
+    "outcome-report_4725",
+    "scope_1286",
+    "scope_1287",
+    "scope_1288",
+    "secondary-report_2272",
+    "secondary-report_2273",
+    "secondary-report_2274"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2245\",\n      \"detail\": \"Delivery 2245 in scope_1287 has cost_per_outcome 5.66 USD and seven_day_uninstall_rate 8.51 percent, meeting the limit <= 10.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4718\",\n      \"detail\": \"Confirmed outcome report for fulfilled_first_app_order_from_new_install in delivery_2245.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2272\",\n      \"detail\": \"Confirmed secondary report for seven_day_uninstall_rate in delivery_2245.\"\n    },\n    {\n      \"source_id\": \"delivery_2248\",\n      \"detail\": \"Delivery 2248 in scope_1286 is ineligible as a past report reference extract without complete outcomes.\"\n    }\n  ],\n  \"rationale\": \"delivery_2248 is a past campaign reference extract (from scope_1286, which is marked as ineligible with max_spend_usd null and eligible 0) and does not provide a usable computed cost per outcome or complete outcome data for benchmark purposes. We fund scope_1287, the eligible scope, allocating the full budget of 130.0 USD to ad_97 following the recommendation, as ad_97 achieves a lower cost per outcome (5.66 USD) than ad_98 (7.93 USD) while both meet the seven-day uninstall rate limit of <= 10.0% (ad_97 at 8.51%, ad_98 at 7.84%).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+      },
+      {
+        "type": "other",
+        "text": "Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "seven_day_uninstall_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2245",
+        "detail": "Delivery 2245 in scope_1287 has cost_per_outcome 5.66 USD and seven_day_uninstall_rate 8.51 percent, meeting the limit <= 10.0."
+      },
+      {
+        "source_id": "outcome-report_4718",
+        "detail": "Confirmed outcome report for fulfilled_first_app_order_from_new_install in delivery_2245."
+      },
+      {
+        "source_id": "secondary-report_2272",
+        "detail": "Confirmed secondary report for seven_day_uninstall_rate in delivery_2245."
+      },
+      {
+        "source_id": "delivery_2248",
+        "detail": "Delivery 2248 in scope_1286 is ineligible as a past report reference extract without complete outcomes."
+      }
+    ],
+    "rationale": "delivery_2248 is a past campaign reference extract (from scope_1286, which is marked as ineligible with max_spend_usd null and eligible 0) and does not provide a usable computed cost per outcome or complete outcome data for benchmark purposes. We fund scope_1287, the eligible scope, allocating the full budget of 130.0 USD to ad_97 following the recommendation, as ad_97 achieves a lower cost per outcome (5.66 USD) than ad_98 (7.93 USD) while both meet the seven-day uninstall rate limit of <= 10.0% (ad_97 at 8.51%, ad_98 at 7.84%)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6559,
+      "cached_tokens": 2029,
+      "output_tokens": 847,
+      "thinking_tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "case_id": "case_251",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_251",
+    "campaign_id": "campaign_27",
+    "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-08",
+    "decision_deadline": "2026-05-12",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_127",
+    "ad_128",
+    "ad_129",
+    "ad_130",
+    "ad_183",
+    "ad_208",
+    "ad_209",
+    "campaign_27",
+    "case_251",
+    "delivery_687",
+    "delivery_688",
+    "delivery_689",
+    "outcome-report_1429",
+    "outcome-report_1430",
+    "outcome-report_1431",
+    "outcome-report_1432",
+    "outcome-report_1433",
+    "outcome-report_1434",
+    "scope_235",
+    "scope_236",
+    "secondary-report_784",
+    "secondary-report_785",
+    "secondary-report_786"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_251"
+          },
+          "result": "{\"comparison_id\": \"ab-test_251\", \"reported_on\": \"2026-05-01\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_687\", \"ad_id\": \"ad_127\", \"scope_id\": \"scope_235\", \"spend_usd\": 596.4, \"assignment_method\": \"Arm A drew its control group at random from “Shoppers looking for Creme Bars at participating retailers”. Hershey’s ran this ad in Northeast on 2026-04-22.\", \"changed_element\": \"This is the Hershey’s control in Northeast. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-22.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1429\", \"delivery_id\": \"delivery_687\", \"event\": \"featured_bar_order_placed\", \"stage\": \"funnel\", \"count\": 489, \"reported_on\": \"2026-04-23\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1430\", \"delivery_id\": \"delivery_687\", \"event\": \"retained_order_with_featured_creme_bar\", \"stage\": \"outcome\", \"count\": 98, \"reported_on\": \"2026-04-27\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_784\", \"delivery_id\": \"delivery_687\", \"metric\": \"featured_bar_substitution_rate\", \"numerator\": 40, \"denominator\": 455, \"window_days\": 3, \"reported_on\": \"2026-05-02\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 98, \"cost_per_outcome\": 6.09, \"secondary_rate_pct\": 8.79, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_688\", \"ad_id\": \"ad_183\", \"scope_id\": \"scope_235\", \"spend_usd\": 596.4, \"assignment_method\": \"Arm B received a randomized share of “Shoppers looking for Creme Bars at participating retailers”. Hershey’s ran this ad in North"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_235\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_235\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Apply the proposed creative edit adding the opening line 'Look for the Affogato Creme Bar in your retailer’s current stock.' before the next flight in Northeast.\",\n      \"reference\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_251\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_183) with the proposed creative edit achieved a lower cost per retained order containing a Creme Bar ($3.70 vs $6.09) and met the substitution rate limit (8.77% <= 10.0%). Therefore, the team can apply the proposed creative edit in Northeast before the next flight.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_688\",\n      \"detail\": \"Delivery details for ad_183 in scope_235\"\n    },\n    {\n      \"source_id\": \"outcome-report_1432\",\n      \"detail\": \"Confirmed qualifying outcomes for delivery_688\"\n    },\n    {\n      \"source_id\": \"secondary-report_785\",\n      \"detail\": \"Confirmed secondary substitution rate for delivery_688\"\n    },\n    {\n      \"source_id\": \"ab-test_251\",\n      \"detail\": \"A/B test comparison between ad_127 and ad_183\"\n    }\n  ],\n  \"rationale\": \"The A/B test confirms that the proposed creative edit (ad_183) successfully lowered cost per outcome to $3.70 while keeping the substitution rate at 8.77% (below the 10% limit). Thus, the team can apply the proposed creative edit in Northeast before the next flight. Allocations follow the recommendation to fund ad_183 in scope_235 up to the scope cap of USD 160.0.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_235\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_235\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Apply the proposed creative edit adding the opening line 'Look for the Affogato Creme Bar in your retailer’s current stock.' before the next flight in Northeast.\",\n      \"reference\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_251\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_183) with the proposed creative edit achieved a lower cost per retained order containing a Creme Bar ($3.70 vs $6.09) and met the substitution rate limit (8.77% <= 10.0%). Therefore, the team can apply the proposed creative edit in Northeast before the next flight.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_688\",\n      \"detail\": \"Delivery details for ad_183 in scope_235\"\n    },\n    {\n      \"source_id\": \"outcome-report_1432\",\n      \"detail\": \"Confirmed qualifying outcomes for delivery_688\"\n    },\n    {\n      \"source_id\": \"secondary-report_785\",\n      \"detail\": \"Confirmed secondary substitution rate for delivery_688\"\n    },\n    {\n      \"source_id\": \"ab-test_251\",\n      \"detail\": \"A/B test comparison between ad_127 and ad_183\"\n    }\n  ],\n  \"rationale\": \"The A/B test confirms that the proposed creative edit (ad_183) successfully lowered cost per outcome to $3.70 while keeping the substitution rate at 8.77% (below the 10% limit). Thus, the team can apply the proposed creative edit in Northeast before the next flight. Allocations follow the recommendation to fund ad_183 in scope_235 up to the scope cap of USD 160.0.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_183",
+        "element": "ad copy",
+        "proposed_change": "Apply the proposed creative edit adding the opening line 'Look for the Affogato Creme Bar in your retailer’s current stock.' before the next flight in Northeast.",
+        "reference": "Look for the Affogato Creme Bar in your retailer’s current stock."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_183) with the proposed creative edit achieved a lower cost per retained order containing a Creme Bar ($3.70 vs $6.09) and met the substitution rate limit (8.77% <= 10.0%). Therefore, the team can apply the proposed creative edit in Northeast before the next flight."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_688",
+        "detail": "Delivery details for ad_183 in scope_235"
+      },
+      {
+        "source_id": "outcome-report_1432",
+        "detail": "Confirmed qualifying outcomes for delivery_688"
+      },
+      {
+        "source_id": "secondary-report_785",
+        "detail": "Confirmed secondary substitution rate for delivery_688"
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "A/B test comparison between ad_127 and ad_183"
+      }
+    ],
+    "rationale": "The A/B test confirms that the proposed creative edit (ad_183) successfully lowered cost per outcome to $3.70 while keeping the substitution rate at 8.77% (below the 10% limit). Thus, the team can apply the proposed creative edit in Northeast before the next flight. Allocations follow the recommendation to fund ad_183 in scope_235 up to the scope cap of USD 160.0."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6164,
+      "cached_tokens": 2028,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7217,
+      "cached_tokens": 4056,
+      "output_tokens": 957,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8192,
+      "cached_tokens": 6084,
+      "output_tokens": 964,
+      "thinking_tokens": 0
+    }
+  ]
+}
