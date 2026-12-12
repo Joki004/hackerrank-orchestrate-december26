@@ -1,51 +1,106 @@
 # Decisions
 
-## Problem in 3 lines
-- **Input:** 500 requests in `dataset/marketing_requests.csv` (case_id, campaign_id, question, as_of, budget, objective, success event, secondary metric + operator + limit), 8 SQLite databases, 30 campaign briefs, ~70 images and videos.
-- **Output:** `output.csv` at the repository root, 500 rows x 8 columns: allocations (ad, scope, USD), unallocated budget, decision metrics with the limit check, creative recommendations, completed or proposed A/B comparisons, evidence references, rationale.
-- **Success:** eligible ads and scopes only, budget reconciles, the client's objective is met within the secondary limit, and every claim is backed by evidence available by `as_of`. Plus an evaluator (one verdict per case) and a token usage report.
+## 1. The problem
 
 **In one sentence:** for each request, fund eligible ads within the client's limits using only evidence available by the decision date, and explain why.
 
-## What the agent does
-An advisor that recommends, for each request:
+| | |
+|---|---|
+| **Input** | 500 requests in `dataset/marketing_requests.csv` (case_id, campaign_id, question, as_of, budget, objective, success event, secondary metric + operator + limit), 8 SQLite databases, 30 campaign briefs, ~70 images and videos |
+| **Output** | `output.csv` at the repository root: 500 rows × 8 columns (allocations, unallocated budget, decision metrics, creative recommendations, comparisons, evidence references, rationale) |
+| **Also required** | An evaluator (one verdict per case in `evaluation/evaluation.md`) and a token usage report (`evaluation/usage_report.md`) |
+| **Success** | Eligible ads and scopes only, budget reconciles, objective met within the secondary limit, every claim backed by evidence available by `as_of` |
+
+### What the agent recommends
 - which ad to fund
 - where to run it
 - how to split the budget
-- optionally, a creative edit and a test
+- optionally, a creative edit and an A/B test
 
 It leaves unsupported spending unallocated and explains what would change the plan.
 
-**Flow**
-1. Retrieve the client brief
-2. Query performance
-3. Inspect creative details that could change the decision
-4. When a comparison is relevant: use the completed results, or propose what to test next
-5. Turn the evidence into a campaign plan
+### Two kinds of evidence
+- **Delivery dimensions** (market, audience, placement, platform) decide **where to invest**.
+- **Creative tags** (image detail, video opening, headline, offer, CTA) decide **what to keep or test next**.
 
-**Two kinds of evidence**
-- Delivery dimensions (market, audience, placement, platform) decide **where to invest**.
-- Creative tags (image detail, video opening, headline, offer, CTA) decide **what to keep or test next**.
+### Rules that cost points if missed
+1. **`as_of` cutoff:** only reports published by the decision date count. Anything later is ignored or pending.
+2. **A/B credit:** credit a specific element only if the test changed only that element; otherwise only "ad A beat ad B". A proposed test states the arms, what changes, what stays fixed, and which primary/secondary result would change the plan, plus cost and timing when the request gives them.
+3. **Hard constraints:** eligible ads and scopes only; respect scope caps, ad limits and shared caps; allocations + unallocated = budget; check the secondary limit with the request's operator (`<=` or `>=`; a value exactly at the limit passes).
+4. **Peer ads:** benchmarks or idea sources only, never funded. Benchmark only if goal, audience and measurement window are comparable.
 
-## Rules that cost points if missed
-1. **`as_of` cutoff:** only reports published by the decision date count. Anything later is `pending`.
-2. **A/B credit:** credit a specific element only if the test changed only that element. Otherwise only "ad A beat ad B". A proposed test states the arms, what changes, what stays fixed, and which primary/secondary result would change the plan. Include test cost (both arms + fees) and timing when the request gives them.
-3. **Hard constraints:** only eligible ads and scopes; respect scope caps, ad limits and shared caps; allocations + unallocated = budget; check the secondary limit with the request's operator (`<=` or `>=`, a value exactly at the limit passes).
-4. **Peer ads:** benchmarks or idea sources only, never funded. Use as a benchmark only if goal, audience and measurement window are comparable.
+### Key observation
+The 500 requests follow about 20 repeating question templates (e.g. "Which creative earns the next $X", "Book at most one complete block", "A past campaign report looks stronger", "Which existing ad can we fund under the placement review"). Some are formulas, some need creative inspection (image/video), some need A/B reasoning.
 
-## Evaluator
-- Runs on the agent's full scored run and its traces.
-- Checks per case:
-  - **Evidence:** right brief, right scope, only evidence available by `as_of`.
-  - **Reasoning:** metrics computed from the right records; creative claims follow from evidence; proposed tests answer the question and cover cost and timing when asked.
-  - **Decision:** follows the objective; respects eligibility, budget and the secondary limit.
-- Writes one verdict per `case_id` to `code/evaluation/evaluation.md`.
-- `code/evaluation/usage_report.md`: providers and models, number of calls, input/output tokens, totals, average per request, estimated total cost and cost per request (from the final full run).
+## 2. Data rules (verified on case_01)
+- A report is **usable** only if `reported_on <= as_of`. Reports with `reported_on > as_of` are excluded entirely.
+- A usable row with an empty count/numerator and a `settles_on` date is **pending** (value not known yet).
+- Ad limits apply only if `effective_on <= as_of`.
+- Join path: `case_id` → case_scopes → delivery_report (`scope_id`) → outcome / secondary / video segment reports (`delivery_id`); ad_limits by `scope_id` + `ad_id`; ab_tests by `delivery_id`; ads by `ad_id`; brief by `campaign_id`.
+- Check on case_01 (as_of 2026-06-05): Boston video $6/order with 12% uninstalls (fails the 10% limit), Boston text $9/order with 4% (passes, capped at $55 by ad-limit_01), Seattle video 3.33% (passes, scope cap $110), Seattle text uninstall report pending (secondary-report_05 is dated Jun 8, after the cutoff). This matches the worked answer.
 
-## Key observation
-The 500 requests follow about 20 repeating question templates (e.g. "Which creative earns the next $X", "Book at most one complete block", "A past campaign report looks stronger", "Which existing ad can we fund under the placement review"). Some are pure formulas, some need creative inspection (image/video), some need A/B reasoning.
+## 3. Design (locked)
 
-## Tests (sample cases with known answers in `dataset/sample_output.csv`)
+**Pattern:** evaluator-optimizer with a tool-using agent at its core (Anthropic, "Building effective agents"), on a fixed starting pack.
+
+**Why not a fully autonomous agent:** the challenge asks for an agent with retrieval tools whose evidence trail can be evaluated, and explicitly encourages deterministic verification, caching and token efficiency. Every case needs the same core data, and the evidence per case is small (~10–40 rows). So code prepares it precisely and the model spends its effort on judgement.
+
+### Flow per case
+| # | Step | Who | Why |
+|---|---|---|---|
+| 1 | Load request + brief | Code | Simple lookup |
+| 2 | Build the starting evidence pack (scopes, deliveries, outcomes, secondary reports, ad limits), with the `as_of` rules applied | Code | Must be exact every time |
+| 3 | Agent loop, max 8 rounds: reads the pack, calls tools when needed, must pass `check_plan` before answering | LLM | Judgement: which ads, creative, comparisons, rationale |
+| 4 | Final check: budget sum, eligible scopes, caps, limit operator, cited IDs available by `as_of`; one more agent turn on failure | Code | Rules that must never break |
+| 5 | Write the CSV row + `traces/<case_id>.json` with every tool call and result | Code | Exact format; evidence trail for the evaluator |
+
+**Agent tools:** `describe_media` (cached once per file), `get_video_segments`, `get_ab_test`, `calculate`, `check_plan`.
+
+### Rejected alternatives
+| Option | Why not |
+|---|---|
+| Fully autonomous agent | 5–10 calls per case × 500; less predictable; can skip data or ignore `as_of` |
+| Pure rules | Penalised by the challenge; creative and A/B judgement needs a model |
+| Single call without checks | No safety net for budget and limit errors |
+| Routing by question template | Reserved for phase 5, only if specific families fail on the sample tests |
+
+## 4. Architecture
+```
+code/
+├── main.py              # runs all requests -> ../output.csv
+├── README.md            # setup, run command, design, nondeterminism
+├── DECISIONS.md         # this file
+├── requirements.txt
+├── .env.example         # GEMINI_API_KEY=  (real .env is git-ignored)
+├── agent/
+│   ├── config.py        # paths, model id, max rounds
+│   ├── llm.py           # Gemini client + token usage tracking
+│   ├── loop.py          # the agent loop
+│   ├── prompts.py       # system prompt + output schema
+│   ├── evidence.py      # starting pack, as_of rules
+│   ├── checks.py        # check_plan + final check (shared with the evaluator)
+│   ├── output.py        # CSV row writer
+│   ├── trace.py         # per-case trace JSON
+│   └── tools/
+│       ├── db.py        # SQLite access (read-only)
+│       ├── media.py     # describe_media (cached)
+│       ├── video.py     # get_video_segments
+│       ├── ab_tests.py  # get_ab_test
+│       └── calculate.py # rates, cost per outcome, projections
+├── evaluation/          # main.py, evaluation.md, usage_report.md
+├── traces/              # one JSON per case (included in code.zip)
+└── cache/               # media descriptions
+```
+
+## 5. Model and cost
+- **Model:** `gemini-3.5-flash-lite` (`gemini-2.5-flash` is no longer available to new users).
+- **Free tier was too small:** ~15 requests/min and 500 requests/day; a full run needs ~1,500 calls plus testing.
+- **Paid tier enabled** (Tier 1). Listed price: $0.30 per 1M input tokens, $2.50 per 1M output tokens. Estimate ~$0.02 per case, ~$10 per full run.
+- **Hard monthly spending cap: 150 PLN** on the Gemini project (usage is suspended when reached).
+
+## 6. Tests
+Sample cases with known answers in `dataset/sample_output.csv`:
+
 | Case | What it tests |
 |---|---|
 | case_01 | A pending result after `as_of` must not change today's booking |
@@ -62,46 +117,22 @@ The 500 requests follow about 20 repeating question templates (e.g. "Which creat
 | case_34 | Budget = 0 |
 | case_637 | Test cost versus remaining budget, and the shortfall |
 
-## Design (draft, to confirm in phase 2 after reading the database schemas)
-- **Pattern:** routing by question template, then a short chain per family: gather evidence (code) → plan (LLM) → check (code) → one retry with the error if the check fails.
-- **Code does:** SQL retrieval with the `as_of` filter, formulas (block projection, net value), budget/cap/eligibility/limit checks, CSV writing.
-- **LLM does:** reasoning over the evidence, creative judgement, comparisons and test proposals, rationale.
-- **Media:** describe each image/video once, cache the result.
+## 7. Evaluator
+- Runs on the agent's full scored run and its traces.
+- Checks per case:
+  - **Evidence:** right brief, right scope, only evidence available by `as_of`.
+  - **Reasoning:** metrics computed from the right records; creative claims follow from evidence; proposed tests answer the question and cover cost and timing when asked.
+  - **Decision:** follows the objective; respects eligibility, budget and the secondary limit.
+- Writes one verdict per `case_id` to `evaluation/evaluation.md`.
+- `evaluation/usage_report.md`: providers and models, number of calls, input/output tokens, totals, average per request, estimated total and per-request cost (from the final full run).
 
-## Architecture (draft)
-```
-code/
-├── main.py                 # runs all requests -> ../output.csv
-├── README.md               # setup, run commands, design, nondeterminism
-├── DECISIONS.md            # this file
-├── requirements.txt
-├── .env.example            # GEMINI_API_KEY=  (real .env is git-ignored)
-├── agent/
-│   ├── config.py           # paths, model ids, limits
-│   ├── llm.py              # model client + token usage tracking
-│   ├── router.py           # question -> template family
-│   ├── planner.py          # builds the prompt, calls the LLM, parses the plan
-│   ├── checker.py          # budget, caps, eligibility, secondary limit
-│   ├── formulas.py         # block projection, net value, rates
-│   ├── output.py           # 8-column CSV writer, JSON cell formatting
-│   ├── trace.py            # per-case trace: tools called, evidence, plan, checks
-│   ├── prompts/            # one prompt per template family
-│   └── tools/
-│       ├── db.py           # SQLite access, always filtered by as_of
-│       ├── requests.py     # request + brief
-│       ├── scopes.py       # eligibility, caps
-│       ├── performance.py  # deliveries, outcomes, secondary reports
-│       ├── limits.py       # ad limits, shared caps
-│       ├── ab_tests.py     # completed comparisons and arms
-│       └── media.py        # image/video descriptions (cached)
-├── evaluation/
-│   ├── main.py             # runs the checks on output.csv + traces
-│   ├── checks.py
-│   ├── evaluation.md       # one verdict per case_id (generated)
-│   └── usage_report.md     # token usage and cost (generated)
-├── traces/                 # one JSON per case (included in code.zip)
-└── cache/                  # media descriptions
-```
-
-## Log
-- 16:30 Phase 1 done: problem understood, test cases chosen, draft design and architecture written.
+## 8. Log
+| Time (Sat 12 Dec) | Decision or event |
+|---|---|
+| 13:30 | Challenge started. Repo cloned to `C:\dev` (outside OneDrive). |
+| 16:30 | Phase 1 done: problem understood, 13 sample test cases chosen. `CLAUDE.md` imports `AGENTS.md` so `log.txt` is kept. |
+| 16:50 | Data explored: small dataset, ~10–40 rows per case; join path and `as_of` fields identified. |
+| 17:20 | Design locked: tool-using agent on a fixed starting pack, with code checks (evaluator-optimizer). Compared 7 options (single call, chaining, chaining + evaluator, routing, orchestrator-workers, parallelization, autonomous agent). |
+| 17:25 | Re-read the challenge text: a fully autonomous agent is not required; tools + traces + code verification are. Design confirmed. |
+| 17:40 | Free Gemini tier too small (500 req/day vs ~1,500 per run). Enabled paid tier, hard monthly cap 150 PLN. |
+| 17:45 | Data rules verified on case_01: the as_of filter reproduces the worked answer. Phase 3 (tools) started. |

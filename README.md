@@ -135,3 +135,200 @@ Compress-Archive -Path .\code\* -DestinationPath .\code.zip
 3. Review the files, then ask **“Upload my prepared files and ask me before final submission.”** Check the file list and any warnings before confirming. After final submission, complete the AI interview before its deadline.
 
 You can also upload directly on the challenge page. See [Step 3 · Submit your work](https://help.hackerrank.com/articles/3728112689-hackerrank-orchestrate?lang=en#step-3-submit-your-work) for both options.
+
+```
+hackerrank-orchestrate-december26
+├─ .idea
+│  ├─ hackerrank-orchestrate-december26.iml
+│  ├─ inspectionProfiles
+│  │  ├─ profiles_settings.xml
+│  │  └─ Project_Default.xml
+│  ├─ modules.xml
+│  ├─ vcs.xml
+│  └─ workspace.xml
+├─ AGENTS.md
+├─ agent_trace_instructions.md
+├─ code
+│  ├─ evaluation
+│  │  ├─ evaluation.md
+│  │  ├─ main.py
+│  │  └─ usage_report.md
+│  └─ main.py
+├─ dataset
+│  ├─ ab_tests.sqlite
+│  ├─ ads.sqlite
+│  ├─ ad_limits.sqlite
+│  ├─ campaign_briefs
+│  │  ├─ amazon.md
+│  │  ├─ amul.md
+│  │  ├─ apple.md
+│  │  ├─ att.md
+│  │  ├─ barnes-and-noble.md
+│  │  ├─ bose.md
+│  │  ├─ cadbury.md
+│  │  ├─ chagee.md
+│  │  ├─ cursor.md
+│  │  ├─ dailyobjects.md
+│  │  ├─ draftkings.md
+│  │  ├─ fanout.md
+│  │  ├─ flipkart.md
+│  │  ├─ github.md
+│  │  ├─ hersheys.md
+│  │  ├─ ikea.md
+│  │  ├─ jbl.md
+│  │  ├─ linkedin.md
+│  │  ├─ lovable.md
+│  │  ├─ nike.md
+│  │  ├─ nvidia.md
+│  │  ├─ postman.md
+│  │  ├─ puma.md
+│  │  ├─ ramp.md
+│  │  ├─ red-bull.md
+│  │  ├─ renault.md
+│  │  ├─ samsung.md
+│  │  ├─ starbucks.md
+│  │  ├─ stripe.md
+│  │  └─ target.md
+│  ├─ case_scopes.sqlite
+│  ├─ delivery_report.sqlite
+│  ├─ marketing_requests.csv
+│  ├─ media
+│  │  ├─ amazon
+│  │  │  ├─ grocery-feeding-a-household-1075967455322605.mp4
+│  │  │  └─ grocery-fiber-staples-1651592216504856.mp4
+│  │  ├─ amul
+│  │  │  ├─ nashik-scooping-parlour-1931441694681199.jpg
+│  │  │  └─ parbhani-parlour-1705825387657865.jpg
+│  │  ├─ anker-soundcore
+│  │  │  ├─ aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg
+│  │  │  └─ aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg
+│  │  ├─ apple
+│  │  │  ├─ android-trade-in-1059952120380116.jpg
+│  │  │  └─ iphone-trade-in-1446205074020714.jpg
+│  │  ├─ att
+│  │  │  ├─ bring-your-phone-still-1448495016928983.jpg
+│  │  │  └─ bring-your-phone-video-1001434886017838.mp4
+│  │  ├─ barnes-and-noble
+│  │  │  ├─ calico-critters-country-home-1589523562945412.mp4
+│  │  │  └─ calico-critters-cozy-cottage-1540755104503237.mp4
+│  │  ├─ best-buy
+│  │  │  └─ garmin-holiday-smartwatch-gift-2496253980905304.jpg
+│  │  ├─ bose
+│  │  │  ├─ coastal-quietcomfort-headphones-4530401040552792.mp4
+│  │  │  └─ coastal-sport-open-earbuds-2400310990780695.jpg
+│  │  ├─ cadbury
+│  │  │  ├─ secret-santa-jeff-15s-1869056634436699.mp4
+│  │  │  ├─ secret-santa-jeff-6s-1654608049659933.mp4
+│  │  │  └─ secret-santa-shushing-santa-10s-4489686971290814.mp4
+│  │  ├─ chagee
+│  │  │  ├─ tiramisu-teas-1-1714832280077078-01.jpg
+│  │  │  ├─ tiramisu-teas-1-1714832280077078-02.jpg
+│  │  │  ├─ tiramisu-teas-1-1714832280077078-03.jpg
+│  │  │  ├─ tiramisu-teas-2-1891550318706123-01.jpg
+│  │  │  ├─ tiramisu-teas-2-1891550318706123-02.jpg
+│  │  │  └─ tiramisu-teas-2-1891550318706123-03.jpg
+│  │  ├─ cursor
+│  │  │  ├─ demo-first-review-1533986461599660.mp4
+│  │  │  └─ review-agent-work-faster-1594766782215046.mp4
+│  │  ├─ dailyobjects
+│  │  │  ├─ stack-leatherette-camera-control-1737526587462512.mp4
+│  │  │  ├─ stack-leatherette-fit-and-finish-2566306807184176-01.jpg
+│  │  │  ├─ stack-leatherette-fit-and-finish-2566306807184176-02.jpg
+│  │  │  ├─ stack-leatherette-fit-and-finish-2566306807184176-03.jpg
+│  │  │  ├─ stack-leatherette-fit-and-finish-2566306807184176-04.jpg
+│  │  │  ├─ stack-leatherette-fit-and-finish-2566306807184176-05.jpg
+│  │  │  ├─ stack-leatherette-fit-and-finish-2566306807184176-06.jpg
+│  │  │  ├─ stack-leatherette-fit-and-finish-2566306807184176-07.jpg
+│  │  │  └─ stack-leatherette-fit-and-finish-2566306807184176-08.jpg
+│  │  ├─ draftkings
+│  │  │  ├─ battle-royale-app-1697032385453118.jpg
+│  │  │  └─ football-season-app-1321092556798997.jpg
+│  │  ├─ dunkin
+│  │  │  └─ app-linked-breakfast-bundle-preview-3066598337020872.jpg
+│  │  ├─ flipkart
+│  │  │  ├─ apparel-first-order-2747340085716616.jpg
+│  │  │  └─ pet-accessory-first-order-4829636330599991.jpg
+│  │  ├─ ford-pro-uk
+│  │  │  ├─ e-transit-custom-grant-1446723580690528.jpg
+│  │  │  └─ ranger-72-hour-test-drive-1346224535237521.jpg
+│  │  ├─ github
+│  │  │  ├─ automate-release-notes-1123269653856922.mp4
+│  │  │  └─ one-patch-every-repo-1029248403561261.mp4
+│  │  ├─ gong-cha-vietnam
+│  │  │  └─ mint-series-drinks-preview-1803877917548951.jpg
+│  │  ├─ google-pixel
+│  │  │  └─ hilight-messaging-feature-preview-1961730711459941.jpg
+│  │  ├─ hersheys
+│  │  │  ├─ creme-bars-15s-1419606686685883.mp4
+│  │  │  └─ creme-bars-6s-1071196952278470.mp4
+│  │  ├─ ikea
+│  │  │  ├─ free-kit-family-context-1336231831609815.jpg
+│  │  │  ├─ wall-anchoring-dresser-1642332730796213.jpg
+│  │  │  ├─ wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg
+│  │  │  └─ wall-anchoring-general-959169843241535-preview-1881889356124209.jpg
+│  │  ├─ jbl
+│  │  │  ├─ soundgear-sisters-getaway-1148597707925628.mp4
+│  │  │  └─ soundgear-sisters-training-1022795287549995.mp4
+│  │  ├─ lindt
+│  │  │  └─ christmas-gifts-delivered-1155160400293009.jpg
+│  │  ├─ linkedin
+│  │  │  ├─ designed-to-work-1117316390974202.jpg
+│  │  │  └─ views-without-conversions-1132163459198338.jpg
+│  │  ├─ lovable
+│  │  │  ├─ tools-that-fit-15s-2671352843267916.mp4
+│  │  │  └─ tools-that-fit-35s-1553684446562893.mp4
+│  │  ├─ meesho
+│  │  │  ├─ first-order-offer-953573607005202.jpg
+│  │  │  └─ returning-shopper-offer-1452758810354364.jpg
+│  │  ├─ new-balance
+│  │  │  └─ holiday-footwear-in-store-29554070647538336.jpg
+│  │  ├─ nike
+│  │  │  ├─ air-monarch-on-and-off-field-1362780035846833.jpg
+│  │  │  └─ air-monarch-work-3422506447952881.jpg
+│  │  ├─ nvidia
+│  │  │  ├─ ai-factory-build-1713723466935127.jpg
+│  │  │  └─ ai-factory-roi-1124811817134233.jpg
+│  │  ├─ postman
+│  │  │  ├─ api-platform-finserv-guide-4126846444292440.jpg
+│  │  │  └─ api-platform-guide-908447204974668.jpg
+│  │  ├─ puma
+│  │  │  ├─ app-early-access-1829335934289583.jpg
+│  │  │  └─ app-exclusive-drops-1080446293931056.jpg
+│  │  ├─ ramp
+│  │  │  ├─ ai-cost-ownership-2699190287187759.jpg
+│  │  │  └─ ai-spend-visibility-29895819873336825.jpg
+│  │  ├─ red-bull
+│  │  │  ├─ festive-plans-1-1141689365129194.mp4
+│  │  │  └─ festive-plans-2-4732549503647523.mp4
+│  │  ├─ renault
+│  │  │  ├─ discover-kangoo-28046608111677272.jpg
+│  │  │  └─ kangoo-electric-test-drive-958576530566999.jpg
+│  │  ├─ samsung
+│  │  │  ├─ fold8-keep-group-chats-1127073049896464.mp4
+│  │  │  └─ fold8-quick-share-2640137879781161.mp4
+│  │  ├─ square
+│  │  │  ├─ merchant-payment-setup-1430259711995845.jpg
+│  │  │  └─ stored-card-invoice-workflow-1035355455972728.jpg
+│  │  ├─ starbucks
+│  │  │  ├─ payment-and-rewards-1154833236943632.mp4
+│  │  │  └─ scheduled-pickup-1094349916323568.mp4
+│  │  ├─ stripe
+│  │  │  ├─ get-paid-without-code-956203527035969.mp4
+│  │  │  └─ share-a-payment-link-1683921193299585.mp4
+│  │  └─ target
+│  │     ├─ airpods-max-product-still-1136690552479592.jpg
+│  │     ├─ airpods-max-sound-waves-3648227128660176.jpg
+│  │     ├─ apple-holiday-assortment-1332346628909092.jpg
+│  │     └─ apple-watch-series-12-1413050974101019.jpg
+│  ├─ outcome_reports.sqlite
+│  ├─ output.csv
+│  ├─ output_json.md
+│  ├─ sample_marketing_requests.csv
+│  ├─ sample_output.csv
+│  ├─ secondary_reports.sqlite
+│  └─ video_segment_metrics.sqlite
+├─ problem_statement.md
+├─ README.md
+└─ SUBMISSION.md
+
+```
