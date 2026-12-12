@@ -1,0 +1,114 @@
+"""Build the starting evidence pack for one case, applying the as_of rules."""
+import csv
+import re
+
+from agent.tools.db import DATASET, query, query_in
+
+# sample_output.csv holds known answers and is deliberately not listed.
+REQUEST_FILES = ("marketing_requests.csv", "sample_marketing_requests.csv")
+
+
+def build_pack(case_id):
+    request = _load_request(case_id)
+    as_of = request["as_of"]
+    campaign_id = request["campaign_id"]
+
+    scopes = query("case_scopes", "SELECT * FROM case_scopes WHERE case_id = ?", (case_id,))
+    scopes.sort(key=lambda row: _natural(row["scope_id"]))
+    scope_ids = [row["scope_id"] for row in scopes]
+
+    deliveries = [
+        row
+        for row in query_in("delivery_report", "delivery_report", "scope_id", scope_ids)
+        if row["delivery_date"] <= as_of
+    ]
+    _sort(deliveries, "delivery_date", "delivery_id")
+    delivery_ids = [row["delivery_id"] for row in deliveries]
+
+    outcomes = _reports("outcome_reports", delivery_ids, "count", "event", as_of)
+    secondary = _reports("secondary_reports", delivery_ids, "numerator", "metric", as_of)
+    limits = _ad_limits(scope_ids, as_of)
+
+    for delivery in deliveries:
+        delivery_id = delivery["delivery_id"]
+        delivery["outcome_reports"] = [r for r in outcomes if r["delivery_id"] == delivery_id]
+        delivery["secondary_reports"] = [r for r in secondary if r["delivery_id"] == delivery_id]
+
+    for scope in scopes:
+        scope_id = scope["scope_id"]
+        scope["deliveries"] = [d for d in deliveries if d["scope_id"] == scope_id]
+        scope["ad_limits"] = [r for r in limits if r["scope_id"] == scope_id]
+
+    ads = query("ads", "SELECT * FROM ads WHERE campaign_id = ?", (campaign_id,))
+    ads.sort(key=lambda row: _natural(row["ad_id"]))
+
+    return {
+        "request": request,
+        "campaign_brief": _load_brief(campaign_id),
+        "scopes": scopes,
+        "ads": ads,
+    }
+
+
+def _load_request(case_id):
+    for name in REQUEST_FILES:
+        with open(DATASET / name, encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["case_id"] == case_id:
+                    return row
+    raise ValueError(f"Unknown case_id: {case_id}")
+
+
+def _load_brief(campaign_id):
+    pattern = re.compile(rf"\*\*Campaign ID\*\*\s*`{re.escape(campaign_id)}`")
+    for path in sorted((DATASET / "campaign_briefs").glob("*.md")):
+        text = path.read_text(encoding="utf-8-sig")
+        if pattern.search(text):
+            return text
+    raise ValueError(f"No campaign brief for {campaign_id}")
+
+
+def _reports(table, delivery_ids, value_column, group_column, as_of):
+    """Usable reports (reported_on <= as_of) with status and latest flags."""
+    rows = [
+        row
+        for row in query_in(table, table, "delivery_id", delivery_ids)
+        if row["reported_on"] <= as_of
+    ]
+    _sort(rows, "reported_on", "report_id")
+    for row in rows:
+        if row[value_column] is None and row["settles_on"]:
+            row["status"] = "pending"
+            row["expected_date"] = row["settles_on"]
+        else:
+            row["status"] = "confirmed"
+    _mark_latest(rows, ("delivery_id", group_column))
+    return rows
+
+
+def _ad_limits(scope_ids, as_of):
+    """Limits both published and in effect by as_of."""
+    rows = [
+        row
+        for row in query_in("ad_limits", "ad_limits", "scope_id", scope_ids)
+        if row["effective_on"] <= as_of and row["reported_on"] <= as_of
+    ]
+    rows.sort(key=lambda r: (r["effective_on"], r["reported_on"], _natural(r["limit_id"])))
+    _mark_latest(rows, ("scope_id", "ad_id"))
+    return rows
+
+
+def _mark_latest(rows, key_columns):
+    """Flag the last row of each group; `rows` must already be sorted oldest first."""
+    newest = {tuple(row[c] for c in key_columns): row for row in rows}
+    for row in rows:
+        row["latest"] = row is newest[tuple(row[c] for c in key_columns)]
+
+
+def _sort(rows, date_column, id_column):
+    rows.sort(key=lambda row: (row[date_column], _natural(row[id_column])))
+
+
+def _natural(identifier):
+    """Sort key that puts report_99 before report_100."""
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", identifier)]
