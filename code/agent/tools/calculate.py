@@ -69,3 +69,20 @@ def difference(a, b):
     if a is None or b is None:
         return None
     return round(a - b, 2)
+
+
+def test_budget(per_arm_usd, arms, one_time_fees_usd, available_usd):
+    """Cost of a proposed test against the money left for it after the rollout."""
+    per_arm, arms = _num(per_arm_usd), _num(arms)
+    fees, available = _num(one_time_fees_usd) or 0.0, _num(available_usd)
+    if per_arm is None or not arms or available is None:
+        return None
+    total_cost = round(per_arm * arms + fees, 2)
+    return {
+        "estimated_cost_usd": total_cost,
+        "available_for_test_usd": round(available, 2),
+        "room_usd": round(max(available - total_cost, 0), 2),
+        "shortfall_usd": round(max(total_cost - available, 0), 2),
+        "fits_budget": total_cost <= available + 1e-9,
+    }
+

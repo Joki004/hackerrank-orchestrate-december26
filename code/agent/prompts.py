@@ -53,7 +53,15 @@ Rules
   derived numbers (totals, pooled results, differences, projections, net value). Never do
   arithmetic yourself.
 - Every net value you state, including for options you reject, must be a calculate net_value
-  result.
+  result. For net values and block projections, first call project_outcomes(reservation price,
+  past spend, past outcomes), then net_value with that result and the reservation price as spend.
+  Never put historical totals in as the booking's outcomes or spend.
+- Test money is never an allocation. allocations hold only the rollout, and
+  unallocated_budget_usd = budget - rollout allocations. The test goes in the proposed
+  comparison. When prices are given, call calculate test_budget (available_usd = the money left
+  after the rollout, or less if a cap limits the test slot) and report estimated_cost_usd,
+  available_for_test_usd and fits_budget there, plus fits_deadline only when a date for the test
+  result is given.
 - evidence_refs must cite the specific record behind each number: the outcome report, secondary
   report and ad limit IDs (also delivery, scope, A/B test or video segment IDs where used), not
   only the delivery. Use only IDs from the pack or tool results.
@@ -91,6 +99,8 @@ creative_recommendations: {{"ad_variant_id": "<ad id or null>", "element": "<par
 comparisons: {{"status": "<analyzed or proposed>", "comparison_id": "<id or null>", "arms": [<strings>],
   "varied": [<strings>], "held_fixed": [<strings>], "finding": "<analyzed only>",
   "decision_rule": "<proposed only>"}}
+  a proposed comparison with prices also has "estimated_cost_usd": <number>,
+  "available_for_test_usd": <number>, "fits_budget": <true or false>, "fits_deadline": <if a date>
 evidence_refs: {{"source_id": "<id>", "detail": "<claim it supports>"}}
 
 Field guide for the output

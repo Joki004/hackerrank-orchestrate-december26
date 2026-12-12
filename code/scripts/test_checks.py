@@ -121,6 +121,13 @@ def main():
     r = check_plan(dict(plan, rationale=f"{DEPARTURE} nothing."), pack)
     ok &= expect("false departure sentence is caught", any("remove the sentence" in e for e in r["errors"]))
 
+    short = calc.test_budget(24, 2, 0, 27)
+    ok &= expect("test_budget reports the shortfall",
+                 short["shortfall_usd"] == 21 and short["fits_budget"] is False)
+    net_box = Toolbox(dict(pack, request=dict(pack["request"], objective="net_value")))
+    past = {"outcomes": 280, "value_per_outcome": 22, "incentive": 0, "spend": 1340.64}
+    ok &= expect("net value from past totals is refused",
+                 "error" in net_box.run("calculate", {"operation": "net_value", "args": past}))
     reports = [
         {"report_id": "r_1", "reported_on": "2026-01-02", "measurement_definition": "Signed reconciliation."},
         {"report_id": "r_2", "reported_on": "2026-01-05", "measurement_definition": "Operational dashboard export."},

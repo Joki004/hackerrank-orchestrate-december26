@@ -99,9 +99,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Check which area B audience is actually bookable.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Explain the separate exclusion for the archive and for the area A inventory.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible first app open following a new install attributed to the ad.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_99\"\n      },\n      \"allocation_usd\": 70.0\n    }\n  ],\n  \"unallocated_budget_usd\": 101.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_99\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.44,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_session_eligibility_rejection_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_492\",\n      \"detail\": \"Confirmed outcomes and spend for ad_63 in scope_99\"\n    },\n    {\n      \"source_id\": \"secondary-report_274\",\n      \"detail\": \"Confirmed secondary metric for ad_63 in scope_99 meeting limit\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the maximum allowed spend of 70.0 USD to ad_63 in scope_99 (designated area B, Android, en-US, eligible=1), which meets all criteria. Scope_58 is not eligible (eligible=0), scope_39 is not eligible, and scope_73 has a max spend cap of 0.0 USD. The remaining budget of 101.0 USD is left unallocated because scope_99's max_spend_usd cap is reached and no other supported scope remains eligible.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope 39 is not eligible (eligible: 0).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope 58 is not eligible (eligible: 0).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope 73 has max_spend_usd: 0.0.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope 99 is designated area B, English (en-US), Android, mobile, and has eligible: 1 with max_spend_usd: 70.0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_99\"\n      },\n      \"allocation_usd\": 70.0\n    }\n  ],\n  \"unallocated_budget_usd\": 101.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_99\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.44,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_session_eligibility_rejection_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_99\",\n      \"detail\": \"Scope 99 is designated area B, Android, en-US, eligible = 1, max_spend_usd = 70.0.\"\n    },\n    {\n      \"source_id\": \"delivery_246\",\n      \"detail\": \"Ad 63 in scope 99 achieved cost per outcome of 3.44 USD and secondary rate of 4.0 percent, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_492\",\n      \"detail\": \"Confirmed outcome report for ad 63 in delivery 246.\"\n    },\n    {\n      \"source_id\": \"secondary-report_274\",\n      \"detail\": \"Confirmed secondary report for ad 63 in delivery 246 showing 4.0% rejection rate.\"\n    }\n  ],\n  \"rationale\": \"Scope 39 and Scope 58 are excluded because their eligibility flag is 0 (historic or non-bookable inventory). Scope 73 is in designated area A and has its max spend capped at 0.0 USD, explaining the exclusion of area A inventory. Scope 99 is the bookable audience in designated area B (Android, en-US, eligible: 1). Following the recommendation, ad 63 in scope 99 is funded up to its max spend of 70.0 USD. The remaining budget of 101.0 USD is left unallocated because no further supported ad capacity or eligible spend remains under the scope caps.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Check which area B audience is actually bookable.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Explain the separate exclusion for the archive and for the area A inventory.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible first app open following a new install attributed to the ad.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_99\"\n      },\n      \"allocation_usd\": 70.0\n    }\n  ],\n  \"unallocated_budget_usd\": 101.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_99\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.44,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_session_eligibility_rejection_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_492\",\n      \"detail\": \"Confirmed outcomes and spend for ad_63 in scope_99\"\n    },\n    {\n      \"source_id\": \"secondary-report_274\",\n      \"detail\": \"Confirmed secondary metric for ad_63 in scope_99 meeting limit\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the maximum allowed spend of 70.0 USD to ad_63 in scope_99 (designated area B, Android, en-US, eligible=1), which meets all criteria. Scope_58 is not eligible (eligible=0), scope_39 is not eligible, and scope_73 has a max spend cap of 0.0 USD. The remaining budget of 101.0 USD is left unallocated because scope_99's max_spend_usd cap is reached and no other supported scope remains eligible.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -112,19 +124,19 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Scope 39 is not eligible (eligible: 0)."
+        "text": "Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B."
       },
       {
         "type": "other",
-        "text": "Scope 58 is not eligible (eligible: 0)."
+        "text": "Check which area B audience is actually bookable."
       },
       {
         "type": "other",
-        "text": "Scope 73 has max_spend_usd: 0.0."
+        "text": "Explain the separate exclusion for the archive and for the area A inventory."
       },
       {
         "type": "other",
-        "text": "Scope 99 is designated area B, English (en-US), Android, mobile, and has eligible: 1 with max_spend_usd: 70.0."
+        "text": "Count one eligible first app open following a new install attributed to the ad."
       }
     ],
     "allocations": [
@@ -164,23 +176,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "scope_99",
-        "detail": "Scope 99 is designated area B, Android, en-US, eligible = 1, max_spend_usd = 70.0."
-      },
-      {
-        "source_id": "delivery_246",
-        "detail": "Ad 63 in scope 99 achieved cost per outcome of 3.44 USD and secondary rate of 4.0 percent, meeting the limit."
-      },
-      {
         "source_id": "outcome-report_492",
-        "detail": "Confirmed outcome report for ad 63 in delivery 246."
+        "detail": "Confirmed outcomes and spend for ad_63 in scope_99"
       },
       {
         "source_id": "secondary-report_274",
-        "detail": "Confirmed secondary report for ad 63 in delivery 246 showing 4.0% rejection rate."
+        "detail": "Confirmed secondary metric for ad_63 in scope_99 meeting limit"
       }
     ],
-    "rationale": "Scope 39 and Scope 58 are excluded because their eligibility flag is 0 (historic or non-bookable inventory). Scope 73 is in designated area A and has its max spend capped at 0.0 USD, explaining the exclusion of area A inventory. Scope 99 is the bookable audience in designated area B (Android, en-US, eligible: 1). Following the recommendation, ad 63 in scope 99 is funded up to its max spend of 70.0 USD. The remaining budget of 101.0 USD is left unallocated because no further supported ad capacity or eligible spend remains under the scope caps."
+    "rationale": "Following the recommendation, we allocate the maximum allowed spend of 70.0 USD to ad_63 in scope_99 (designated area B, Android, en-US, eligible=1), which meets all criteria. Scope_58 is not eligible (eligible=0), scope_39 is not eligible, and scope_73 has a max spend cap of 0.0 USD. The remaining budget of 101.0 USD is left unallocated because scope_99's max_spend_usd cap is reached and no other supported scope remains eligible."
   },
   "check_result": {
     "ok": true,
@@ -192,8 +196,14 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11545,
-      "output_tokens": 836,
+      "input_tokens": 11856,
+      "output_tokens": 674,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12548,
+      "output_tokens": 674,
       "thinking_tokens": 0
     }
   ]

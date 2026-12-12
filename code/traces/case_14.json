@@ -116,9 +116,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Find the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies.\"},\n    {\"type\": \"other\", \"text\": \"Reserve the new inventory for the prompts that actually clear the publication floor in the Eastern and Pacific audiences.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"two_channel_publish_success_rate\", \"operator\": \">=\", \"value\": 89.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_59\", \"scope\": {\"scope_id\": \"scope_57\"}, \"allocation_usd\": 69.0},\n    {\"ad_variant_id\": \"ad_60\", \"scope\": {\"scope_id\": \"scope_14\"}, \"allocation_usd\": 88.0}\n  ],\n  \"unallocated_budget_usd\": 3.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope\": {\"scope_id\": \"scope_57\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.44, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"scope\": {\"scope_id\": \"scope_14\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.31, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_456\", \"detail\": \"ad_59 in scope_57 has 17 confirmed first confirmed two-channel cross posts (most among Pacific eligible promo ads with confirmed outcomes)\"},\n    {\"source_id\": \"secondary-report_254\", \"detail\": \"ad_59 in scope_57 has 94.44% two-channel publish success rate, which qualifies (>= 89%)\"},\n    {\"source_id\": \"outcome-report_436\", \"detail\": \"ad_60 in scope_14 has 16 confirmed first confirmed two-channel cross posts\"},\n    {\"source_id\": \"secondary-report_243\", \"detail\": \"ad_60 in scope_14 has 94.12% two-channel publish success rate, which qualifies (>= 89%)\"}\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the budget to eligible scopes scope_57 (Pacific) and scope_14 (Eastern). In scope_57, ad_59 achieved 17 confirmed two-channel publishes (the most among Pacific promos) with a 94.44% success rate, clearing the 89.0% publication floor. In scope_14, ad_60 achieved 16 confirmed publishes with a 94.12% success rate, also clearing the floor. The remaining USD 3.0 is left unallocated because the scope caps are fully utilized up to available capacity.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Find the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Reserve the new inventory for the prompts that actually clear the publication floor in the Eastern and Pacific audiences.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope\": {\n        \"scope_id\": \"scope_57\"\n      },\n      \"allocation_usd\": 69.0\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"scope\": {\n        \"scope_id\": \"scope_14\"\n      },\n      \"allocation_usd\": 88.0\n    }\n  ],\n  \"unallocated_budget_usd\": 3.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope\": {\n        \"scope_id\": \"scope_57\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publish_success_rate\",\n        \"value\": 94.44,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 89.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"scope\": {\n        \"scope_id\": \"scope_14\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.31,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publish_success_rate\",\n        \"value\": 94.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 89.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_228\",\n      \"detail\": \"Ad ad_59 in scope_57 achieved 17 confirmed two-channel publishes, cost per outcome of 4.29 USD, and a 94.44% success rate meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_218\",\n      \"detail\": \"Ad ad_60 in scope_14 achieved 16 confirmed two-channel publishes, cost per outcome of 4.31 USD, and a 94.12% success rate meeting the limit.\"\n    },\n    {\n      \"source_id\": \"scope_57\",\n      \"detail\": \"Scope scope_57 has a max spend limit of 69.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_14\",\n      \"detail\": \"Scope scope_14 has a max spend limit of 88.0 USD.\"\n    }\n  ],\n  \"rationale\": \"In US Pacific eligible small marketing workspaces (scope_57), ad_59 is the promo with the most confirmed two-channel publishes (17 outcomes in delivery_228) and qualifies with a 94.44% two-channel publish success rate, clearing the publication floor of 89.0%. In US Eastern eligible small marketing workspaces (scope_14), ad_60 cleared the publication floor with a 94.12% success rate. The plan follows the recommendation for scope_57 (allocating 69.0 USD to ad_59 up to its scope cap) and scope_14 (allocating 88.0 USD to ad_60 up to its scope cap). Total allocated budget is 157.0 USD, leaving 3.0 USD unallocated due to scope spend caps.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Find the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies.\"},\n    {\"type\": \"other\", \"text\": \"Reserve the new inventory for the prompts that actually clear the publication floor in the Eastern and Pacific audiences.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"two_channel_publish_success_rate\", \"operator\": \">=\", \"value\": 89.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_59\", \"scope\": {\"scope_id\": \"scope_57\"}, \"allocation_usd\": 69.0},\n    {\"ad_variant_id\": \"ad_60\", \"scope\": {\"scope_id\": \"scope_14\"}, \"allocation_usd\": 88.0}\n  ],\n  \"unallocated_budget_usd\": 3.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope\": {\"scope_id\": \"scope_57\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.44, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"scope\": {\"scope_id\": \"scope_14\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.31, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_456\", \"detail\": \"ad_59 in scope_57 has 17 confirmed first confirmed two-channel cross posts (most among Pacific eligible promo ads with confirmed outcomes)\"},\n    {\"source_id\": \"secondary-report_254\", \"detail\": \"ad_59 in scope_57 has 94.44% two-channel publish success rate, which qualifies (>= 89%)\"},\n    {\"source_id\": \"outcome-report_436\", \"detail\": \"ad_60 in scope_14 has 16 confirmed first confirmed two-channel cross posts\"},\n    {\"source_id\": \"secondary-report_243\", \"detail\": \"ad_60 in scope_14 has 94.12% two-channel publish success rate, which qualifies (>= 89%)\"}\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the budget to eligible scopes scope_57 (Pacific) and scope_14 (Eastern). In scope_57, ad_59 achieved 17 confirmed two-channel publishes (the most among Pacific promos) with a 94.44% success rate, clearing the 89.0% publication floor. In scope_14, ad_60 achieved 16 confirmed publishes with a 94.12% success rate, also clearing the floor. The remaining USD 3.0 is left unallocated because the scope caps are fully utilized up to available capacity.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -136,8 +148,10 @@
         "text": "Reserve the new inventory for the prompts that actually clear the publication floor in the Eastern and Pacific audiences."
       },
       {
-        "type": "other",
-        "text": "A workspace counts once its first announcement is confirmed live on both assigned channels."
+        "type": "audit_floor",
+        "metric": "two_channel_publish_success_rate",
+        "operator": ">=",
+        "value": 89.0
       }
     ],
     "allocations": [
@@ -205,23 +219,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_228",
-        "detail": "Ad ad_59 in scope_57 achieved 17 confirmed two-channel publishes, cost per outcome of 4.29 USD, and a 94.44% success rate meeting the limit."
+        "source_id": "outcome-report_456",
+        "detail": "ad_59 in scope_57 has 17 confirmed first confirmed two-channel cross posts (most among Pacific eligible promo ads with confirmed outcomes)"
       },
       {
-        "source_id": "delivery_218",
-        "detail": "Ad ad_60 in scope_14 achieved 16 confirmed two-channel publishes, cost per outcome of 4.31 USD, and a 94.12% success rate meeting the limit."
+        "source_id": "secondary-report_254",
+        "detail": "ad_59 in scope_57 has 94.44% two-channel publish success rate, which qualifies (>= 89%)"
       },
       {
-        "source_id": "scope_57",
-        "detail": "Scope scope_57 has a max spend limit of 69.0 USD."
+        "source_id": "outcome-report_436",
+        "detail": "ad_60 in scope_14 has 16 confirmed first confirmed two-channel cross posts"
       },
       {
-        "source_id": "scope_14",
-        "detail": "Scope scope_14 has a max spend limit of 88.0 USD."
+        "source_id": "secondary-report_243",
+        "detail": "ad_60 in scope_14 has 94.12% two-channel publish success rate, which qualifies (>= 89%)"
       }
     ],
-    "rationale": "In US Pacific eligible small marketing workspaces (scope_57), ad_59 is the promo with the most confirmed two-channel publishes (17 outcomes in delivery_228) and qualifies with a 94.44% two-channel publish success rate, clearing the publication floor of 89.0%. In US Eastern eligible small marketing workspaces (scope_14), ad_60 cleared the publication floor with a 94.12% success rate. The plan follows the recommendation for scope_57 (allocating 69.0 USD to ad_59 up to its scope cap) and scope_14 (allocating 88.0 USD to ad_60 up to its scope cap). Total allocated budget is 157.0 USD, leaving 3.0 USD unallocated due to scope spend caps."
+    "rationale": "Following the recommendation, we allocate the budget to eligible scopes scope_57 (Pacific) and scope_14 (Eastern). In scope_57, ad_59 achieved 17 confirmed two-channel publishes (the most among Pacific promos) with a 94.44% success rate, clearing the 89.0% publication floor. In scope_14, ad_60 achieved 16 confirmed publishes with a 94.12% success rate, also clearing the floor. The remaining USD 3.0 is left unallocated because the scope caps are fully utilized up to available capacity."
   },
   "check_result": {
     "ok": true,
@@ -233,8 +247,14 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13224,
-      "output_tokens": 1074,
+      "input_tokens": 13535,
+      "output_tokens": 881,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 14434,
+      "output_tokens": 881,
       "thinking_tokens": 0
     }
   ]

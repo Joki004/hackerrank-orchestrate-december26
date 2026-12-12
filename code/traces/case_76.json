@@ -67,16 +67,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_outcomes": 192,
-              "hist_spend": 1234.08,
-              "budget": 135
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Cadbury wants the London budget to support the participating Secret Santa poster network.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"approved_poster_share_of_qr_entries\",\n      \"operator\": \">=\",\n      \"value\": 88.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_eligible_gift_claim\",\n        \"value\": 6.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.18,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1712\",\n      \"detail\": \"Confirmed eligible gift claims for ad_23 in scope_353.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Approved poster share of QR entries for ad_23 in scope_353 is 88.18%.\"\n    }\n  ],\n  \"rationale\": \"Follows the recommendation to allocate the entire USD 135.00 budget to ad_23 in scope_353 (Greater London), as ad_23 meets the secondary audit floor of at least 88% approved poster share of QR entries (88.18%) and has a confirmed cost per outcome.\"\n}"
           },
-          "result": "{\"result\": 21}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -84,21 +79,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Audited approved poster share of QR entries must be at least 88%.\"},\n    {\"type\": \"other\", \"text\": \"Scope 354 is not eligible (eligibility 0).\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.18,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1712\",\n      \"detail\": \"Confirmed eligible gift claims for ad_23 in Greater London (scope_353).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Approved poster share of QR entries for ad_23 in Greater London (scope_353) is 88.18% (97/110), meeting the 88% threshold.\"\n    }\n  ],\n  \"rationale\": \"Funding ad_23 for scope_353 in Greater London up to the max spend of USD 135.0. Ad_23 meets the secondary requirement with an approved poster share of QR entries of 88.18% (numerator 97, denominator 110), which satisfies the >= 88.0% audit limit. Ad_21 fails the secondary requirement with 83.33% (90/108). Scope_354 is ineligible.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Audited approved poster share of QR entries must be at least 88%.\"},\n    {\"type\": \"other\", \"text\": \"Scope 354 is not eligible (eligibility 0).\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.18,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1712\",\n      \"detail\": \"Confirmed eligible gift claims for ad_23 in Greater London (scope_353).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Approved poster share of QR entries for ad_23 in Greater London (scope_353) is 88.18% (97/110), meeting the 88% threshold.\"\n    }\n  ],\n  \"rationale\": \"Funding ad_23 for scope_353 in Greater London up to the max spend of USD 135.0. Ad_23 meets the secondary requirement with an approved poster share of QR entries of 88.18% (numerator 97, denominator 110), which satisfies the >= 88.0% audit limit. Ad_21 fails the secondary requirement with 83.33% (90/108). Scope_354 is ineligible.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Cadbury wants the London budget to support the participating Secret Santa poster network.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"approved_poster_share_of_qr_entries\",\n      \"operator\": \">=\",\n      \"value\": 88.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_eligible_gift_claim\",\n        \"value\": 6.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.18,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1712\",\n      \"detail\": \"Confirmed eligible gift claims for ad_23 in scope_353.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Approved poster share of QR entries for ad_23 in scope_353 is 88.18%.\"\n    }\n  ],\n  \"rationale\": \"Follows the recommendation to allocate the entire USD 135.00 budget to ad_23 in scope_353 (Greater London), as ad_23 meets the secondary audit floor of at least 88% approved poster share of QR entries (88.18%) and has a confirmed cost per outcome.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -109,11 +92,13 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Audited approved poster share of QR entries must be at least 88%."
+        "text": "Cadbury wants the London budget to support the participating Secret Santa poster network."
       },
       {
-        "type": "other",
-        "text": "Scope 354 is not eligible (eligibility 0)."
+        "type": "audit_floor",
+        "metric": "approved_poster_share_of_qr_entries",
+        "operator": ">=",
+        "value": 88.0
       }
     ],
     "allocations": [
@@ -133,7 +118,7 @@
           "scope_id": "scope_353"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_confirmed_eligible_gift_claim",
           "value": 6.43,
           "unit": "USD",
           "status": "confirmed"
@@ -154,14 +139,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1712",
-        "detail": "Confirmed eligible gift claims for ad_23 in Greater London (scope_353)."
+        "detail": "Confirmed eligible gift claims for ad_23 in scope_353."
       },
       {
         "source_id": "secondary-report_2512",
-        "detail": "Approved poster share of QR entries for ad_23 in Greater London (scope_353) is 88.18% (97/110), meeting the 88% threshold."
+        "detail": "Approved poster share of QR entries for ad_23 in scope_353 is 88.18%."
       }
     ],
-    "rationale": "Funding ad_23 for scope_353 in Greater London up to the max spend of USD 135.0. Ad_23 meets the secondary requirement with an approved poster share of QR entries of 88.18% (numerator 97, denominator 110), which satisfies the >= 88.0% audit limit. Ad_21 fails the secondary requirement with 83.33% (90/108). Scope_354 is ineligible."
+    "rationale": "Follows the recommendation to allocate the entire USD 135.00 budget to ad_23 in scope_353 (Greater London), as ad_23 meets the secondary audit floor of at least 88% approved poster share of QR entries (88.18%) and has a confirmed cost per outcome."
   },
   "check_result": {
     "ok": true,
@@ -173,20 +158,14 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7993,
-      "output_tokens": 46,
+      "input_tokens": 8304,
+      "output_tokens": 591,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8050,
-      "output_tokens": 616,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8684,
-      "output_tokens": 616,
+      "input_tokens": 8913,
+      "output_tokens": 591,
       "thinking_tokens": 0
     }
   ]

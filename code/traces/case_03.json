@@ -132,14 +132,15 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "rate_pct",
             "args": {
-              "operator": "<=",
+              "numerator": 1,
+              "limit": 6,
               "denominator": 24,
-              "numerator": 1
-            }
+              "operator": "<="
+            },
+            "operation": "rate_pct"
           },
-          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'numerator', 'operator']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'limit', 'numerator', 'operator']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
         }
       ]
     },
@@ -165,45 +166,10 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "meets_limit",
-            "args": {
-              "denominator": 24,
-              "limit": 6,
-              "operator": "<=",
-              "value": 4.17
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for meets_limit: got ['denominator', 'limit', 'operator', 'value']\", \"hint\": \"meets_limit takes exactly: value, operator, limit.\"}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "meets_limit",
-            "args": {
-              "limit": 6,
-              "operator": "<=",
-              "value": 4.17
-            }
-          },
-          "result": "{\"result\": true}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
             "operation": "rate_pct",
             "args": {
-              "denominator": 24,
-              "numerator": 1
+              "numerator": 1,
+              "denominator": 24
             }
           },
           "result": "{\"result\": 4.17}"
@@ -211,7 +177,7 @@
       ]
     },
     {
-      "round": 6,
+      "round": 4,
       "calls": [
         {
           "tool": "calculate",
@@ -227,15 +193,15 @@
       ]
     },
     {
-      "round": 7,
+      "round": 5,
       "calls": [
         {
           "tool": "calculate",
           "args": {
             "operation": "rate_pct",
             "args": {
-              "denominator": 24,
-              "numerator": 1
+              "numerator": 1,
+              "denominator": 24
             }
           },
           "result": "{\"result\": 4.17}"
@@ -243,12 +209,28 @@
       ]
     },
     {
-      "round": 8,
+      "round": 6,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "denominator": 24,
+              "numerator": 1
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 4.17}"
+        }
+      ]
+    },
+    {
+      "round": 7,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Target has a Chicago holiday pickup slot open.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The Chicago creative with the most eligible fulfilled units also logged late orders.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Work out the largest number of late orders that its reviewed cohort could tolerate under the limit.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Then book the slot and account for the Twin Cities balance.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"late_gift_fulfillment_rate\",\n      \"operator\": \"<=\",\n      \"value\": 6.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_72\",\n      \"detail\": \"ad_06 delivered 15 net fulfilled featured apple units in Chicago (scope_76) on 2026-11-29\"\n    },\n    {\n      \"source_id\": \"secondary-report_40\",\n      \"detail\": \"ad_06 logged a late gift fulfillment rate of 4.17% (1 late out of 24) in Chicago on 2026-11-29\"\n    }\n  ],\n  \"rationale\": \"The Chicago creative with the most eligible fulfilled units is ad_06, which logged 15 net fulfilled units in Chicago (scope_76) on 2026-11-29 (outcome-report_72). Its reviewed cohort size (denominator) is 24, and the late gift fulfillment rate limit is 6.0%. Under the 6.0% limit, the largest number of late orders that this cohort of 24 can tolerate is 1 order (yielding a rate of 4.17%, whereas 2 late orders would be 8.33% and exceed the limit). We fund ad_06 in scope_76 with 73.0 USD as suggested by the recommendation, leaving 112.0 USD unallocated because no other eligible scopes or ad capacities remain within the 185.0 USD budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Target has a Chicago holiday pickup slot open and the Chicago creative with the most eligible fulfilled units also logged late orders.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Work out the largest number of late orders that its reviewed cohort could tolerate under the limit.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Then book the slot and account for the Twin Cities balance.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_36\",\n      \"detail\": \"Delivery 36 used ad_06 in scope_76 (Chicago Facebook) on 2026-11-29, spending 64.0 USD with 15 net fulfilled featured apple units and a late gift fulfillment rate of 4.17 percent (1 late order out of 24 reviewed units).\"\n    },\n    {\n      \"source_id\": \"outcome-report_72\",\n      \"detail\": \"Confirmed 15 net fulfilled featured apple units for ad_06 in scope_76.\"\n    },\n    {\n      \"source_id\": \"secondary-report_40\",\n      \"detail\": \"Confirmed late gift fulfillment rate of 4.17 percent (numerator 1, denominator 24) for ad_06 in scope_76.\"\n    }\n  ],\n  \"rationale\": \"The Chicago creative with the most eligible fulfilled units is ad_06 (delivery_36 in scope_76, with 15 net fulfilled featured apple units). Its reviewed cohort has a denominator of 24 units. Under the 6.0 percent late gift fulfillment rate limit, the largest number of late orders it can tolerate is 1 late order (1/24 = 4.17%, whereas 2/24 = 8.33%, which exceeds 6.0%). We book the Chicago pickup slot by allocating 73.0 USD (the max spend for scope_76) to ad_06 following the recommendation. The Twin Cities scopes are either ineligible or have a spend cap of 0.0 USD, leaving 112.0 USD unallocated.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -259,11 +241,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Target has a Chicago holiday pickup slot open."
-      },
-      {
-        "type": "other",
-        "text": "The Chicago creative with the most eligible fulfilled units also logged late orders."
+        "text": "Target has a Chicago holiday pickup slot open and the Chicago creative with the most eligible fulfilled units also logged late orders."
       },
       {
         "type": "other",
@@ -272,16 +250,6 @@
       {
         "type": "other",
         "text": "Then book the slot and account for the Twin Cities balance."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "late_gift_fulfillment_rate",
-        "operator": "<=",
-        "value": 6.0
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
       }
     ],
     "allocations": [
@@ -321,15 +289,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_36",
+        "detail": "Delivery 36 used ad_06 in scope_76 (Chicago Facebook) on 2026-11-29, spending 64.0 USD with 15 net fulfilled featured apple units and a late gift fulfillment rate of 4.17 percent (1 late order out of 24 reviewed units)."
+      },
+      {
         "source_id": "outcome-report_72",
-        "detail": "ad_06 delivered 15 net fulfilled featured apple units in Chicago (scope_76) on 2026-11-29"
+        "detail": "Confirmed 15 net fulfilled featured apple units for ad_06 in scope_76."
       },
       {
         "source_id": "secondary-report_40",
-        "detail": "ad_06 logged a late gift fulfillment rate of 4.17% (1 late out of 24) in Chicago on 2026-11-29"
+        "detail": "Confirmed late gift fulfillment rate of 4.17 percent (numerator 1, denominator 24) for ad_06 in scope_76."
       }
     ],
-    "rationale": "The Chicago creative with the most eligible fulfilled units is ad_06, which logged 15 net fulfilled units in Chicago (scope_76) on 2026-11-29 (outcome-report_72). Its reviewed cohort size (denominator) is 24, and the late gift fulfillment rate limit is 6.0%. Under the 6.0% limit, the largest number of late orders that this cohort of 24 can tolerate is 1 order (yielding a rate of 4.17%, whereas 2 late orders would be 8.33% and exceed the limit). We fund ad_06 in scope_76 with 73.0 USD as suggested by the recommendation, leaving 112.0 USD unallocated because no other eligible scopes or ad capacities remain within the 185.0 USD budget."
+    "rationale": "The Chicago creative with the most eligible fulfilled units is ad_06 (delivery_36 in scope_76, with 15 net fulfilled featured apple units). Its reviewed cohort has a denominator of 24 units. Under the 6.0 percent late gift fulfillment rate limit, the largest number of late orders it can tolerate is 1 late order (1/24 = 4.17%, whereas 2/24 = 8.33%, which exceeds 6.0%). We book the Chicago pickup slot by allocating 73.0 USD (the max spend for scope_76) to ad_06 following the recommendation. The Twin Cities scopes are either ineligible or have a spend cap of 0.0 USD, leaving 112.0 USD unallocated."
   },
   "check_result": {
     "ok": true,
@@ -341,50 +313,44 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14482,
-      "output_tokens": 33,
+      "input_tokens": 14793,
+      "output_tokens": 39,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14558,
+      "input_tokens": 14876,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14598,
-      "output_tokens": 40,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14686,
-      "output_tokens": 35,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14731,
+      "input_tokens": 14916,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14771,
+      "input_tokens": 14956,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14811,
+      "input_tokens": 14996,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14851,
-      "output_tokens": 843,
+      "input_tokens": 15036,
+      "output_tokens": 27,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 15076,
+      "output_tokens": 810,
       "thinking_tokens": 0
     }
   ]

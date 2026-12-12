@@ -20,10 +20,12 @@ SIGNATURES = {
     "net_value": ("outcomes", "value_per_outcome", "incentive", "spend"),
     "total": ("values",),
     "difference": ("a", "b"),
+    "test_budget": ("per_arm_usd", "arms", "one_time_fees_usd", "available_usd"),
 }
 OPERATIONS = tuple(SIGNATURES)
 NUMBERS = ("spend", "outcomes", "numerator", "denominator", "value", "limit", "budget",
-           "hist_spend", "hist_outcomes", "value_per_outcome", "incentive", "a", "b")
+           "hist_spend", "hist_outcomes", "value_per_outcome", "incentive", "a", "b",
+           "per_arm_usd", "arms", "one_time_fees_usd", "available_usd")
 
 
 def _declare(name, description, properties):
@@ -54,7 +56,9 @@ TOOLS = types.Tool(function_declarations=[
         "Do one calculation. args per operation: cost_per_outcome(spend, outcomes); "
         "rate_pct(numerator, denominator); meets_limit(value, operator, limit); "
         "project_outcomes(budget, hist_spend, hist_outcomes); "
-        "net_value(outcomes, value_per_outcome, incentive, spend); total(values); difference(a, b).",
+        "net_value(outcomes, value_per_outcome, incentive, spend) where outcomes is a "
+        "project_outcomes result and spend the reservation price; total(values); difference(a, b); "
+        "test_budget(per_arm_usd, arms, one_time_fees_usd, available_usd).",
         {"operation": {"type": "string", "enum": list(OPERATIONS)}, "args": _ARGS},
     ),
     _declare("check_plan", "Check a draft plan against the hard rules.", {"plan_json": _STRING}),
@@ -107,6 +111,12 @@ class Toolbox:
             for scope in pack["recommendation"]["fill_order"]
             for item in scope["ranking"] if "projected_net_value_usd" in item
         }
+        self.projections = {
+            item["projected_outcomes"]
+            for scope in pack["recommendation"]["fill_order"]
+            for item in scope["ranking"] if "projected_outcomes" in item
+        }
+        self.test_costs = set()
         self.round = 1  # set by the loop
         self.held_back = None  # (round, plan, check) sent back for departing from the ranking
 
@@ -146,11 +156,19 @@ class Toolbox:
         if set(args) != set(names):
             return _error(f"wrong arguments for {operation}: got {sorted(args)}",
                           f"{operation} takes exactly: {', '.join(names)}.")
+        if operation == "net_value" and self.pack["request"]["objective"] == "net_value":
+            error = self._historical_input(args)
+            if error:
+                return error
         result = getattr(calc, operation)(**args)
         if result is None:
             return _error("no result: missing value or zero denominator", "Report the value as null.")
         if operation == "net_value":
             self.net_values.add(result)
+        elif operation == "project_outcomes":
+            self.projections.add(result)
+        elif operation == "test_budget":
+            self.test_costs.add(result["estimated_cost_usd"])
         return {"result": result}
 
     def _tool_check_plan(self, plan_json):
@@ -171,6 +189,14 @@ class Toolbox:
                 f"These net values did not come from calculate: {unverified}",
                 "Call calculate with net_value for each option, then report exactly those results.",
             )
+        unpriced = [
+            c["estimated_cost_usd"] for c in plan["comparisons"]
+            if c.get("status") == "proposed" and isinstance(c.get("estimated_cost_usd"), (int, float))
+            and not any(abs(c["estimated_cost_usd"] - known) <= 0.01 for known in self.test_costs)
+        ]
+        if unpriced and self.round < MAX_ROUNDS:
+            return _error(f"These test costs did not come from calculate: {unpriced}",
+                          "Call calculate with test_budget and report its figures.")
         differences = departures(plan, self.pack)
         # A departure is accepted only on a later round, once the model has read the reply
         # and states its reason. Never on the last round: there's no turn left to answer.
@@ -186,6 +212,17 @@ class Toolbox:
             )
         self.accepted = plan
         return result
+
+    def _historical_input(self, args):
+        """A net value is projected for the booking, never built from past totals."""
+        budget = self.pack["request"]["budget_usd"] or 0.0
+        if args["spend"] > budget + 0.01:
+            return _error(f"spend {args['spend']} is more than the budget {budget:g}: a past total",
+                          "Use the reservation price as spend and projected outcomes for it.")
+        if args["outcomes"] not in self.projections:
+            return _error(f"outcomes {args['outcomes']} is not a projection",
+                          "Call project_outcomes(reservation price, past spend, past outcomes) first.")
+        return None
 
     def _uncalculated_net_values(self, plan):
         if self.pack["request"]["objective"] != "net_value":

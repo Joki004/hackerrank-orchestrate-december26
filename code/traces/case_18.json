@@ -103,53 +103,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "a": 1,
-              "b": 7
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"error\": \"wrong arguments for rate_pct: got ['a', 'b']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 7,
-              "numerator": 1
-            }
-          },
-          "result": "{\"result\": 14.29}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use the approved Greater London and West Midlands reports.\"},\n    {\"type\": \"other\", \"text\": \"Translate the two funded dealers' reviewed no-show counts into attendance rates so the sales team can see the difference from raw booking volume.\"},\n    {\"type\": \"other\", \"text\": \"Credit the dealer for one eligible business per attended appointment in the featured Kangoo E-Tech trim.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_12\"}, \"allocation_usd\": 78.0},\n    {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_122\"}, \"allocation_usd\": 68.0}\n  ],\n  \"unallocated_budget_usd\": 54.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\"scope_id\": \"scope_12\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.85, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\"scope_id\": \"scope_122\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.92, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_588\", \"detail\": \"Cost per outcome and outcomes for ad_76 in scope_12.\"},\n    {\"source_id\": \"secondary-report_328\", \"detail\": \"Dealer no-show rate for ad_76 in scope_12.\"},\n    {\"source_id\": \"outcome-report_572\", \"detail\": \"Cost per outcome and outcomes for ad_75 in scope_122.\"},\n    {\"source_id\": \"secondary-report_319\", \"detail\": \"Dealer no-show rate for ad_75 in scope_122.\"}\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_76 in West Midlands (scope_12) with USD 78.0 and ad_75 in Greater London (scope_122) with USD 68.0, both meeting the secondary limit of a dealer no-show rate <= 18.0%. The remaining USD 54.0 is left unallocated because all eligible scopes and ad caps have been fully utilized within the specified budget limits.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use the approved Greater London and West Midlands reports.\"},\n    {\"type\": \"other\", \"text\": \"Translate the two funded dealers' reviewed no-show counts into attendance rates so the sales team can see the difference from raw booking volume.\"},\n    {\"type\": \"other\", \"text\": \"Credit the dealer for one eligible business per attended appointment in the featured Kangoo E-Tech trim.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_12\"}, \"allocation_usd\": 78.0},\n    {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_122\"}, \"allocation_usd\": 68.0}\n  ],\n  \"unallocated_budget_usd\": 54.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\"scope_id\": \"scope_12\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.85, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\"scope_id\": \"scope_122\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.92, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_588\", \"detail\": \"Cost per outcome and outcomes for ad_76 in scope_12.\"},\n    {\"source_id\": \"secondary-report_328\", \"detail\": \"Dealer no-show rate for ad_76 in scope_12.\"},\n    {\"source_id\": \"outcome-report_572\", \"detail\": \"Cost per outcome and outcomes for ad_75 in scope_122.\"},\n    {\"source_id\": \"secondary-report_319\", \"detail\": \"Dealer no-show rate for ad_75 in scope_122.\"}\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_76 in West Midlands (scope_12) with USD 78.0 and ad_75 in Greater London (scope_122) with USD 68.0, both meeting the secondary limit of a dealer no-show rate <= 18.0%. The remaining USD 54.0 is left unallocated because all eligible scopes and ad caps have been fully utilized within the specified budget limits.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the approved Greater London and West Midlands reports.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Translate the two funded dealers' reviewed no-show counts into attendance rates so the sales team can see the difference from raw booking volume.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the dealer for one eligible business per attended appointment in the featured Kangoo E-Tech trim.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_12\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_122\"\n      },\n      \"allocation_usd\": 68.0\n    }\n  ],\n  \"unallocated_budget_usd\": 54.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_12\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.85,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_122\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_588\",\n      \"detail\": \"Confirmed attended eligible test drives for delivery_294 (ad_76 in scope_12).\"\n    },\n    {\n      \"source_id\": \"secondary-report_328\",\n      \"detail\": \"Confirmed dealer no-show rate for delivery_294 (ad_76 in scope_12).\"\n    },\n    {\n      \"source_id\": \"outcome-report_572\",\n      \"detail\": \"Confirmed attended eligible test drives for delivery_286 (ad_75 in scope_122).\"\n    },\n    {\n      \"source_id\": \"secondary-report_319\",\n      \"detail\": \"Confirmed dealer no-show rate for delivery_286 (ad_75 in scope_122).\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_76 in scope_12 (West Midlands) with USD 78.0 and ad_75 in scope_122 (Greater London) with USD 68.0, utilizing approved regional reports and meeting secondary no-show limits. USD 54.0 remains unallocated because scope caps and eligible scope restrictions prevent further fund distribution within the USD 200 budget limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -237,22 +193,22 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_588",
-        "detail": "Cost per outcome and outcomes for ad_76 in scope_12."
+        "detail": "Confirmed attended eligible test drives for delivery_294 (ad_76 in scope_12)."
       },
       {
         "source_id": "secondary-report_328",
-        "detail": "Dealer no-show rate for ad_76 in scope_12."
+        "detail": "Confirmed dealer no-show rate for delivery_294 (ad_76 in scope_12)."
       },
       {
         "source_id": "outcome-report_572",
-        "detail": "Cost per outcome and outcomes for ad_75 in scope_122."
+        "detail": "Confirmed attended eligible test drives for delivery_286 (ad_75 in scope_122)."
       },
       {
         "source_id": "secondary-report_319",
-        "detail": "Dealer no-show rate for ad_75 in scope_122."
+        "detail": "Confirmed dealer no-show rate for delivery_286 (ad_75 in scope_122)."
       }
     ],
-    "rationale": "Following the recommendation, we fund ad_76 in West Midlands (scope_12) with USD 78.0 and ad_75 in Greater London (scope_122) with USD 68.0, both meeting the secondary limit of a dealer no-show rate <= 18.0%. The remaining USD 54.0 is left unallocated because all eligible scopes and ad caps have been fully utilized within the specified budget limits."
+    "rationale": "Following the recommendation, we fund ad_76 in scope_12 (West Midlands) with USD 78.0 and ad_75 in scope_122 (Greater London) with USD 68.0, utilizing approved regional reports and meeting secondary no-show limits. USD 54.0 remains unallocated because scope caps and eligible scope restrictions prevent further fund distribution within the USD 200 budget limit."
   },
   "check_result": {
     "ok": true,
@@ -264,26 +220,8 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12114,
-      "output_tokens": 26,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12180,
-      "output_tokens": 26,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12220,
-      "output_tokens": 784,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13022,
-      "output_tokens": 784,
+      "input_tokens": 12425,
+      "output_tokens": 958,
       "thinking_tokens": 0
     }
   ]
