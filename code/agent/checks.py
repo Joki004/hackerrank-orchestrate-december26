@@ -1,0 +1,132 @@
+"""check_plan: the code gate every plan must pass (used by the agent and the evaluator).
+
+Errors break a hard rule (the plan must be fixed).
+Warnings are worth a second look but don't block the plan.
+"""
+from agent.tools.calculate import meets_limit, rate_pct
+
+TOLERANCE = 0.01
+# Source IDs that are valid citations but aren't rows of the starting pack.
+EXTERNAL_PREFIXES = ("ab-test_", "arm_", "video-segment_", "media/", "campaign_", "case_")
+
+
+def check_plan(plan, pack):
+    errors, warnings = [], []
+    request = pack["request"]
+    budget = request["budget_usd"] or 0.0
+    scopes = {s["scope_id"]: s for s in pack["scopes"]}
+    campaign_ads = {a["ad_id"] for a in pack["ads"] if a["ad_source"] == "campaign"}
+    peer_ads = {a["ad_id"] for a in pack["ads"] if a["ad_source"] != "campaign"}
+
+    allocations = plan.get("allocations") or []
+    unallocated = plan.get("unallocated_budget_usd")
+
+    # 1. Budget reconciles.
+    total = 0.0
+    for alloc in allocations:
+        amount = alloc.get("allocation_usd")
+        if not isinstance(amount, (int, float)) or amount <= 0:
+            errors.append(f"Allocation must be a positive number: {alloc}")
+            continue
+        total += amount
+    if not isinstance(unallocated, (int, float)) or unallocated < 0:
+        errors.append(f"unallocated_budget_usd must be a number >= 0, got {unallocated!r}")
+    elif abs(total + unallocated - budget) > TOLERANCE:
+        errors.append(
+            f"Budget does not reconcile: allocations {total:.2f} + unallocated "
+            f"{unallocated:.2f} != budget {budget:.2f}"
+        )
+
+    # 2. Each allocation: eligible scope, campaign ad, caps, ad limits, secondary limit.
+    per_scope = {}
+    for alloc in allocations:
+        ad_id = alloc.get("ad_variant_id")
+        scope_id = (alloc.get("scope") or {}).get("scope_id")
+        amount = alloc.get("allocation_usd")
+        if not isinstance(amount, (int, float)):
+            continue
+        scope = scopes.get(scope_id)
+        if scope is None:
+            errors.append(f"{scope_id} is not a scope of this case")
+            continue
+        if not scope.get("eligible"):
+            errors.append(f"{scope_id} is not eligible for funding")
+        if ad_id in peer_ads:
+            errors.append(f"{ad_id} is a peer ad and can't be funded")
+        elif ad_id not in campaign_ads:
+            errors.append(f"{ad_id} is not an ad of this campaign")
+        per_scope[scope_id] = per_scope.get(scope_id, 0.0) + amount
+
+        limit = _latest_ad_limit(scope, ad_id)
+        if limit is not None and limit["max_spend_usd"] is not None:
+            if amount > limit["max_spend_usd"] + TOLERANCE:
+                errors.append(
+                    f"{ad_id} in {scope_id}: {amount} exceeds ad limit "
+                    f"{limit['max_spend_usd']} ({limit['limit_id']})"
+                )
+
+        _check_secondary(scope, ad_id, request, errors, warnings)
+
+    for scope_id, spent in per_scope.items():
+        cap = scopes[scope_id].get("max_spend_usd")
+        if cap is not None and spent > cap + TOLERANCE:
+            errors.append(f"{scope_id}: total {spent:.2f} exceeds scope cap {cap}")
+
+    # 3. Citations and rationale.
+    known_ids = _known_ids(pack)
+    for ref in plan.get("evidence_refs") or []:
+        source_id = ref.get("source_id")
+        if source_id not in known_ids and not str(source_id).startswith(EXTERNAL_PREFIXES):
+            warnings.append(f"Cited source {source_id!r} is not in the evidence pack")
+    if not (plan.get("rationale") or "").strip():
+        warnings.append("Rationale is empty")
+
+    return {"ok": not errors, "errors": errors, "warnings": warnings}
+
+
+def _latest_ad_limit(scope, ad_id):
+    for limit in scope.get("ad_limits", []):
+        if limit["ad_id"] == ad_id and limit.get("latest"):
+            return limit
+    return None
+
+
+def _check_secondary(scope, ad_id, request, errors, warnings):
+    """Funded ad must meet the secondary limit on its latest confirmed report in this scope."""
+    operator, limit = request["secondary_operator"], request["secondary_limit_pct"]
+    metric = request["secondary_metric"]
+    rates, pending = [], False
+    for delivery in scope.get("deliveries", []):
+        if delivery["ad_id"] != ad_id:
+            continue
+        reports = [r for r in delivery.get("secondary_reports", []) if r.get("latest")]
+        matching = [r for r in reports if r["metric"] == metric] or reports
+        for report in matching:
+            if report["status"] == "pending":
+                pending = True
+            else:
+                rate = rate_pct(report["numerator"], report["denominator"])
+                if rate is not None:
+                    rates.append((rate, report["report_id"]))
+    where = f"{ad_id} in {scope['scope_id']}"
+    if rates:
+        if not any(meets_limit(rate, operator, limit) for rate, _ in rates):
+            shown = ", ".join(f"{rate}% ({rid})" for rate, rid in rates)
+            errors.append(f"{where}: secondary {shown} fails {operator} {limit}")
+    elif pending:
+        warnings.append(f"{where}: secondary result is still pending at as_of")
+    else:
+        warnings.append(f"{where}: no secondary result available at as_of")
+
+
+def _known_ids(pack):
+    ids = {pack["request"]["case_id"], pack["request"]["campaign_id"]}
+    ids.update(a["ad_id"] for a in pack["ads"])
+    for scope in pack["scopes"]:
+        ids.add(scope["scope_id"])
+        ids.update(l["limit_id"] for l in scope.get("ad_limits", []))
+        for delivery in scope.get("deliveries", []):
+            ids.add(delivery["delivery_id"])
+            ids.update(r["report_id"] for r in delivery.get("outcome_reports", []))
+            ids.update(r["report_id"] for r in delivery.get("secondary_reports", []))
+    return ids
