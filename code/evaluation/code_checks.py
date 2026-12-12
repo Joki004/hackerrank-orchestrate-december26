@@ -47,7 +47,7 @@ def check(case_id, row, trace):
     _check_metrics(plan, pack, _calculated(calls), errors, notes)
 
     if trace["fallback"]:
-        notes.append("Fallback plan: no agent plan passed the rule check.")
+        notes.append(f"Fallback plan ({trace.get('fallback_kind') or 'empty'}): no agent plan was accepted.")
     differs = departures(plan, pack)
     if differs and DEPARTURE.lower() not in plan["rationale"].lower():
         notes.append("Departs from the ranking without a reason sentence: " + "; ".join(differs))

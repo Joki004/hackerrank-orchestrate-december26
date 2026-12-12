@@ -26,8 +26,10 @@ alternatives are in [DECISIONS.md](DECISIONS.md).
 4. **Rule check** (code, `agent/checks.py`): budget sum, eligible scopes, caps and ad limits, the
    secondary limit, reported values, the conditions the model listed from the question, one booking
    only where the question's wording requires it, and creative advice aimed at campaign ads. On
-   submit, unknown cited IDs and A/B findings without a `get_ab_test` call are sent back. A plan
-   that never passes is replaced by a fallback that spends nothing.
+   submit, unknown cited IDs and A/B findings without a `get_ab_test` call are sent back. If no submission
+   is accepted by the last round, the fallback is the last submitted plan with no rule errors, else
+   the ranking's plan if it passes, else a plan that spends nothing (`agent/fallback.py`); the trace
+   records which.
 5. **Trace**: `traces/<case_id>.json` holds every tool call, the final plan and token usage.
 
 ## Setup

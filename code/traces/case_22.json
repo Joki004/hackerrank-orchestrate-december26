@@ -103,7 +103,12 @@
             "ad_id": "ad_99"
           },
           "result": "{\"media_path\": \"media/puma/app-exclusive-drops-1080446293931056.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman is looking at her phone while leaning against a white block in a studio setting with purple lighting. A Puma logo is visible in the top right corner.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman with braided hair, wearing a black and white Puma track jacket over a white t-shirt, holding a black smartphone and looking forward.\"}], \"product\": \"Smartphone, Puma jacket\", \"background\": \"Studio setting with white surfaces and purple and pink lighting.\", \"dominant_colours\": [\"purple\", \"black\", \"white\"], \"cta\": null}}"
-        },
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
           "tool": "describe_media",
           "args": {
@@ -114,12 +119,24 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Target mobile shoppers in Colorado and Texas who have yet to place an order through the app.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_23\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_100\",\n      \"scope\": {\n        \"scope_id\": \"scope_109\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 44.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_23\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 3.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_100\",\n      \"scope\": {\n        \"scope_id\": \"scope_109\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 2.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_723\",\n      \"detail\": \"Ad ad_99 in Texas (scope_23) generated 32 attributed new app installs.\"\n    },\n    {\n      \"source_id\": \"outcome-report_724\",\n      \"detail\": \"Ad ad_99 in Texas (scope_23) generated 17 fulfilled first app orders from new installs.\"\n    },\n    {\n      \"source_id\": \"secondary-report_404\",\n      \"detail\": \"Ad ad_99 in Texas (scope_23) achieved a 7-day uninstall rate of 3.12% (meets limit <= 8.0%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_711\",\n      \"detail\": \"Ad ad_100 in Colorado (scope_109) generated 39 attributed new app installs.\"\n    },\n    {\n      \"source_id\": \"outcome-report_712\",\n      \"detail\": \"Ad ad_100 in Colorado (scope_109) generated 12 fulfilled first app orders from new installs.\"\n    },\n    {\n      \"source_id\": \"secondary-report_398\",\n      \"detail\": \"Ad ad_100 in Colorado (scope_109) achieved a 7-day uninstall rate of 2.56% (meets limit <= 8.0%).\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund the top install and qualifying first-order leaders in each approved market (Texas scope_23 and Colorado scope_109) up to their scope cap USD 78.0 each. In Texas (scope_23), ad_99 led with 32 installs and met the secondary 7-day uninstall rate limit (3.12% <= 8.0%). In Colorado (scope_109), ad_100 led with 39 installs and met the secondary 7-day uninstall rate limit (2.56% <= 8.0%). Media description verification: ad_99 features a woman looking at her phone leaning against a white block in a studio setting with purple lighting; ad_100 features two models in a vintage-themed room with a boombox and speaker. USD 44.0 remains unallocated because both eligible market scopes reached their respective max_spend_usd caps.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"PUMA's early-access report ranks ads by installs. Find the variant with the most installs in each approved market and check whether those install leaders qualify for a first-order buy.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_23\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_100\",\n      \"scope\": {\n        \"scope_id\": \"scope_109\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 44.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_23\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 3.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_100\",\n      \"scope\": {\n        \"scope_id\": \"scope_109\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 2.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_723\",\n      \"detail\": \"ad_99 in Texas (scope_23) generated 32 attributed new app installs\"\n    },\n    {\n      \"source_id\": \"secondary-report_404\",\n      \"detail\": \"ad_99 in Texas (scope_23) achieved a 3.12% 7-day uninstall rate, meeting the limit <= 8.0%\"\n    },\n    {\n      \"source_id\": \"outcome-report_711\",\n      \"detail\": \"ad_100 in Colorado (scope_109) generated 39 attributed new app installs\"\n    },\n    {\n      \"source_id\": \"secondary-report_398\",\n      \"detail\": \"ad_100 in Colorado (scope_109) achieved a 2.56% 7-day uninstall rate, meeting the limit <= 8.0%\"\n    }\n  ],\n  \"rationale\": \"In Texas (scope_23), ad_99 achieved the highest installs (32 installs, outcome-report_723) among eligible ads and met the secondary limit with a 3.12% 7-day uninstall rate (secondary-report_404). In Colorado (scope_109), ad_100 achieved the highest installs (39 installs, outcome-report_711) and met the secondary limit with a 2.56% 7-day uninstall rate (secondary-report_398). Both install leaders qualify for a first-order buy. We allocate the maximum spend of USD 78.0 to each scope matching the recommendation, leaving USD 44.0 unallocated as total budget is USD 200.0.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Target mobile shoppers in Colorado and Texas who have yet to place an order through the app.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_23\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_100\",\n      \"scope\": {\n        \"scope_id\": \"scope_109\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 44.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_23\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 3.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_100\",\n      \"scope\": {\n        \"scope_id\": \"scope_109\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 2.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_723\",\n      \"detail\": \"Ad ad_99 in Texas (scope_23) generated 32 attributed new app installs.\"\n    },\n    {\n      \"source_id\": \"outcome-report_724\",\n      \"detail\": \"Ad ad_99 in Texas (scope_23) generated 17 fulfilled first app orders from new installs.\"\n    },\n    {\n      \"source_id\": \"secondary-report_404\",\n      \"detail\": \"Ad ad_99 in Texas (scope_23) achieved a 7-day uninstall rate of 3.12% (meets limit <= 8.0%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_711\",\n      \"detail\": \"Ad ad_100 in Colorado (scope_109) generated 39 attributed new app installs.\"\n    },\n    {\n      \"source_id\": \"outcome-report_712\",\n      \"detail\": \"Ad ad_100 in Colorado (scope_109) generated 12 fulfilled first app orders from new installs.\"\n    },\n    {\n      \"source_id\": \"secondary-report_398\",\n      \"detail\": \"Ad ad_100 in Colorado (scope_109) achieved a 7-day uninstall rate of 2.56% (meets limit <= 8.0%).\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund the top install and qualifying first-order leaders in each approved market (Texas scope_23 and Colorado scope_109) up to their scope cap USD 78.0 each. In Texas (scope_23), ad_99 led with 32 installs and met the secondary 7-day uninstall rate limit (3.12% <= 8.0%). In Colorado (scope_109), ad_100 led with 39 installs and met the secondary 7-day uninstall rate limit (2.56% <= 8.0%). Media description verification: ad_99 features a woman looking at her phone leaning against a white block in a studio setting with purple lighting; ad_100 features two models in a vintage-themed room with a boombox and speaker. USD 44.0 remains unallocated because both eligible market scopes reached their respective max_spend_usd caps.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -130,7 +147,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "PUMA's early-access report ranks ads by installs. Find the variant with the most installs in each approved market and check whether those install leaders qualify for a first-order buy."
+        "text": "Target mobile shoppers in Colorado and Texas who have yet to place an order through the app."
       },
       {
         "type": "audit_floor",
@@ -209,22 +226,30 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_723",
-        "detail": "ad_99 in Texas (scope_23) generated 32 attributed new app installs"
+        "detail": "Ad ad_99 in Texas (scope_23) generated 32 attributed new app installs."
+      },
+      {
+        "source_id": "outcome-report_724",
+        "detail": "Ad ad_99 in Texas (scope_23) generated 17 fulfilled first app orders from new installs."
       },
       {
         "source_id": "secondary-report_404",
-        "detail": "ad_99 in Texas (scope_23) achieved a 3.12% 7-day uninstall rate, meeting the limit <= 8.0%"
+        "detail": "Ad ad_99 in Texas (scope_23) achieved a 7-day uninstall rate of 3.12% (meets limit <= 8.0%)."
       },
       {
         "source_id": "outcome-report_711",
-        "detail": "ad_100 in Colorado (scope_109) generated 39 attributed new app installs"
+        "detail": "Ad ad_100 in Colorado (scope_109) generated 39 attributed new app installs."
+      },
+      {
+        "source_id": "outcome-report_712",
+        "detail": "Ad ad_100 in Colorado (scope_109) generated 12 fulfilled first app orders from new installs."
       },
       {
         "source_id": "secondary-report_398",
-        "detail": "ad_100 in Colorado (scope_109) achieved a 2.56% 7-day uninstall rate, meeting the limit <= 8.0%"
+        "detail": "Ad ad_100 in Colorado (scope_109) achieved a 7-day uninstall rate of 2.56% (meets limit <= 8.0%)."
       }
     ],
-    "rationale": "In Texas (scope_23), ad_99 achieved the highest installs (32 installs, outcome-report_723) among eligible ads and met the secondary limit with a 3.12% 7-day uninstall rate (secondary-report_404). In Colorado (scope_109), ad_100 achieved the highest installs (39 installs, outcome-report_711) and met the secondary limit with a 2.56% 7-day uninstall rate (secondary-report_398). Both install leaders qualify for a first-order buy. We allocate the maximum spend of USD 78.0 to each scope matching the recommendation, leaving USD 44.0 unallocated as total budget is USD 200.0."
+    "rationale": "Following the recommendation, we fund the top install and qualifying first-order leaders in each approved market (Texas scope_23 and Colorado scope_109) up to their scope cap USD 78.0 each. In Texas (scope_23), ad_99 led with 32 installs and met the secondary 7-day uninstall rate limit (3.12% <= 8.0%). In Colorado (scope_109), ad_100 led with 39 installs and met the secondary 7-day uninstall rate limit (2.56% <= 8.0%). Media description verification: ad_99 features a woman looking at her phone leaning against a white block in a studio setting with purple lighting; ad_100 features two models in a vintage-themed room with a boombox and speaker. USD 44.0 remains unallocated because both eligible market scopes reached their respective max_spend_usd caps."
   },
   "check_result": {
     "ok": true,
@@ -232,23 +257,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
       "input_tokens": 12041,
       "cached_tokens": 0,
-      "output_tokens": 43,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.00372
+      "cost_usd": 0.003665
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12564,
-      "cached_tokens": 10176,
-      "output_tokens": 1075,
+      "input_tokens": 12259,
+      "cached_tokens": 10181,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.003709
+      "cost_usd": 0.000984
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12566,
+      "cached_tokens": 10175,
+      "output_tokens": 1202,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004028
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 13786,
+      "cached_tokens": 10173,
+      "output_tokens": 1202,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004394
     }
   ]
 }

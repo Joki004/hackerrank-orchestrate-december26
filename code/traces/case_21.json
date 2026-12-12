@@ -140,11 +140,11 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "difference",
             "args": {
-              "b": 5.88,
-              "a": 10
-            }
+              "a": 10,
+              "b": 5.88
+            },
+            "operation": "difference"
           },
           "result": "{\"result\": 4.12}"
         },
@@ -167,7 +167,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund the two ads to fund in California and New York as per recommendation: ad_92 in California (scope_68) and ad_94 in New York (scope_08).\"},\n    {\"type\": \"other\", \"text\": \"Use retained orders when judging the spend.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_68\"}, \"allocation_usd\": 99.0},\n    {\"ad_variant_id\": \"ad_94\", \"scope\": {\"scope_id\": \"scope_08\"}, \"allocation_usd\": 55.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_68\"},\n      \"primary\": {\"name\": \"cost_per_retained_air_monarch_iv_order\", \"value\": 3.94, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\"scope_id\": \"scope_08\"},\n      \"primary\": {\"name\": \"cost_per_retained_air_monarch_iv_order\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_377\", \"detail\": \"Return rate for ad_92 in California (scope_68) is 5.88%.\"},\n    {\"source_id\": \"secondary-report_386\", \"detail\": \"Return rate for ad_94 in New York (scope_08) is 5.56%.\"}\n  ],\n  \"rationale\": \"Following the recommendation and campaign specifications, we fund ad_92 in California (scope_68) with 99.0 USD and ad_94 in New York (scope_08) with 55.0 USD (totaling the 154.0 USD budget). For California (ad_92), the return rate is 5.88%, which gives a percentage-point cushion of 4.12 percentage points below the 10.0% return ceiling. For New York (ad_94), the return rate is 5.56%, which gives a percentage-point cushion of 4.44 percentage points below the 10.0% return ceiling.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund the two ads recommended in California and New York (ad_92 in California, ad_94 in New York).\"},\n    {\"type\": \"other\", \"text\": \"Calculate the percentage-point cushion for each recommended ad relative to the 10.0% return ceiling.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_68\"}, \"allocation_usd\": 99.0},\n    {\"ad_variant_id\": \"ad_94\", \"scope\": {\"scope_id\": \"scope_08\"}, \"allocation_usd\": 55.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_68\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.94, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\"scope_id\": \"scope_08\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_676\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"secondary-report_377\", \"detail\": \"Confirmed return rate of 5.88% for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"outcome-report_692\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_94 in New York (scope_08).\"},\n    {\"source_id\": \"secondary-report_386\", \"detail\": \"Confirmed return rate of 5.56% for ad_94 in New York (scope_08).\"}\n  ],\n  \"rationale\": \"In California (scope_68), ad_92 achieved a confirmed return rate of 5.88%, which is 4.12 percentage points below the 10.0% return ceiling. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56%, which is 4.44 percentage points below the 10.0% return ceiling. Both ad recommendations are funded following the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -179,7 +179,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund the two ads to fund in California and New York as per recommendation: ad_92 in California (scope_68) and ad_94 in New York (scope_08).\"},\n    {\"type\": \"other\", \"text\": \"Use retained orders when judging the spend.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_68\"}, \"allocation_usd\": 99.0},\n    {\"ad_variant_id\": \"ad_94\", \"scope\": {\"scope_id\": \"scope_08\"}, \"allocation_usd\": 55.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_68\"},\n      \"primary\": {\"name\": \"cost_per_retained_air_monarch_iv_order\", \"value\": 3.94, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\"scope_id\": \"scope_08\"},\n      \"primary\": {\"name\": \"cost_per_retained_air_monarch_iv_order\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"secondary-report_377\", \"detail\": \"Return rate for ad_92 in California (scope_68) is 5.88%.\"},\n    {\"source_id\": \"secondary-report_386\", \"detail\": \"Return rate for ad_94 in New York (scope_08) is 5.56%.\"}\n  ],\n  \"rationale\": \"Following the recommendation and campaign specifications, we fund ad_92 in California (scope_68) with 99.0 USD and ad_94 in New York (scope_08) with 55.0 USD (totaling the 154.0 USD budget). For California (ad_92), the return rate is 5.88%, which gives a percentage-point cushion of 4.12 percentage points below the 10.0% return ceiling. For New York (ad_94), the return rate is 5.56%, which gives a percentage-point cushion of 4.44 percentage points below the 10.0% return ceiling.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund the two ads recommended in California and New York (ad_92 in California, ad_94 in New York).\"},\n    {\"type\": \"other\", \"text\": \"Calculate the percentage-point cushion for each recommended ad relative to the 10.0% return ceiling.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_68\"}, \"allocation_usd\": 99.0},\n    {\"ad_variant_id\": \"ad_94\", \"scope\": {\"scope_id\": \"scope_08\"}, \"allocation_usd\": 55.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_68\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.94, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\"scope_id\": \"scope_08\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_676\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"secondary-report_377\", \"detail\": \"Confirmed return rate of 5.88% for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"outcome-report_692\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_94 in New York (scope_08).\"},\n    {\"source_id\": \"secondary-report_386\", \"detail\": \"Confirmed return rate of 5.56% for ad_94 in New York (scope_08).\"}\n  ],\n  \"rationale\": \"In California (scope_68), ad_92 achieved a confirmed return rate of 5.88%, giving a percentage-point cushion of 4.12 percentage points below the 10.0% return ceiling. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56%, giving a percentage-point cushion of 4.44 percentage points below the 10.0% return ceiling. Both ads are funded according to the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -190,11 +190,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund the two ads to fund in California and New York as per recommendation: ad_92 in California (scope_68) and ad_94 in New York (scope_08)."
+        "text": "Fund the two ads recommended in California and New York (ad_92 in California, ad_94 in New York)."
       },
       {
         "type": "other",
-        "text": "Use retained orders when judging the spend."
+        "text": "Calculate the percentage-point cushion for each recommended ad relative to the 10.0% return ceiling."
       }
     ],
     "allocations": [
@@ -221,7 +221,7 @@
           "scope_id": "scope_68"
         },
         "primary": {
-          "name": "cost_per_retained_air_monarch_iv_order",
+          "name": "cost_per_outcome",
           "value": 3.94,
           "unit": "USD",
           "status": "confirmed"
@@ -242,7 +242,7 @@
           "scope_id": "scope_08"
         },
         "primary": {
-          "name": "cost_per_retained_air_monarch_iv_order",
+          "name": "cost_per_outcome",
           "value": 4.71,
           "unit": "USD",
           "status": "confirmed"
@@ -262,15 +262,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "outcome-report_676",
+        "detail": "Confirmed retained Air Monarch IV orders for ad_92 in California (scope_68)."
+      },
+      {
         "source_id": "secondary-report_377",
-        "detail": "Return rate for ad_92 in California (scope_68) is 5.88%."
+        "detail": "Confirmed return rate of 5.88% for ad_92 in California (scope_68)."
+      },
+      {
+        "source_id": "outcome-report_692",
+        "detail": "Confirmed retained Air Monarch IV orders for ad_94 in New York (scope_08)."
       },
       {
         "source_id": "secondary-report_386",
-        "detail": "Return rate for ad_94 in New York (scope_08) is 5.56%."
+        "detail": "Confirmed return rate of 5.56% for ad_94 in New York (scope_08)."
       }
     ],
-    "rationale": "Following the recommendation and campaign specifications, we fund ad_92 in California (scope_68) with 99.0 USD and ad_94 in New York (scope_08) with 55.0 USD (totaling the 154.0 USD budget). For California (ad_92), the return rate is 5.88%, which gives a percentage-point cushion of 4.12 percentage points below the 10.0% return ceiling. For New York (ad_94), the return rate is 5.56%, which gives a percentage-point cushion of 4.44 percentage points below the 10.0% return ceiling."
+    "rationale": "In California (scope_68), ad_92 achieved a confirmed return rate of 5.88%, giving a percentage-point cushion of 4.12 percentage points below the 10.0% return ceiling. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56%, giving a percentage-point cushion of 4.44 percentage points below the 10.0% return ceiling. Both ads are funded according to the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -278,15 +286,16 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
       "input_tokens": 14078,
-      "cached_tokens": 0,
+      "cached_tokens": 10196,
       "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.004328
+      "cost_usd": 0.001575
     },
     {
       "model": "gemini-3.5-flash-lite",
@@ -300,17 +309,17 @@
       "model": "gemini-3.5-flash-lite",
       "input_tokens": 14538,
       "cached_tokens": 12207,
-      "output_tokens": 779,
+      "output_tokens": 787,
       "thinking_tokens": 0,
-      "cost_usd": 0.003013
+      "cost_usd": 0.003033
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15335,
+      "input_tokens": 15343,
       "cached_tokens": 12203,
-      "output_tokens": 779,
+      "output_tokens": 797,
       "thinking_tokens": 0,
-      "cost_usd": 0.003253
+      "cost_usd": 0.003301
     }
   ]
 }

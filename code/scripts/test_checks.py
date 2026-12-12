@@ -19,7 +19,8 @@ from agent.evidence import build_pack  # noqa: E402
 from agent.tools import calculate as calc  # noqa: E402
 from agent.tools.db import DATASET  # noqa: E402
 from agent.tools.reports import precedence  # noqa: E402
-from agent.toolbox import Toolbox  # noqa: E402
+from agent.fallback import choose_fallback
+from agent.toolbox import Toolbox, parse_plan  # noqa: E402
 
 COLUMNS = {
     "allocations_json": "allocations",
@@ -163,6 +164,19 @@ def main():
                  == [{"ad_variant_id": "ad_1", "allocation_usd": 100}])
     ok &= expect("one booking: none when no net value is positive",
                  chosen({"objective": "net_value", "incentive_cost_usd": 20}) == [])
+
+    notes = []
+    parsed, error = parse_plan(json.dumps(dict(plan, constraints=[])) + "}antara", notes)
+    ok &= expect("text after the plan JSON is ignored and noted", error is None and parsed and len(notes) == 1)
+
+    ranked, kind = choose_fallback(pack, None, [])
+    ok &= expect("fallback uses the ranking's plan when it passes",
+                 kind == "ranking" and ranked["allocations"] and check_plan(ranked, pack)["ok"])
+    ok &= expect("fallback prefers a clean submission",
+                 choose_fallback(pack, dict(plan, constraints=[]), [])[1] == "last_clean_submission")
+    blocked = choose_fallback(pack, None, [{"type": "single_block"}])
+    ok &= expect("ranking plan that breaks a listed constraint gives the empty plan",
+                 blocked[1] == "empty" and not blocked[0]["allocations"])
 
     short = calc.test_budget(24, 2, 0, 27)
     ok &= expect("test_budget reports the shortfall",

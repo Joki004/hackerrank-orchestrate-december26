@@ -44,7 +44,37 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"workflow_verification_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 6.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_328\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_328\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Treatment\"\n      ],\n      \"varied\": [\n        \"Verification message copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Channel\",\n        \"Device\",\n        \"OS\",\n        \"Language\",\n        \"Age band\",\n        \"CTA\",\n        \"Media\"\n      ],\n      \"decision_rule\": \"Adopt the arm with the lower workflow verification failure rate and lower cost per first verified completed workflow.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_70\",\n      \"detail\": \"Signed Northeast rollout clearance for workflow-led ad ad_139 with max spend USD 120.0.\"\n    },\n    {\n      \"source_id\": \"delivery_812\",\n      \"detail\": \"Ad ad_139 confirmed cost per outcome of USD 4.21 and workflow verification failure rate of 5.0% (meeting the <= 6.0% limit).\"\n    },\n    {\n      \"source_id\": \"delivery_813\",\n      \"detail\": \"Ad ad_142 failed the verification failure rate limit with 8.33%.\"\n    }\n  ],\n  \"rationale\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Ad ad_139 meets the secondary limit (workflow_verification_failure_rate of 5.0% <= 6.0%) and is fully funded up to its signed cap of $120.0 (ad-limit_70). Ad ad_142 fails the verification failure rate limit at 8.33%. The remaining unallocated budget is $30.0. For the proposed two-arm verification-message test, with $30.0 available, each arm can afford $15.0, resulting in a shortfall of $10.0 against the $25-per-arm minimum.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"workflow_verification_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 6.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_328\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_328\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Variant\"\n      ],\n      \"varied\": [\n        \"Verification message copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Channel\",\n        \"Device\",\n        \"OS\",\n        \"Language\",\n        \"Age band\",\n        \"Media\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower workflow verification failure rate and lower cost per first verified completed workflow.\",\n      \"estimated_cost_usd\": 15.0,\n      \"available_for_test_usd\": 30.0,\n      \"fits_budget\": false\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1624\",\n      \"detail\": \"Confirmed 19 first verified assigned workflows after install for ad_139.\"\n    },\n    {\n      \"source_id\": \"secondary-report_881\",\n      \"detail\": \"Confirmed 5.0% workflow verification failure rate for ad_139, meeting the <= 6.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1626\",\n      \"detail\": \"Confirmed 22 first verified assigned workflows after install for ad_142.\"\n    },\n    {\n      \"source_id\": \"secondary-report_882\",\n      \"detail\": \"Confirmed 8.33% workflow verification failure rate for ad_142, failing the <= 6.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_70\",\n      \"detail\": \"Signed Northeast rollout clearance cap of 120.0 USD for ad_139.\"\n    }\n  ],\n  \"rationale\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap ($120.0 for ad_139) before considering any copy experiment. Comparing the mature workflow results, ad_139 achieved a cost per outcome of $4.21 and a workflow verification failure rate of 5.0%, which protects and meets the verification limit (<= 6.0%). Ad_142 failed the secondary limit with an 8.33% verification failure rate. Following the recommendation, ad_139 is fully allocated up to its signed cap of $120.0. The remaining budget is $30.0 ($150.0 total budget minus $120.0 allocation), which gives $15.0 per arm for a two-arm test. This falls short of the $25-per-arm minimum by $10.0 per arm ($25.0 minus $15.0), meaning the test cannot be afforded at the $25 minimum threshold.\"\n}\n"
+          },
+          "result": "{\"error\": \"These test costs did not come from calculate: [15.0]\", \"hint\": \"Call calculate with test_budget and report its figures.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "test_budget",
+            "args": {
+              "available_usd": 30,
+              "one_time_fees_usd": 0,
+              "arms": 2,
+              "per_arm_usd": 25
+            }
+          },
+          "result": "{\"result\": {\"estimated_cost_usd\": 50.0, \"available_for_test_usd\": 30.0, \"room_usd\": 0, \"shortfall_usd\": 20.0, \"fits_budget\": false}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"workflow_verification_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 6.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_328\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_328\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control\",\n        \"Variant\"\n      ],\n      \"varied\": [\n        \"Verification message copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Channel\",\n        \"Device\",\n        \"OS\",\n        \"Language\",\n        \"Age band\",\n        \"Media\"\n      ],\n      \"decision_rule\": \"Select the arm with the lower workflow verification failure rate and lower cost per first verified completed workflow.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 30.0,\n      \"fits_budget\": false\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1624\",\n      \"detail\": \"Confirmed 19 first verified assigned workflows after install for ad_139.\"\n    },\n    {\n      \"source_id\": \"secondary-report_881\",\n      \"detail\": \"Confirmed 5.0% workflow verification failure rate for ad_139, meeting the <= 6.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1626\",\n      \"detail\": \"Confirmed 22 first verified assigned workflows after install for ad_142.\"\n    },\n    {\n      \"source_id\": \"secondary-report_882\",\n      \"detail\": \"Confirmed 8.33% workflow verification failure rate for ad_142, failing the <= 6.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_70\",\n      \"detail\": \"Signed Northeast rollout clearance cap of 120.0 USD for ad_139.\"\n    }\n  ],\n  \"rationale\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap ($120.0 for ad_139) before considering any copy experiment. Comparing the mature workflow results, ad_139 achieved a cost per outcome of $4.21 and a workflow verification failure rate of 5.0%, which protects and meets the verification limit (<= 6.0%). Ad_142 failed the secondary limit with an 8.33% verification failure rate. Following the recommendation, ad_139 is fully allocated up to its signed cap of $120.0. The remaining budget is $30.0, which affords $15.0 per arm for the two-arm verification-message test against the $25-per-arm minimum, resulting in a shortfall of $10.0 per arm ($20.0 total test shortfall).\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -104,7 +134,7 @@
         "comparison_id": null,
         "arms": [
           "Control",
-          "Treatment"
+          "Variant"
         ],
         "varied": [
           "Verification message copy"
@@ -117,27 +147,37 @@
           "OS",
           "Language",
           "Age band",
-          "CTA",
           "Media"
         ],
-        "decision_rule": "Adopt the arm with the lower workflow verification failure rate and lower cost per first verified completed workflow."
+        "decision_rule": "Select the arm with the lower workflow verification failure rate and lower cost per first verified completed workflow.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 30.0,
+        "fits_budget": false
       }
     ],
     "evidence_refs": [
       {
+        "source_id": "outcome-report_1624",
+        "detail": "Confirmed 19 first verified assigned workflows after install for ad_139."
+      },
+      {
+        "source_id": "secondary-report_881",
+        "detail": "Confirmed 5.0% workflow verification failure rate for ad_139, meeting the <= 6.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1626",
+        "detail": "Confirmed 22 first verified assigned workflows after install for ad_142."
+      },
+      {
+        "source_id": "secondary-report_882",
+        "detail": "Confirmed 8.33% workflow verification failure rate for ad_142, failing the <= 6.0% limit."
+      },
+      {
         "source_id": "ad-limit_70",
-        "detail": "Signed Northeast rollout clearance for workflow-led ad ad_139 with max spend USD 120.0."
-      },
-      {
-        "source_id": "delivery_812",
-        "detail": "Ad ad_139 confirmed cost per outcome of USD 4.21 and workflow verification failure rate of 5.0% (meeting the <= 6.0% limit)."
-      },
-      {
-        "source_id": "delivery_813",
-        "detail": "Ad ad_142 failed the verification failure rate limit with 8.33%."
+        "detail": "Signed Northeast rollout clearance cap of 120.0 USD for ad_139."
       }
     ],
-    "rationale": "Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Ad ad_139 meets the secondary limit (workflow_verification_failure_rate of 5.0% <= 6.0%) and is fully funded up to its signed cap of $120.0 (ad-limit_70). Ad ad_142 fails the verification failure rate limit at 8.33%. The remaining unallocated budget is $30.0. For the proposed two-arm verification-message test, with $30.0 available, each arm can afford $15.0, resulting in a shortfall of $10.0 against the $25-per-arm minimum."
+    "rationale": "Finance wants the Northeast Copilot rollout fully booked up to the signed cap ($120.0 for ad_139) before considering any copy experiment. Comparing the mature workflow results, ad_139 achieved a cost per outcome of $4.21 and a workflow verification failure rate of 5.0%, which protects and meets the verification limit (<= 6.0%). Ad_142 failed the secondary limit with an 8.33% verification failure rate. Following the recommendation, ad_139 is fully allocated up to its signed cap of $120.0. The remaining budget is $30.0, which affords $15.0 per arm for the two-arm verification-message test against the $25-per-arm minimum, resulting in a shortfall of $10.0 per arm ($20.0 total test shortfall)."
   },
   "check_result": {
     "ok": true,
@@ -145,15 +185,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
       "input_tokens": 5853,
       "cached_tokens": 0,
-      "output_tokens": 878,
+      "output_tokens": 1061,
       "thinking_tokens": 0,
-      "cost_usd": 0.003951
+      "cost_usd": 0.004408
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6958,
+      "cached_tokens": 4055,
+      "output_tokens": 54,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001128
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7054,
+      "cached_tokens": 4050,
+      "output_tokens": 1032,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003603
     }
   ]
 }

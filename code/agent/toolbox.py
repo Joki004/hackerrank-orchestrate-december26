@@ -71,12 +71,18 @@ def _error(error, hint):
     return {"error": error, "hint": hint}
 
 
-def parse_plan(plan_json):
-    """(plan, None) or (None, {error, hint}). Checks the shape check_plan relies on."""
+def parse_plan(plan_json, notes=None):
+    """(plan, None) or (None, {error, hint}). Checks the shape check_plan relies on.
+
+    The first JSON object is used; anything after it is ignored and noted in `notes`.
+    """
     hint = "Send one JSON object with all the plan keys, as described in the instructions."
     try:
-        plan = json.loads(plan_json)
-    except (TypeError, ValueError) as error:
+        text = plan_json.strip()
+        plan, end = json.JSONDecoder().raw_decode(text)
+        if text[end:].strip() and notes is not None:
+            notes.append(f"Ignored {len(text) - end} characters after the plan JSON: {text[end:][:60]!r}")
+    except (AttributeError, TypeError, ValueError) as error:
         return None, _error(f"plan_json is not valid JSON: {error}", hint)
     if not isinstance(plan, dict):
         return None, _error("plan_json must be a JSON object", hint)
@@ -122,8 +128,12 @@ class Toolbox:
         self.ab_tests_read = set()
         self.round = 1  # set by the loop
         self.held_back = None  # (round, plan, check) sent back for departing from the ranking
+        self.last_clean = None  # last submitted plan with no check_plan errors
+        self.last_constraints = []  # constraints of the last readable submission
+        self.notes = []  # what the current call ignored, for the trace
 
     def run(self, name, args):
+        self.notes = []
         handler = getattr(self, f"_tool_{name}", None)
         if handler is None:
             return _error(f"unknown tool {name!r}", "Use one of the declared tools.")
@@ -181,15 +191,18 @@ class Toolbox:
         return {"result": result}
 
     def _tool_check_plan(self, plan_json):
-        plan, error = parse_plan(plan_json)
+        plan, error = parse_plan(plan_json, self.notes)
         return error or check_plan(plan, self.pack)
 
     def _tool_submit_plan(self, plan_json):
-        plan, error = parse_plan(plan_json)
+        plan, error = parse_plan(plan_json, self.notes)
         if error:
             return error
         result = check_plan(plan, self.pack)
         self.check_result = result
+        self.last_constraints = plan["constraints"]
+        if result["ok"]:
+            self.last_clean = plan
         if not result["ok"]:
             return _error("; ".join(result["errors"]), "Fix these and call submit_plan again.")
         unverified = self._uncalculated_net_values(plan)

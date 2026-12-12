@@ -5,6 +5,7 @@ from agent import llm
 from agent.checks import check_plan, known_ids
 from agent.config import MAX_ROUNDS, MODEL_ID, SUBMIT_FROM
 from agent.evidence import build_pack
+from agent.fallback import choose_fallback
 from agent.prompts import first_message, system_prompt
 from agent.toolbox import TOOLS, Toolbox
 from agent.trace import clip
@@ -42,6 +43,8 @@ def run_case(case_id):
             args = dict(call.args or {})
             result = toolbox.run(call.name, args)
             record["calls"].append({"tool": call.name, "args": args, "result": clip(result)})
+            if toolbox.notes:
+                record["calls"][-1]["note"] = "; ".join(toolbox.notes)
             replies.append(types.Part(function_response=types.FunctionResponse(
                 id=call.id, name=call.name, response=result)))
             if toolbox.accepted:
@@ -50,12 +53,13 @@ def run_case(case_id):
             break
         contents.append(types.Content(role="user", parts=replies))
 
-    if toolbox.accepted is None and toolbox.held_back:
-        # The plan passed every rule when first submitted: better than spending nothing.
-        _, toolbox.accepted, toolbox.check_result = toolbox.held_back
     fallback = toolbox.accepted is None
-    plan = fallback_plan(pack["request"], toolbox.check_result) if fallback else toolbox.accepted
-    check = check_plan(plan, pack) if fallback else toolbox.check_result
+    kind = None
+    if fallback:
+        plan, kind = choose_fallback(pack, toolbox.last_clean, toolbox.last_constraints)
+        check = check_plan(plan, pack)
+    else:
+        plan, check = toolbox.accepted, toolbox.check_result
     trace = {
         "case_id": case_id,
         "model": MODEL_ID,
@@ -65,29 +69,11 @@ def run_case(case_id):
         "final_plan": plan,
         "check_result": check,
         "fallback": fallback,
+        "fallback_kind": kind,
         "sent_back_for_departure": toolbox.held_back is not None,
         "usage": llm.thread_usage(),
     }
     return plan, trace
-
-
-def fallback_plan(request, last_check=None, reason=None):
-    """Spend nothing: used when no plan passed the check."""
-    budget = request.get("budget_usd") or 0.0
-    if reason is None:
-        reason = f"No plan passed the rule check within {MAX_ROUNDS} rounds."
-        if last_check and last_check["errors"]:
-            reason += " Last errors: " + "; ".join(last_check["errors"])
-    return {
-        "constraints": [],
-        "allocations": [],
-        "unallocated_budget_usd": budget,
-        "decision_metrics": [],
-        "creative_recommendations": [],
-        "comparisons": [],
-        "evidence_refs": [{"source_id": request["case_id"], "detail": "Request budget and limits"}],
-        "rationale": f"{reason} The full budget is left unallocated until a plan can be verified.",
-    }
 
 
 def _config(number):

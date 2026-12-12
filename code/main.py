@@ -7,7 +7,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from agent import llm
 from agent.config import CODE
 from agent.evidence import build_pack
-from agent.loop import fallback_plan, run_case
+from agent.fallback import fallback_plan
+from agent.loop import run_case
 from agent.output import write_output
 from agent.tools.db import DATASET
 from agent.trace import load_trace, save_trace, trace_file
@@ -52,7 +53,7 @@ def main():
             case_id = futures[future]
             try:
                 trace = future.result()
-                status = "fallback" if trace["fallback"] else "ok"
+                status = f"fallback: {trace['fallback_kind']}" if trace["fallback"] else "ok"
                 status += f" ({len(trace['rounds'])} rounds)"
             except Exception as error:  # one bad case must not stop the run
                 failed[case_id] = f"{type(error).__name__}: {error}"

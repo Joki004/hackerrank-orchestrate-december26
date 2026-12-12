@@ -65,11 +65,11 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "difference",
             "args": {
-              "b": 12,
-              "a": 18
-            }
+              "a": 18,
+              "b": 12
+            },
+            "operation": "difference"
           },
           "result": "{\"result\": 6.0}"
         }
@@ -81,7 +81,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"allocation_usd\": 40.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 2.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"cup framing and product image\",\n      \"proposed_change\": \"Test a single-cup framing vs two-cup framing keeping the exact same featured flavor and copy constant to isolate the single-cup framing claim.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_32\",\n      \"arms\": [\n        \"arm_01 (ad_102)\",\n        \"arm_02 (ad_101)\"\n      ],\n      \"varied\": [\n        \"product image composition and featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"caption\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_102) achieved 18 fulfilled paid featured tiramisu drink orders at USD 36.0 spend (USD 2.0 per outcome, 2.0% cancellation rate), whereas Arm B (ad_101) achieved 12 fulfilled paid orders at USD 36.0 spend (USD 3.0 per outcome, 3.0% cancellation rate). The observed difference in fulfilled pickups at equal spend is 6 additional orders for ad_102.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Single-cup framing\",\n        \"Two-cup framing\"\n      ],\n      \"varied\": [\n        \"cup framing in the image (single-cup vs two-cup)\"\n      ],\n      \"held_fixed\": [\n        \"featured flavor\",\n        \"caption\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"If single-cup framing achieves a lower cost per fulfilled paid featured-drink order than two-cup framing while meeting the cancellation rate limit <= 8.0%, adopt single-cup framing.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_517\",\n      \"detail\": \"ad_102 delivery results: 18 fulfilled paid orders at USD 36 spend, 2.0% cancellation rate\"\n    },\n    {\n      \"source_id\": \"delivery_518\",\n      \"detail\": \"ad_101 delivery results: 12 fulfilled paid orders at USD 36 spend, 3.0% cancellation rate\"\n    },\n    {\n      \"source_id\": \"outcome-report_1034\",\n      \"detail\": \"Confirmed count of 18 fulfilled paid featured tiramisu drink orders for ad_102\"\n    },\n    {\n      \"source_id\": \"outcome-report_1036\",\n      \"detail\": \"Confirmed count of 12 fulfilled paid featured tiramisu drink orders for ad_101\"\n    },\n    {\n      \"source_id\": \"secondary-report_578\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 2.0% (2/100) for ad_102\"\n    },\n    {\n      \"source_id\": \"secondary-report_579\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 3.0% (3/100) for ad_101\"\n    },\n    {\n      \"source_id\": \"ab-test_32\",\n      \"detail\": \"Finished A/B test comparing ad_102 and ad_101 in Los Angeles\"\n    }\n  ],\n  \"rationale\": \"From the finished A/B test (ab-test_32), ad_102 (Arm A) achieved 18 fulfilled paid featured tiramisu drink orders at USD 36.0 spend, while ad_101 (Arm B) achieved 12 fulfilled paid orders at USD 36.0 spend. The observed difference in fulfilled pickups at equal spend is 6 additional orders in favor of ad_102. Both ads met the secondary limit of paid pickup cancellation rate <= 8.0%. We continue to use ad_102 for the existing USD 40 budget allocation in scope_123. To isolate CHAGEE's designer's claim that single-cup framing caused the lift, we propose a follow-up test varying only the cup framing while keeping the featured flavor and copy fixed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"allocation_usd\": 40.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 2.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"single-cup framing vs two-cup framing\",\n      \"proposed_change\": \"Test single-cup framing versus two-cup framing with everything else (flavor, background, caption) held constant to isolate the designer's single-cup framing claim.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_32\",\n      \"arms\": [\n        \"ad_102 (Single-cup / Matcha)\",\n        \"ad_101 (Two-cup / Da Hong Pao)\"\n      ],\n      \"varied\": [\n        \"Product image framing and featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Caption\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"At equal spend ($36.00), ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders compared to 12 for ad_101, yielding an observed difference of 6 more fulfilled pickups for ad_102. However, because both image framing and flavor varied simultaneously, this test cannot isolate the single-cup framing claim.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Single-cup framing image\",\n        \"Two-cup framing image\"\n      ],\n      \"varied\": [\n        \"Cup framing (single cup vs two cups)\"\n      ],\n      \"held_fixed\": [\n        \"Featured flavor (Matcha)\",\n        \"Audience\",\n        \"Placement\",\n        \"Caption\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the single-cup framing arm achieves a significantly lower cost per fulfilled paid featured-tiramisu drink order while maintaining a paid pickup cancellation rate <= 8.0%, adopt single-cup framing.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1034\",\n      \"detail\": \"ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders at $36.00 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1036\",\n      \"detail\": \"ad_101 achieved 12 fulfilled paid featured-tiramisu drink orders at $36.00 spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_578\",\n      \"detail\": \"ad_102 paid pickup cancellation rate is 2.0% (meets limit <= 8.0%).\"\n    },\n    {\n      \"source_id\": \"ab-test_32\",\n      \"detail\": \"Finished test ab-test_32 comparing ad_102 and ad_101.\"\n    }\n  ],\n  \"rationale\": \"From the finished test ab-test_32 at equal spend ($36.00), ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders (outcome-report_1034), whereas ad_101 achieved 12 fulfilled orders (outcome-report_1036), resulting in an observed difference of 6 more fulfilled pickups for ad_102. We allocate the existing $40.00 budget entirely to ad_102 in scope_123 as recommended, since it has the lower cost per outcome ($2.00 vs $3.00) and satisfies the secondary cancellation rate limit of 8.0% (2.0% <= 8.0%, secondary-report_578). Because ad_102 and ad_101 varied both product framing and flavor simultaneously, the test cannot isolate the single-cup framing claim; a follow-up test holding flavor constant while varying only the cup framing is proposed.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -93,7 +93,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"allocation_usd\": 40.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 2.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"cup framing and product image\",\n      \"proposed_change\": \"Test a single-cup framing vs two-cup framing keeping the exact same featured flavor and copy constant to isolate the single-cup framing claim.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_32\",\n      \"arms\": [\n        \"arm_01 (ad_102)\",\n        \"arm_02 (ad_101)\"\n      ],\n      \"varied\": [\n        \"product image composition and featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"caption\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_102) achieved 18 fulfilled paid featured tiramisu drink orders at USD 36.0 spend (USD 2.0 per outcome, 2.0% cancellation rate), whereas Arm B (ad_101) achieved 12 fulfilled paid orders at USD 36.0 spend (USD 3.0 per outcome, 3.0% cancellation rate). The observed difference in fulfilled pickups at equal spend is 6 additional orders for ad_102.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Single-cup framing\",\n        \"Two-cup framing\"\n      ],\n      \"varied\": [\n        \"cup framing in the image (single-cup vs two-cup)\"\n      ],\n      \"held_fixed\": [\n        \"featured flavor\",\n        \"caption\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"If single-cup framing achieves a lower cost per fulfilled paid featured-drink order than two-cup framing while meeting the cancellation rate limit <= 8.0%, adopt single-cup framing.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_517\",\n      \"detail\": \"ad_102 delivery results: 18 fulfilled paid orders at USD 36 spend, 2.0% cancellation rate\"\n    },\n    {\n      \"source_id\": \"delivery_518\",\n      \"detail\": \"ad_101 delivery results: 12 fulfilled paid orders at USD 36 spend, 3.0% cancellation rate\"\n    },\n    {\n      \"source_id\": \"outcome-report_1034\",\n      \"detail\": \"Confirmed count of 18 fulfilled paid featured tiramisu drink orders for ad_102\"\n    },\n    {\n      \"source_id\": \"outcome-report_1036\",\n      \"detail\": \"Confirmed count of 12 fulfilled paid featured tiramisu drink orders for ad_101\"\n    },\n    {\n      \"source_id\": \"secondary-report_578\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 2.0% (2/100) for ad_102\"\n    },\n    {\n      \"source_id\": \"secondary-report_579\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 3.0% (3/100) for ad_101\"\n    },\n    {\n      \"source_id\": \"ab-test_32\",\n      \"detail\": \"Finished A/B test comparing ad_102 and ad_101 in Los Angeles\"\n    }\n  ],\n  \"rationale\": \"From the finished A/B test (ab-test_32), ad_102 (Arm A) achieved 18 fulfilled paid featured tiramisu drink orders at USD 36.0 spend, while ad_101 (Arm B) achieved 12 fulfilled paid orders at USD 36.0 spend. The observed difference in fulfilled pickups at equal spend is 6 additional orders in favor of ad_102. Both ads met the secondary limit of paid pickup cancellation rate <= 8.0%. We continue to use ad_102 for the existing USD 40 budget allocation in scope_123. To isolate CHAGEE's designer's claim that single-cup framing caused the lift, we propose a follow-up test varying only the cup framing while keeping the featured flavor and copy fixed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"allocation_usd\": 40.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_123\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 2.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"single-cup framing vs two-cup framing\",\n      \"proposed_change\": \"Test single-cup framing versus two-cup framing with everything else (flavor, background, caption) held constant to isolate the designer's single-cup framing claim.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_32\",\n      \"arms\": [\n        \"ad_102 (Single-cup / Matcha)\",\n        \"ad_101 (Two-cup / Da Hong Pao)\"\n      ],\n      \"varied\": [\n        \"Product image framing and featured flavor\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Caption\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"At equal spend ($36.00), ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders compared to 12 for ad_101, yielding an observed difference of 6 more fulfilled pickups for ad_102. However, because both image framing and flavor varied simultaneously, this test cannot isolate the single-cup framing claim.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Single-cup framing image\",\n        \"Two-cup framing image\"\n      ],\n      \"varied\": [\n        \"Cup framing (single cup vs two cups)\"\n      ],\n      \"held_fixed\": [\n        \"Featured flavor (Matcha)\",\n        \"Audience\",\n        \"Placement\",\n        \"Caption\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the single-cup framing arm achieves a significantly lower cost per fulfilled paid featured-tiramisu drink order while maintaining a paid pickup cancellation rate <= 8.0%, adopt single-cup framing.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1034\",\n      \"detail\": \"ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders at $36.00 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1036\",\n      \"detail\": \"ad_101 achieved 12 fulfilled paid featured-tiramisu drink orders at $36.00 spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_578\",\n      \"detail\": \"ad_102 paid pickup cancellation rate is 2.0% (meets limit <= 8.0%).\"\n    },\n    {\n      \"source_id\": \"ab-test_32\",\n      \"detail\": \"Finished test ab-test_32 comparing ad_102 and ad_101.\"\n    }\n  ],\n  \"rationale\": \"From the finished test ab-test_32 at equal spend ($36.00), ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders (outcome-report_1034), whereas ad_101 achieved 12 fulfilled orders (outcome-report_1036), resulting in an observed difference of 6 more fulfilled pickups for ad_102. We allocate the existing $40.00 budget entirely to ad_102 in scope_123 as recommended, since it has the lower cost per outcome ($2.00 vs $3.00) and satisfies the secondary cancellation rate limit of 8.0% (2.0% <= 8.0%, secondary-report_578). Because ad_102 and ad_101 varied both product framing and flavor simultaneously, the test cannot isolate the single-cup framing claim; a follow-up test holding flavor constant while varying only the cup framing is proposed.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -102,6 +102,10 @@
   ],
   "final_plan": {
     "constraints": [
+      {
+        "type": "other",
+        "text": "Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once."
+      },
       {
         "type": "audit_floor",
         "metric": "paid_pickup_cancellation_rate",
@@ -145,8 +149,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_102",
-        "element": "cup framing and product image",
-        "proposed_change": "Test a single-cup framing vs two-cup framing keeping the exact same featured flavor and copy constant to isolate the single-cup framing claim.",
+        "element": "single-cup framing vs two-cup framing",
+        "proposed_change": "Test single-cup framing versus two-cup framing with everything else (flavor, background, caption) held constant to isolate the designer's single-cup framing claim.",
         "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg"
       }
     ],
@@ -155,70 +159,59 @@
         "status": "analyzed",
         "comparison_id": "ab-test_32",
         "arms": [
-          "arm_01 (ad_102)",
-          "arm_02 (ad_101)"
+          "ad_102 (Single-cup / Matcha)",
+          "ad_101 (Two-cup / Da Hong Pao)"
         ],
         "varied": [
-          "product image composition and featured flavor"
+          "Product image framing and featured flavor"
         ],
         "held_fixed": [
-          "audience",
-          "placement",
-          "caption",
-          "total arm spend"
+          "Audience",
+          "Placement",
+          "Caption",
+          "Total arm spend"
         ],
-        "finding": "Arm A (ad_102) achieved 18 fulfilled paid featured tiramisu drink orders at USD 36.0 spend (USD 2.0 per outcome, 2.0% cancellation rate), whereas Arm B (ad_101) achieved 12 fulfilled paid orders at USD 36.0 spend (USD 3.0 per outcome, 3.0% cancellation rate). The observed difference in fulfilled pickups at equal spend is 6 additional orders for ad_102."
+        "finding": "At equal spend ($36.00), ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders compared to 12 for ad_101, yielding an observed difference of 6 more fulfilled pickups for ad_102. However, because both image framing and flavor varied simultaneously, this test cannot isolate the single-cup framing claim."
       },
       {
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Single-cup framing",
-          "Two-cup framing"
+          "Single-cup framing image",
+          "Two-cup framing image"
         ],
         "varied": [
-          "cup framing in the image (single-cup vs two-cup)"
+          "Cup framing (single cup vs two cups)"
         ],
         "held_fixed": [
-          "featured flavor",
-          "caption",
-          "audience",
-          "placement"
+          "Featured flavor (Matcha)",
+          "Audience",
+          "Placement",
+          "Caption",
+          "Spend per arm"
         ],
-        "decision_rule": "If single-cup framing achieves a lower cost per fulfilled paid featured-drink order than two-cup framing while meeting the cancellation rate limit <= 8.0%, adopt single-cup framing."
+        "decision_rule": "If the single-cup framing arm achieves a significantly lower cost per fulfilled paid featured-tiramisu drink order while maintaining a paid pickup cancellation rate <= 8.0%, adopt single-cup framing."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "delivery_517",
-        "detail": "ad_102 delivery results: 18 fulfilled paid orders at USD 36 spend, 2.0% cancellation rate"
-      },
-      {
-        "source_id": "delivery_518",
-        "detail": "ad_101 delivery results: 12 fulfilled paid orders at USD 36 spend, 3.0% cancellation rate"
-      },
-      {
         "source_id": "outcome-report_1034",
-        "detail": "Confirmed count of 18 fulfilled paid featured tiramisu drink orders for ad_102"
+        "detail": "ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders at $36.00 spend."
       },
       {
         "source_id": "outcome-report_1036",
-        "detail": "Confirmed count of 12 fulfilled paid featured tiramisu drink orders for ad_101"
+        "detail": "ad_101 achieved 12 fulfilled paid featured-tiramisu drink orders at $36.00 spend."
       },
       {
         "source_id": "secondary-report_578",
-        "detail": "Confirmed paid pickup cancellation rate of 2.0% (2/100) for ad_102"
-      },
-      {
-        "source_id": "secondary-report_579",
-        "detail": "Confirmed paid pickup cancellation rate of 3.0% (3/100) for ad_101"
+        "detail": "ad_102 paid pickup cancellation rate is 2.0% (meets limit <= 8.0%)."
       },
       {
         "source_id": "ab-test_32",
-        "detail": "Finished A/B test comparing ad_102 and ad_101 in Los Angeles"
+        "detail": "Finished test ab-test_32 comparing ad_102 and ad_101."
       }
     ],
-    "rationale": "From the finished A/B test (ab-test_32), ad_102 (Arm A) achieved 18 fulfilled paid featured tiramisu drink orders at USD 36.0 spend, while ad_101 (Arm B) achieved 12 fulfilled paid orders at USD 36.0 spend. The observed difference in fulfilled pickups at equal spend is 6 additional orders in favor of ad_102. Both ads met the secondary limit of paid pickup cancellation rate <= 8.0%. We continue to use ad_102 for the existing USD 40 budget allocation in scope_123. To isolate CHAGEE's designer's claim that single-cup framing caused the lift, we propose a follow-up test varying only the cup framing while keeping the featured flavor and copy fixed."
+    "rationale": "From the finished test ab-test_32 at equal spend ($36.00), ad_102 achieved 18 fulfilled paid featured-tiramisu drink orders (outcome-report_1034), whereas ad_101 achieved 12 fulfilled orders (outcome-report_1036), resulting in an observed difference of 6 more fulfilled pickups for ad_102. We allocate the existing $40.00 budget entirely to ad_102 in scope_123 as recommended, since it has the lower cost per outcome ($2.00 vs $3.00) and satisfies the secondary cancellation rate limit of 8.0% (2.0% <= 8.0%, secondary-report_578). Because ad_102 and ad_101 varied both product framing and flavor simultaneously, the test cannot isolate the single-cup framing claim; a follow-up test holding flavor constant while varying only the cup framing is proposed."
   },
   "check_result": {
     "ok": true,
@@ -226,6 +219,7 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
@@ -240,17 +234,17 @@
       "model": "gemini-3.5-flash-lite",
       "input_tokens": 8046,
       "cached_tokens": 4048,
-      "output_tokens": 1409,
+      "output_tokens": 1341,
       "thinking_tokens": 0,
-      "cost_usd": 0.004843
+      "cost_usd": 0.004673
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9473,
-      "cached_tokens": 6077,
-      "output_tokens": 1420,
+      "input_tokens": 9405,
+      "cached_tokens": 6076,
+      "output_tokens": 1341,
       "thinking_tokens": 0,
-      "cost_usd": 0.004751
+      "cost_usd": 0.004533
     }
   ]
 }
