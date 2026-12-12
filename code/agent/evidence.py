@@ -6,6 +6,7 @@ from agent.tools.db import DATASET, query, query_in
 
 # sample_output.csv holds known answers and is deliberately not listed.
 REQUEST_FILES = ("marketing_requests.csv", "sample_marketing_requests.csv")
+NUMERIC_FIELDS = ("budget_usd", "outcome_value_usd", "incentive_cost_usd", "secondary_limit_pct")
 
 
 def build_pack(case_id):
@@ -55,6 +56,8 @@ def _load_request(case_id):
         with open(DATASET / name, encoding="utf-8-sig", newline="") as handle:
             for row in csv.DictReader(handle):
                 if row["case_id"] == case_id:
+                    for field in NUMERIC_FIELDS:
+                        row[field] = float(row[field]) if row[field] else None
                     return row
     raise ValueError(f"Unknown case_id: {case_id}")
 

@@ -136,3 +136,4 @@ Sample cases with known answers in `dataset/sample_output.csv`:
 | 17:25 | Re-read the challenge text: a fully autonomous agent is not required; tools + traces + code verification are. Design confirmed. |
 | 17:40 | Free Gemini tier too small (500 req/day vs ~1,500 per run). Enabled paid tier, hard monthly cap 150 PLN. |
 | 17:45 | Data rules verified on case_01: the as_of filter reproduces the worked answer. Phase 3 (tools) started. |
+| 17:50 | Schedule adjusted: phase 3 (tools) 17:45–19:00, phase 4 (end to end) 19:00–22:00, phase 5 (testing) 22:00–00:30. |
