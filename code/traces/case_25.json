@@ -101,9 +101,55 @@
       "round": 1,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "numerator": 46,
+              "operator": ">=",
+              "denominator": 50,
+              "value": 94
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'numerator', 'operator', 'value']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "numerator": 46,
+              "denominator": 50
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 92.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Lovable's West Coast reviewer is treating a result exactly at the quality floor as a rejection. Apply the operator in the request and reserve the supported spend.\"},\n    {\"type\": \"other\", \"text\": \"Calculate the rate if one of the currently verified projects failed review with the cohort size held fixed.\"},\n    {\"type\": \"other\", \"text\": \"Count one first published project per builder after its URL and prescribed workflow are verified.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_94\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 106.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_94\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"published_workflow_verification_rate\",\n        \"value\": 94.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 94.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_414\",\n      \"detail\": \"Delivery 414 for ad_113 in scope_94 achieved USD 3.33 cost per outcome with a 94.0 percent verification rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_462\",\n      \"detail\": \"Secondary report 462 shows numerator 47 and denominator 50, giving 94.0 percent verification rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_828\",\n      \"detail\": \"Outcome report 828 confirms 15 verified first published working projects.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate USD 65.0 (the scope max spend) to ad_113 in scope_94 (US West Coast). Ad_113 achieved a confirmed cost per outcome of USD 3.33 with 15 outcomes. Its published workflow verification rate is 94.0 percent (numerator 47, denominator 50), which meets the secondary limit of >=94.0%. The reviewer treats a result exactly at the quality floor as a rejection; here the rate is 94.0%, which is equal to the limit and therefore passes. With one currently verified project failing review (numerator becoming 46 out of 50), the verification rate drops to 92.0% (calculated as rate_pct(46, 50)), failing the limit. The remaining budget of USD 106.0 is unallocated because all eligible scopes have either max spend of 0, are not eligible, or have no further capacity.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_94\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 106.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_94\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"published_workflow_verification_rate\",\n        \"value\": 94.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 94.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_828\",\n      \"detail\": \"Confirmed outcomes for delivery_414 under scope_94\"\n    },\n    {\n      \"source_id\": \"secondary-report_462\",\n      \"detail\": \"Confirmed secondary verification rate for delivery_414 under scope_94\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation for scope_94, funding ad_113 up to its scope limit of 65.0 USD. The remaining budget of 106.0 USD is left unallocated because other scopes are ineligible or have 0 spend cap.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Lovable's West Coast reviewer is treating a result exactly at the quality floor as a rejection. Apply the operator in the request and reserve the supported spend.\"},\n    {\"type\": \"other\", \"text\": \"Calculate the rate if one of the currently verified projects failed review with the cohort size held fixed.\"},\n    {\"type\": \"other\", \"text\": \"Count one first published project per builder after its URL and prescribed workflow are verified.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_94\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 106.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_94\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"published_workflow_verification_rate\",\n        \"value\": 94.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 94.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_414\",\n      \"detail\": \"Delivery 414 for ad_113 in scope_94 achieved USD 3.33 cost per outcome with a 94.0 percent verification rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_462\",\n      \"detail\": \"Secondary report 462 shows numerator 47 and denominator 50, giving 94.0 percent verification rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_828\",\n      \"detail\": \"Outcome report 828 confirms 15 verified first published working projects.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate USD 65.0 (the scope max spend) to ad_113 in scope_94 (US West Coast). Ad_113 achieved a confirmed cost per outcome of USD 3.33 with 15 outcomes. Its published workflow verification rate is 94.0 percent (numerator 47, denominator 50), which meets the secondary limit of >=94.0%. The reviewer treats a result exactly at the quality floor as a rejection; here the rate is 94.0%, which is equal to the limit and therefore passes. With one currently verified project failing review (numerator becoming 46 out of 50), the verification rate drops to 92.0% (calculated as rate_pct(46, 50)), failing the limit. The remaining budget of USD 106.0 is unallocated because all eligible scopes have either max spend of 0, are not eligible, or have no further capacity.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -111,6 +157,20 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Lovable's West Coast reviewer is treating a result exactly at the quality floor as a rejection. Apply the operator in the request and reserve the supported spend."
+      },
+      {
+        "type": "other",
+        "text": "Calculate the rate if one of the currently verified projects failed review with the cohort size held fixed."
+      },
+      {
+        "type": "other",
+        "text": "Count one first published project per builder after its URL and prescribed workflow are verified."
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_113",
@@ -148,15 +208,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_828",
-        "detail": "Confirmed outcomes for delivery_414 under scope_94"
+        "source_id": "delivery_414",
+        "detail": "Delivery 414 for ad_113 in scope_94 achieved USD 3.33 cost per outcome with a 94.0 percent verification rate."
       },
       {
         "source_id": "secondary-report_462",
-        "detail": "Confirmed secondary verification rate for delivery_414 under scope_94"
+        "detail": "Secondary report 462 shows numerator 47 and denominator 50, giving 94.0 percent verification rate."
+      },
+      {
+        "source_id": "outcome-report_828",
+        "detail": "Outcome report 828 confirms 15 verified first published working projects."
       }
     ],
-    "rationale": "Following the recommendation for scope_94, funding ad_113 up to its scope limit of 65.0 USD. The remaining budget of 106.0 USD is left unallocated because other scopes are ineligible or have 0 spend cap."
+    "rationale": "Following the recommendation, we allocate USD 65.0 (the scope max spend) to ad_113 in scope_94 (US West Coast). Ad_113 achieved a confirmed cost per outcome of USD 3.33 with 15 outcomes. Its published workflow verification rate is 94.0 percent (numerator 47, denominator 50), which meets the secondary limit of >=94.0%. The reviewer treats a result exactly at the quality floor as a rejection; here the rate is 94.0%, which is equal to the limit and therefore passes. With one currently verified project failing review (numerator becoming 46 out of 50), the verification rate drops to 92.0% (calculated as rate_pct(46, 50)), failing the limit. The remaining budget of USD 106.0 is unallocated because all eligible scopes have either max spend of 0, are not eligible, or have no further capacity."
   },
   "check_result": {
     "ok": true,
@@ -168,8 +232,26 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11380,
-      "output_tokens": 457,
+      "input_tokens": 11741,
+      "output_tokens": 39,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11826,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11865,
+      "output_tokens": 802,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12685,
+      "output_tokens": 802,
       "thinking_tokens": 0
     }
   ]

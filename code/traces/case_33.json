@@ -83,9 +83,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \" Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision.\" },\n    {\"type\": \"other\", \"text\": \" Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark.\" },\n    {\"type\": \"other\", \"text\": \" Propose an approved delivery-message test alongside the client-funded booking.\" },\n    {\"type\": \"audit_floor\", \"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_124\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_124\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"name_unit\": \"USD\",\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate free delivery and bundled incentives such as Cash-on-delivery and Easy returns, matching the angle from the peer ad.\",\n      \"reference\": \"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: ad_85 (Standard Flipkart first-order message)\",\n        \"Test: ad_85 copy updated with free delivery and bundled incentives (Cash-on-delivery and Easy returns)\"\n      ],\n      \"varied\": [\n        \"Ad copy mentioning bundled incentives (Free Delivery, Cash-on-delivery, Easy returns)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (eligible first-time app shoppers in Hyderabad)\",\n        \"Platform (Facebook)\",\n        \"Placement (Facebook feed)\",\n        \"Device/OS (Mobile / iOS)\",\n        \"Creative image (media/flipkart/apparel-first-order-2747340085716616.jpg)\",\n        \"Budget per arm\"\n      ],\n      \"decision_rule\": \"If the test arm achieves a lower cost per first paid delivered eligible app order while keeping the first_order_delivery_failure_rate at or below 10.0%, roll out the bundled incentive messaging.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_519\",\n      \"detail\": \"ad_85 achieved confirmed cost per outcome of $4.00 and delivery failure rate of 4.0% in scope_124.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1038\",\n      \"detail\": \"Confirmed first paid delivered eligible app order count of 10 for delivery_519.\"\n    },\n    {\n      \"source_id\": \"secondary-report_580\",\n      \"detail\": \"Confirmed first_order_delivery_failure_rate of 4.0% (2 numerator, 50 denominator) for delivery_519.\"\n    },\n    {\n      \"source_id\": \"ad_91\",\n      \"detail\": \"Peer ad from Meesho mentioning free delivery, cash-on-delivery, and easy returns.\"\n    }\n  ],\n  \"rationale\": \"We allocate the full $50 budget to ad_85 in scope_124 (Hyderabad mobile iOS Facebook feed) following the campaign recommendation, as it has a confirmed cost per outcome of $4.00 and meets the secondary limit of first_order_delivery_failure_rate <= 10.0% with a rate of 4.0%. Examining the peer creative (ad_91) reveals bundled incentives such as 'Free Delivery', 'Cash-on-delivery', and 'Easy returns'. Peer performance cannot set a fair benchmark because peer deliveries (e.g., delivery_736, delivery_1984) measure different platforms/audiences and do not track the required secondary metric ('first_order_delivery_failure_rate' is unavailable for peer deliveries). We propose an approved delivery-message test comparing standard Flipkart copy against copy incorporating these bundled incentives.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_124\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_124\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test incorporating free delivery alongside the first-order offer to evaluate impact on conversion.\",\n      \"reference\": \"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: Standard copy (ad_85)\",\n        \"Variant: Test copy mentioning free delivery alongside the first-order offer\"\n      ],\n      \"varied\": [\n        \"Ad copy (mentioning free delivery alongside the first-order offer)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (eligible first-time app shoppers in Hyderabad)\",\n        \"Platform (Facebook)\",\n        \"Media (media/flipkart/apparel-first-order-2747340085716616.jpg)\",\n        \"CTA (Shop Now)\"\n      ],\n      \"decision_rule\": \"Adopt the variant if it lowers the cost per completed first app order while keeping the first_order_delivery_failure_rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1038\",\n      \"detail\": \"Confirmed first paid delivered eligible app order outcomes and cost per outcome for ad_85 in scope_124.\"\n    },\n    {\n      \"source_id\": \"secondary-report_580\",\n      \"detail\": \"Confirmed first_order_delivery_failure_rate of 4.0% meeting the <= 10.0% limit for ad_85 in scope_124.\"\n    },\n    {\n      \"source_id\": \"delivery_519\",\n      \"detail\": \"Delivery details for ad_85 in scope_124.\"\n    },\n    {\n      \"source_id\": \"ad_91\",\n      \"detail\": \"Peer ad text featuring bundled incentives including free delivery, cash-on-delivery, and easy returns.\"\n    }\n  ],\n  \"rationale\": \"Funded ad_85 in scope_124 with the full $50.00 budget as recommended because it meets all performance criteria (cost per outcome of $4.00 and delivery failure rate of 4.0%, meeting the <= 10.0% limit). The peer ad (ad_91) bundles multiple incentives including 🚚 Free Delivery, 💸 Cash-on-delivery, and ↩️ Easy returns alongside a first-order discount. Peer performance cannot set a fair benchmark because peer deliveries (e.g., delivery_1984, delivery_2187) track different audience definitions, platforms, or lack comparable secondary delivery failure rate tracking. A delivery-message test is proposed to test adding free delivery.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision.\"},\n    {\"type\": \"other\", \"text\": \"Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark.\"},\n    {\"type\": \"other\", \"text\": \"Propose an approved delivery-message test alongside the client-funded booking.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_124\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_124\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate free delivery and bundled incentives such as Cash-on-delivery and Easy returns, matching the angle from the peer ad.\",\n      \"reference\": \"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: ad_85 (Standard Flipkart first-order message)\",\n        \"Test: ad_85 copy updated with free delivery and bundled incentives (Cash-on-delivery and Easy returns)\"\n      ],\n      \"varied\": [\n        \"Ad copy mentioning bundled incentives (Free Delivery, Cash-on-delivery, Easy returns)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (eligible first-time app shoppers in Hyderabad)\",\n        \"Platform (Facebook)\",\n        \"Placement (Facebook feed)\",\n        \"Device/OS (Mobile / iOS)\",\n        \"Creative image (media/flipkart/apparel-first-order-2747340085716616.jpg)\",\n        \"Budget per arm\"\n      ],\n      \"decision_rule\": \"If the test arm achieves a lower cost per first paid delivered eligible app order while keeping the first_order_delivery_failure_rate at or below 10.0%, roll out the bundled incentive messaging.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_519\",\n      \"detail\": \"ad_85 achieved confirmed cost per outcome of $4.00 and delivery failure rate of 4.0% in scope_124.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1038\",\n      \"detail\": \"Confirmed first paid delivered eligible app order count of 10 for delivery_519.\"\n    },\n    {\n      \"source_id\": \"secondary-report_580\",\n      \"detail\": \"Confirmed first_order_delivery_failure_rate of 4.0% (2 numerator, 50 denominator) for delivery_519.\"\n    },\n    {\n      \"source_id\": \"ad_91\",\n      \"detail\": \"Peer ad from Meesho mentioning free delivery, cash-on-delivery, and easy returns.\"\n    }\n  ],\n  \"rationale\": \"We allocate the full $50 budget to ad_85 in scope_124 (Hyderabad mobile iOS Facebook feed) following the campaign recommendation, as it has a confirmed cost per outcome of $4.00 and meets the secondary limit of first_order_delivery_failure_rate <= 10.0% with a rate of 4.0%. Examining the peer creative (ad_91) reveals bundled incentives such as 'Free Delivery', 'Cash-on-delivery', and 'Easy returns'. Peer performance cannot set a fair benchmark because peer deliveries (e.g., delivery_736, delivery_1984) measure different platforms/audiences and do not track the required secondary metric ('first_order_delivery_failure_rate' is unavailable for peer deliveries). We propose an approved delivery-message test comparing standard Flipkart copy against copy incorporating these bundled incentives.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -93,6 +105,26 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision."
+      },
+      {
+        "type": "other",
+        "text": "Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark."
+      },
+      {
+        "type": "other",
+        "text": "Propose an approved delivery-message test alongside the client-funded booking."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "first_order_delivery_failure_rate",
+        "operator": "<=",
+        "value": 10.0
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_85",
@@ -130,7 +162,7 @@
       {
         "ad_variant_id": "ad_85",
         "element": "ad_copy",
-        "proposed_change": "Test incorporating free delivery alongside the first-order offer to evaluate impact on conversion.",
+        "proposed_change": "Incorporate free delivery and bundled incentives such as Cash-on-delivery and Easy returns, matching the angle from the peer ad.",
         "reference": "Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns"
       }
     ],
@@ -139,40 +171,42 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Control: Standard copy (ad_85)",
-          "Variant: Test copy mentioning free delivery alongside the first-order offer"
+          "Control: ad_85 (Standard Flipkart first-order message)",
+          "Test: ad_85 copy updated with free delivery and bundled incentives (Cash-on-delivery and Easy returns)"
         ],
         "varied": [
-          "Ad copy (mentioning free delivery alongside the first-order offer)"
+          "Ad copy mentioning bundled incentives (Free Delivery, Cash-on-delivery, Easy returns)"
         ],
         "held_fixed": [
           "Audience (eligible first-time app shoppers in Hyderabad)",
           "Platform (Facebook)",
-          "Media (media/flipkart/apparel-first-order-2747340085716616.jpg)",
-          "CTA (Shop Now)"
+          "Placement (Facebook feed)",
+          "Device/OS (Mobile / iOS)",
+          "Creative image (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+          "Budget per arm"
         ],
-        "decision_rule": "Adopt the variant if it lowers the cost per completed first app order while keeping the first_order_delivery_failure_rate <= 10.0%."
+        "decision_rule": "If the test arm achieves a lower cost per first paid delivered eligible app order while keeping the first_order_delivery_failure_rate at or below 10.0%, roll out the bundled incentive messaging."
       }
     ],
     "evidence_refs": [
       {
+        "source_id": "delivery_519",
+        "detail": "ad_85 achieved confirmed cost per outcome of $4.00 and delivery failure rate of 4.0% in scope_124."
+      },
+      {
         "source_id": "outcome-report_1038",
-        "detail": "Confirmed first paid delivered eligible app order outcomes and cost per outcome for ad_85 in scope_124."
+        "detail": "Confirmed first paid delivered eligible app order count of 10 for delivery_519."
       },
       {
         "source_id": "secondary-report_580",
-        "detail": "Confirmed first_order_delivery_failure_rate of 4.0% meeting the <= 10.0% limit for ad_85 in scope_124."
-      },
-      {
-        "source_id": "delivery_519",
-        "detail": "Delivery details for ad_85 in scope_124."
+        "detail": "Confirmed first_order_delivery_failure_rate of 4.0% (2 numerator, 50 denominator) for delivery_519."
       },
       {
         "source_id": "ad_91",
-        "detail": "Peer ad text featuring bundled incentives including free delivery, cash-on-delivery, and easy returns."
+        "detail": "Peer ad from Meesho mentioning free delivery, cash-on-delivery, and easy returns."
       }
     ],
-    "rationale": "Funded ad_85 in scope_124 with the full $50.00 budget as recommended because it meets all performance criteria (cost per outcome of $4.00 and delivery failure rate of 4.0%, meeting the <= 10.0% limit). The peer ad (ad_91) bundles multiple incentives including 🚚 Free Delivery, 💸 Cash-on-delivery, and ↩️ Easy returns alongside a first-order discount. Peer performance cannot set a fair benchmark because peer deliveries (e.g., delivery_1984, delivery_2187) track different audience definitions, platforms, or lack comparable secondary delivery failure rate tracking. A delivery-message test is proposed to test adding free delivery."
+    "rationale": "We allocate the full $50 budget to ad_85 in scope_124 (Hyderabad mobile iOS Facebook feed) following the campaign recommendation, as it has a confirmed cost per outcome of $4.00 and meets the secondary limit of first_order_delivery_failure_rate <= 10.0% with a rate of 4.0%. Examining the peer creative (ad_91) reveals bundled incentives such as 'Free Delivery', 'Cash-on-delivery', and 'Easy returns'. Peer performance cannot set a fair benchmark because peer deliveries (e.g., delivery_736, delivery_1984) measure different platforms/audiences and do not track the required secondary metric ('first_order_delivery_failure_rate' is unavailable for peer deliveries). We propose an approved delivery-message test comparing standard Flipkart copy against copy incorporating these bundled incentives."
   },
   "check_result": {
     "ok": true,
@@ -184,14 +218,20 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7864,
+      "input_tokens": 8225,
       "output_tokens": 21,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8118,
-      "output_tokens": 991,
+      "input_tokens": 8479,
+      "output_tokens": 1243,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9740,
+      "output_tokens": 1230,
       "thinking_tokens": 0
     }
   ]

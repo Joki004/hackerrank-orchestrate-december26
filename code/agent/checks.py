@@ -3,6 +3,8 @@
 Errors break a hard rule (the plan must be fixed).
 Warnings are worth a second look but don't block the plan.
 """
+from agent.config import DEPARTURE
+from agent.recommend import departures
 from agent.tools.calculate import meets_limit, rate_pct
 
 TOLERANCE = 0.01
@@ -76,7 +78,15 @@ def check_plan(plan, pack):
     # 3. Reported secondary results of funded pairs must be the pack's figures.
     _check_reported(plan, allocations, scopes, request, errors)
 
-    # 4. Citations and rationale.
+    # 4. Constraints the model read in the question or booking text, where code can verify them.
+    _check_constraints(plan, allocations, scopes, errors)
+
+    # 5. Don't claim a departure from the recommendation that didn't happen.
+    if (not errors and "recommendation" in pack and DEPARTURE.lower() in str(plan.get("rationale")).lower()
+            and not departures(plan, pack)):
+        errors.append(f"The amounts match the recommendation: remove the sentence starting '{DEPARTURE}'")
+
+    # 6. Citations and rationale.
     known = known_ids(pack)
     for ref in plan.get("evidence_refs") or []:
         source_id = ref.get("source_id")
@@ -121,6 +131,46 @@ def _check_secondary(scope, ad_id, request, errors, warnings):
         warnings.append(f"{where}: secondary result is still pending at as_of")
     else:
         warnings.append(f"{where}: no secondary result available at as_of")
+
+
+def _check_constraints(plan, allocations, scopes, errors):
+    funded = [a for a in allocations if isinstance(a.get("allocation_usd"), (int, float))]
+    for constraint in plan.get("constraints") or []:
+        kind = constraint.get("type")
+        if kind == "shared_cap":
+            ads, cap = constraint.get("ads"), constraint.get("max_usd")
+            if not isinstance(ads, list) or not isinstance(cap, (int, float)):
+                errors.append(f"shared_cap needs a list 'ads' and a number 'max_usd': {constraint}")
+                continue
+            if len(set(map(str, ads))) < 2:
+                continue  # one ad's limit applies per scope and is already checked above
+            spent = sum(a["allocation_usd"] for a in funded if a.get("ad_variant_id") in ads)
+            if spent > cap + TOLERANCE:
+                errors.append(f"shared_cap: {', '.join(map(str, ads))} get {spent:g}, above {cap:g}")
+        elif kind in ("single_block", "full_budget_alternatives"):
+            if len(funded) > 1:
+                errors.append(f"{kind}: at most one allocation is allowed, got {len(funded)}")
+        elif kind == "min_outcomes":
+            minimum = constraint.get("value")
+            if not isinstance(minimum, (int, float)):
+                errors.append(f"min_outcomes needs a number 'value': {constraint}")
+                continue
+            for alloc in funded:
+                ad_id = alloc.get("ad_variant_id")
+                scope_id = (alloc.get("scope") or {}).get("scope_id")
+                count = _outcomes(scopes.get(scope_id), ad_id)
+                if count < minimum:
+                    errors.append(f"min_outcomes: {ad_id} in {scope_id} has {count:g} confirmed "
+                                  f"outcomes, fewer than {minimum:g}")
+
+
+def _outcomes(scope, ad_id):
+    """Confirmed qualifying outcomes of one ad in one scope."""
+    return sum(
+        d["computed"]["cost_per_outcome"]["outcomes"] or 0
+        for d in (scope or {}).get("deliveries", [])
+        if d["ad_id"] == ad_id
+    )
 
 
 def _check_reported(plan, allocations, scopes, request, errors):

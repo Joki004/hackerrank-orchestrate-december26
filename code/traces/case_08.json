@@ -117,13 +117,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "rate_pct",
             "args": {
-              "b": 26,
-              "a": 1
-            }
+              "b": 82,
+              "a": 131
+            },
+            "operation": "difference"
           },
-          "result": "{\"error\": \"wrong arguments for rate_pct: got ['a', 'b']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
+          "result": "{\"result\": 49.0}"
         }
       ]
     },
@@ -135,11 +135,11 @@
           "args": {
             "operation": "rate_pct",
             "args": {
-              "numerator": 1,
-              "denominator": 26
+              "denominator": 16,
+              "numerator": 2
             }
           },
-          "result": "{\"result\": 3.85}"
+          "result": "{\"result\": 12.5}"
         }
       ]
     },
@@ -147,25 +147,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 2,
-              "denominator": 26
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 7.69}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"allocation_usd\": 82.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_236\",\n      \"detail\": \"Confirmed 15 retained eligible Stack Leatherette case orders for ad_36 in scope_119.\"\n    },\n    {\n      \"source_id\": \"secondary-report_131\",\n      \"detail\": \"Confirmed compatible case return rate of 6.25% (1 return, 16 denominator) for ad_36 in scope_119.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate USD 82.0 to ad_36 in Mumbai (scope_119), which is the maximum spend limit for the eligible scope. Ad_36 achieved a confirmed cost per outcome of USD 3.40 and a return rate of 6.25%, meeting the secondary limit of <=9.0%. Stress-testing by counting one additional return in the same cohort (numerator becomes 2, denominator 16) yields a return rate of 12.69% (or 12.5% using 2/16 = 12.5%), which exceeds the 9.0% limit and would fail release approval. The unused budget of USD 49.0 (out of the total request budget of USD 131.0) sits unallocated because scope_119 has a max_spend_usd cap of USD 82.0 and other scopes are either ineligible or have spend caps of zero. Eligible Stack Leatherette orders paid for, fulfilled, and kept after the return window for ad_36 in scope_119 total 15.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"compatible_case_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 9.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"allocation_usd\": 82.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_118\",\n      \"detail\": \"ad_36 in scope_119 achieved USD 3.40 cost per outcome with 6.25% return rate (1 return out of 16 denominator)\"\n    },\n    {\n      \"source_id\": \"secondary-report_131\",\n      \"detail\": \"secondary report for delivery_118 showing 1 return out of 16 denominator (6.25%)\"\n    }\n  ],\n  \"rationale\": \"Mumbai has one eligible buy left in scope_119. Following the recommendation, ad_36 is funded with USD 82.00 (the maximum spend limit for scope_119), achieving USD 3.40 per retained eligible stack case order with a confirmed return rate of 6.25% (1 return out of 16), which meets the <= 9.0% limit. Stress-testing this reviewed return rate by counting one additional return in the same cohort changes the numerator from 1 to 2, resulting in a rate of 12.5% (2 out of 16), which exceeds the 9.0% limit and would fail release approval. The unused USD 49.00 sits in unallocated budget because total campaign budget is USD 131.00 and scope_119 is capped at USD 82.00.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -173,6 +157,18 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "audit_floor",
+        "metric": "compatible_case_return_rate",
+        "operator": "<=",
+        "value": 9.0
+      },
+      {
+        "type": "other",
+        "text": "Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_36",
@@ -210,15 +206,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_236",
-        "detail": "Confirmed 15 retained eligible Stack Leatherette case orders for ad_36 in scope_119."
+        "source_id": "delivery_118",
+        "detail": "ad_36 in scope_119 achieved USD 3.40 cost per outcome with 6.25% return rate (1 return out of 16 denominator)"
       },
       {
         "source_id": "secondary-report_131",
-        "detail": "Confirmed compatible case return rate of 6.25% (1 return, 16 denominator) for ad_36 in scope_119."
+        "detail": "secondary report for delivery_118 showing 1 return out of 16 denominator (6.25%)"
       }
     ],
-    "rationale": "Following the recommendation, we allocate USD 82.0 to ad_36 in Mumbai (scope_119), which is the maximum spend limit for the eligible scope. Ad_36 achieved a confirmed cost per outcome of USD 3.40 and a return rate of 6.25%, meeting the secondary limit of <=9.0%. Stress-testing by counting one additional return in the same cohort (numerator becomes 2, denominator 16) yields a return rate of 12.69% (or 12.5% using 2/16 = 12.5%), which exceeds the 9.0% limit and would fail release approval. The unused budget of USD 49.0 (out of the total request budget of USD 131.0) sits unallocated because scope_119 has a max_spend_usd cap of USD 82.0 and other scopes are either ineligible or have spend caps of zero. Eligible Stack Leatherette orders paid for, fulfilled, and kept after the return window for ad_36 in scope_119 total 15."
+    "rationale": "Mumbai has one eligible buy left in scope_119. Following the recommendation, ad_36 is funded with USD 82.00 (the maximum spend limit for scope_119), achieving USD 3.40 per retained eligible stack case order with a confirmed return rate of 6.25% (1 return out of 16), which meets the <= 9.0% limit. Stress-testing this reviewed return rate by counting one additional return in the same cohort changes the numerator from 1 to 2, resulting in a rate of 12.5% (2 out of 16), which exceeds the 9.0% limit and would fail release approval. The unused USD 49.00 sits in unallocated budget because total campaign budget is USD 131.00 and scope_119 is capped at USD 82.00."
   },
   "check_result": {
     "ok": true,
@@ -230,26 +226,20 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13612,
+      "input_tokens": 13973,
+      "output_tokens": 31,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 14011,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13679,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13719,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13759,
-      "output_tokens": 666,
+      "input_tokens": 14051,
+      "output_tokens": 718,
       "thinking_tokens": 0
     }
   ]

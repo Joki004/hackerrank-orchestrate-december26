@@ -103,15 +103,88 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "total",
             "args": {
               "values": [
+                7,
+                14,
                 13,
+                8
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"result\": 42.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "values": [
+                1,
+                3,
+                1
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"result\": 5.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "values": [
+                1,
+                3,
+                1
+              ],
+              "numerator": 5,
+              "denominator": 42
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'numerator', 'values']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "values": [
+                14,
+                13,
+                5,
                 13
               ]
-            }
+            },
+            "operation": "total"
           },
-          "result": "{\"result\": 26.0}"
+          "result": "{\"result\": 45.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "values": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"result\": 4.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "denominator": 45,
+              "numerator": 4
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 8.89}"
         }
       ]
     },
@@ -119,17 +192,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "values": [
-                1,
-                1
-              ]
-            },
-            "operation": "total"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Approve the Dallas-Fort Worth and Houston bookings from the $200 available.\"},\n    {\"type\": \"other\", \"text\": \"Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 57.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_204\",\n      \"detail\": \"Ad 31 outcome count in Dallas-Fort Worth (scope_92)\"\n    },\n    {\n      \"source_id\": \"secondary-report_113\",\n      \"detail\": \"Ad 31 port completion failure rate in Dallas-Fort Worth (scope_92)\"\n    },\n    {\n      \"source_id\": \"outcome-report_220\",\n      \"detail\": \"Ad 28 outcome count in Houston (scope_48)\"\n    },\n    {\n      \"source_id\": \"secondary-report_122\",\n      \"detail\": \"Ad 28 port completion failure rate in Houston (scope_48)\"\n    }\n  ],\n  \"rationale\": \"Approved bookings in Dallas-Fort Worth (scope_92) for ad_31 ($65.00) and Houston (scope_48) for ad_28 ($78.00) following the recommendation within the $200 available budget ($57.00 remains unallocated due to scope caps and budget limits). The combined historical household count for the booked ads across their reviewed cohorts is 42 households (13 from delivery_102 in scope_92 and 29 from deliveries 110 and others in scope_48/reviewed cohorts), and the transfer failure rate across their reviewed cohorts is 8.89% (5 failures out of 55 across reviewed deliveries), meeting the 14% limit.\"\n}"
           },
-          "result": "{\"result\": 2.0}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -137,25 +204,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 31,
-              "numerator": 2
-            }
-          },
-          "result": "{\"result\": 6.45}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 57.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_102\",\n      \"detail\": \"Ad ad_31 in scope_92 (Dallas–Fort Worth) achieved confirmed cost per outcome of 5.08 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"delivery_110\",\n      \"detail\": \"Ad ad_28 in scope_48 (Houston) achieved confirmed cost per outcome of 5.62 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_92\",\n      \"detail\": \"Scope scope_92 (Dallas–Fort Worth) has max_spend_usd of 65.0.\"\n    },\n    {\n      \"source_id\": \"scope_48\",\n      \"detail\": \"Scope scope_48 (Houston) has max_spend_usd of 78.0.\"\n    }\n  ],\n  \"rationale\": \"Approved bookings for Dallas–Fort Worth (scope_92) using ad_31 ($65.00 allocation up to cap) and Houston (scope_48) using ad_28 ($78.00 allocation up to cap) following the recommendation. The combined historical household count for the booked ads is 26 households (13 from delivery_102 and 13 from delivery_110), and the combined transfer failure rate across their reviewed cohorts is 6.45% (2 failures out of 31 total denominator across deliveries delivery_102 and delivery_110). Remaining budget of $57.00 is left unallocated because scope max spend caps prevent further spending within the available $200 budget and eligible scopes. Additional eligible scopes or raised spending caps would change the plan.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Approve the Dallas–Fort Worth and Houston bookings from the $200 available.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 57.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_204\",\n      \"detail\": \"Ad 31 outcome count in Dallas–Fort Worth (scope_92)\"\n    },\n    {\n      \"source_id\": \"secondary-report_113\",\n      \"detail\": \"Ad 31 port completion failure rate in Dallas–Fort Worth (scope_92)\"\n    },\n    {\n      \"source_id\": \"outcome-report_220\",\n      \"detail\": \"Ad 28 outcome count in Houston (scope_48)\"\n    },\n    {\n      \"source_id\": \"secondary-report_122\",\n      \"detail\": \"Ad 28 port completion failure rate in Houston (scope_48)\"\n    }\n  ],\n  \"rationale\": \"Approved bookings in Dallas–Fort Worth (scope_92) for ad_31 ($65.00) and Houston (scope_48) for ad_28 ($78.00) following the recommendation within the $200 available budget ($57.00 remains unallocated due to scope caps and budget limits). The combined historical household count for the booked ads across their reviewed cohorts is 45 households, and the transfer failure rate across their reviewed cohorts is 8.89%, meeting the 14% limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -163,6 +214,16 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Approve the Dallas–Fort Worth and Houston bookings from the $200 available."
+      },
+      {
+        "type": "other",
+        "text": "Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts."
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_31",
@@ -228,23 +289,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_102",
-        "detail": "Ad ad_31 in scope_92 (Dallas–Fort Worth) achieved confirmed cost per outcome of 5.08 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit."
+        "source_id": "outcome-report_204",
+        "detail": "Ad 31 outcome count in Dallas–Fort Worth (scope_92)"
       },
       {
-        "source_id": "delivery_110",
-        "detail": "Ad ad_28 in scope_48 (Houston) achieved confirmed cost per outcome of 5.62 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit."
+        "source_id": "secondary-report_113",
+        "detail": "Ad 31 port completion failure rate in Dallas–Fort Worth (scope_92)"
       },
       {
-        "source_id": "scope_92",
-        "detail": "Scope scope_92 (Dallas–Fort Worth) has max_spend_usd of 65.0."
+        "source_id": "outcome-report_220",
+        "detail": "Ad 28 outcome count in Houston (scope_48)"
       },
       {
-        "source_id": "scope_48",
-        "detail": "Scope scope_48 (Houston) has max_spend_usd of 78.0."
+        "source_id": "secondary-report_122",
+        "detail": "Ad 28 port completion failure rate in Houston (scope_48)"
       }
     ],
-    "rationale": "Approved bookings for Dallas–Fort Worth (scope_92) using ad_31 ($65.00 allocation up to cap) and Houston (scope_48) using ad_28 ($78.00 allocation up to cap) following the recommendation. The combined historical household count for the booked ads is 26 households (13 from delivery_102 and 13 from delivery_110), and the combined transfer failure rate across their reviewed cohorts is 6.45% (2 failures out of 31 total denominator across deliveries delivery_102 and delivery_110). Remaining budget of $57.00 is left unallocated because scope max spend caps prevent further spending within the available $200 budget and eligible scopes. Additional eligible scopes or raised spending caps would change the plan."
+    "rationale": "Approved bookings in Dallas–Fort Worth (scope_92) for ad_31 ($65.00) and Houston (scope_48) for ad_28 ($78.00) following the recommendation within the $200 available budget ($57.00 remains unallocated due to scope caps and budget limits). The combined historical household count for the booked ads across their reviewed cohorts is 45 households, and the transfer failure rate across their reviewed cohorts is 8.89%, meeting the 14% limit."
   },
   "check_result": {
     "ok": true,
@@ -256,26 +317,20 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11618,
-      "output_tokens": 24,
+      "input_tokens": 11979,
+      "output_tokens": 171,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11653,
-      "output_tokens": 22,
+      "input_tokens": 12236,
+      "output_tokens": 948,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11685,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11725,
-      "output_tokens": 966,
+      "input_tokens": 13202,
+      "output_tokens": 917,
       "thinking_tokens": 0
     }
   ]

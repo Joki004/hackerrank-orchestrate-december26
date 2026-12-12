@@ -18,6 +18,7 @@ from agent.recommend import departures  # noqa: E402
 from agent.evidence import build_pack  # noqa: E402
 from agent.tools import calculate as calc  # noqa: E402
 from agent.tools.db import DATASET  # noqa: E402
+from agent.tools.reports import precedence  # noqa: E402
 from agent.toolbox import Toolbox  # noqa: E402
 
 COLUMNS = {
@@ -106,7 +107,27 @@ def main():
     ok &= expect("misreported secondary value is caught", any("don't match" in e for e in r["errors"]))
 
     ok &= expect("worked plan doesn't depart from the ranking", departures(plan, pack) == [])
-    empty = dict(plan, allocations=[], unallocated_budget_usd=pack["request"]["budget_usd"])
+    two_ads = [a["ad_variant_id"] for a in plan["allocations"]]
+    for name, constraint in (
+        ("shared cap", {"type": "shared_cap", "ads": two_ads, "max_usd": 100}),
+        ("single block", {"type": "single_block"}),
+        ("minimum outcomes", {"type": "min_outcomes", "value": 1000}),
+    ):
+        r = check_plan(dict(plan, constraints=[constraint]), pack)
+        ok &= expect(f"{name} constraint is enforced", not r["ok"])
+    one_ad = {"type": "shared_cap", "ads": [two_ads[0]], "max_usd": 1}
+    ok &= expect("one-ad shared cap is left to the ad limits",
+                 check_plan(dict(plan, constraints=[one_ad]), pack)["ok"])
+    r = check_plan(dict(plan, rationale=f"{DEPARTURE} nothing."), pack)
+    ok &= expect("false departure sentence is caught", any("remove the sentence" in e for e in r["errors"]))
+
+    reports = [
+        {"report_id": "r_1", "reported_on": "2026-01-02", "measurement_definition": "Signed reconciliation."},
+        {"report_id": "r_2", "reported_on": "2026-01-05", "measurement_definition": "Operational dashboard export."},
+    ]
+    ok &= expect("signed report outranks a later export", max(reports, key=precedence)["report_id"] == "r_1")
+
+    empty = dict(plan, constraints=[], allocations=[], unallocated_budget_usd=pack["request"]["budget_usd"])
     explained = dict(empty, rationale=f"{DEPARTURE} the client asked to hold.")
     box = Toolbox(pack)
     submit = lambda p: box.run("submit_plan", {"plan_json": json.dumps(p)})

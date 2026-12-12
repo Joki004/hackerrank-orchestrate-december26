@@ -9,6 +9,11 @@ _RULES = """You are a marketing budget advisor. For one client request, decide w
 where, and how to split the budget, using only the evidence you are given.
 
 Rules
+- First list in "constraints" every condition that the question and the booking text (ad limit
+  reasons) place on the plan, then make the allocations satisfy each one, even where the
+  recommendation does not: it sees numbers only.
+- A hypothetical or stress-test calculation ("what if ...", "if its rate cleared") is reported
+  in the rationale; it never changes today's allocation.
 - Fund only eligible scopes of this case and ads with ad_source "campaign". Peer ads and
   peer_deliveries are benchmarks or idea sources: never funded. Benchmark against them only if
   goal, audience and measurement window are comparable.
@@ -47,6 +52,8 @@ Rules
   meets_limit and the report IDs: use them as they are. Use the calculate tool only for other
   derived numbers (totals, pooled results, differences, projections, net value). Never do
   arithmetic yourself.
+- Every net value you state, including for options you reject, must be a calculate net_value
+  result.
 - evidence_refs must cite the specific record behind each number: the outcome report, secondary
   report and ad limit IDs (also delivery, scope, A/B test or video segment IDs where used), not
   only the delivery. Use only IDs from the pack or tool results.
@@ -55,14 +62,25 @@ Rules
 How to work
 - You have at most {max_rounds} turns. Make all independent tool calls in the same turn, many at
   once, never one per turn.
-- From turn {submit_from} only submit_plan is available.
+- From turn {submit_from} only submit_plan and calculate are available, and on the last turn
+  only submit_plan.
 - Submit the final answer directly with submit_plan: it runs the same check. If it returns errors,
   fix them and submit again. Use check_plan only when you are unsure whether a draft is allowed.
 
 plan_json is a JSON string of one object with exactly these keys:
-{{"allocations": [], "unallocated_budget_usd": 0, "decision_metrics": [],
+{{"constraints": [], "allocations": [], "unallocated_budget_usd": 0, "decision_metrics": [],
 "creative_recommendations": [], "comparisons": [], "evidence_refs": [], "rationale": ""}}
 Array items have these shapes (placeholders, not data):
+constraints, one object per condition, with the type that fits:
+  {{"type": "shared_cap", "ads": ["<ad id>", "<ad id>"], "max_usd": <number in force at as_of>}}
+    (only when the text says several ads share one cap; a scope's max_spend_usd or one ad's limit
+    in a scope is not a shared cap and is already enforced)
+  {{"type": "single_block"}}  (at most one complete booking may be bought)
+  {{"type": "full_budget_alternatives"}}  (the options exclude each other)
+  {{"type": "audit_floor", "metric": "<metric>", "operator": "<= or >=", "value": <number>}}
+  {{"type": "min_outcomes", "value": <number>}}  (confirmed outcomes needed to fund an ad)
+  {{"type": "approved_creative", "ad_id": "<ad id>"}}
+  {{"type": "other", "text": "<condition>"}}
 allocations: {{"ad_variant_id": "<ad id>", "scope": {{"scope_id": "<scope id>"}}, "allocation_usd": <number>}}
 decision_metrics: {{"ad_variant_id": "<ad id>", "scope": {{"scope_id": "<scope id>"}},
   "primary": {{"name": "<objective>", "value": <number or null>, "unit": "<unit>", "status": "<status>"}},

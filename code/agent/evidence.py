@@ -6,6 +6,7 @@ from agent.recommend import recommend
 from agent.tools.ab_tests import list_ab_tests
 from agent.tools.calculate import cost_per_outcome, meets_limit, rate_pct
 from agent.tools.db import DATASET, query, query_in
+from agent.tools.reports import precedence
 from agent.tools.video import list_video_deliveries
 
 # sample_output.csv holds known answers and is deliberately not listed.
@@ -164,7 +165,8 @@ def _reports(table, delivery_ids, value_column, group_column, as_of):
             row["expected_date"] = row["settles_on"]
         else:
             row["status"] = "confirmed"
-    _mark_latest(rows, ("delivery_id", group_column))
+    # "latest" means authoritative: a newer export never replaces a signed record.
+    _mark_latest(sorted(rows, key=precedence), ("delivery_id", group_column))
     return rows
 
 

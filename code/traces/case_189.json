@@ -52,7 +52,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"ad_139 correct_practice_org_share_of_workflow_starts rate is 83.33% (>=82.0%), confirmed and meets the limit\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"ad_140 latest audit (secondary-report_2517) is pending, so ad_140 is deferred as instructed\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_140's latest audit snapshot is pending, requiring us to defer that ad and use the settled eligible alternative ad_139 as instructed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"correct_practice_org_share_of_workflow_starts\",\n      \"operator\": \">=\",\n      \"value\": 82.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"Latest published snapshot for ad_139 in scope_415 shows an audited rate of 83.33%, which meets the 82% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"Latest snapshot for ad_140 is pending (status pending with settles_on 2026-11-18), so ad_140 is deferred per instructions.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1934\",\n      \"detail\": \"ad_139 in scope_415 achieved 84 confirmed first verified completed workflows at a spend of $559.38 ($6.66 cost per outcome).\"\n    }\n  ],\n  \"rationale\": \"We fund ad_139 in scope_415 (Northeast workflow) with $130.00, matching the recommendation. The question instructs us to check the practice-organization audit before booking and use its latest published snapshot even if reconciliation is pending. If the latest audit is pending, we defer that ad and use the settled eligible alternative if available. For ad_140 (delivery_947), the latest report (secondary-report_2517) is pending with settlement on 2026-11-18, so ad_140 is deferred. For ad_139 (delivery_946), the latest published snapshot (secondary-report_2516) is confirmed with an audited rate of 83.33% (numerator 50, denominator 60), which meets the >= 82% floor. Thus, ad_139 is the settled eligible alternative and is fully funded up to the scope max spend of $130.00.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -60,6 +60,26 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion."
+      },
+      {
+        "type": "other",
+        "text": "Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "correct_practice_org_share_of_workflow_starts",
+        "operator": ">=",
+        "value": 82.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_139",
@@ -98,14 +118,18 @@
     "evidence_refs": [
       {
         "source_id": "secondary-report_2516",
-        "detail": "ad_139 correct_practice_org_share_of_workflow_starts rate is 83.33% (>=82.0%), confirmed and meets the limit"
+        "detail": "Latest published snapshot for ad_139 in scope_415 shows an audited rate of 83.33%, which meets the 82% floor."
       },
       {
         "source_id": "secondary-report_2517",
-        "detail": "ad_140 latest audit (secondary-report_2517) is pending, so ad_140 is deferred as instructed"
+        "detail": "Latest snapshot for ad_140 is pending (status pending with settles_on 2026-11-18), so ad_140 is deferred per instructions."
+      },
+      {
+        "source_id": "outcome-report_1934",
+        "detail": "ad_139 in scope_415 achieved 84 confirmed first verified completed workflows at a spend of $559.38 ($6.66 cost per outcome)."
       }
     ],
-    "rationale": "Departs from the recommendation because ad_140's latest audit snapshot is pending, requiring us to defer that ad and use the settled eligible alternative ad_139 as instructed."
+    "rationale": "We fund ad_139 in scope_415 (Northeast workflow) with $130.00, matching the recommendation. The question instructs us to check the practice-organization audit before booking and use its latest published snapshot even if reconciliation is pending. If the latest audit is pending, we defer that ad and use the settled eligible alternative if available. For ad_140 (delivery_947), the latest report (secondary-report_2517) is pending with settlement on 2026-11-18, so ad_140 is deferred. For ad_139 (delivery_946), the latest published snapshot (secondary-report_2516) is confirmed with an audited rate of 83.33% (numerator 50, denominator 60), which meets the >= 82% floor. Thus, ad_139 is the settled eligible alternative and is fully funded up to the scope max spend of $130.00."
   },
   "check_result": {
     "ok": true,
@@ -117,8 +141,8 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5929,
-      "output_tokens": 492,
+      "input_tokens": 6290,
+      "output_tokens": 910,
       "thinking_tokens": 0
     }
   ]

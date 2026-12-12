@@ -60,13 +60,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "difference",
             "args": {
-              "a": 60,
-              "b": 50
-            }
+              "b": 50,
+              "a": 90
+            },
+            "operation": "difference"
           },
-          "result": "{\"result\": 10.0}"
+          "result": "{\"result\": 40.0}"
         }
       ]
     },
@@ -74,11 +74,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test adding the sentence about verification to measure its effect on the workflow verification failure rate.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_139)\",\n        \"Variant (ad_187)\"\n      ],\n      \"varied\": [\n        \"Sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'\"\n      ],\n      \"held_fixed\": [\n        \"Audience (eligible new Copilot app users in US Northeast)\",\n        \"Media/Video (automate-release-notes-1123269653856922.mp4)\",\n        \"CTA (Download)\",\n        \"Budget per arm ($25)\"\n      ],\n      \"decision_rule\": \"Switch to ad_187 if its workflow_verification_failure_rate is lower than ad_139 while maintaining cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1620\",\n      \"detail\": \"Confirmed outcomes for delivery_810 (ad_139)\"\n    },\n    {\n      \"source_id\": \"secondary-report_879\",\n      \"detail\": \"Confirmed workflow verification failure rate of 5.0% for delivery_810 (ad_139)\"\n    },\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Ad limit of $90.0 for ad_139 in scope_327\"\n    }\n  ],\n  \"rationale\": \"Booked the current Copilot ad (ad_139) up to the Northeast rollout cap of $90.0 as recommended. Remaining unallocated budget is $60.0, leaving $10.0 above the $50.0 minimum required for the two-arm verification experiment ($25 per arm).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"First book the current Copilot ad with mature results up to the Northeast rollout cap ($90 limit for ad_139).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Draft a controlled test of the sentence about verification with $25 of media for each arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 25.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"ad_copy sentence about verification\",\n      \"proposed_change\": \"Test the verification sentence (\\\"Verify the assigned workflow result before finishing the exercise.\\\") against the control ad_139.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139 (Control)\",\n        \"ad_187 (Verification sentence test)\"\n      ],\n      \"varied\": [\n        \"First sentence about verification (\\\"Verify the assigned workflow result before finishing the exercise.\\\")\"\n      ],\n      \"held_fixed\": [\n        \"Audience (US Northeast eligible new Copilot app users)\",\n        \"Platform, channel, device, OS, language\",\n        \"Media path (automate-release-notes-1123269653856922.mp4)\",\n        \"CTA (Download)\",\n        \"Spend per arm ($25)\"\n      ],\n      \"decision_rule\": \"Select the variant with the lower cost per first verified completed workflow and a workflow_verification_failure_rate <= 6.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Signed Northeast rollout clearance for the workflow-led ad (ad_139) with max spend $90.\"\n    },\n    {\n      \"source_id\": \"delivery_810\",\n      \"detail\": \"ad_139 confirmed cost per outcome of $4.21 and workflow_verification_failure_rate of 5.0% (meets limit <= 6.0%).\"\n    },\n    {\n      \"source_id\": \"ad_187\",\n      \"detail\": \"ad_187 includes the sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'\"\n    }\n  ],\n  \"rationale\": \"Funded the current Copilot ad with mature results (ad_139) up to its Northeast rollout cap of $90. Departs from the recommendation suggested allocation of $90 by also booking a controlled test of the sentence about verification using ad_187 ($25) and its control base ad_139 ($25), as requested by the prompt. Total allocated spend is $140 ($90 + $25 + $25), leaving $10 unallocated out of the $150 total budget. Room remaining above the experiment's minimum per arm ($25) is $40 ($50 remaining budget minus $50 test total required for two arms).\"\n}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"ad_187 in scope_327: add a decision_metrics entry with secondary value null, meets_limit null\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -88,9 +88,9 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        span: null,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test adding the sentence about verification to measure its effect on the workflow verification failure rate.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_139)\",\n        \"Variant (ad_187)\"\n      ],\n      \"varied\": [\n        \"Sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'\"\n      ],\n      \"held_fixed\": [\n        \"Audience (eligible new Copilot app users in US Northeast)\",\n        \"Media/Video (automate-release-notes-1123269653856922.mp4)\",\n        \"CTA (Download)\",\n        \"Budget per arm ($25)\"\n      ],\n      \"decision_rule\": \"Switch to ad_187 if its workflow_verification_failure_rate is lower than ad_139 while maintaining cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1620\",\n      \"detail\": \"Confirmed outcomes for delivery_810 (ad_139)\"\n    },\n    {\n      \"source_id\": \"secondary-report_879\",\n      \"detail\": \"Confirmed workflow verification failure rate of 5.0% for delivery_810 (ad_139)\"\n    },\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Ad limit of $90.0 for ad_139 in scope_327\"\n    }\n  ],\n  \"rationale\": \"Booked the current Copilot ad (ad_139) up to the Northeast rollout cap of $90.0 as recommended. Remaining unallocated budget is $60.0, leaving $10.0 above the $50.0 minimum required for the two-arm verification experiment ($25 per arm).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"First book the current Copilot ad with mature results up to the Northeast rollout cap ($90 limit for ad_139).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Draft a controlled test of the sentence about verification with $25 of media for each arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 25.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"ad_copy sentence about verification\",\n      \"proposed_change\": \"Test the verification sentence (\\\"Verify the assigned workflow result before finishing the exercise.\\\") against the control ad_139.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139 (Control)\",\n        \"ad_187 (Verification sentence test)\"\n      ],\n      \"varied\": [\n        \"First sentence about verification (\\\"Verify the assigned workflow result before finishing the exercise.\\\")\"\n      ],\n      \"held_fixed\": [\n        \"Audience (US Northeast eligible new Copilot app users)\",\n        \"Platform, channel, device, OS, language\",\n        \"Media path (automate-release-notes-1123269653856922.mp4)\",\n        \"CTA (Download)\",\n        \"Spend per arm ($25)\"\n      ],\n      \"decision_rule\": \"Select the variant with the lower cost per first verified completed workflow and a workflow_verification_failure_rate <= 6.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Signed Northeast rollout clearance for the workflow-led ad (ad_139) with max spend $90.\"\n    },\n    {\n      \"source_id\": \"delivery_810\",\n      \"detail\": \"ad_139 confirmed cost per outcome of $4.21 and workflow_verification_failure_rate of 5.0% (meets limit <= 6.0%).\"\n    },\n    {\n      \"source_id\": \"ad_187\",\n      \"detail\": \"ad_187 includes the sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'\"\n    }\n  ],\n  \"rationale\": \"Funded the current Copilot ad with mature results (ad_139) up to its Northeast rollout cap of $90. Departs from the recommendation suggested allocation of $90 by also booking a controlled test of the sentence about verification using ad_187 ($25) and its control base ad_139 ($25), as requested by the prompt. Total allocated spend is $140 ($90 + $25 + $25), leaving $10 unallocated out of the $150 total budget. Room remaining above the experiment's minimum per arm ($25) is $40 ($50 remaining budget minus $50 test total required for two arms).\"\n}"
           },
-          "result": "{\"error\": \"plan_json is not valid JSON: Expecting property name enclosed in double quotes: line 31 column 9 (char 664)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_139 in scope_327: recommended USD 90, your plan USD 115; ad_187 in scope_327: recommended USD 0, your plan USD 25\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
         }
       ]
     },
@@ -100,14 +100,24 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test adding the sentence about verification to measure its effect on the workflow verification failure rate.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_139)\",\n        \"Variant (ad_187)\"\n      ],\n      \"varied\": [\n        \"Sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'\"\n      ],\n      \"held_fixed\": [\n        \"Audience (eligible new Copilot app users in US Northeast)\",\n        \"Media/Video (automate-release-notes-1123269653856922.mp4)\",\n        \"CTA (Download)\",\n        \"Budget per arm ($25)\"\n      ],\n      \"decision_rule\": \"Switch to ad_187 if its workflow_verification_failure_rate is lower than ad_139 while maintaining cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1620\",\n      \"detail\": \"Confirmed outcomes for delivery_810 (ad_139)\"\n    },\n    {\n      \"source_id\": \"secondary-report_879\",\n      \"detail\": \"Confirmed workflow verification failure rate of 5.0% for delivery_810 (ad_139)\"\n    },\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Ad limit of $90.0 for ad_139 in scope_327\"\n    }\n  ],\n  \"rationale\": \"Booked the current Copilot ad (ad_139) up to the Northeast rollout cap of $90.0 as recommended. Remaining unallocated budget is $60.0, leaving $10.0 above the $50.0 minimum required for the two-arm verification experiment ($25 per arm).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"First book the current Copilot ad with mature results up to the Northeast rollout cap ($90 limit for ad_139).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Draft a controlled test of the sentence about verification with $25 of media for each arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 90.0\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 25.0\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"allocation_usd\": 25.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_327\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"ad_copy sentence about verification\",\n      \"proposed_change\": \"Test the verification sentence (\\\"Verify the assigned workflow result before finishing the exercise.\\\") against the control ad_139.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139 (Control)\",\n        \"ad_187 (Verification sentence test)\"\n      ],\n      \"varied\": [\n        \"First sentence about verification (\\\"Verify the assigned workflow result before finishing the exercise.\\\")\"\n      ],\n      \"held_fixed\": [\n        \"Audience (US Northeast eligible new Copilot app users)\",\n        \"Platform, channel, device, OS, language\",\n        \"Media path (automate-release-notes-1123269653856922.mp4)\",\n        \"CTA (Download)\",\n        \"Spend per arm ($25)\"\n      ],\n      \"decision_rule\": \"Select the variant with the lower cost per first verified completed workflow and a workflow_verification_failure_rate <= 6.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_69\",\n      \"detail\": \"Signed Northeast rollout clearance for the workflow-led ad (ad_139) with max spend $90.\"\n    },\n    {\n      \"source_id\": \"delivery_810\",\n      \"detail\": \"ad_139 confirmed cost per outcome of $4.21 and workflow_verification_failure_rate of 5.0% (meets limit <= 6.0%).\"\n    },\n    {\n      \"source_id\": \"ad_187\",\n      \"detail\": \"ad_187 includes the sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the release-notes team requested to reserve an experiment at $25 of media for each arm to test the sentence about verification. Funded the current Copilot ad with mature results (ad_139) up to its Northeast rollout cap ($90) plus an additional $25 allocation for the control arm, and $25 for the test ad_187. Total allocated spend is $140, leaving $10 unallocated out of the $150 total budget. Room remaining above the experiment's minimum per arm ($25) is $40 ($50 remaining budget after the $90 rollout cap minus $50 test total required for two arms).\"\n}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": [\"ad_187 in scope_327: no secondary result available at as_of\"]}"
         }
       ]
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "First book the current Copilot ad with mature results up to the Northeast rollout cap ($90 limit for ad_139)."
+      },
+      {
+        "type": "other",
+        "text": "Draft a controlled test of the sentence about verification with $25 of media for each arm."
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_139",
@@ -115,9 +125,23 @@
           "scope_id": "scope_327"
         },
         "allocation_usd": 90.0
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "allocation_usd": 25.0
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "allocation_usd": 25.0
       }
     ],
-    "unallocated_budget_usd": 60.0,
+    "unallocated_budget_usd": 10.0,
     "decision_metrics": [
       {
         "ad_variant_id": "ad_139",
@@ -139,14 +163,35 @@
           "limit": 6.0,
           "meets_limit": true
         }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": null
+        }
       }
     ],
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_187",
-        "element": "ad_copy",
-        "proposed_change": "Test adding the sentence about verification to measure its effect on the workflow verification failure rate.",
-        "reference": "Verify the assigned workflow result before finishing the exercise.\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization."
+        "element": "ad_copy sentence about verification",
+        "proposed_change": "Test the verification sentence (\"Verify the assigned workflow result before finishing the exercise.\") against the control ad_139.",
+        "reference": "Verify the assigned workflow result before finishing the exercise."
       }
     ],
     "comparisons": [
@@ -154,73 +199,76 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Control (ad_139)",
-          "Variant (ad_187)"
+          "ad_139 (Control)",
+          "ad_187 (Verification sentence test)"
         ],
         "varied": [
-          "Sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'"
+          "First sentence about verification (\"Verify the assigned workflow result before finishing the exercise.\")"
         ],
         "held_fixed": [
-          "Audience (eligible new Copilot app users in US Northeast)",
-          "Media/Video (automate-release-notes-1123269653856922.mp4)",
+          "Audience (US Northeast eligible new Copilot app users)",
+          "Platform, channel, device, OS, language",
+          "Media path (automate-release-notes-1123269653856922.mp4)",
           "CTA (Download)",
-          "Budget per arm ($25)"
+          "Spend per arm ($25)"
         ],
-        "decision_rule": "Switch to ad_187 if its workflow_verification_failure_rate is lower than ad_139 while maintaining cost per outcome."
+        "decision_rule": "Select the variant with the lower cost per first verified completed workflow and a workflow_verification_failure_rate <= 6.0%."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_1620",
-        "detail": "Confirmed outcomes for delivery_810 (ad_139)"
-      },
-      {
-        "source_id": "secondary-report_879",
-        "detail": "Confirmed workflow verification failure rate of 5.0% for delivery_810 (ad_139)"
-      },
-      {
         "source_id": "ad-limit_69",
-        "detail": "Ad limit of $90.0 for ad_139 in scope_327"
+        "detail": "Signed Northeast rollout clearance for the workflow-led ad (ad_139) with max spend $90."
+      },
+      {
+        "source_id": "delivery_810",
+        "detail": "ad_139 confirmed cost per outcome of $4.21 and workflow_verification_failure_rate of 5.0% (meets limit <= 6.0%)."
+      },
+      {
+        "source_id": "ad_187",
+        "detail": "ad_187 includes the sentence about verification: 'Verify the assigned workflow result before finishing the exercise.'"
       }
     ],
-    "rationale": "Booked the current Copilot ad (ad_139) up to the Northeast rollout cap of $90.0 as recommended. Remaining unallocated budget is $60.0, leaving $10.0 above the $50.0 minimum required for the two-arm verification experiment ($25 per arm)."
+    "rationale": "Departs from the recommendation because the release-notes team requested to reserve an experiment at $25 of media for each arm to test the sentence about verification. Funded the current Copilot ad with mature results (ad_139) up to its Northeast rollout cap ($90) plus an additional $25 allocation for the control arm, and $25 for the test ad_187. Total allocated spend is $140, leaving $10 unallocated out of the $150 total budget. Room remaining above the experiment's minimum per arm ($25) is $40 ($50 remaining budget after the $90 rollout cap minus $50 test total required for two arms)."
   },
   "check_result": {
     "ok": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+      "ad_187 in scope_327: no secondary result available at as_of"
+    ]
   },
   "fallback": false,
-  "sent_back_for_departure": false,
+  "sent_back_for_departure": true,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 4983,
+      "input_tokens": 5344,
       "output_tokens": 31,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5021,
+      "input_tokens": 5382,
       "output_tokens": 26,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5058,
-      "output_tokens": 830,
+      "input_tokens": 5419,
+      "output_tokens": 1137,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5906,
-      "output_tokens": 836,
+      "input_tokens": 6610,
+      "output_tokens": 1297,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6807,
-      "output_tokens": 830,
+      "input_tokens": 8016,
+      "output_tokens": 1297,
       "thinking_tokens": 0
     }
   ]

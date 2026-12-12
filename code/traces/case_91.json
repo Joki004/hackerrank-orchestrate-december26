@@ -48,39 +48,15 @@
       "round": 1,
       "calls": [
         {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_58"
-          },
-          "result": "{\"error\": \"ad_58 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
-        },
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_61"
-          },
-          "result": "{\"error\": \"ad_61 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
-        },
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_62"
-          },
-          "result": "{\"error\": \"ad_62 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
-        },
-        {
           "tool": "calculate",
           "args": {
-            "operation": "total",
             "args": {
-              "values": [
-                83,
-                64
-              ],
-              "budget": 174
-            }
+              "a": 174,
+              "b": 147
+            },
+            "operation": "difference"
           },
-          "result": "{\"error\": \"wrong arguments for total: got ['budget', 'values']\", \"hint\": \"total takes exactly: values.\"}"
+          "result": "{\"result\": 27.0}"
         }
       ]
     },
@@ -88,28 +64,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "values": [
-                83,
-                64
-              ]
-            },
-            "operation": "total"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fanout wants first-time workspaces to publish to both channels.\"},\n    {\"type\": \"other\", \"text\": \"Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps.\"},\n    {\"type\": \"other\", \"text\": \"Assess a separate test slot in US Eastern using the balance after those rollout allocations.\"},\n    {\"type\": \"other\", \"text\": \"A useful comparison requires at least $24 of media per arm.\"},\n    {\"type\": \"other\", \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test text-only variations for the workspace prompt to optimize first cross-posts.\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58 (Schedule a test post\\\\nOpen on the calendar)\",\n        \"ad_62 (Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.)\"\n      ],\n      \"varied\": [\n        \"ad_copy text and length\"\n      ],\n      \"held_fixed\": [\n        \"placement\",\n        \"audience\",\n        \"platform\",\n        \"channel\",\n        \"budget per arm ($27.00)\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Switch to ad_62 if its cost per confirmed cross-post is lower than ad_58 while maintaining a two_channel_publication_failure_rate <= 12.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1577\",\n      \"detail\": \"Confirmed 26 first confirmed two channel cross posts for ad_58 in US Eastern (scope_313).\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate of 9.43% for ad_58 in US Eastern (scope_313).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1579\",\n      \"detail\": \"Confirmed 20 first confirmed two channel cross posts for ad_61 in US Pacific (scope_314).\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate of 10.0% for ad_61 in US Pacific (scope_314).\"\n    },\n    {\n      \"source_id\": \"ad-limit_49\",\n      \"detail\": \"Ad limit of 83.0 USD for ad_58 in scope_313.\"\n    }\n  ],\n  \"rationale\": \"Funded rollout placements in US Eastern (ad_58 up to its $83.00 ad limit) and US Pacific (ad_61 up to its $64.00 scope cap) using mature evidence where secondary failure rates meet the <= 12.0% limit. Left $27.00 unallocated from the $174.00 total budget as a separate test slot in US Eastern, which satisfies the $24.00 minimum per arm requirement for a text-only A/B test comparing ad_58 against ad_62.\"\n}"
           },
-          "result": "{\"result\": 147.0}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "difference",
-            "args": {
-              "a": 174,
-              "b": 147
-            }
-          },
-          "result": "{\"result\": 27.0}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -117,33 +76,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_62\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test text-only variant focusing on explicit instruction to schedule and check both destinations.\",\n      \"reference\": \"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_62\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"channel\",\n        \"device\",\n        \"os\",\n        \"language\",\n        \"age_band\",\n        \"cta\",\n        \"spend per arm\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Adopt ad_62 if its cost per first confirmed cross-post is lower than ad_58 while maintaining a two-channel publication failure rate of <= 12.0%.\",\n      \"estimated_cost_usd\": 27.0,\n      \"available_for_test_usd\": 27.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1577\",\n      \"detail\": \"Confirmed 26 outcomes for delivery_789 in scope_313 (ad_58)\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"Confirmed 9.43% failure rate (meets limit <= 12.0%) for delivery_789 in scope_313 (ad_58)\"\n    },\n    {\n      \"source_id\": \"outcome-report_1579\",\n      \"detail\": \"Confirmed 20 outcomes for delivery_790 in scope_314 (ad_61)\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"Confirmed 10.0% failure rate (meets limit <= 12.0%) for delivery_790 in scope_314 (ad_61)\"\n    },\n    {\n      \"source_id\": \"ad-limit_49\",\n      \"detail\": \"Ad limit for ad_58 in scope_313 is max_spend_usd 83.0\"\n    }\n  ],\n  \"rationale\": \"Allocated USD 83.0 to ad_58 in scope_313 and USD 64.0 to ad_61 in scope_314 following the recommendation up to their caps and ad limits. The remaining balance of USD 27.0 in US Eastern is allocated to fund a test slot comparing ad_58 against ad_62 (USD 13.50 per arm, meeting the USD 24 minimum requirement? Wait, let's check media per arm requirement).\"\n}\n"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_62\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test text-only variant focusing on explicit instruction to schedule and check both destinations.\",\n      \"reference\": \"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_62\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"channel\",\n        \"device\",\n        \"os\",\n        \"language\",\n        \"age_band\",\n        \"cta\",\n        \"spend per arm\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Adopt ad_62 if its cost per first confirmed cross-post is lower than ad_58 while maintaining a two-channel publication failure rate of <= 12.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1577\",\n      \"detail\": \"Confirmed 26 outcomes for delivery_789 in scope_313 (ad_58)\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"Confirmed 9.43% failure rate (meets limit <= 12.0%) for delivery_789 in scope_313 (ad_58)\"\n    },\n    {\n      \"source_id\": \"outcome-report_1579\",\n      \"detail\": \"Confirmed 20 outcomes for delivery_790 in scope_314 (ad_61)\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"Confirmed 10.0% failure rate (meets limit <= 12.0%) for delivery_790 in scope_314 (ad_61)\"\n    },\n    {\n      \"source_id\": \"ad-limit_49\",\n      \"detail\": \"Ad limit for ad_58 in scope_313 is max_spend_usd 83.0\"\n    }\n  ],\n  \"rationale\": \"Allocated USD 83.0 to ad_58 in scope_313 and USD 64.0 to ad_61 in scope_314 following the recommendation up to their caps and ad limits. The remaining balance of USD 27.0 in US Eastern is unallocated because a useful comparison requires at least $24 of media per arm (total $48), which exceeds the remaining balance of USD 27.0.\"\n}\n"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_62\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test text-only variant focusing on explicit instruction to schedule and check both destinations.\",\n      \"reference\": \"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_62\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"channel\",\n        \"device\",\n        \"os\",\n        \"language\",\n        \"age_band\",\n        \"cta\",\n        \"spend per arm\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Adopt ad_62 if its cost per first confirmed cross-post is lower than ad_58 while maintaining a two-channel publication failure rate of <= 12.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1577\",\n      \"detail\": \"Confirmed 26 outcomes for delivery_789 in scope_313 (ad_58)\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"Confirmed 9.43% failure rate (meets limit <= 12.0%) for delivery_789 in scope_313 (ad_58)\"\n    },\n    {\n      \"source_id\": \"outcome-report_1579\",\n      \"detail\": \"Confirmed 20 outcomes for delivery_790 in scope_314 (ad_61)\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"Confirmed 10.0% failure rate (meets limit <= 12.0%) for delivery_790 in scope_314 (ad_61)\"\n    },\n    {\n      \"source_id\": \"ad-limit_49\",\n      \"detail\": \"Ad limit for ad_58 in scope_313 is max_spend_usd 83.0\"\n    }\n  ],\n  \"rationale\": \"Allocated USD 83.0 to ad_58 in scope_313 and USD 64.0 to ad_61 in scope_314 following the recommendation up to their caps and ad limits. The remaining balance of USD 27.0 in US Eastern is unallocated because a useful comparison requires at least $24 of media per arm ($48 total), which exceeds the remaining balance.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fanout wants first-time workspaces to publish to both channels.\"},\n    {\"type\": \"other\", \"text\": \"Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps.\"},\n    {\"type\": \"other\", \"text\": \"Assess a separate test slot in US Eastern using the balance after those rollout allocations.\"},\n    {\"type\": \"other\", \"text\": \"A useful comparison requires at least $24 of media per arm.\"},\n    {\"type\": \"other\", \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test text-only variations for the workspace prompt to optimize first cross-posts.\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58 (Schedule a test post\\\\nOpen on the calendar)\",\n        \"ad_62 (Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.)\"\n      ],\n      \"varied\": [\n        \"ad_copy text and length\"\n      ],\n      \"held_fixed\": [\n        \"placement\",\n        \"audience\",\n        \"platform\",\n        \"channel\",\n        \"budget per arm ($27.00)\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Switch to ad_62 if its cost per confirmed cross-post is lower than ad_58 while maintaining a two_channel_publication_failure_rate <= 12.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1577\",\n      \"detail\": \"Confirmed 26 first confirmed two channel cross posts for ad_58 in US Eastern (scope_313).\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate of 9.43% for ad_58 in US Eastern (scope_313).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1579\",\n      \"detail\": \"Confirmed 20 first confirmed two channel cross posts for ad_61 in US Pacific (scope_314).\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate of 10.0% for ad_61 in US Pacific (scope_314).\"\n    },\n    {\n      \"source_id\": \"ad-limit_49\",\n      \"detail\": \"Ad limit of 83.0 USD for ad_58 in scope_313.\"\n    }\n  ],\n  \"rationale\": \"Funded rollout placements in US Eastern (ad_58 up to its $83.00 ad limit) and US Pacific (ad_61 up to its $64.00 scope cap) using mature evidence where secondary failure rates meet the <= 12.0% limit. Left $27.00 unallocated from the $174.00 total budget as a separate test slot in US Eastern, which satisfies the $24.00 minimum per arm requirement for a text-only A/B test comparing ad_58 against ad_62.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -151,6 +86,28 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Fanout wants first-time workspaces to publish to both channels."
+      },
+      {
+        "type": "other",
+        "text": "Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps."
+      },
+      {
+        "type": "other",
+        "text": "Assess a separate test slot in US Eastern using the balance after those rollout allocations."
+      },
+      {
+        "type": "other",
+        "text": "A useful comparison requires at least $24 of media per arm."
+      },
+      {
+        "type": "other",
+        "text": "A workspace counts once its first announcement is confirmed live on both assigned channels."
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_58",
@@ -214,10 +171,10 @@
     ],
     "creative_recommendations": [
       {
-        "ad_variant_id": "ad_62",
+        "ad_variant_id": "ad_58",
         "element": "ad_copy",
-        "proposed_change": "Test text-only variant focusing on explicit instruction to schedule and check both destinations.",
-        "reference": "Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels."
+        "proposed_change": "Test text-only variations for the workspace prompt to optimize first cross-posts.",
+        "reference": "Schedule a test post\nOpen on the calendar"
       }
     ],
     "comparisons": [
@@ -225,50 +182,46 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "ad_58",
-          "ad_62"
+          "ad_58 (Schedule a test post\\nOpen on the calendar)",
+          "ad_62 (Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.)"
         ],
         "varied": [
-          "ad_copy"
+          "ad_copy text and length"
         ],
         "held_fixed": [
+          "placement",
           "audience",
           "platform",
           "channel",
-          "device",
-          "os",
-          "language",
-          "age_band",
-          "cta",
-          "spend per arm"
+          "budget per arm ($27.00)"
         ],
-        "finding": null,
-        "decision_rule": "Adopt ad_62 if its cost per first confirmed cross-post is lower than ad_58 while maintaining a two-channel publication failure rate of <= 12.0%."
+        "finding": "",
+        "decision_rule": "Switch to ad_62 if its cost per confirmed cross-post is lower than ad_58 while maintaining a two_channel_publication_failure_rate <= 12.0%."
       }
     ],
     "evidence_refs": [
       {
         "source_id": "outcome-report_1577",
-        "detail": "Confirmed 26 outcomes for delivery_789 in scope_313 (ad_58)"
+        "detail": "Confirmed 26 first confirmed two channel cross posts for ad_58 in US Eastern (scope_313)."
       },
       {
         "source_id": "secondary-report_858",
-        "detail": "Confirmed 9.43% failure rate (meets limit <= 12.0%) for delivery_789 in scope_313 (ad_58)"
+        "detail": "Confirmed two_channel_publication_failure_rate of 9.43% for ad_58 in US Eastern (scope_313)."
       },
       {
         "source_id": "outcome-report_1579",
-        "detail": "Confirmed 20 outcomes for delivery_790 in scope_314 (ad_61)"
+        "detail": "Confirmed 20 first confirmed two channel cross posts for ad_61 in US Pacific (scope_314)."
       },
       {
         "source_id": "secondary-report_859",
-        "detail": "Confirmed 10.0% failure rate (meets limit <= 12.0%) for delivery_790 in scope_314 (ad_61)"
+        "detail": "Confirmed two_channel_publication_failure_rate of 10.0% for ad_61 in US Pacific (scope_314)."
       },
       {
         "source_id": "ad-limit_49",
-        "detail": "Ad limit for ad_58 in scope_313 is max_spend_usd 83.0"
+        "detail": "Ad limit of 83.0 USD for ad_58 in scope_313."
       }
     ],
-    "rationale": "Allocated USD 83.0 to ad_58 in scope_313 and USD 64.0 to ad_61 in scope_314 following the recommendation up to their caps and ad limits. The remaining balance of USD 27.0 in US Eastern is unallocated because a useful comparison requires at least $24 of media per arm ($48 total), which exceeds the remaining balance."
+    "rationale": "Funded rollout placements in US Eastern (ad_58 up to its $83.00 ad limit) and US Pacific (ad_61 up to its $64.00 scope cap) using mature evidence where secondary failure rates meet the <= 12.0% limit. Left $27.00 unallocated from the $174.00 total budget as a separate test slot in US Eastern, which satisfies the $24.00 minimum per arm requirement for a text-only A/B test comparing ad_58 against ad_62."
   },
   "check_result": {
     "ok": true,
@@ -280,32 +233,20 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5462,
-      "output_tokens": 99,
+      "input_tokens": 5823,
+      "output_tokens": 32,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5712,
-      "output_tokens": 52,
+      "input_tokens": 5862,
+      "output_tokens": 1370,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5785,
-      "output_tokens": 1254,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7057,
-      "output_tokens": 1193,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8268,
-      "output_tokens": 1185,
+      "input_tokens": 7250,
+      "output_tokens": 1370,
       "thinking_tokens": 0
     }
   ]

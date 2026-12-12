@@ -1,6 +1,7 @@
 """get_ab_test: both arms of a completed comparison, with each arm's results at as_of."""
 from agent.tools.calculate import cost_per_outcome, rate_pct
 from agent.tools.db import query, query_in
+from agent.tools.reports import precedence
 
 
 def list_ab_tests(delivery_ids, as_of):
@@ -46,7 +47,8 @@ def get_ab_test(comparison_id, as_of):
 
 def _summary(spend, outcomes, secondary):
     """Convenience numbers per arm, from the newest settled reports."""
-    settled = [r for r in outcomes if r["stage"] == "outcome" and r["count"] is not None]
+    settled = sorted((r for r in outcomes if r["stage"] == "outcome" and r["count"] is not None),
+                     key=precedence)
     qualifying = settled[-1]["count"] if settled else None
     sec = [r for r in secondary if r["numerator"] is not None]
     rate = rate_pct(sec[-1]["numerator"], sec[-1]["denominator"]) if sec else None

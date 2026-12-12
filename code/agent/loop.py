@@ -21,7 +21,7 @@ def run_case(case_id):
 
     for number in range(1, MAX_ROUNDS + 1):
         toolbox.round = number
-        response = llm.generate(contents, config=_config(submit_only=number >= SUBMIT_FROM))
+        response = llm.generate(contents, config=_config(number))
         candidate = response.candidates[0] if response.candidates else None
         content = candidate.content if candidate else None
         parts = (content.parts if content else None) or []
@@ -79,6 +79,7 @@ def fallback_plan(request, last_check=None, reason=None):
         if last_check and last_check["errors"]:
             reason += " Last errors: " + "; ".join(last_check["errors"])
     return {
+        "constraints": [],
         "allocations": [],
         "unallocated_budget_usd": budget,
         "decision_metrics": [],
@@ -89,14 +90,18 @@ def fallback_plan(request, last_check=None, reason=None):
     }
 
 
-def _config(submit_only):
+def _config(number):
+    # Late rounds are for submitting and fixing; calculate stays open until the last one.
+    allowed = None
+    if number >= SUBMIT_FROM:
+        allowed = ["submit_plan"] if number == MAX_ROUNDS else ["submit_plan", "calculate"]
     return types.GenerateContentConfig(
         system_instruction=system_prompt(MAX_ROUNDS, SUBMIT_FROM),
         temperature=0,
         tools=[TOOLS],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         tool_config=types.ToolConfig(function_calling_config=types.FunctionCallingConfig(
-            mode="ANY", allowed_function_names=["submit_plan"] if submit_only else None)),
+            mode="ANY", allowed_function_names=allowed)),
     )
 
 

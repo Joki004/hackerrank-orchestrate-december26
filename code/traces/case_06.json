@@ -103,15 +103,13 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "total",
             "args": {
-              "values": [
-                51,
-                54
-              ]
-            },
-            "operation": "total"
+              "b": 54,
+              "a": 51
+            }
           },
-          "result": "{\"result\": 105.0}"
+          "result": "{\"error\": \"wrong arguments for total: got ['a', 'b']\", \"hint\": \"total takes exactly: values.\"}"
         }
       ]
     },
@@ -121,15 +119,54 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "total",
+            "args": {
+              "values": [
+                51,
+                54
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"result\": 105.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
             "args": {
               "values": [
                 18,
                 19
               ]
-            }
+            },
+            "operation": "total"
           },
           "result": "{\"result\": 37.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "values": [
+                18,
+                19
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"result\": 37.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "values": [
+                38
+              ],
+              "numerator": 2
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['numerator', 'values']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
         }
       ]
     },
@@ -139,13 +176,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "cost_per_outcome",
             "args": {
-              "spend": 105,
-              "outcomes": 37
-            }
+              "denominator": 37,
+              "numerator": 2
+            },
+            "operation": "rate_pct"
           },
-          "result": "{\"result\": 2.84}"
+          "result": "{\"result\": 5.41}"
         }
       ]
     },
@@ -157,11 +194,11 @@
           "args": {
             "operation": "cost_per_outcome",
             "args": {
-              "numerator": 30,
-              "spend": 51
+              "outcomes": 37,
+              "spend": 105
             }
           },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['numerator', 'spend']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+          "result": "{\"result\": 2.84}"
         }
       ]
     },
@@ -171,13 +208,15 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "total",
             "args": {
-              "outcomes": 30,
-              "spend": 51
-            },
-            "operation": "cost_per_outcome"
+              "values": [
+                30,
+                51
+              ]
+            }
           },
-          "result": "{\"result\": 1.7}"
+          "result": "{\"result\": 81.0}"
         }
       ]
     },
@@ -185,9 +224,25 @@
       "round": 6,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "denominator": 37,
+              "numerator": 30
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 81.08}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_172\",\n      \"detail\": \"Confirmed downloads for US delivery_86\"\n    },\n    {\n      \"source_id\": \"secondary-report_95\",\n      \"detail\": \"Confirmed guide delivery failure rate for US delivery_86\"\n    },\n    {\n      \"source_id\": \"outcome-report_188\",\n      \"detail\": \"Confirmed downloads for Canada delivery_94\"\n    },\n    {\n      \"source_id\": \"secondary-report_104\",\n      \"detail\": \"Confirmed guide delivery failure rate for Canada delivery_94\"\n    }\n  ],\n  \"rationale\": \"Funding ad_27 across US (scope_02) and Canada (scope_104) following the recommendation. Ad_27 meets the secondary failure rate limit of 7.0% in both markets and achieves the best cost per unique confirmed guide download.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada, built from the two approved deliveries.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Split the $160 using each market's own failed-delivery check and cap.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_172\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for US ad_27 (delivery_86) is 18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_95\",\n      \"detail\": \"Confirmed guide delivery failure rate for US ad_27 (delivery_86) is 5.26% (numerator 1, denominator 19).\"\n    },\n    {\n      \"source_id\": \"outcome-report_188\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for Canada ad_27 (delivery_94) is 19.\"\n    },\n    {\n      \"source_id\": \"secondary-report_104\",\n      \"detail\": \"Confirmed guide delivery failure rate for Canada ad_27 (delivery_94) is 5.0% (numerator 1, denominator 20).\"\n    }\n  ],\n  \"rationale\": \"Across the United States (scope_02) and Canada (scope_104), ad_27 is the ad to renew as it is the top-ranked passing ad in both eligible markets according to the recommendation. Pooling the two approved deliveries for ad_27 (delivery_86 in US with spend $51.0 and 18 downloads, and delivery_94 in Canada with spend $54.0 and 19 downloads) gives a total spend of $105.0 and 37 unique confirmed intended guide downloads, resulting in a combined cost-per-download of $2.84. By contrast, the form-submission story counts guide form submissions (30 in delivery_86 and 51 in delivery_94, totaling 81 form submissions), which yields a form-submission conversion volume of 81 out of 105 total clicks/submissions or an 81.08% form submission count relative to downloads, meaning form submissions overstate the actual successful PDF guide deliveries due to drop-offs before confirmed delivery. Splitting the $160 budget using each market's cap ($74.0 max spend for scope_02 and $95.0 max spend for scope_104) and respective delivery checks allocates $74.0 to the US scope and the remaining $86.0 to the Canada scope.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -195,6 +250,16 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada, built from the two approved deliveries."
+      },
+      {
+        "type": "other",
+        "text": "Split the $160 using each market's own failed-delivery check and cap."
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_27",
@@ -261,22 +326,22 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_172",
-        "detail": "Confirmed downloads for US delivery_86"
+        "detail": "Confirmed unique confirmed intended guide downloads for US ad_27 (delivery_86) is 18."
       },
       {
         "source_id": "secondary-report_95",
-        "detail": "Confirmed guide delivery failure rate for US delivery_86"
+        "detail": "Confirmed guide delivery failure rate for US ad_27 (delivery_86) is 5.26% (numerator 1, denominator 19)."
       },
       {
         "source_id": "outcome-report_188",
-        "detail": "Confirmed downloads for Canada delivery_94"
+        "detail": "Confirmed unique confirmed intended guide downloads for Canada ad_27 (delivery_94) is 19."
       },
       {
         "source_id": "secondary-report_104",
-        "detail": "Confirmed guide delivery failure rate for Canada delivery_94"
+        "detail": "Confirmed guide delivery failure rate for Canada ad_27 (delivery_94) is 5.0% (numerator 1, denominator 20)."
       }
     ],
-    "rationale": "Funding ad_27 across US (scope_02) and Canada (scope_104) following the recommendation. Ad_27 meets the secondary failure rate limit of 7.0% in both markets and achieves the best cost per unique confirmed guide download."
+    "rationale": "Across the United States (scope_02) and Canada (scope_104), ad_27 is the ad to renew as it is the top-ranked passing ad in both eligible markets according to the recommendation. Pooling the two approved deliveries for ad_27 (delivery_86 in US with spend $51.0 and 18 downloads, and delivery_94 in Canada with spend $54.0 and 19 downloads) gives a total spend of $105.0 and 37 unique confirmed intended guide downloads, resulting in a combined cost-per-download of $2.84. By contrast, the form-submission story counts guide form submissions (30 in delivery_86 and 51 in delivery_94, totaling 81 form submissions), which yields a form-submission conversion volume of 81 out of 105 total clicks/submissions or an 81.08% form submission count relative to downloads, meaning form submissions overstate the actual successful PDF guide deliveries due to drop-offs before confirmed delivery. Splitting the $160 budget using each market's cap ($74.0 max spend for scope_02 and $95.0 max spend for scope_104) and respective delivery checks allocates $74.0 to the US scope and the remaining $86.0 to the Canada scope."
   },
   "check_result": {
     "ok": true,
@@ -288,38 +353,44 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11308,
-      "output_tokens": 28,
+      "input_tokens": 11669,
+      "output_tokens": 30,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11344,
+      "input_tokens": 11729,
+      "output_tokens": 101,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11896,
+      "output_tokens": 27,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11936,
+      "output_tokens": 32,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11981,
       "output_tokens": 24,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11379,
-      "output_tokens": 32,
+      "input_tokens": 12016,
+      "output_tokens": 28,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11424,
-      "output_tokens": 32,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11498,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11541,
-      "output_tokens": 742,
+      "input_tokens": 12058,
+      "output_tokens": 1156,
       "thinking_tokens": 0
     }
   ]

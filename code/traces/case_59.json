@@ -62,12 +62,12 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "denominator": 1024.2,
-              "numerator": 160
+              "a": 160,
+              "b": 1024.2
             },
-            "operation": "rate_pct"
+            "operation": "cost_per_outcome"
           },
-          "result": "{\"result\": 15.62}"
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
         }
       ]
     },
@@ -77,13 +77,48 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "cost_per_outcome",
             "args": {
-              "denominator": 1024.2,
-              "numerator": 220
-            },
-            "operation": "rate_pct"
+              "spend": 1024.2,
+              "outcomes": 160
+            }
           },
-          "result": "{\"result\": 21.48}"
+          "result": "{\"result\": 6.4}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 220,
+              "spend": 1024.2
+            },
+            "operation": "cost_per_outcome"
+          },
+          "result": "{\"result\": 4.66}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 135,
+              "hist_spend": 1024.2,
+              "hist_outcomes": 160
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 21}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 135,
+              "hist_outcomes": 220,
+              "hist_spend": 1024.2
+            }
+          },
+          "result": "{\"result\": 28}"
         }
       ]
     },
@@ -93,14 +128,28 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "net_value",
             "args": {
-              "hist_outcomes": 160,
-              "budget": 135,
-              "hist_spend": 1024.2
-            },
-            "operation": "project_outcomes"
+              "outcomes": 21,
+              "incentive": 0.55,
+              "value_per_outcome": 9.2,
+              "spend": 135
+            }
           },
-          "result": "{\"result\": 21}"
+          "result": "{\"result\": 46.65}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "outcomes": 28,
+              "value_per_outcome": 6.3,
+              "spend": 135,
+              "incentive": 0.55
+            }
+          },
+          "result": "{\"result\": 26.0}"
         }
       ]
     },
@@ -108,16 +157,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "budget": 135,
-              "hist_outcomes": 220,
-              "hist_spend": 1024.2
-            },
-            "operation": "project_outcomes"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket.\"},\n    {\"type\": \"other\", \"text\": \"Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.\"},\n    {\"type\": \"other\", \"text\": \"Count each paid featured tiramisu drink order once, after fulfillment.\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"other\", \"text\": \"Use at most one and leave the budget unallocated if neither offers positive net value.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Contribution is $9.20 per qualifying order for ad_101 before incentive.\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Contribution is $6.30 per qualifying order for ad_102 before incentive.\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"ad_101 paid pickup cancellation rate is 6.19%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"ad_102 paid pickup cancellation rate is 5.88%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"ad_101 historical outcomes: 160 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"ad_102 historical outcomes: 220 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request requires evaluating contribution from the whole pickup basket using signed terms and choosing the better economic booking. For ad_101, projected whole qualifying outcomes are 21 (135 * 160 / 1024.2 rounded down), giving a net value of USD 46.65 (USD 9.20 contribution per order minus USD 0.55 incentive times 21, minus USD 135 reservation price). For ad_102, projected whole qualifying outcomes are 28 (135 * 220 / 1024.2 rounded down), giving a net value of USD 26.00 (USD 6.30 contribution per order minus USD 0.55 incentive times 28, minus USD 135 reservation price). Both ads meet the cancellation rate limit of <= 8.0% (ad_101 at 6.19% and ad_102 at 5.88%). Because ad_101 yields a higher net value (USD 46.65 vs USD 26.00), ad_101 is selected for the full USD 135 booking.\"\n}"
           },
-          "result": "{\"result\": 28}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -125,17 +169,11 @@
       "round": 5,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "operation": "net_value",
-            "args": {
-              "spend": 135,
-              "incentive": 0.55,
-              "outcomes": 21,
-              "value_per_outcome": 9.2
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket.\"},\n    {\"type\": \"other\", \"text\": \"Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.\"},\n    {\"type\": \"other\", \"text\": \"Count each paid featured tiramisu drink order once, after fulfillment.\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"other\", \"text\": \"Use at most one and leave the budget unallocated if neither offers positive net value.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Contribution is $9.20 per qualifying order for ad_101 before incentive.\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Contribution is $6.30 per qualifying order for ad_102 before incentive.\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"ad_101 paid pickup cancellation rate is 6.19%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"ad_102 paid pickup cancellation rate is 5.88%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"ad_101 historical outcomes: 160 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"ad_102 historical outcomes: 220 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request requires evaluating contribution from the whole pickup basket using signed terms and choosing the better economic booking. For ad_101, projected whole qualifying outcomes are 21 (135 * 160 / 1024.2 rounded down), giving a net value of USD 46.65 (USD 9.20 contribution per order minus USD 0.55 incentive times 21, minus USD 135 reservation price). For ad_102, projected whole qualifying outcomes are 28 (135 * 220 / 1024.2 rounded down), giving a net value of USD 26.00 (USD 6.30 contribution per order minus USD 0.55 incentive times 28, minus USD 135 reservation price). Both ads meet the cancellation rate limit of <= 8.0% (ad_101 at 6.19% and ad_102 at 5.88%). Because ad_101 yields a higher net value (USD 46.65 vs USD 26.00), ad_101 is selected for the full USD 135 booking.\"\n}"
           },
-          "result": "{\"result\": 46.65}"
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_101 in scope_340: recommended USD 0, your plan USD 135\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
         }
       ]
     },
@@ -145,9 +183,9 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -18.78,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Contribution is $9.20 per qualifying order for ad_101\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Contribution is $6.30 per qualifying order for ad_102\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"Historical cancellation rate for ad_101 is 6.19% (meets limit <= 8.0%)\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"Historical cancellation rate for ad_102 is 5.88% (meets limit <= 8.0%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"Historical fulfilled orders for ad_101 is 160 at spend 1024.2 USD\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"Historical fulfilled orders for ad_102 is 220 at spend 1024.2 USD\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the signed account finance terms provide the contribution per qualifying order ($9.20 for ad_101 and $6.30 for ad_102). Evaluating both full-budget reservations within the cancellation ceiling shows ad_101 yields positive net value (USD 46.65) while ad_102 yields negative net value (USD -18.78). Therefore, ad_101 is funded with the full USD 135 budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket.\"},\n    {\"type\": \"other\", \"text\": \"Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.\"},\n    {\"type\": \"other\", \"text\": \"Count each paid featured tiramisu drink order once, after fulfillment.\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"other\", \"text\": \"Use at most one and leave the budget unallocated if neither offers positive net value.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Contribution is $9.20 per qualifying order for ad_101 before incentive.\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Contribution is $6.30 per qualifying order for ad_102 before incentive.\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"ad_101 paid pickup cancellation rate is 6.19%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"ad_102 paid pickup cancellation rate is 5.88%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      _detail\": \"ad_101 historical outcomes: 160 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"ad_102 historical outcomes: 220 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request requires evaluating contribution from the whole pickup basket using signed terms and choosing the better economic booking. For ad_101, projected whole qualifying outcomes are 21 (135 * 160 / 1024.2 rounded down), giving a net value of USD 46.65 (USD 9.20 contribution per order minus USD 0.55 incentive times 21, minus USD 135 reservation price). For ad_102, projected whole qualifying outcomes are 28 (135 * 220 / 1024.2 rounded down), giving a net value of USD 26.00 (USD 6.30 contribution per order minus USD 0.55 incentive times 28, minus USD 135 reservation price). Both ads meet the cancellation rate limit of <= 8.0% (ad_101 at 6.19% and ad_102 at 5.88%). Because ad_101 yields a higher net value (USD 46.65 vs USD 26.00), ad_101 is selected for the full USD 135 booking.\"\n}"
           },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_101 in scope_340: recommended USD 0, your plan USD 135\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+          "result": "{\"error\": \"plan_json is not valid JSON: Expecting property name enclosed in double quotes: line 64 column 7 (char 2091)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
         }
       ]
     },
@@ -157,7 +195,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -18.78,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Contribution is $9.20 per qualifying order for ad_101\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Contribution is $6.30 per qualifying order for ad_102\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"Historical cancellation rate for ad_101 is 6.19% (meets limit <= 8.0%)\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"Historical cancellation rate for ad_102 is 5.88% (meets limit <= 8.0%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"Historical fulfilled orders for ad_101 is 160 at spend 1024.2 USD\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"Historical fulfilled orders for ad_102 is 220 at spend 1024.2 USD\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the signed account finance terms provide the contribution per qualifying order ($9.20 for ad_101 and $6.30 for ad_102). Evaluating both full-budget reservations within the cancellation ceiling shows ad_101 yields positive net value (USD 46.65) while ad_102 yields negative net value (USD -18.78), making ad_101 the better economic booking.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket.\"},\n    {\"type\": \"other\", \"text\": \"Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.\"},\n    {\"type\": \"other\", \"text\": \"Count each paid featured tiramisu drink order once, after fulfillment.\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"other\", \"text\": \"Use at most one and leave the budget unallocated if neither offers positive net value.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Contribution is $9.20 per qualifying order for ad_101 before incentive.\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Contribution is $6.30 per qualifying order for ad_102 before incentive.\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"ad_101 paid pickup cancellation rate is 6.19%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"ad_102 paid pickup cancellation rate is 5.88%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"ad_101 historical outcomes: 160 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"ad_102 historical outcomes: 220 fulfilled paid featured tiramisu drink orders for $1024.20 spend.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request requires evaluating contribution from the whole pickup basket using signed terms and choosing the better economic booking. For ad_101, projected whole qualifying outcomes are 21 (135 * 160 / 1024.2 rounded down), giving a net value of USD 46.65 (USD 9.20 contribution per order minus USD 0.55 incentive times 21, minus USD 135 reservation price). For ad_102, projected whole qualifying outcomes are 28 (135 * 220 / 1024.2 rounded down), giving a net value of USD 26.00 (USD 6.30 contribution per order minus USD 0.55 incentive times 28, minus USD 135 reservation price). Both ads meet the cancellation rate limit of <= 8.0% (ad_101 at 6.19% and ad_102 at 5.88%). Because ad_101 yields a higher net value (USD 46.65 vs USD 26.00), ad_101 is selected for the full USD 135 booking.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -165,6 +203,33 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket."
+      },
+      {
+        "type": "other",
+        "text": "Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling."
+      },
+      {
+        "type": "other",
+        "text": "Count each paid featured tiramisu drink order once, after fulfillment."
+      },
+      {
+        "type": "full_budget_alternatives"
+      },
+      {
+        "type": "other",
+        "text": "Use at most one and leave the budget unallocated if neither offers positive net value."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "paid_pickup_cancellation_rate",
+        "operator": "<=",
+        "value": 8.0
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_101",
@@ -196,27 +261,6 @@
           "limit": 8.0,
           "meets_limit": true
         }
-      },
-      {
-        "ad_variant_id": "ad_102",
-        "scope": {
-          "scope_id": "scope_340"
-        },
-        "primary": {
-          "name": "net_value",
-          "value": -18.78,
-          "unit": "USD",
-          "status": "projected"
-        },
-        "secondary": {
-          "name": "paid_pickup_cancellation_rate",
-          "value": 5.88,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 8.0,
-          "meets_limit": true
-        }
       }
     ],
     "creative_recommendations": [],
@@ -224,30 +268,30 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_737",
-        "detail": "Contribution is $9.20 per qualifying order for ad_101"
+        "detail": "Contribution is $9.20 per qualifying order for ad_101 before incentive."
       },
       {
         "source_id": "ad-limit_739",
-        "detail": "Contribution is $6.30 per qualifying order for ad_102"
+        "detail": "Contribution is $6.30 per qualifying order for ad_102 before incentive."
       },
       {
         "source_id": "secondary-report_901",
-        "detail": "Historical cancellation rate for ad_101 is 6.19% (meets limit <= 8.0%)"
+        "detail": "ad_101 paid pickup cancellation rate is 6.19%, meeting the <= 8.0% limit."
       },
       {
         "source_id": "secondary-report_900",
-        "detail": "Historical cancellation rate for ad_102 is 5.88% (meets limit <= 8.0%)"
+        "detail": "ad_102 paid pickup cancellation rate is 5.88%, meeting the <= 8.0% limit."
       },
       {
         "source_id": "outcome-report_1668",
-        "detail": "Historical fulfilled orders for ad_101 is 160 at spend 1024.2 USD"
+        "detail": "ad_101 historical outcomes: 160 fulfilled paid featured tiramisu drink orders for $1024.20 spend."
       },
       {
         "source_id": "outcome-report_1666",
-        "detail": "Historical fulfilled orders for ad_102 is 220 at spend 1024.2 USD"
+        "detail": "ad_102 historical outcomes: 220 fulfilled paid featured tiramisu drink orders for $1024.20 spend."
       }
     ],
-    "rationale": "Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the signed account finance terms provide the contribution per qualifying order ($9.20 for ad_101 and $6.30 for ad_102). Evaluating both full-budget reservations within the cancellation ceiling shows ad_101 yields positive net value (USD 46.65) while ad_102 yields negative net value (USD -18.78), making ad_101 the better economic booking."
+    "rationale": "Departs from the recommendation because the request requires evaluating contribution from the whole pickup basket using signed terms and choosing the better economic booking. For ad_101, projected whole qualifying outcomes are 21 (135 * 160 / 1024.2 rounded down), giving a net value of USD 46.65 (USD 9.20 contribution per order minus USD 0.55 incentive times 21, minus USD 135 reservation price). For ad_102, projected whole qualifying outcomes are 28 (135 * 220 / 1024.2 rounded down), giving a net value of USD 26.00 (USD 6.30 contribution per order minus USD 0.55 incentive times 28, minus USD 135 reservation price). Both ads meet the cancellation rate limit of <= 8.0% (ad_101 at 6.19% and ad_102 at 5.88%). Because ad_101 yields a higher net value (USD 46.65 vs USD 26.00), ad_101 is selected for the full USD 135 booking."
   },
   "check_result": {
     "ok": true,
@@ -259,44 +303,44 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7167,
-      "output_tokens": 33,
+      "input_tokens": 7528,
+      "output_tokens": 35,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7214,
-      "output_tokens": 33,
+      "input_tokens": 7607,
+      "output_tokens": 162,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7261,
-      "output_tokens": 47,
+      "input_tokens": 7810,
+      "output_tokens": 96,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7317,
-      "output_tokens": 45,
+      "input_tokens": 7929,
+      "output_tokens": 1085,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7373,
-      "output_tokens": 48,
+      "input_tokens": 9032,
+      "output_tokens": 1085,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7435,
-      "output_tokens": 911,
+      "input_tokens": 10201,
+      "output_tokens": 1085,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8430,
-      "output_tokens": 903,
+      "input_tokens": 11352,
+      "output_tokens": 1085,
       "thinking_tokens": 0
     }
   ]

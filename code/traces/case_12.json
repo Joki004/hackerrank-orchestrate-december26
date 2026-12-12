@@ -101,10 +101,10 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "incentive": 0,
               "outcomes": 15,
-              "value_per_outcome": 26,
-              "spend": 61
+              "incentive": 0,
+              "spend": 61,
+              "value_per_outcome": 26
             },
             "operation": "net_value"
           },
@@ -118,13 +118,15 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "cost_per_outcome",
             "args": {
-              "b": 61,
-              "a": 329
-            }
+              "spend": 76,
+              "outcomes": 8,
+              "incentive": 0,
+              "value_per_outcome": 26
+            },
+            "operation": "net_value"
           },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+          "result": "{\"result\": 132.0}"
         }
       ]
     },
@@ -134,13 +136,15 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "cost_per_outcome",
             "args": {
-              "spend": 61,
-              "outcomes": 329
-            }
+              "incentive": 0,
+              "outcomes": 16,
+              "spend": 73,
+              "value_per_outcome": 26
+            },
+            "operation": "net_value"
           },
-          "result": "{\"result\": 0.19}"
+          "result": "{\"result\": 343.0}"
         }
       ]
     },
@@ -150,13 +154,15 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "difference",
             "args": {
-              "b": 61,
-              "a": 329
-            }
+              "spend": 58,
+              "incentive": 0,
+              "outcomes": 8,
+              "value_per_outcome": 26
+            },
+            "operation": "net_value"
           },
-          "result": "{\"result\": 268.0}"
+          "result": "{\"result\": 150.0}"
         }
       ]
     },
@@ -167,12 +173,12 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "numerator": 329,
-              "spend": 61
+              "b": 61,
+              "a": 329
             },
             "operation": "cost_per_outcome"
           },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['numerator', 'spend']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
         }
       ]
     },
@@ -180,9 +186,41 @@
       "round": 6,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "operation": "cost_per_outcome",
+            "args": {
+              "spend": 61,
+              "outcomes": 15
+            }
+          },
+          "result": "{\"result\": 4.07}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "b": 61,
+              "a": 329
+            },
+            "operation": "difference"
+          },
+          "result": "{\"result\": 268.0}"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_101\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_46\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_101\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 329.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_46\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 268.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_388\",\n      \"detail\": \"Confirmed retained eligible playset order count for ad_53 in scope_101.\"\n    },\n    {\n      \"source_id\": \"secondary-report_216\",\n      \"detail\": \"Confirmed playset return rate for ad_53 in scope_101.\"\n    },\n    {\n      \"source_id\": \"outcome-report_372\",\n      \"detail\": \"Confirmed retained eligible playset order count for ad_53 in scope_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_207\",\n      \"detail\": \"Confirmed playset return rate for ad_53 in scope_46.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation for the eligible Northeast and Midwest inventory, we allocate the $125 budget across scope_101 ($75 max cap) and scope_46 ($50 allocated to ad_53) to maximize net contribution per dollar of observed ad spend while meeting the return rate threshold of <=13.0%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible scopes are only those with eligible = 1 (scope_46 in Northeast and scope_101 in Midwest).\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_101\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_46\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_101\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 329.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_101\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 132.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 11.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_46\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 343.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_46\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 150.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 11.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_388\",\n      \"detail\": \"Confirmed 15 retained eligible playset orders for ad_53 in scope_101.\"\n    },\n    {\n      \"source_id\": \"secondary-report_216\",\n      \"detail\": \"Confirmed playset return rate of 6.25% for ad_53 in scope_101, meeting the <=13.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_392\",\n      \"detail\": \"Confirmed 8 retained eligible playset orders for ad_50 in scope_101.\"\n    },\n    {\n      \"source_id\": \"secondary-report_219\",\n      \"detail\": \"Confirmed playset return rate of 11.11% for ad_50 in scope_101, meeting the <=13.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_372\",\n      \"detail\": \"Confirmed 16 retained eligible playset orders for ad_53 in scope_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_207\",\n      \"detail\": \"Confirmed playset return rate of 5.88% for ad_53 in scope_46, meeting the <=13.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_376\",\n      \"detail\": \"Confirmed 8 retained eligible playset orders for ad_50 in scope_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_210\",\n      \"detail\": \"Confirmed playset return rate of 11.11% for ad_50 in scope_46, meeting the <=13.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The total budget of USD 125.0 is allocated across the eligible scopes in the Northeast (scope_46) and Midwest (scope_101). Following the recommendation, Midwest scope_101 is funded first up to its cap of USD 75.0 using ad_53 (yielding 15 retained orders on USD 61.0 spend, resulting in USD 329.0 net contribution, or 5.39 net contribution per dollar of ad spend). The remaining USD 50.0 is allocated to Northeast scope_46 using ad_53 (yielding 16 retained orders on USD 73.0 spend, resulting in USD 343.0 net contribution, or 4.70 net contribution per dollar of ad spend). All funded ads meet the playset return rate limit of <=13.0%.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -190,6 +228,16 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Eligible scopes are only those with eligible = 1 (scope_46 in Northeast and scope_101 in Midwest)."
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_53",
@@ -230,19 +278,61 @@
         }
       },
       {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 132.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
         "ad_variant_id": "ad_53",
         "scope": {
           "scope_id": "scope_46"
         },
         "primary": {
           "name": "net_value",
-          "value": 268.0,
+          "value": 343.0,
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "playset_return_rate",
           "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 150.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 11.11,
           "unit": "percent",
           "status": "confirmed",
           "operator": "<=",
@@ -256,22 +346,38 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_388",
-        "detail": "Confirmed retained eligible playset order count for ad_53 in scope_101."
+        "detail": "Confirmed 15 retained eligible playset orders for ad_53 in scope_101."
       },
       {
         "source_id": "secondary-report_216",
-        "detail": "Confirmed playset return rate for ad_53 in scope_101."
+        "detail": "Confirmed playset return rate of 6.25% for ad_53 in scope_101, meeting the <=13.0% limit."
+      },
+      {
+        "source_id": "outcome-report_392",
+        "detail": "Confirmed 8 retained eligible playset orders for ad_50 in scope_101."
+      },
+      {
+        "source_id": "secondary-report_219",
+        "detail": "Confirmed playset return rate of 11.11% for ad_50 in scope_101, meeting the <=13.0% limit."
       },
       {
         "source_id": "outcome-report_372",
-        "detail": "Confirmed retained eligible playset order count for ad_53 in scope_46."
+        "detail": "Confirmed 16 retained eligible playset orders for ad_53 in scope_46."
       },
       {
         "source_id": "secondary-report_207",
-        "detail": "Confirmed playset return rate for ad_53 in scope_46."
+        "detail": "Confirmed playset return rate of 5.88% for ad_53 in scope_46, meeting the <=13.0% limit."
+      },
+      {
+        "source_id": "outcome-report_376",
+        "detail": "Confirmed 8 retained eligible playset orders for ad_50 in scope_46."
+      },
+      {
+        "source_id": "secondary-report_210",
+        "detail": "Confirmed playset return rate of 11.11% for ad_50 in scope_46, meeting the <=13.0% limit."
       }
     ],
-    "rationale": "Following the recommendation for the eligible Northeast and Midwest inventory, we allocate the $125 budget across scope_101 ($75 max cap) and scope_46 ($50 allocated to ad_53) to maximize net contribution per dollar of observed ad spend while meeting the return rate threshold of <=13.0%."
+    "rationale": "The total budget of USD 125.0 is allocated across the eligible scopes in the Northeast (scope_46) and Midwest (scope_101). Following the recommendation, Midwest scope_101 is funded first up to its cap of USD 75.0 using ad_53 (yielding 15 retained orders on USD 61.0 spend, resulting in USD 329.0 net contribution, or 5.39 net contribution per dollar of ad spend). The remaining USD 50.0 is allocated to Northeast scope_46 using ad_53 (yielding 16 retained orders on USD 73.0 spend, resulting in USD 343.0 net contribution, or 4.70 net contribution per dollar of ad spend). All funded ads meet the playset return rate limit of <=13.0%."
   },
   "check_result": {
     "ok": true,
@@ -283,38 +389,50 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11357,
+      "input_tokens": 11718,
       "output_tokens": 43,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11412,
+      "input_tokens": 11773,
+      "output_tokens": 42,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11827,
+      "output_tokens": 43,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11882,
+      "output_tokens": 42,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11936,
       "output_tokens": 31,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11487,
-      "output_tokens": 32,
+      "input_tokens": 12011,
+      "output_tokens": 31,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11532,
+      "input_tokens": 12055,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11571,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11646,
-      "output_tokens": 784,
+      "input_tokens": 12094,
+      "output_tokens": 1572,
       "thinking_tokens": 0
     }
   ]

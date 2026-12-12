@@ -11,7 +11,7 @@ from agent.tools.ab_tests import get_ab_test
 from agent.tools.media import describe_media
 from agent.tools.video import get_video_segments
 
-LIST_KEYS = ("allocations", "decision_metrics", "creative_recommendations", "comparisons", "evidence_refs")
+LIST_KEYS = ("constraints", "allocations", "decision_metrics", "creative_recommendations", "comparisons", "evidence_refs")
 SIGNATURES = {
     "cost_per_outcome": ("spend", "outcomes"),
     "rate_pct": ("numerator", "denominator"),
@@ -101,6 +101,12 @@ class Toolbox:
         self.ads = {ad["ad_id"]: ad for ad in pack["ads"]}
         self.accepted = None
         self.check_result = None
+        # Net values produced by code: the pack's ranking, plus this case's calculate calls.
+        self.net_values = {
+            item["projected_net_value_usd"]
+            for scope in pack["recommendation"]["fill_order"]
+            for item in scope["ranking"] if "projected_net_value_usd" in item
+        }
         self.round = 1  # set by the loop
         self.held_back = None  # (round, plan, check) sent back for departing from the ranking
 
@@ -143,6 +149,8 @@ class Toolbox:
         result = getattr(calc, operation)(**args)
         if result is None:
             return _error("no result: missing value or zero denominator", "Report the value as null.")
+        if operation == "net_value":
+            self.net_values.add(result)
         return {"result": result}
 
     def _tool_check_plan(self, plan_json):
@@ -157,6 +165,12 @@ class Toolbox:
         self.check_result = result
         if not result["ok"]:
             return _error("; ".join(result["errors"]), "Fix these and call submit_plan again.")
+        unverified = self._uncalculated_net_values(plan)
+        if unverified and self.round < MAX_ROUNDS:
+            return _error(
+                f"These net values did not come from calculate: {unverified}",
+                "Call calculate with net_value for each option, then report exactly those results.",
+            )
         differences = departures(plan, self.pack)
         # A departure is accepted only on a later round, once the model has read the reply
         # and states its reason. Never on the last round: there's no turn left to answer.
@@ -172,3 +186,13 @@ class Toolbox:
             )
         self.accepted = plan
         return result
+
+    def _uncalculated_net_values(self, plan):
+        if self.pack["request"]["objective"] != "net_value":
+            return []
+        reported = [m.get("primary") or {} for m in plan["decision_metrics"]]
+        return [
+            p["value"] for p in reported
+            if "net" in str(p.get("name", "")).lower() and isinstance(p.get("value"), (int, float))
+            and not any(abs(p["value"] - known) <= 0.01 for known in self.net_values)
+        ]

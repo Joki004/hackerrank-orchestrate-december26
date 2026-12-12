@@ -150,9 +150,121 @@
       "round": 1,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "a": 18,
+              "b": 52
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['a', 'b']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "denominator": 52,
+              "numerator": 18
+            }
+          },
+          "result": "{\"result\": 34.62}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "numerator": 21,
+              "denominator": 46
+            }
+          },
+          "result": "{\"result\": 45.65}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "denominator": 53,
+              "numerator": 12
+            }
+          },
+          "result": "{\"result\": 22.64}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "denominator": 29,
+              "numerator": 9
+            }
+          },
+          "result": "{\"result\": 31.03}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "rate_pct",
+            "args": {
+              "denominator": 50,
+              "numerator": 16
+            }
+          },
+          "result": "{\"result\": 32.0}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "numerator": 31,
+              "denominator": 38
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 81.58}"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_34\"\n      },\n      \"allocation_usd\": 94.0\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_09\"\n      },\n      \"allocation_usd\": 74.0\n    }\n  ],\n  \"unallocated_budget_usd\": 23.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_34\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_delivery_failure_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_09\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_318\",\n      \"detail\": \"ad_87 cost per outcome and secondary failure rate in scope_34\"\n    },\n    {\n      \"source_id\": \"delivery_328\",\n      \"detail\": \"ad_87 cost per outcome and secondary failure rate in scope_09\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, funding ad_87 in scope_34 (USD 94.0) and scope_09 (USD 74.0) up to scope max spend limits, leaving USD 23.0 unallocated as recommended because remaining scope caps are reached and no other eligible scopes remain.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case (scope_09 and scope_34) and ads with ad_source 'campaign'.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_delivery_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 11.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_34\"\n      },\n      \"allocation_usd\": 94.0\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_09\"\n      },\n      \"allocation_usd\": 74.0\n    }\n  ],\n  \"unallocated_budget_usd\": 23.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_34\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_delivery_failure_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_09\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_318\",\n      \"detail\": \"Ad ad_87 in scope_34 achieved 20 confirmed outcomes at USD 2.80 cost per outcome and a secondary failure rate of 4.76%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"delivery_328\",\n      \"detail\": \"Ad ad_87 in scope_09 achieved 18 confirmed outcomes at USD 3.56 cost per outcome and a secondary failure rate of 5.26%, meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"The plan follows the recommendation to fund ad_87 up to the maximum spend limits in both approved scopes (scope_34 in Hyderabad and scope_09 in Pune), utilizing USD 94.0 in scope_34 and USD 74.0 in scope_09. This leaves USD 23.0 unallocated as no further capacity remains within the approved eligible scopes and budget constraints. For ad_87, the share of observed order starts that reached delivery is 34.62% (18 paid delivered out of 52 order starts) in scope_09 and 54.05% (20 paid delivered out of 37 order starts) in scope_34.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -160,6 +272,22 @@
     }
   ],
   "final_plan": {
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Fund only eligible scopes of this case (scope_09 and scope_34) and ads with ad_source 'campaign'."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "first_delivery_failure_rate",
+        "operator": "<=",
+        "value": 11.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_87",
@@ -226,14 +354,14 @@
     "evidence_refs": [
       {
         "source_id": "delivery_318",
-        "detail": "ad_87 cost per outcome and secondary failure rate in scope_34"
+        "detail": "Ad ad_87 in scope_34 achieved 20 confirmed outcomes at USD 2.80 cost per outcome and a secondary failure rate of 4.76%, meeting the limit."
       },
       {
         "source_id": "delivery_328",
-        "detail": "ad_87 cost per outcome and secondary failure rate in scope_09"
+        "detail": "Ad ad_87 in scope_09 achieved 18 confirmed outcomes at USD 3.56 cost per outcome and a secondary failure rate of 5.26%, meeting the limit."
       }
     ],
-    "rationale": "Following the recommendation, funding ad_87 in scope_34 (USD 94.0) and scope_09 (USD 74.0) up to scope max spend limits, leaving USD 23.0 unallocated as recommended because remaining scope caps are reached and no other eligible scopes remain."
+    "rationale": "The plan follows the recommendation to fund ad_87 up to the maximum spend limits in both approved scopes (scope_34 in Hyderabad and scope_09 in Pune), utilizing USD 94.0 in scope_34 and USD 74.0 in scope_09. This leaves USD 23.0 unallocated as no further capacity remains within the approved eligible scopes and budget constraints. For ad_87, the share of observed order starts that reached delivery is 34.62% (18 paid delivered out of 52 order starts) in scope_09 and 54.05% (20 paid delivered out of 37 order starts) in scope_34."
   },
   "check_result": {
     "ok": true,
@@ -245,8 +373,50 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 16562,
-      "output_tokens": 686,
+      "input_tokens": 16923,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 16991,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 17033,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 17075,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 17117,
+      "output_tokens": 27,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 17158,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 17197,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 17239,
+      "output_tokens": 950,
       "thinking_tokens": 0
     }
   ]
