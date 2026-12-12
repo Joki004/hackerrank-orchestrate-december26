@@ -126,15 +126,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "difference",
-            "args": {
-              "a": 137,
-              "b": 77
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Los Angeles pickup slots are out, so scope_79 max_spend_usd is 0.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 9.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_tiramisu_drink_order\",\n        \"value\": 3.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_760\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_103 in scope_59 (delivery_380).\"\n    },\n    {\n      \"source_id\": \"secondary-report_424\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 4.55% for ad_103 in scope_59 (delivery_380).\"\n    },\n    {\n      \"source_id\": \"outcome-report_758\",\n      \"detail\": \"Apparent winner on fulfilled volume in Orange County (scope_59) is ad_102 with 25 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_423\",\n      \"detail\": \"Ad_102 in Orange County (scope_59) had a cancellation rate of 19.35% (numerator 6, denominator 31), failing the limit.\"\n    }\n  ],\n  \"rationale\": \"Los Angeles slots are out, so scope_79 has max_spend_usd 0. In Orange County (scope_59), the apparent winner on fulfilled volume (ad_102, 25 outcomes) lost customers after ordering, with a cancellation rate of 19.35% (6 cancellations out of 31), which fails the <=9.0% limit. The ad we would actually buy is ad_103, which had a cancellation rate of 4.55% (1 cancellation out of 22) and meets the limit. Following the recommendation, ad_103 is allocated its max spend of $77.0 in Orange County (scope_59). With a total budget of $137.0, $77.0 is allocated to ad_103 in scope_59 and $60.0 remains unallocated because eligible scopes and passing ads are exhausted.\"\n}"
           },
-          "result": "{\"result\": 60.0}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -142,21 +138,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"CHAGEE has run out of Los Angeles pickup slots (scope_79 max_spend_usd is 0)\"},\n    {\"type\": \"other\", \"text\": \"Orange County apparent winner on fulfilled volume lost customers after ordering (ad_102 had 25 fulfilled paid orders in delivery_379 with 19.35% cancellation rate, failing the <= 9.0% limit)\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 9.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_drink_order\",\n        \"value\": 3.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_380\",\n      \"detail\": \"ad_103 in Orange County (scope_59) achieved cost per outcome of 3.48 USD with 4.55% paid pickup cancellation rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_424\",\n      \"detail\": \"Secondary report for ad_103 in scope_59 confirming 4.55% cancellation rate (1 numerator / 22 denominator).\"\n    },\n    {\n      \"source_id\": \"delivery_379\",\n      \"detail\": \"ad_102 (apparent winner on fulfilled volume in Orange County with 25 outcomes) had a paid pickup cancellation rate of 19.35% (failing limit <= 9.0%).\"\n    }\n  ],\n  \"rationale\": \"Los Angeles pickup slots are exhausted (scope_79 max_spend_usd is 0). In Orange County (scope_59), ad_102 delivered the highest fulfilled volume (25 outcomes in delivery_379) but lost customers after ordering, with a paid pickup cancellation rate of 19.35%, failing the <= 9.0% secondary limit. We buy ad_103 instead, which met the cancellation rate limit at 4.55% (delivery_380). Out of the total $137 budget, $77 is allocated to ad_103 in scope_59 up to its scope max spend limit, leaving $60 unallocated because no further eligible capacity or supported ads remain within the budget and scope constraints.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"CHAGEE has run out of Los Angeles pickup slots (scope_79 max_spend_usd is 0)\"},\n    {\"type\": \"other\", \"text\": \"Orange County apparent winner on fulfilled volume lost customers after ordering (ad_102 had 25 fulfilled paid orders in delivery_379 with 19.35% cancellation rate, failing the <= 9.0% limit)\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 9.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_drink_order\",\n        \"value\": 3.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_380\",\n      \"detail\": \"ad_103 in Orange County (scope_59) achieved cost per outcome of 3.48 USD with 4.55% paid pickup cancellation rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_424\",\n      \"detail\": \"Secondary report for ad_103 in scope_59 confirming 4.55% cancellation rate (1 numerator / 22 denominator).\"\n    },\n    {\n      \"source_id\": \"delivery_379\",\n      \"detail\": \"ad_102 (apparent winner on fulfilled volume in Orange County with 25 outcomes) had a paid pickup cancellation rate of 19.35% (failing limit <= 9.0%).\"\n    }\n  ],\n  \"rationale\": \"Los Angeles pickup slots are exhausted (scope_79 max_spend_usd is 0). In Orange County (scope_59), ad_102 delivered the highest fulfilled volume (25 outcomes in delivery_379) but lost customers after ordering, with a paid pickup cancellation rate of 19.35%, failing the <= 9.0% secondary limit. We buy ad_103 instead, which met the cancellation rate limit at 4.55% (delivery_380). Out of the total $137 budget, $77 is allocated to ad_103 in scope_59 up to its scope max spend limit, leaving $60 unallocated because no further eligible capacity or supported ads remain within the budget and scope constraints.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Los Angeles pickup slots are out, so scope_79 max_spend_usd is 0.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 9.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_103\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_tiramisu_drink_order\",\n        \"value\": 3.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_760\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_103 in scope_59 (delivery_380).\"\n    },\n    {\n      \"source_id\": \"secondary-report_424\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 4.55% for ad_103 in scope_59 (delivery_380).\"\n    },\n    {\n      \"source_id\": \"outcome-report_758\",\n      \"detail\": \"Apparent winner on fulfilled volume in Orange County (scope_59) is ad_102 with 25 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_423\",\n      \"detail\": \"Ad_102 in Orange County (scope_59) had a cancellation rate of 19.35% (numerator 6, denominator 31), failing the limit.\"\n    }\n  ],\n  \"rationale\": \"Los Angeles slots are out, so scope_79 has max_spend_usd 0. In Orange County (scope_59), the apparent winner on fulfilled volume (ad_102, with 25 fulfilled outcomes in delivery_379) lost customers after ordering, registering a cancellation rate of 19.35% (6 cancellations out of 31 orders, failing the <=9.0% secondary limit). Comparing this with the ad we would actually buy, ad_103, its cancellation rate is 4.55% (1 cancellation out of 22 orders in delivery_380), which successfully meets the limit. Out of the $137.0 total budget, $77.0 can go into the available pickup window in Orange County (scope_59) funding ad_103, leaving $60.0 unallocated as no other eligible scope or passing ad capacity remains.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -167,11 +151,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "CHAGEE has run out of Los Angeles pickup slots (scope_79 max_spend_usd is 0)"
-      },
-      {
-        "type": "other",
-        "text": "Orange County apparent winner on fulfilled volume lost customers after ordering (ad_102 had 25 fulfilled paid orders in delivery_379 with 19.35% cancellation rate, failing the <= 9.0% limit)"
+        "text": "Los Angeles pickup slots are out, so scope_79 max_spend_usd is 0."
       },
       {
         "type": "audit_floor",
@@ -197,7 +177,7 @@
           "scope_id": "scope_59"
         },
         "primary": {
-          "name": "cost_per_fulfilled_featured_drink_order",
+          "name": "cost_per_fulfilled_featured_tiramisu_drink_order",
           "value": 3.48,
           "unit": "USD",
           "status": "confirmed"
@@ -217,19 +197,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_380",
-        "detail": "ad_103 in Orange County (scope_59) achieved cost per outcome of 3.48 USD with 4.55% paid pickup cancellation rate."
+        "source_id": "outcome-report_760",
+        "detail": "Confirmed fulfilled paid featured tiramisu drink orders for ad_103 in scope_59 (delivery_380)."
       },
       {
         "source_id": "secondary-report_424",
-        "detail": "Secondary report for ad_103 in scope_59 confirming 4.55% cancellation rate (1 numerator / 22 denominator)."
+        "detail": "Confirmed paid pickup cancellation rate of 4.55% for ad_103 in scope_59 (delivery_380)."
       },
       {
-        "source_id": "delivery_379",
-        "detail": "ad_102 (apparent winner on fulfilled volume in Orange County with 25 outcomes) had a paid pickup cancellation rate of 19.35% (failing limit <= 9.0%)."
+        "source_id": "outcome-report_758",
+        "detail": "Apparent winner on fulfilled volume in Orange County (scope_59) is ad_102 with 25 outcomes."
+      },
+      {
+        "source_id": "secondary-report_423",
+        "detail": "Ad_102 in Orange County (scope_59) had a cancellation rate of 19.35% (numerator 6, denominator 31), failing the limit."
       }
     ],
-    "rationale": "Los Angeles pickup slots are exhausted (scope_79 max_spend_usd is 0). In Orange County (scope_59), ad_102 delivered the highest fulfilled volume (25 outcomes in delivery_379) but lost customers after ordering, with a paid pickup cancellation rate of 19.35%, failing the <= 9.0% secondary limit. We buy ad_103 instead, which met the cancellation rate limit at 4.55% (delivery_380). Out of the total $137 budget, $77 is allocated to ad_103 in scope_59 up to its scope max spend limit, leaving $60 unallocated because no further eligible capacity or supported ads remain within the budget and scope constraints."
+    "rationale": "Los Angeles slots are out, so scope_79 has max_spend_usd 0. In Orange County (scope_59), the apparent winner on fulfilled volume (ad_102, with 25 fulfilled outcomes in delivery_379) lost customers after ordering, registering a cancellation rate of 19.35% (6 cancellations out of 31 orders, failing the <=9.0% secondary limit). Comparing this with the ad we would actually buy, ad_103, its cancellation rate is 4.55% (1 cancellation out of 22 orders in delivery_380), which successfully meets the limit. Out of the $137.0 total budget, $77.0 can go into the available pickup window in Orange County (scope_59) funding ad_103, leaving $60.0 unallocated as no other eligible scope or passing ad capacity remains."
   },
   "check_result": {
     "ok": true,
@@ -241,20 +225,14 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14778,
-      "output_tokens": 31,
+      "input_tokens": 15089,
+      "output_tokens": 857,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14816,
-      "output_tokens": 827,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15661,
-      "output_tokens": 827,
+      "input_tokens": 15964,
+      "output_tokens": 857,
       "thinking_tokens": 0
     }
   ]

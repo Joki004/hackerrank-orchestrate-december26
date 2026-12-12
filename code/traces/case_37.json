@@ -49,6 +49,13 @@
         {
           "tool": "describe_media",
           "args": {
+            "ad_id": "ad_97"
+          },
+          "result": "{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"The image features two models in a vintage-themed room. On the left, a woman stands near a wooden table holding a boombox. On the right, a man wearing Puma gear sits on a speaker. A Puma logo is in the top-left corner, and a cart is in the background on the right.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a dark top, a red plaid skirt, and red shoes, standing near the back wall.\"}, {\"description\": \"A man wearing a dark patterned jacket and trousers with orange stripes, an orange shirt, a dark baseball cap, and red-and-yellow sneakers, sitting on a red speaker.\"}], \"product\": \"Puma clothing and footwear\", \"background\": \"A vintage room with beige walls, a wooden table, a boombox, framed posters, and a metal cart with a fan on top.\", \"dominant_colours\": [\"brown\", \"red\", \"beige\", \"blue\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
             "ad_id": "ad_98"
           },
           "result": "{\"media_path\": \"media/puma/app-exclusive-drops-1080446293931056.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman is looking at her phone while leaning against a white block in a studio setting with purple lighting. A Puma logo is visible in the top right corner.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman with braided hair, wearing a black and white Puma track jacket over a white t-shirt, holding a black smartphone and looking forward.\"}], \"product\": \"Smartphone, Puma jacket\", \"background\": \"Studio setting with white surfaces and purple and pink lighting.\", \"dominant_colours\": [\"purple\", \"black\", \"white\"], \"cta\": null}}"
@@ -59,11 +66,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "check_plan",
           "args": {
-            "ad_id": "ad_97"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_655\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_656\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_655\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.91,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_656\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 20.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Fund ad_98 as it achieved the lowest cost per fulfilled first app order in scope_655 (USD 6.79) and is the credited creative in scope_656 / delivery records.\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2768\",\n      \"detail\": \"Confirmed fulfilled first app orders for delivery_1314 (ad_98) in scope_655.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1383\",\n      \"detail\": \"Confirmed seven day uninstall rate for delivery_1314 (ad_98) in scope_655 is 7.91%, meeting the limit <= 10.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_131\",\n      \"detail\": \"Max spend limit of USD 65.0 for ad_98 in scope_655.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2772\",\n      \"detail\": \"Confirmed fulfilled first app orders for delivery_1316 (ad_98) in scope_656.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1385\",\n      \"detail\": \"Confirmed seven day uninstall rate for delivery_1316 (ad_98) in scope_656 is 6.25%, meeting the limit <= 10.0%.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_98 in scope_655 (Colorado) up to its ad limit of USD 65.0, and in scope_656 (Texas) up to its scope max spend of USD 35.0, where delivery-level results support it and both meet the secondary limit of <= 10.0% seven day uninstall rate. USD 30.0 remains unallocated because there are no further approved scopes or ad limits to fund within the USD 130.0 total budget.\"\n}"
           },
-          "result": "{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"The image features two models in a vintage-themed room. On the left, a woman stands near a wooden table holding a boombox. On the right, a man wearing Puma gear sits on a speaker. A Puma logo is in the top-left corner, and a cart is in the background on the right.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a dark top, a red plaid skirt, and red shoes, standing near the back wall.\"}, {\"description\": \"A man wearing a dark patterned jacket and trousers with orange stripes, an orange shirt, a dark baseball cap, and red-and-yellow sneakers, sitting on a red speaker.\"}], \"product\": \"Puma clothing and footwear\", \"background\": \"A vintage room with beige walls, a wooden table, a boombox, framed posters, and a metal cart with a fan on top.\", \"dominant_colours\": [\"brown\", \"red\", \"beige\", \"blue\"], \"cta\": null}}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -73,7 +80,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"},\n    {\"type\": \"other\", \"text\": \"Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_655\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_656\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_655\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.91,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_656\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 20.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Fund ad_98 as it achieved the lowest cost per fulfilled first app order (USD 6.79 in Colorado and USD 20.19 in Texas) while meeting the secondary limit.\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2768\",\n      \"detail\": \"Confirmed 154 fulfilled first app orders for ad_98 in scope_655.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1383\",\n      \"detail\": \"Confirmed 7.91% seven-day uninstall rate for ad_98 in scope_655.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2772\",\n      \"detail\": \"Confirmed 55 fulfilled first app orders for ad_98 in scope_656.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1385\",\n      \"detail\": \"Confirmed 6.25% seven-day uninstall rate for ad_98 in scope_656.\"\n    },\n    {\n      \"source_id\": \"ad-limit_131\",\n      \"detail\": \"Ad limit of USD 65.0 for ad_98 in scope_655.\"\n    }\n  ],\n  \"rationale\": \"Ad_98 is funded in both Colorado (scope_655) and Texas (scope_656) because it successfully meets the secondary seven-day uninstall rate limit (<=10.0%) and achieves strong primary performance in cost per fulfilled first app order (USD 6.79 in Colorado and USD 20.19 in Texas). In Colorado, ad_98 reaches its max spend cap of USD 65.0. In Texas, ad_98 is allocated USD 35.0, fully utilizing the available budget of USD 130.0. USD 30.0 remains unallocated because scope caps and available delivery-level support are fully met.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_655\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_656\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_655\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.91,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_656\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 20.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Fund ad_98 as it achieved the lowest cost per fulfilled first app order in scope_655 (USD 6.79) and is the credited creative in scope_656 / delivery records.\",\n      \"reference\": \"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2768\",\n      \"detail\": \"Confirmed fulfilled first app orders for delivery_1314 (ad_98) in scope_655.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1383\",\n      \"detail\": \"Confirmed seven day uninstall rate for delivery_1314 (ad_98) in scope_655 is 7.91%, meeting the limit <= 10.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_131\",\n      \"detail\": \"Max spend limit of USD 65.0 for ad_98 in scope_655.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2772\",\n      \"detail\": \"Confirmed fulfilled first app orders for delivery_1316 (ad_98) in scope_656.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1385\",\n      \"detail\": \"Confirmed seven day uninstall rate for delivery_1316 (ad_98) in scope_656 is 6.25%, meeting the limit <= 10.0%.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_98 in scope_655 (Colorado) up to its ad limit of USD 65.0, and in scope_656 (Texas) up to its scope max spend of USD 35.0, where delivery-level results support it and both meet the secondary limit of <= 10.0% seven day uninstall rate. USD 30.0 remains unallocated because there are no further approved scopes or ad limits to fund within the USD 130.0 total budget.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -87,8 +94,10 @@
         "text": "Use the available room in each approved market where the delivery-level results support it."
       },
       {
-        "type": "other",
-        "text": "Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+        "type": "audit_floor",
+        "metric": "seven_day_uninstall_rate",
+        "operator": "<=",
+        "value": 10.0
       }
     ],
     "allocations": [
@@ -156,7 +165,7 @@
       {
         "ad_variant_id": "ad_98",
         "element": "ad_copy",
-        "proposed_change": "Fund ad_98 as it achieved the lowest cost per fulfilled first app order (USD 6.79 in Colorado and USD 20.19 in Texas) while meeting the secondary limit.",
+        "proposed_change": "Fund ad_98 as it achieved the lowest cost per fulfilled first app order in scope_655 (USD 6.79) and is the credited creative in scope_656 / delivery records.",
         "reference": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order."
       }
     ],
@@ -164,26 +173,26 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2768",
-        "detail": "Confirmed 154 fulfilled first app orders for ad_98 in scope_655."
+        "detail": "Confirmed fulfilled first app orders for delivery_1314 (ad_98) in scope_655."
       },
       {
         "source_id": "secondary-report_1383",
-        "detail": "Confirmed 7.91% seven-day uninstall rate for ad_98 in scope_655."
-      },
-      {
-        "source_id": "outcome-report_2772",
-        "detail": "Confirmed 55 fulfilled first app orders for ad_98 in scope_656."
-      },
-      {
-        "source_id": "secondary-report_1385",
-        "detail": "Confirmed 6.25% seven-day uninstall rate for ad_98 in scope_656."
+        "detail": "Confirmed seven day uninstall rate for delivery_1314 (ad_98) in scope_655 is 7.91%, meeting the limit <= 10.0%."
       },
       {
         "source_id": "ad-limit_131",
-        "detail": "Ad limit of USD 65.0 for ad_98 in scope_655."
+        "detail": "Max spend limit of USD 65.0 for ad_98 in scope_655."
+      },
+      {
+        "source_id": "outcome-report_2772",
+        "detail": "Confirmed fulfilled first app orders for delivery_1316 (ad_98) in scope_656."
+      },
+      {
+        "source_id": "secondary-report_1385",
+        "detail": "Confirmed seven day uninstall rate for delivery_1316 (ad_98) in scope_656 is 6.25%, meeting the limit <= 10.0%."
       }
     ],
-    "rationale": "Ad_98 is funded in both Colorado (scope_655) and Texas (scope_656) because it successfully meets the secondary seven-day uninstall rate limit (<=10.0%) and achieves strong primary performance in cost per fulfilled first app order (USD 6.79 in Colorado and USD 20.19 in Texas). In Colorado, ad_98 reaches its max spend cap of USD 65.0. In Texas, ad_98 is allocated USD 35.0, fully utilizing the available budget of USD 130.0. USD 30.0 remains unallocated because scope caps and available delivery-level support are fully met."
+    "rationale": "Following the recommendation, we fund ad_98 in scope_655 (Colorado) up to its ad limit of USD 65.0, and in scope_656 (Texas) up to its scope max spend of USD 35.0, where delivery-level results support it and both meet the secondary limit of <= 10.0% seven day uninstall rate. USD 30.0 remains unallocated because there are no further approved scopes or ad limits to fund within the USD 130.0 total budget."
   },
   "check_result": {
     "ok": true,
@@ -195,20 +204,20 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6008,
-      "output_tokens": 21,
+      "input_tokens": 6319,
+      "output_tokens": 42,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6226,
-      "output_tokens": 21,
+      "input_tokens": 6841,
+      "output_tokens": 1164,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6532,
-      "output_tokens": 1127,
+      "input_tokens": 8023,
+      "output_tokens": 1164,
       "thinking_tokens": 0
     }
   ]

@@ -45,11 +45,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 112.0,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1694\",\n      \"detail\": \"Ad 124 initial coastal orders placed count is 190.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Ad 124 final retained eligible coastal collection orders count is 112.\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Ad 124 coastal collection return rate is 6.32%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1692\",\n      \"detail\": \"Ad 123 initial coastal orders placed count is 488.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1696\",\n      \"detail\": \"Ad 123 final retained eligible coastal collection orders count is 80.\"\n    },\n    {\n      \"source_id\": \"secondary-report_912\",\n      \"detail\": \"Ad 123 coastal collection return rate is 5.74%.\"\n    }\n  ],\n  \"rationale\": \"The client asks why featured Coastal Collection orders placed and the final result disagree. For ad_123, 488 orders were initially placed (outcome-report_1692), but after returns and exclusions (such as items returned, unfulfilled, or orders tied to a different SKU, per outcome-report_1696), the final retained eligible coastal collection orders dropped to 80. Similarly, for ad_124, 190 orders were initially placed (outcome-report_1694), and 112 were retained (outcome-report_1695). The discrepancy is due to product returns, unfulfillments, and SKU exclusions occurring between order placement and the final retained outcome count. The next $155 should go to ad_124 in scope_349 following the recommendation, as ad_124 achieves a lower cost per outcome ($8.55) and higher projected net value compared to ad_123, while meeting the secondary return rate limit of <=8.0% (6.32%, secondary-report_913).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1694\",\n      \"detail\": \"Ad 124 initial orders placed: 190\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Ad 124 retained eligible orders: 112\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Ad 124 coastal collection return rate: 6.32%\"\n    }\n  ],\n  \"rationale\": \"The client asks why featured Coastal Collection orders placed and the final result disagree (e.g., ad_124 had 190 orders placed per outcome-report_1694 but 112 retained eligible orders per outcome-report_1695 due to returns, unfulfilled items, or orders tied to different SKUs). Following the recommendation, the next $155 should go to ad_124 in scope_349, which has the lower cost per outcome ($8.55) and higher projected net value ($601.0) while meeting the secondary return rate limit of <=8.0% (actual 6.32% per secondary-report_913).\"\n}"
           },
-          "result": "{\"error\": \"These net values did not come from calculate: [112.0]\", \"hint\": \"Call calculate with net_value for each option, then report exactly those results.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -57,27 +57,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "net_value",
-            "args": {
-              "spend": 958.08,
-              "value_per_outcome": 42,
-              "outcomes": 112,
-              "incentive": 0
-            }
-          },
-          "result": "{\"result\": 3745.92}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3745.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1694\",\n      \"detail\": \"Ad 124 initial coastal orders placed count is 190.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Ad 124 final retained eligible coastal collection orders count is 112.\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Ad 124 coastal collection return rate is 6.32%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1692\",\n      \"detail\": \"Ad 123 initial coastal orders placed count is 488.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1696\",\n      \"detail\": \"Ad 123 final retained eligible coastal collection orders count is 80.\"\n    },\n    {\n      \"source_id\": \"secondary-report_912\",\n      \"detail\": \"Ad 123 coastal collection return rate is 5.74%.\"\n    }\n  ],\n  \"rationale\": \"The client asks why featured Coastal Collection orders placed and the final result disagree. For ad_123, 488 orders were initially placed (outcome-report_1692), but after returns and exclusions (such as items returned, unfulfilled, or orders tied to a different SKU, per outcome-report_1696), the final retained eligible coastal collection orders dropped to 80. Similarly, for ad_124, 190 orders were initially placed (outcome-report_1694), and 112 were retained (outcome-report_1695). The discrepancy is due to product returns, unfulfillments, and SKU exclusions occurring between order placement and the final retained outcome count. The next $155 should go to ad_124 in scope_349 following the recommendation, as ad_124 achieves a lower cost per outcome ($8.55) and higher net value ($3,745.92, calculated via net_value) compared to ad_123, while meeting the secondary return rate limit of <=8.0% (6.32%, secondary-report_913).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1694\",\n      \"detail\": \"Ad 124 initial orders placed: 190\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Ad 124 retained eligible orders: 112\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Ad 124 coastal collection return rate: 6.32%\"\n    }\n  ],\n  \"rationale\": \"The client asks why featured Coastal Collection orders placed and the final result disagree (e.g., ad_124 had 190 orders placed per outcome-report_1694 but 112 retained eligible orders per outcome-report_1695 due to returns, unfulfilled items, or orders tied to different SKUs). Following the recommendation, the next $155 should go to ad_124 in scope_349, which has the lower cost per outcome ($8.55) and higher projected net value ($601.0) while meeting the secondary return rate limit of <=8.0% (actual 6.32% per secondary-report_913).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -85,7 +67,12 @@
     }
   ],
   "final_plan": {
-    "constraints": [],
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_124",
@@ -104,9 +91,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 3745.92,
+          "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -124,30 +111,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1694",
-        "detail": "Ad 124 initial coastal orders placed count is 190."
+        "detail": "Ad 124 initial orders placed: 190"
       },
       {
         "source_id": "outcome-report_1695",
-        "detail": "Ad 124 final retained eligible coastal collection orders count is 112."
+        "detail": "Ad 124 retained eligible orders: 112"
       },
       {
         "source_id": "secondary-report_913",
-        "detail": "Ad 124 coastal collection return rate is 6.32%."
-      },
-      {
-        "source_id": "outcome-report_1692",
-        "detail": "Ad 123 initial coastal orders placed count is 488."
-      },
-      {
-        "source_id": "outcome-report_1696",
-        "detail": "Ad 123 final retained eligible coastal collection orders count is 80."
-      },
-      {
-        "source_id": "secondary-report_912",
-        "detail": "Ad 123 coastal collection return rate is 5.74%."
+        "detail": "Ad 124 coastal collection return rate: 6.32%"
       }
     ],
-    "rationale": "The client asks why featured Coastal Collection orders placed and the final result disagree. For ad_123, 488 orders were initially placed (outcome-report_1692), but after returns and exclusions (such as items returned, unfulfilled, or orders tied to a different SKU, per outcome-report_1696), the final retained eligible coastal collection orders dropped to 80. Similarly, for ad_124, 190 orders were initially placed (outcome-report_1694), and 112 were retained (outcome-report_1695). The discrepancy is due to product returns, unfulfillments, and SKU exclusions occurring between order placement and the final retained outcome count. The next $155 should go to ad_124 in scope_349 following the recommendation, as ad_124 achieves a lower cost per outcome ($8.55) and higher net value ($3,745.92, calculated via net_value) compared to ad_123, while meeting the secondary return rate limit of <=8.0% (6.32%, secondary-report_913)."
+    "rationale": "The client asks why featured Coastal Collection orders placed and the final result disagree (e.g., ad_124 had 190 orders placed per outcome-report_1694 but 112 retained eligible orders per outcome-report_1695 due to returns, unfulfilled items, or orders tied to different SKUs). Following the recommendation, the next $155 should go to ad_124 in scope_349, which has the lower cost per outcome ($8.55) and higher projected net value ($601.0) while meeting the secondary return rate limit of <=8.0% (actual 6.32% per secondary-report_913)."
   },
   "check_result": {
     "ok": true,
@@ -159,20 +134,14 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5697,
-      "output_tokens": 833,
+      "input_tokens": 6008,
+      "output_tokens": 632,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6580,
-      "output_tokens": 48,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6644,
-      "output_tokens": 849,
+      "input_tokens": 6658,
+      "output_tokens": 632,
       "thinking_tokens": 0
     }
   ]

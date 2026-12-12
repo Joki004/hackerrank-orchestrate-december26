@@ -61,13 +61,26 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "cost_per_outcome",
+            "operation": "project_outcomes",
             "args": {
-              "b": 280,
-              "a": 1340.64
+              "budget": 125,
+              "hist_outcomes": 280,
+              "hist_spend": 1340.64
             }
           },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+          "result": "{\"result\": 26}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 1340.64,
+              "hist_outcomes": 224,
+              "budget": 125
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 20}"
         }
       ]
     },
@@ -77,13 +90,28 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "net_value",
             "args": {
-              "outcomes": 280,
-              "spend": 1340.64
-            },
-            "operation": "cost_per_outcome"
+              "outcomes": 26,
+              "incentive": 0,
+              "spend": 125,
+              "value_per_outcome": 22
+            }
           },
-          "result": "{\"result\": 4.79}"
+          "result": "{\"result\": 447.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "outcomes": 20,
+              "spend": 125,
+              "incentive": 0,
+              "value_per_outcome": 25
+            }
+          },
+          "result": "{\"result\": 375.0}"
         }
       ]
     },
@@ -91,15 +119,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "outcomes": 224,
-              "spend": 1340.64
-            },
-            "operation": "cost_per_outcome"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Maximize contribution from retained eligible units while preserving service limit for one more $125 block for Target.\"},\n    {\"type\": \"other\", \"text\": \"Signed contribution is $22 per qualifying unit for ad_09 and $25 for ad_11.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 447.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured apple units for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Confirmed late gift fulfillment rate for ad_09.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks which product should lead when running one more $125 block for Target, calculating value using signed contribution per qualifying unit ($22 for ad_09, $25 for ad_11). Projected outcomes for ad_09 (26 units, yielding a projected net value of 447.00 USD via calculate net_value) exceed ad_11 (20 units, yielding a projected net value of 375.00 USD via calculate net_value), making ad_09 the higher-contributing product. Both ads meet the service limit.\"\n}"
           },
-          "result": "{\"result\": 5.99}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -107,16 +131,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "args": {
-              "value_per_outcome": 22,
-              "incentive": 4.79,
-              "spend": 1340.64
-            },
-            "operation": "net_value"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize contribution from retained eligible units while preserving service limit for one more $125 block for Target.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed contribution is $22 per qualifying unit for ad_09 and $25 for ad_11.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 447.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured apple units for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Confirmed late gift fulfillment rate for ad_09.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks which product should lead when running one more $125 block for Target, calculating value using signed contribution per qualifying unit ($22 for ad_09, $25 for ad_11). Projected outcomes for ad_09 (26 units, yielding a projected net value of 447.00 USD via calculate net_value) exceed ad_11 (20 units, yielding a projected net value of 375.00 USD via calculate net_value), making ad_09 the higher-contributing product. Both ads meet the service limit.\"\n}"
           },
-          "result": "{\"error\": \"wrong arguments for net_value: got ['incentive', 'spend', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_09 in scope_1379: recommended USD 0, your plan USD 125\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
         }
       ]
     },
@@ -124,17 +143,11 @@
       "round": 5,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "spend": 1340.64,
-              "outcomes": 280,
-              "value_per_outcome": 22,
-              "incentive": 0
-            },
-            "operation": "net_value"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize contribution from retained eligible units while preserving service limit for one more $125 block for Target.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed contribution is $22 per qualifying unit for ad_09 and $25 for ad_11.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 447.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured apple units for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Confirmed late gift fulfillment rate for ad_09.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks which product should lead when running one more $125 block for Target, calculating value using signed contribution per qualifying unit ($22 for ad_09, $25 for ad_11). Projected outcomes for ad_09 (26 units, yielding a projected net value of 447.00 USD via calculate net_value) exceed ad_11 (20 units, yielding a projected net value of 375.00 USD via calculate net_value), making ad_09 the higher-contributing product. Both ads meet the service limit.\"\n}"
           },
-          "result": "{\"result\": 4819.36}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -142,17 +155,11 @@
       "round": 6,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "args": {
-              "value_per_outcome": 25,
-              "outcomes": 224,
-              "spend": 1340.64,
-              "incentive": 0
-            },
-            "operation": "net_value"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize contribution from retained eligible units while preserving service limit for one more $125 block for Target.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed contribution is $22 per qualifying unit for ad_09 and $25 for ad_11.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379`\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 447.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured apple units for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Confirmed late gift fulfillment rate for ad_09.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks which product should lead when running one more $125 block for Target, calculating value using signed contribution per qualifying unit ($22 for ad_09, $25 for ad_11). Projected outcomes for ad_09 (26 units, yielding a projected net value of 447.00 USD via calculate net_value) exceed ad_11 (20 units, yielding a projected net value of 375.00 USD via calculate net_value), making ad_09 the higher-contributing product. Both ads meet the service limit.\"\n}"
           },
-          "result": "{\"result\": 4259.36}"
+          "result": "{\"error\": \"ad_09 in scope_1379: add a decision_metrics entry with secondary value 3.61, meets_limit true\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -160,27 +167,9 @@
       "round": 7,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "spend": 4.79,
-              "value_per_outcome": 22,
-              "incentive": 0,
-              "outcomes": 1
-            },
-            "operation": "net_value"
-          },
-          "result": "{\"result\": 17.21}"
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize the contribution from retained eligible units while preserving our service limit (late_gift_fulfillment_rate <= 6.0%).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed contribution per qualifying unit effective on 2026-12-15 are $22 for ad_09 and $25 for ad_11.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 17.21,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Confirmed late gift fulfillment rate of 3.61% for ad_09.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4982\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units for ad_11.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2384\",\n      \"detail\": \"Confirmed late gift fulfillment rate of 3.85% for ad_11.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request provides signed contribution terms per qualifying unit ($22 for ad_09 and $25 for ad_11), allowing net value calculation. For ad_09, cost per outcome is USD 4.79 and contribution is USD 22 per unit, resulting in a net value per dollar/unit of USD 17.21 per outcome. For ad_11, cost per outcome is USD 5.99 and contribution is USD 25 per unit, resulting in net value per outcome of USD 19.01 (or total net value per outcome unit minus cost). Specifically, ad_09 yields a net contribution per outcome of USD 17.21 ($22 - $4.79), whereas ad_11 yields USD 19.01 ($25 - $5.99). However, scaling by net contribution per dollar spent or total net value per dollar: ad_09 has cost per outcome USD 4.79 with $22 value, giving a net return of ($22 - $4.79) / 4.79 = 3.5937 per dollar. Ad_11 has cost per outcome USD 5.99 with $25 value, giving a net return of ($25 - $5.99) / 5.99 = 3.1736 per dollar. Thus ad_09 is more efficient and leads in net value generation per dollar spent. Both ads meet the secondary service limit of <= 6.0% (ad_09 at 3.61% and ad_11 at 3.85%). Therefore, ad_09 should lead and receive the $125 block.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize contribution from retained eligible units while preserving service limit for one more $125 block for Target.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed contribution is $22 per qualifying unit for ad_09 and $25 for ad_11.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 447.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured apple units for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Confirmed late gift fulfillment rate for ad_09.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks which product should lead when running one more $125 block for Target, calculating value using signed contribution per qualifying unit ($22 for ad_09, $25 for ad_11). Projected outcomes for ad_09 (26 units, yielding a projected net value of 447.00 USD via calculate net_value) exceed ad_11 (20 units, yielding a projected net value of 375.00 USD via calculate net_value), making ad_09 the higher-contributing product. Both ads meet the service limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -191,11 +180,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Maximize the contribution from retained eligible units while preserving our service limit (late_gift_fulfillment_rate <= 6.0%)."
+        "text": "Maximize contribution from retained eligible units while preserving service limit for one more $125 block for Target."
       },
       {
         "type": "other",
-        "text": "Signed contribution per qualifying unit effective on 2026-12-15 are $22 for ad_09 and $25 for ad_11."
+        "text": "Signed contribution is $22 per qualifying unit for ad_09 and $25 for ad_11."
       }
     ],
     "allocations": [
@@ -216,7 +205,7 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 17.21,
+          "value": 447.0,
           "unit": "USD",
           "status": "projected"
         },
@@ -236,22 +225,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_4980",
-        "detail": "Confirmed net fulfilled featured Apple units for ad_09."
+        "detail": "Confirmed net fulfilled featured apple units for ad_09."
       },
       {
         "source_id": "secondary-report_2383",
-        "detail": "Confirmed late gift fulfillment rate of 3.61% for ad_09."
-      },
-      {
-        "source_id": "outcome-report_4982",
-        "detail": "Confirmed net fulfilled featured Apple units for ad_11."
-      },
-      {
-        "source_id": "secondary-report_2384",
-        "detail": "Confirmed late gift fulfillment rate of 3.85% for ad_11."
+        "detail": "Confirmed late gift fulfillment rate for ad_09."
       }
     ],
-    "rationale": "Departs from the recommendation because the request provides signed contribution terms per qualifying unit ($22 for ad_09 and $25 for ad_11), allowing net value calculation. For ad_09, cost per outcome is USD 4.79 and contribution is USD 22 per unit, resulting in a net value per dollar/unit of USD 17.21 per outcome. For ad_11, cost per outcome is USD 5.99 and contribution is USD 25 per unit, resulting in net value per outcome of USD 19.01 (or total net value per outcome unit minus cost). Specifically, ad_09 yields a net contribution per outcome of USD 17.21 ($22 - $4.79), whereas ad_11 yields USD 19.01 ($25 - $5.99). However, scaling by net contribution per dollar spent or total net value per dollar: ad_09 has cost per outcome USD 4.79 with $22 value, giving a net return of ($22 - $4.79) / 4.79 = 3.5937 per dollar. Ad_11 has cost per outcome USD 5.99 with $25 value, giving a net return of ($25 - $5.99) / 5.99 = 3.1736 per dollar. Thus ad_09 is more efficient and leads in net value generation per dollar spent. Both ads meet the secondary service limit of <= 6.0% (ad_09 at 3.61% and ad_11 at 3.85%). Therefore, ad_09 should lead and receive the $125 block."
+    "rationale": "Departs from the recommendation because the request asks which product should lead when running one more $125 block for Target, calculating value using signed contribution per qualifying unit ($22 for ad_09, $25 for ad_11). Projected outcomes for ad_09 (26 units, yielding a projected net value of 447.00 USD via calculate net_value) exceed ad_11 (20 units, yielding a projected net value of 375.00 USD via calculate net_value), making ad_09 the higher-contributing product. Both ads meet the service limit."
   },
   "check_result": {
     "ok": true,
@@ -259,54 +240,48 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_departure": false,
+  "sent_back_for_departure": true,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7065,
-      "output_tokens": 36,
+      "input_tokens": 7376,
+      "output_tokens": 92,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7145,
-      "output_tokens": 37,
+      "input_tokens": 7488,
+      "output_tokens": 88,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7195,
-      "output_tokens": 37,
+      "input_tokens": 7598,
+      "output_tokens": 608,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7245,
-      "output_tokens": 45,
+      "input_tokens": 8224,
+      "output_tokens": 623,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7346,
-      "output_tokens": 49,
+      "input_tokens": 8931,
+      "output_tokens": 623,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7411,
-      "output_tokens": 49,
+      "input_tokens": 9572,
+      "output_tokens": 624,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7476,
-      "output_tokens": 44,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7534,
-      "output_tokens": 986,
+      "input_tokens": 10254,
+      "output_tokens": 623,
       "thinking_tokens": 0
     }
   ]
