@@ -97,6 +97,7 @@ code/
 - **Free tier was too small:** ~15 requests/min and 500 requests/day; a full run needs ~1,500 calls plus testing.
 - **Paid tier enabled** (Tier 1). Listed price: $0.30 per 1M input tokens, $2.50 per 1M output tokens. Estimate ~$0.02 per case, ~$10 per full run.
 - **Hard monthly spending cap: 150 PLN** on the Gemini project (usage is suspended when reached).
+- **Media descriptions:** one-off cost ~$0.17 for 88 files (60 images, 28 videos), cached in `code/cache/media/`.
 
 ## 6. Tests
 Sample cases with known answers in `dataset/sample_output.csv`:
@@ -137,3 +138,10 @@ Sample cases with known answers in `dataset/sample_output.csv`:
 | 17:40 | Free Gemini tier too small (500 req/day vs ~1,500 per run). Enabled paid tier, hard monthly cap 150 PLN. |
 | 17:45 | Data rules verified on case_01: the as_of filter reproduces the worked answer. Phase 3 (tools) started. |
 | 17:50 | Schedule adjusted: phase 3 (tools) 17:45–19:00, phase 4 (end to end) 19:00–22:00, phase 5 (testing) 22:00–00:30. |
+| 18:05 | Evidence pack built (db.py, evidence.py): as_of rules applied, superseded reports kept with the newest marked "latest", request numbers converted. Builds for all 537 cases. |
+| 18:15 | Build order: calculator and check_plan before media tools, because they're on the critical path to a safe answer. |
+| 18:25 | calculate.py and check_plan built. All 37 worked sample plans pass check_plan with zero errors (checks aren't too strict); 6 kinds of broken plan are all caught. Written in the claude.ai planning chat. |
+| 18:35 | get_ab_test and get_video_segments built, reproducing case_01's worked numbers (arms $6/12% vs $9/4%; best CTA segment 00:03–00:04). The pack lists the available A/B tests and video segments. |
+| 18:50 | Gemini API verified (paid tier, gemini-3.5-flash-lite). llm.py: one shared client, retries on 429/5xx, input/output/thinking tokens logged for the usage report. |
+| 19:10 | describe_media prompt enriched (framing, verbatim text with positions, audio separate, sound-off readability, 2-second opening steps) because several question types depend on them. Timestamps in answers come from video segment reports; descriptions explain what is shown. |
+| 19:15 | Phase 3 done: all 88 media described and cached (~$0.17). requirements.txt added. |
