@@ -80,6 +80,18 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_171"
+          },
+          "result": "{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A full-length medium shot of a male model posing against a plain white background, wearing a black Nike polo shirt and black trousers.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A man with short dark hair, wearing a black polo shirt, posing for the camera with his head turned slightly to his left.\"}], \"product\": {\"brand\": \"Nike\", \"type\": \"polo shirt\", \"color\": \"black\", \"details\": \"short sleeves, collared neckline with button placket, white Nike logo embroidered on the left chest\"}, \"background\": \"plain white studio backdrop\", \"dominant_colours\": [\"black\", \"white\", \"grey\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "get_ab_test",
           "args": {
             "comparison_id": "ab-test_411"
@@ -89,24 +101,24 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund eligible scope scope_202 up to max spend USD 120.0\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_171\", \"scope\": {\"scope_id\": \"scope_202\"}, \"allocation_usd\": 120.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\"scope_id\": \"scope_202\"},\n      \"primary\": {\"name\": \"cost_per_completed_first_app_order\", \"value\": 3.81, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"opening line of ad copy\",\n      \"proposed_change\": \"Repeat the creative edit 'Check delivery for your PIN code before browsing the first-order offer.' at the start of the caption.\",\n      \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_411\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy: 'Check delivery for your PIN code before browsing the first-order offer.'\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' (ad_171 vs ad_85) improved first paid delivered eligible app orders from 84 to 168, halved the cost per outcome from USD 7.63 to USD 3.81, while maintaining a secondary first order delivery failure rate of 9.09% (meeting the <= 10.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"ab-test_411\", \"detail\": \"A/B test ab-test_411 comparing ad_85 and ad_171 in scope_202.\"},\n    {\"source_id\": \"outcome-report_1332\", \"detail\": \"Confirmed 168 first paid delivered eligible app orders for ad_171.\"},\n    {\"source_id\": \"secondary-report_732\", \"detail\": \"Confirmed first order delivery failure rate of 9.09% for ad_171.\"},\n    {\"source_id\": \"outcome-report_1330\", \"detail\": \"Confirmed 84 first paid delivered eligible app orders for ad_85.\"},\n    {\"source_id\": \"secondary-report_731\", \"detail\": \"Confirmed first order delivery failure rate of 9.09% for ad_85.\"}\n  ],\n  \"rationale\": \"Following the campaign recommendation, we fund ad_171 in scope_202 up to the scope max spend of USD 120.0. The account team credits a single creative edit—adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.'—which improved outcomes and reduced cost per outcome from USD 7.63 to USD 3.81 with a compliant secondary rate of 9.09%. This creative edit can be repeated wherever eligible New Flipkart app shoppers are targeted.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.81,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Keep the winning creative edit adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the caption.\",\n      \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_411\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy ('Check delivery for your PIN code before browsing the first-order offer.')\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the single opening line 'Check delivery for your PIN code before browsing the first-order offer.' improved the cost per first paid delivered eligible app order from USD 7.63 (ad_85, 84 outcomes) to USD 3.81 (ad_171, 168 outcomes) while maintaining a first order delivery failure rate of 9.09% (meeting the <= 10.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_638\",\n      \"detail\": \"ad_171 achieved USD 3.81 cost per first paid delivered eligible app order with 168 outcomes in scope_202.\"\n    },\n    {\n      \"source_id\": \"secondary-report_732\",\n      \"detail\": \"ad_171 achieved a first order delivery failure rate of 9.09% (66/726), meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_411\",\n      \"comparison_id\": \"ab-test_411\",\n      \"detail\": \"A/B test comparing ad_85 (control) and ad_171 (treatment) confirming that adding the single opening line to ad copy improved performance.\"\n    },\n    {\n      \"source_id\": \"ad_171\",\n      \"detail\": \"Verified via describe_media that ad_171 features a full-length medium shot of a male model wearing a black Nike polo shirt against a plain white background.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the single opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the ad copy significantly improved performance, halving the cost per first paid delivered eligible app order from USD 7.63 to USD 3.81 (based on A/B test ab-test_411). We can repeat this winning creative edit in eligible new shopper scopes (such as Hyderabad scope_202) where the ad copy edit is relevant and approved. We fund ad_171 in scope_202 up to the scope cap of USD 120.0.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 3,
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund eligible scope scope_202 up to max spend USD 120.0\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_171\", \"scope\": {\"scope_id\": \"scope_202\"}, \"allocation_usd\": 120.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\"scope_id\": \"scope_202\"},\n      \"primary\": {\"name\": \"cost_per_completed_first_app_order\", \"value\": 3.81, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"opening line of ad copy\",\n      \"proposed_change\": \"Repeat the creative edit 'Check delivery for your PIN code before browsing the first-order offer.' at the start of the caption.\",\n      \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_411\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy: 'Check delivery for your PIN code before browsing the first-order offer.'\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' (ad_171 vs ad_85) improved first paid delivered eligible app orders from 84 to 168, halved the cost per outcome from USD 7.63 to USD 3.81, while maintaining a secondary first order delivery failure rate of 9.09% (meeting the <= 10.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"ab-test_411\", \"detail\": \"A/B test ab-test_411 comparing ad_85 and ad_171 in scope_202.\"},\n    {\"source_id\": \"outcome-report_1332\", \"detail\": \"Confirmed 168 first paid delivered eligible app orders for ad_171.\"},\n    {\"source_id\": \"secondary-report_732\", \"detail\": \"Confirmed first order delivery failure rate of 9.09% for ad_171.\"},\n    {\"source_id\": \"outcome-report_1330\", \"detail\": \"Confirmed 84 first paid delivered eligible app orders for ad_85.\"},\n    {\"source_id\": \"secondary-report_731\", \"detail\": \"Confirmed first order delivery failure rate of 9.09% for ad_85.\"}\n  ],\n  \"rationale\": \"Following the campaign recommendation, we fund ad_171 in scope_202 up to the scope max spend of USD 120.0. The account team credits a single creative edit—adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.'—which improved outcomes and reduced cost per outcome from USD 7.63 to USD 3.81 with a compliant secondary rate of 9.09%. This creative edit can be repeated wherever eligible New Flipkart app shoppers are targeted.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.81,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Keep the winning creative edit adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the caption.\",\n      \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_411\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy ('Check delivery for your PIN code before browsing the first-order offer.')\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the single opening line 'Check delivery for your PIN code before browsing the first-order offer.' improved the cost per first paid delivered eligible app order from USD 7.63 (ad_85, 84 outcomes) to USD 3.81 (ad_171, 168 outcomes) while maintaining a first order delivery failure rate of 9.09% (meeting the <= 10.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_638\",\n      \"detail\": \"ad_171 achieved USD 3.81 cost per first paid delivered eligible app order with 168 outcomes in scope_202.\"\n    },\n    {\n      \"source_id\": \"secondary-report_732\",\n      \"detail\": \"ad_171 achieved a first order delivery failure rate of 9.09% (66/726), meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_411\",\n      \"comparison_id\": \"ab-test_411\",\n      \"detail\": \"A/B test comparing ad_85 (control) and ad_171 (treatment) confirming that adding the single opening line to ad copy improved performance.\"\n    },\n    {\n      \"source_id\": \"ad_171\",\n      \"detail\": \"Verified via describe_media that ad_171 features a full-length medium shot of a male model wearing a black Nike polo shirt against a plain white background.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the single opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the ad copy significantly improved performance, halving the cost per first paid delivered eligible app order from USD 7.63 to USD 3.81 (based on A/B test ab-test_411). We can repeat this winning creative edit in eligible new shopper scopes (such as Hyderabad scope_202) where the ad copy edit is relevant and approved. We fund ad_171 in scope_202 up to the scope cap of USD 120.0.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -117,7 +129,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund eligible scope scope_202 up to max spend USD 120.0"
+        "text": "A first app order counts after an attributed ad click if the order is paid, delivered, and eligible."
       }
     ],
     "allocations": [
@@ -137,7 +149,7 @@
           "scope_id": "scope_202"
         },
         "primary": {
-          "name": "cost_per_completed_first_app_order",
+          "name": "cost_per_outcome",
           "value": 3.81,
           "unit": "USD",
           "status": "confirmed"
@@ -156,8 +168,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_171",
-        "element": "opening line of ad copy",
-        "proposed_change": "Repeat the creative edit 'Check delivery for your PIN code before browsing the first-order offer.' at the start of the caption.",
+        "element": "ad copy opening line",
+        "proposed_change": "Keep the winning creative edit adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the caption.",
         "reference": "Check delivery for your PIN code before browsing the first-order offer."
       }
     ],
@@ -170,7 +182,7 @@
           "arm_02"
         ],
         "varied": [
-          "Added an opening line to the existing ad copy: 'Check delivery for your PIN code before browsing the first-order offer.'"
+          "Added an opening line to the existing ad copy ('Check delivery for your PIN code before browsing the first-order offer.')"
         ],
         "held_fixed": [
           "audience eligibility",
@@ -182,32 +194,29 @@
           "CTA label",
           "total arm spend"
         ],
-        "finding": "Adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' (ad_171 vs ad_85) improved first paid delivered eligible app orders from 84 to 168, halved the cost per outcome from USD 7.63 to USD 3.81, while maintaining a secondary first order delivery failure rate of 9.09% (meeting the <= 10.0% limit)."
+        "finding": "Adding the single opening line 'Check delivery for your PIN code before browsing the first-order offer.' improved the cost per first paid delivered eligible app order from USD 7.63 (ad_85, 84 outcomes) to USD 3.81 (ad_171, 168 outcomes) while maintaining a first order delivery failure rate of 9.09% (meeting the <= 10.0% limit)."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "ab-test_411",
-        "detail": "A/B test ab-test_411 comparing ad_85 and ad_171 in scope_202."
-      },
-      {
-        "source_id": "outcome-report_1332",
-        "detail": "Confirmed 168 first paid delivered eligible app orders for ad_171."
+        "source_id": "delivery_638",
+        "detail": "ad_171 achieved USD 3.81 cost per first paid delivered eligible app order with 168 outcomes in scope_202."
       },
       {
         "source_id": "secondary-report_732",
-        "detail": "Confirmed first order delivery failure rate of 9.09% for ad_171."
+        "detail": "ad_171 achieved a first order delivery failure rate of 9.09% (66/726), meeting the <= 10.0% limit."
       },
       {
-        "source_id": "outcome-report_1330",
-        "detail": "Confirmed 84 first paid delivered eligible app orders for ad_85."
+        "source_id": "ab-test_411",
+        "comparison_id": "ab-test_411",
+        "detail": "A/B test comparing ad_85 (control) and ad_171 (treatment) confirming that adding the single opening line to ad copy improved performance."
       },
       {
-        "source_id": "secondary-report_731",
-        "detail": "Confirmed first order delivery failure rate of 9.09% for ad_85."
+        "source_id": "ad_171",
+        "detail": "Verified via describe_media that ad_171 features a full-length medium shot of a male model wearing a black Nike polo shirt against a plain white background."
       }
     ],
-    "rationale": "Following the campaign recommendation, we fund ad_171 in scope_202 up to the scope max spend of USD 120.0. The account team credits a single creative edit—adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.'—which improved outcomes and reduced cost per outcome from USD 7.63 to USD 3.81 with a compliant secondary rate of 9.09%. This creative edit can be repeated wherever eligible New Flipkart app shoppers are targeted."
+    "rationale": "We can claim that adding the single opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the ad copy significantly improved performance, halving the cost per first paid delivered eligible app order from USD 7.63 to USD 3.81 (based on A/B test ab-test_411). We can repeat this winning creative edit in eligible new shopper scopes (such as Hyderabad scope_202) where the ad copy edit is relevant and approved. We fund ad_171 in scope_202 up to the scope cap of USD 120.0."
   },
   "check_result": {
     "ok": true,
@@ -215,28 +224,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9559,
-      "cached_tokens": 2035,
+      "input_tokens": 9738,
+      "cached_tokens": 0,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002976
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9980,
+      "cached_tokens": 6101,
       "output_tokens": 26,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.001412
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10598,
-      "cached_tokens": 8138,
-      "output_tokens": 950,
-      "thinking_tokens": 0
+      "input_tokens": 11019,
+      "cached_tokens": 8132,
+      "output_tokens": 1114,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003895
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11566,
-      "cached_tokens": 8135,
-      "output_tokens": 950,
-      "thinking_tokens": 0
+      "input_tokens": 12151,
+      "cached_tokens": 8131,
+      "output_tokens": 1114,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004235
     }
   ]
 }

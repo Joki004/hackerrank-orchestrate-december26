@@ -63,9 +63,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_11"
+          },
+          "result": "{\"media_path\": \"media/target/airpods-max-sound-waves-3648227128660176.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Centered shot of nested AirPods Max 2 headphones in various colors arranged concentrically from largest to smallest, with the product name and Apple logo above.\", \"on_screen_text\": [{\"text\": \"AirPods Max 2\", \"position\": \"top\", \"from_top_pct\": 17}], \"people\": null, \"product\": \"AirPods Max 2\", \"background\": \"Solid white background\", \"dominant_colours\": [\"white\", \"beige\", \"orange\", \"purple\", \"blue\", \"grey\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Ad limit for ad_09 in scope_938 is 0.0 USD due to updated operations approval (Availability is local and cannot be transferred).\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 110,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 2.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1752\",\n      \"detail\": \"Delivery for ad_11 in scope_939 with confirmed outcomes and secondary rate meeting the limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_357\",\n      \"detail\": \"Ad limit of 62.0 USD for ad_11 in scope_939.\"\n    },\n    {\n      \"source_id\": \"ad-limit_355\",\n      \"detail\": \"Ad limit of 0.0 USD for ad_09 in scope_938.\"\n    }\n  ],\n  \"rationale\": \"Follows the recommendation to allocate 62.0 USD to ad_11 in Chicago (scope_939), which meets the secondary limit (late gift fulfillment rate of 2.53% <= 6.0%). Scope_938 (ad_09) has an ad limit of 0.0 USD due to local availability constraints. The remaining budget of 63.0 USD is left unallocated because no supported ad or additional capacity remains.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_938 ad_09 max_spend_usd is 0.0 per ad-limit_355.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_939 ad_11 max_spend_usd is 62.0 per ad-limit_357.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 110,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 2.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_355\",\n      \"detail\": \"Ad ad_09 in scope scope_938 has max_spend_usd 0.0\"\n    },\n    {\n      \"source_id\": \"ad-limit_357\",\n      \"detail\": \"Ad ad_11 in scope scope_939 has max_spend_usd 62.0\"\n    },\n    {\n      \"source_id\": \"secondary-report_1821\",\n      \"detail\": \"Late gift fulfillment rate for delivery_1752 (ad_11, scope_939) is 2.53% (meets limit <= 6.0%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_3682\",\n      \"detail\": \"Confirmed outcomes (net fulfilled featured Apple units) for delivery_1752 is 110\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, scope_939 (Chicago) is funded with ad_11 at its max spend limit of 62.0 USD. Scope_938 has an ad limit of 0.0 USD for ad_09 per ad-limit_355 and cannot be funded. The remaining 63.0 USD of the 125.0 USD budget is left unallocated because no supported ad or capacity remains.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Ad limit for ad_09 in scope_938 is 0.0 USD due to updated operations approval (Availability is local and cannot be transferred).\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_939\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 110,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 2.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1752\",\n      \"detail\": \"Delivery for ad_11 in scope_939 with confirmed outcomes and secondary rate meeting the limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_357\",\n      \"detail\": \"Ad limit of 62.0 USD for ad_11 in scope_939.\"\n    },\n    {\n      \"source_id\": \"ad-limit_355\",\n      \"detail\": \"Ad limit of 0.0 USD for ad_09 in scope_938.\"\n    }\n  ],\n  \"rationale\": \"Follows the recommendation to allocate 62.0 USD to ad_11 in Chicago (scope_939), which meets the secondary limit (late gift fulfillment rate of 2.53% <= 6.0%). Scope_938 (ad_09) has an ad limit of 0.0 USD due to local availability constraints. The remaining budget of 63.0 USD is left unallocated because no supported ad or additional capacity remains.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -76,11 +100,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Scope scope_938 ad_09 max_spend_usd is 0.0 per ad-limit_355."
+        "text": "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
       },
       {
         "type": "other",
-        "text": "Scope scope_939 ad_11 max_spend_usd is 62.0 per ad-limit_357."
+        "text": "Ad limit for ad_09 in scope_938 is 0.0 USD due to updated operations approval (Availability is local and cannot be transferred)."
       }
     ],
     "allocations": [
@@ -120,23 +144,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_355",
-        "detail": "Ad ad_09 in scope scope_938 has max_spend_usd 0.0"
+        "source_id": "delivery_1752",
+        "detail": "Delivery for ad_11 in scope_939 with confirmed outcomes and secondary rate meeting the limit."
       },
       {
         "source_id": "ad-limit_357",
-        "detail": "Ad ad_11 in scope scope_939 has max_spend_usd 62.0"
+        "detail": "Ad limit of 62.0 USD for ad_11 in scope_939."
       },
       {
-        "source_id": "secondary-report_1821",
-        "detail": "Late gift fulfillment rate for delivery_1752 (ad_11, scope_939) is 2.53% (meets limit <= 6.0%)"
-      },
-      {
-        "source_id": "outcome-report_3682",
-        "detail": "Confirmed outcomes (net fulfilled featured Apple units) for delivery_1752 is 110"
+        "source_id": "ad-limit_355",
+        "detail": "Ad limit of 0.0 USD for ad_09 in scope_938."
       }
     ],
-    "rationale": "Following the recommendation, scope_939 (Chicago) is funded with ad_11 at its max spend limit of 62.0 USD. Scope_938 has an ad limit of 0.0 USD for ad_09 per ad-limit_355 and cannot be funded. The remaining 63.0 USD of the 125.0 USD budget is left unallocated because no supported ad or capacity remains."
+    "rationale": "Follows the recommendation to allocate 62.0 USD to ad_11 in Chicago (scope_939), which meets the secondary limit (late gift fulfillment rate of 2.53% <= 6.0%). Scope_938 (ad_09) has an ad limit of 0.0 USD due to local availability constraints. The remaining budget of 63.0 USD is left unallocated because no supported ad or additional capacity remains."
   },
   "check_result": {
     "ok": true,
@@ -144,14 +164,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7696,
-      "cached_tokens": 0,
-      "output_tokens": 743,
-      "thinking_tokens": 0
+      "input_tokens": 7875,
+      "cached_tokens": 2032,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001866
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8088,
+      "cached_tokens": 4060,
+      "output_tokens": 663,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002988
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8769,
+      "cached_tokens": 6088,
+      "output_tokens": 663,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002644
     }
   ]
 }

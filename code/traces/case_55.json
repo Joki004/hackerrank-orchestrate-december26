@@ -48,11 +48,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Current approved ceiling for this delivery line.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"ad_copy and cta\",\n      \"proposed_change\": \"Revise creative and run follow-up creative test since the current cohort has a settled count of zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_72\",\n      \"detail\": \"Current approved ceiling for ad_47 in scope_338 is USD 60.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1661\",\n      \"detail\": \"Ad_46 in scope_338 has a settled count of zero for unique confirmed AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1659\",\n      \"detail\": \"Ad_47 in scope_338 has a confirmed cost per outcome of USD 5.28.\"\n    },\n    {\n      \"source_id\": \"secondary-report_898\",\n      \"detail\": \"Ad_47 in scope_338 has a confirmed failed guide delivery rate of 5.31% meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_47 in scope_338 up to its ad limit of USD 60.0, matching the recommendation. The remaining USD 60.0 of the USD 120.0 budget is left unallocated because scope_338's passing ad ad_47 has reached its ad limit of USD 60.0 and scope_339 is ineligible. Since ad_46 has a settled count of zero in its current cohort (outcome-report_1661), we recommend a follow-up creative test for ad_46 per the account note.\"\n}"
+            "ad_id": "ad_47"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/nvidia/ai-factory-roi-1124811817134233.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Eye-level shot of server racks stretching down a corridor in a data center.\", \"on_screen_text\": [], \"people\": null, \"product\": \"Server racks and data center infrastructure\", \"background\": \"A modern data center aisle with raised floor grates, overhead lighting, and server racks lining both sides.\", \"dominant_colours\": [\"black\", \"gold\", \"white\", \"silver\"], \"cta\": null}}"
         }
       ]
     },
@@ -60,9 +60,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_46"
+          },
+          "result": "{\"media_path\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"A close-up side profile of a woman with braided reddish-brown hair, wearing a black shirt, interacting with a server rack in a server room.\", \"on_screen_text\": [{\"text\": \"VIDIA\", \"position\": \"middle\", \"from_top_pct\": 21}, {\"text\": \"VIDIA\", \"position\": \"middle\", \"from_top_pct\": 46}], \"people\": [{\"description\": \"A woman with long braided reddish-brown hair wearing a black long-sleeve shirt, hoop earrings, and green earrings, standing and opening or adjusting a server drawer.\"}], \"product\": \"A server rack system with textured gold-colored panels bearing NVIDIA branding.\", \"background\": \"A server room with rows of server racks and equipment.\", \"dominant_colours\": [\"black\", \"brown\", \"silver\", \"gold\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"allocation_usd\": 60.0}], \"unallocated_budget_usd\": 60.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_46\", \"element\": \"creative visual and copy\", \"proposed_change\": \"Test a revised creative featuring a server rack background or ROI focus similar to ad_47 since ad_46 had a settled count of zero outcomes.\", \"reference\": \"ad_47 media and copy\"}], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_46 (original close-up with woman)\", \"ad_46_revised (data center aisle background with ROI focus)\"], \"varied\": [\"creative visual background and copy focus\"], \"held_fixed\": [\"audience\", \"platform\", \"channel\", \"device\", \"os\", \"language\", \"age_band\", \"spend per arm\"], \"decision_rule\": \"If the revised creative achieves a lower cost per outcome than ad_47 and meets the secondary limit, roll out the revision.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_1661\", \"detail\": \"ad_46 unique confirmed AI factory guide download settled count is zero in scope_338\"}, {\"source_id\": \"outcome-report_1659\", \"detail\": \"ad_47 unique confirmed AI factory guide download count is 60 with cost per outcome USD 5.28\"}, {\"source_id\": \"secondary-report_898\", \"detail\": \"ad_47 failed_guide_delivery_rate is 5.31 percent, meeting the <= 8.0 percent limit\"}, {\"source_id\": \"ad-limit_72\", \"detail\": \"ad_47 max_spend_usd is 60.0\"}], \"rationale\": \"We commit USD 60.0 to ad_47 in scope_338 following the recommendation, leaving USD 60.0 unallocated because scope_339 is not eligible and ad_46 reached zero settled outcomes. Since ad_46 has a settled count of zero in the current cohort (outcome-report_1661), we recommend a follow-up creative test for ad_46 as instructed by the account note.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Current approved ceiling for this delivery line.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"ad_copy and cta\",\n      \"proposed_change\": \"Revise creative and run follow-up creative test since the current cohort has a settled count of zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_72\",\n      \"detail\": \"Current approved ceiling for ad_47 in scope_338 is USD 60.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1661\",\n      \"detail\": \"Ad_46 in scope_338 has a settled count of zero for unique confirmed AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1659\",\n      \"detail\": \"Ad_47 in scope_338 has a confirmed cost per outcome of USD 5.28.\"\n    },\n    {\n      \"source_id\": \"secondary-report_898\",\n      \"detail\": \"Ad_47 in scope_338 has a confirmed failed guide delivery rate of 5.31% meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_47 in scope_338 up to its ad limit of USD 60.0, matching the recommendation. The remaining USD 60.0 of the USD 120.0 budget is left unallocated because scope_338's passing ad ad_47 has reached its ad limit of USD 60.0 and scope_339 is ineligible. Since ad_46 has a settled count of zero in its current cohort (outcome-report_1661), we recommend a follow-up creative test for ad_46 per the account note.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"allocation_usd\": 60.0}], \"unallocated_budget_usd\": 60.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_46\", \"element\": \"creative visual and copy\", \"proposed_change\": \"Test a revised creative featuring a server rack background or ROI focus similar to ad_47 since ad_46 had a settled count of zero outcomes.\", \"reference\": \"ad_47 media and copy\"}], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_46 (original close-up with woman)\", \"ad_46_revised (data center aisle background with ROI focus)\"], \"varied\": [\"creative visual background and copy focus\"], \"held_fixed\": [\"audience\", \"platform\", \"channel\", \"device\", \"os\", \"language\", \"age_band\", \"spend per arm\"], \"decision_rule\": \"If the revised creative achieves a lower cost per outcome than ad_47 and meets the secondary limit, roll out the revision.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_1661\", \"detail\": \"ad_46 unique confirmed AI factory guide download settled count is zero in scope_338\"}, {\"source_id\": \"outcome-report_1659\", \"detail\": \"ad_47 unique confirmed AI factory guide download count is 60 with cost per outcome USD 5.28\"}, {\"source_id\": \"secondary-report_898\", \"detail\": \"ad_47 failed_guide_delivery_rate is 5.31 percent, meeting the <= 8.0 percent limit\"}, {\"source_id\": \"ad-limit_72\", \"detail\": \"ad_47 max_spend_usd is 60.0\"}], \"rationale\": \"We commit USD 60.0 to ad_47 in scope_338 following the recommendation, leaving USD 60.0 unallocated because scope_339 is not eligible and ad_46 reached zero settled outcomes. Since ad_46 has a settled count of zero in the current cohort (outcome-report_1661), we recommend a follow-up creative test for ad_46 as instructed by the account note.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -71,10 +95,6 @@
   ],
   "final_plan": {
     "constraints": [
-      {
-        "type": "other",
-        "text": "Current approved ceiling for this delivery line."
-      },
       {
         "type": "other",
         "text": "Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero."
@@ -116,31 +136,54 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_46",
-        "element": "ad_copy and cta",
-        "proposed_change": "Revise creative and run follow-up creative test since the current cohort has a settled count of zero.",
-        "reference": null
+        "element": "creative visual and copy",
+        "proposed_change": "Test a revised creative featuring a server rack background or ROI focus similar to ad_47 since ad_46 had a settled count of zero outcomes.",
+        "reference": "ad_47 media and copy"
       }
     ],
-    "comparisons": [],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46 (original close-up with woman)",
+          "ad_46_revised (data center aisle background with ROI focus)"
+        ],
+        "varied": [
+          "creative visual background and copy focus"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "channel",
+          "device",
+          "os",
+          "language",
+          "age_band",
+          "spend per arm"
+        ],
+        "decision_rule": "If the revised creative achieves a lower cost per outcome than ad_47 and meets the secondary limit, roll out the revision."
+      }
+    ],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_72",
-        "detail": "Current approved ceiling for ad_47 in scope_338 is USD 60.0."
-      },
-      {
         "source_id": "outcome-report_1661",
-        "detail": "Ad_46 in scope_338 has a settled count of zero for unique confirmed AI factory guide downloads."
+        "detail": "ad_46 unique confirmed AI factory guide download settled count is zero in scope_338"
       },
       {
         "source_id": "outcome-report_1659",
-        "detail": "Ad_47 in scope_338 has a confirmed cost per outcome of USD 5.28."
+        "detail": "ad_47 unique confirmed AI factory guide download count is 60 with cost per outcome USD 5.28"
       },
       {
         "source_id": "secondary-report_898",
-        "detail": "Ad_47 in scope_338 has a confirmed failed guide delivery rate of 5.31% meeting the limit."
+        "detail": "ad_47 failed_guide_delivery_rate is 5.31 percent, meeting the <= 8.0 percent limit"
+      },
+      {
+        "source_id": "ad-limit_72",
+        "detail": "ad_47 max_spend_usd is 60.0"
       }
     ],
-    "rationale": "We fund ad_47 in scope_338 up to its ad limit of USD 60.0, matching the recommendation. The remaining USD 60.0 of the USD 120.0 budget is left unallocated because scope_338's passing ad ad_47 has reached its ad limit of USD 60.0 and scope_339 is ineligible. Since ad_46 has a settled count of zero in its current cohort (outcome-report_1661), we recommend a follow-up creative test for ad_46 per the account note."
+    "rationale": "We commit USD 60.0 to ad_47 in scope_338 following the recommendation, leaving USD 60.0 unallocated because scope_339 is not eligible and ad_46 reached zero settled outcomes. Since ad_46 has a settled count of zero in the current cohort (outcome-report_1661), we recommend a follow-up creative test for ad_46 as instructed by the account note."
   },
   "check_result": {
     "ok": true,
@@ -148,21 +191,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6294,
+      "input_tokens": 6473,
       "cached_tokens": 0,
-      "output_tokens": 807,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001994
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7119,
-      "cached_tokens": 4056,
-      "output_tokens": 807,
-      "thinking_tokens": 0
+      "input_tokens": 6656,
+      "cached_tokens": 4053,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.000955
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6936,
+      "cached_tokens": 4049,
+      "output_tokens": 716,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002778
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7670,
+      "cached_tokens": 4048,
+      "output_tokens": 716,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002998
     }
   ]
 }

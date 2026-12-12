@@ -43,11 +43,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 8},\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad_71 in scope_543) is 75.0 USD.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"invalid_campaign_code_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2377\",\n      \"detail\": \"Confirmed 19 verified eligible in-store purchases for ad_72 in scope_542.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1208\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate of 7.56% for delivery_1139 (ad_72 in scope_542), meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"We can commit the full $150 today. Scope_542 (ad_72) has confirmed 19 verified eligible in-store purchases (exceeding the requirement of at least 8 confirmed outcomes) and an invalid campaign code rate of 7.56%, which meets the secondary limit of <=10.0%. Following the recommendation, we allocate the entire $150 budget to ad_72 in scope_542.\"\n}"
+            "ad_id": "ad_72"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/amul/parbhani-parlour-1705825387657865.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A centered photograph of an Amul parlour kiosk set against a light blue background with clouds, overlaid with text at the top and bottom, featuring a location pin icon above the address.\", \"on_screen_text\": [{\"text\": \"ALL OF AMUL. ALL IN ONE PLACE.\", \"position\": \"top\", \"from_top_pct\": 77}, {\"text\": \"Amul\", \"position\": \"middle\", \"from_top_pct\": 266}, {\"text\": \"Amul Milk\", \"position\": \"middle\", \"from_top_pct\": 386}, {\"text\": \"Amul Milk\", \"position\": \"middle\", \"from_top_pct\": 386}, {\"text\": \"AMUL PARLOUR NOW OPEN AT\", \"position\": \"bottom\", \"from_top_pct\": 772}, {\"text\": \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\", \"position\": \"bottom\", \"from_top_pct\": 825}], \"people\": [{\"description\": \"Two male store workers wearing red polo shirts and caps, standing inside the Amul parlour.\"}], \"product\": \"Amul Parlour franchise store offering Amul dairy and food products\", \"background\": \"Solid light blue sky background with two white clouds at the top, a red and white Amul kiosk structure in the center, and a white curved wave section at the bottom with a red polka-dot pattern.\", \"dominant_colours\": [\"red\", \"blue\", \"white\"], \"cta\": null}}"
         }
       ]
     },
@@ -55,9 +55,45 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_71"
+          },
+          "result": "{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"Top half shows the Amul store exterior and interior storefront view with blue branding. Middle and lower sections contain bold promotional text in white over a solid blue background, along with address text at the bottom.\", \"on_screen_text\": [{\"text\": \"Amul\\nReal Milk, Real Ice Cream.\", \"position\": \"top\", \"from_top_pct\": 2}, {\"text\": \"Amul\\nअमूल\", \"position\": \"top\", \"from_top_pct\": 13}, {\"text\": \"Ice-cream\\nParlour\", \"position\": \"top\", \"from_top_pct\": 14}, {\"text\": \"The\\nTaste\\nof India\", \"position\": \"top\", \"from_top_pct\": 27}, {\"text\": \"Real Milk,\\nReal\\nIce-cream\", \"position\": \"top\", \"from_top_pct\": 36}, {\"text\": \"YOUR FAVOURITE\\nFLAVOURS,\\nNOW CLOSER TO YOU.\", \"position\": \"middle\", \"from_top_pct\": 56}, {\"text\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO\\nWALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"position\": \"bottom\", \"from_top_pct\": 81}], \"people\": null, \"product\": \"Amul Ice-cream\", \"background\": \"An Amul ice-cream parlour store front showing the interior seating area through glass windows, set against a light blue sky with clouds in the upper portion and solid blue in the lower portion.\", \"dominant_colours\": [\"blue\", \"white\", \"orange\", \"pink\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_167"
+          },
+          "result": "{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"Top half shows the Amul store exterior and interior storefront view with blue branding. Middle and lower sections contain bold promotional text in white over a solid blue background, along with address text at the bottom.\", \"on_screen_text\": [{\"text\": \"Amul\\nReal Milk, Real Ice Cream.\", \"position\": \"top\", \"from_top_pct\": 2}, {\"text\": \"Amul\\nअमूल\", \"position\": \"top\", \"from_top_pct\": 13}, {\"text\": \"Ice-cream\\nParlour\", \"position\": \"top\", \"from_top_pct\": 14}, {\"text\": \"The\\nTaste\\nof India\", \"position\": \"top\", \"from_top_pct\": 27}, {\"text\": \"Real Milk,\\nReal\\nIce-cream\", \"position\": \"top\", \"from_top_pct\": 36}, {\"text\": \"YOUR FAVOURITE\\nFLAVOURS,\\nNOW CLOSER TO YOU.\", \"position\": \"middle\", \"from_top_pct\": 56}, {\"text\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO\\nWALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"position\": \"bottom\", \"from_top_pct\": 81}], \"people\": null, \"product\": \"Amul Ice-cream\", \"background\": \"An Amul ice-cream parlour store front showing the interior seating area through glass windows, set against a light blue sky with clouds in the upper portion and solid blue in the lower portion.\", \"dominant_colours\": [\"blue\", \"white\", \"orange\", \"pink\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Can we commit the last $150 today?\"}, {\"type\": \"other\", \"text\": \"The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline.\"}, {\"type\": \"min_outcomes\", \"value\": 8}, {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"allocation_usd\": 150.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_2377\", \"detail\": \"Confirmed 19 verified eligible in-store purchases for delivery_1139 (ad_72)\"}, {\"source_id\": \"secondary-report_1208\", \"detail\": \"Confirmed invalid campaign code rate of 7.56% for delivery_1139 (ad_72)\"}], \"rationale\": \"Following the recommendation, we allocate the remaining $150.00 budget to scope_542 (ad_72), which achieved 19 confirmed outcomes (exceeding the min_outcomes requirement of 8) at a cost per outcome of $3.78 and a secondary invalid campaign code rate of 7.56% (meeting the <= 10.0% limit). Ad ad_72 correctly displays a Parbhani parlour address.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 8},\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad_71 in scope_543) is 75.0 USD.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"invalid_campaign_code_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_542\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2377\",\n      \"detail\": \"Confirmed 19 verified eligible in-store purchases for ad_72 in scope_542.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1208\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate of 7.56% for delivery_1139 (ad_72 in scope_542), meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"We can commit the full $150 today. Scope_542 (ad_72) has confirmed 19 verified eligible in-store purchases (exceeding the requirement of at least 8 confirmed outcomes) and an invalid campaign code rate of 7.56%, which meets the secondary limit of <=10.0%. Following the recommendation, we allocate the entire $150 budget to ad_72 in scope_542.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Can we commit the last $150 today?\"}, {\"type\": \"other\", \"text\": \"The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline.\"}, {\"type\": \"min_outcomes\", \"value\": 8}, {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"allocation_usd\": 150.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_2377\", \"detail\": \"Confirmed 19 verified eligible in-store purchases for delivery_1139 (ad_72)\"}, {\"source_id\": \"secondary-report_1208\", \"detail\": \"Confirmed invalid campaign code rate of 7.56% for delivery_1139 (ad_72)\"}], \"rationale\": \"Following the recommendation, we allocate the remaining $150.00 budget to scope_542 (ad_72), which achieved 19 confirmed outcomes (exceeding the min_outcomes requirement of 8) at a cost per outcome of $3.78 and a secondary invalid campaign code rate of 7.56% (meeting the <= 10.0% limit). Ad ad_72 correctly displays a Parbhani parlour address.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -67,22 +103,20 @@
   "final_plan": {
     "constraints": [
       {
+        "type": "other",
+        "text": "Can we commit the last $150 today?"
+      },
+      {
+        "type": "other",
+        "text": "The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline."
+      },
+      {
         "type": "min_outcomes",
         "value": 8
       },
       {
         "type": "other",
         "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
-      },
-      {
-        "type": "other",
-        "text": "Current approved ceiling for this delivery line (ad_71 in scope_543) is 75.0 USD."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "invalid_campaign_code_rate",
-        "operator": "<=",
-        "value": 10.0
       }
     ],
     "allocations": [
@@ -123,14 +157,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2377",
-        "detail": "Confirmed 19 verified eligible in-store purchases for ad_72 in scope_542."
+        "detail": "Confirmed 19 verified eligible in-store purchases for delivery_1139 (ad_72)"
       },
       {
         "source_id": "secondary-report_1208",
-        "detail": "Confirmed invalid_campaign_code_rate of 7.56% for delivery_1139 (ad_72 in scope_542), meeting the <=10.0% limit."
+        "detail": "Confirmed invalid campaign code rate of 7.56% for delivery_1139 (ad_72)"
       }
     ],
-    "rationale": "We can commit the full $150 today. Scope_542 (ad_72) has confirmed 19 verified eligible in-store purchases (exceeding the requirement of at least 8 confirmed outcomes) and an invalid campaign code rate of 7.56%, which meets the secondary limit of <=10.0%. Following the recommendation, we allocate the entire $150 budget to ad_72 in scope_542."
+    "rationale": "Following the recommendation, we allocate the remaining $150.00 budget to scope_542 (ad_72), which achieved 19 confirmed outcomes (exceeding the min_outcomes requirement of 8) at a cost per outcome of $3.78 and a secondary invalid campaign code rate of 7.56% (meeting the <= 10.0% limit). Ad ad_72 correctly displays a Parbhani parlour address."
   },
   "check_result": {
     "ok": true,
@@ -138,21 +172,48 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5839,
+      "input_tokens": 6018,
       "cached_tokens": 0,
-      "output_tokens": 665,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001858
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6522,
+      "input_tokens": 6451,
       "cached_tokens": 4052,
-      "output_tokens": 665,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.000894
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6920,
+      "cached_tokens": 4049,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001038
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7390,
+      "cached_tokens": 4046,
+      "output_tokens": 507,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002392
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7915,
+      "cached_tokens": 4044,
+      "output_tokens": 507,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00255
     }
   ]
 }

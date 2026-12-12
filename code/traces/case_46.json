@@ -50,11 +50,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.42,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1963\",\n      \"detail\": \"delivery_1963 measures outbound clicks rather than confirmed cross-posts and has no outcome or secondary rate, so it does not give a usable benchmark for this client.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4120\",\n      \"detail\": \"ad_58 outcome report confirming 75 first confirmed two-channel cross-posts in scope_1082.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2029\",\n      \"detail\": \"ad_58 secondary report confirming a 10.42% two-channel publication failure rate in scope_1082.\"\n    }\n  ],\n  \"rationale\": \"delivery_1963 is not a usable benchmark because it only reports outbound clicks without outcome data or a two-channel publication failure rate. For spending, scope_1082 is the only eligible scope and ad_58 is the top-ranked ad with a confirmed cost per outcome of $4.14 and a publication failure rate of 10.42% (meeting the <= 12% limit). We allocate the full budget of $135.0 to ad_58 in scope_1082 following the recommendation.\"\n}"
+            "ad_id": "ad_58"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"ad_58 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
         }
       ]
     },
@@ -62,9 +62,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_61"
+          },
+          "result": "{\"error\": \"ad_61 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.42,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1963\",\n      \"detail\": \"delivery_1963 measures outbound clicks rather than confirmed cross-posts and has no outcome or secondary rate, so it does not give a usable benchmark for this client.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4120\",\n      \"detail\": \"ad_58 outcome report confirming 75 first confirmed two-channel cross-posts in scope_1082.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2029\",\n      \"detail\": \"ad_58 secondary report confirming a 10.42% two-channel publication failure rate in scope_1082.\"\n    }\n  ],\n  \"rationale\": \"delivery_1963 is not a usable benchmark because it only reports outbound clicks without outcome data or a two-channel publication failure rate. For spending, scope_1082 is the only eligible scope and ad_58 is the top-ranked ad with a confirmed cost per outcome of $4.14 and a publication failure rate of 10.42% (meeting the <= 12% limit). We allocate the full budget of $135.0 to ad_58 in scope_1082 following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"two_channel_publication_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 12.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.42,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1963\",\n      \"detail\": \"Reference extract delivery_1963 is an ineligible past delivery (delivery_date 2026-03-10, outcome outbound clicks) and does not provide a usable benchmark for outcome-based cross-posts.\"\n    },\n    {\n      \"source_id\": \"scope_1082\",\n      \"detail\": \"Eligible scope with max_spend_usd 135.0\"\n    },\n    {\n      \"source_id\": \"outcome-report_4120\",\n      \"detail\": \"ad_58 outcome report for first confirmed two channel cross post in scope_1082\"\n    },\n    {\n      \"source_id\": \"secondary-report_2029\",\n      \"detail\": \"ad_58 secondary report for publication failure rate in scope_1082\"\n    }\n  ],\n  \"rationale\": \"delivery_1963 is an ineligible past delivery (measured outbound clicks only, not first confirmed two-channel cross-posts) and does not provide a usable benchmark for this client. We spend the full budget of 135.0 USD in scope_1082 on ad_58, which achieves a confirmed cost per outcome of 4.14 USD and a failure rate of 10.42% (meeting the <= 12.0% secondary limit).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -73,6 +85,16 @@
   ],
   "final_plan": {
     "constraints": [
+      {
+        "type": "audit_floor",
+        "metric": "two_channel_publication_failure_rate",
+        "operator": "<=",
+        "value": 12.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      },
       {
         "type": "other",
         "text": "A workspace counts once its first announcement is confirmed live on both assigned channels."
@@ -116,18 +138,22 @@
     "evidence_refs": [
       {
         "source_id": "delivery_1963",
-        "detail": "delivery_1963 measures outbound clicks rather than confirmed cross-posts and has no outcome or secondary rate, so it does not give a usable benchmark for this client."
+        "detail": "Reference extract delivery_1963 is an ineligible past delivery (delivery_date 2026-03-10, outcome outbound clicks) and does not provide a usable benchmark for outcome-based cross-posts."
+      },
+      {
+        "source_id": "scope_1082",
+        "detail": "Eligible scope with max_spend_usd 135.0"
       },
       {
         "source_id": "outcome-report_4120",
-        "detail": "ad_58 outcome report confirming 75 first confirmed two-channel cross-posts in scope_1082."
+        "detail": "ad_58 outcome report for first confirmed two channel cross post in scope_1082"
       },
       {
         "source_id": "secondary-report_2029",
-        "detail": "ad_58 secondary report confirming a 10.42% two-channel publication failure rate in scope_1082."
+        "detail": "ad_58 secondary report for publication failure rate in scope_1082"
       }
     ],
-    "rationale": "delivery_1963 is not a usable benchmark because it only reports outbound clicks without outcome data or a two-channel publication failure rate. For spending, scope_1082 is the only eligible scope and ad_58 is the top-ranked ad with a confirmed cost per outcome of $4.14 and a publication failure rate of 10.42% (meeting the <= 12% limit). We allocate the full budget of $135.0 to ad_58 in scope_1082 following the recommendation."
+    "rationale": "delivery_1963 is an ineligible past delivery (measured outbound clicks only, not first confirmed two-channel cross-posts) and does not provide a usable benchmark for this client. We spend the full budget of 135.0 USD in scope_1082 on ad_58, which achieves a confirmed cost per outcome of 4.14 USD and a failure rate of 10.42% (meeting the <= 12.0% secondary limit)."
   },
   "check_result": {
     "ok": true,
@@ -135,21 +161,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6373,
+      "input_tokens": 6552,
       "cached_tokens": 0,
-      "output_tokens": 656,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002018
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7047,
-      "cached_tokens": 4055,
-      "output_tokens": 656,
-      "thinking_tokens": 0
+      "input_tokens": 6616,
+      "cached_tokens": 4053,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.000943
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6680,
+      "cached_tokens": 4047,
+      "output_tokens": 755,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002799
     }
   ]
 }

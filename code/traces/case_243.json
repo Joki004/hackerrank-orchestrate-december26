@@ -44,9 +44,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_123"
+          },
+          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_447\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_447\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1105.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Maintain the current ad copy focusing on Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2043\",\n      \"detail\": \"Confirmed outcomes for delivery 994 of ad_123 in scope_447\"\n    },\n    {\n      \"source_id\": \"secondary-report_1063\",\n      \"detail\": \"Confirmed return rate of 8.0% for delivery 994 of ad_123 in scope_447, meeting the <= 8.0% limit\"\n    }\n  ],\n  \"rationale\": \"Ad ad_123 in scope_447 meets the return rate limit of 8.0% (exactly 8.0%) and ranks best in projected net value. Following the recommendation, the entire $155 budget is allocated to ad_123.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_447\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_447\"\n      },\n      \"primary\": {\n        \"name\": \"retained_eligible_coastal_collection_order\",\n        \"value\": 192.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2043\",\n      \"detail\": \"Confirmed outcomes for ad_123 in scope_447\"\n    },\n    {\n      \"source_id\": \"secondary-report_1063\",\n      \"detail\": \"Confirmed return rate for ad_123 in scope_447 meeting the <= 8.0% limit\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, ad_123 is funded with the entire $155 budget in scope_447 because it achieves a lower cost per outcome ($5.05 vs $7.35 for ad_124) while meeting the return rate limit of 8.0% exactly (8.0% return rate). The media for ad_123 was verified via describe_media as showing the Bose Sport Open Earbuds against a solid light blue background with a young man wearing the earbuds.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -79,9 +91,9 @@
           "scope_id": "scope_447"
         },
         "primary": {
-          "name": "net_value",
-          "value": 1105.0,
-          "unit": "USD",
+          "name": "retained_eligible_coastal_collection_order",
+          "value": 192.0,
+          "unit": "count",
           "status": "confirmed"
         },
         "secondary": {
@@ -95,26 +107,19 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_123",
-        "element": "ad copy",
-        "proposed_change": "Maintain the current ad copy focusing on Bose Sport Open Earbuds in the Coastal Collection.",
-        "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection."
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_2043",
-        "detail": "Confirmed outcomes for delivery 994 of ad_123 in scope_447"
+        "detail": "Confirmed outcomes for ad_123 in scope_447"
       },
       {
         "source_id": "secondary-report_1063",
-        "detail": "Confirmed return rate of 8.0% for delivery 994 of ad_123 in scope_447, meeting the <= 8.0% limit"
+        "detail": "Confirmed return rate for ad_123 in scope_447 meeting the <= 8.0% limit"
       }
     ],
-    "rationale": "Ad ad_123 in scope_447 meets the return rate limit of 8.0% (exactly 8.0%) and ranks best in projected net value. Following the recommendation, the entire $155 budget is allocated to ad_123."
+    "rationale": "Following the recommendation, ad_123 is funded with the entire $155 budget in scope_447 because it achieves a lower cost per outcome ($5.05 vs $7.35 for ad_124) while meeting the return rate limit of 8.0% exactly (8.0% return rate). The media for ad_123 was verified via describe_media as showing the Bose Sport Open Earbuds against a solid light blue background with a young man wearing the earbuds."
   },
   "check_result": {
     "ok": true,
@@ -122,14 +127,24 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5936,
+      "input_tokens": 6115,
       "cached_tokens": 0,
-      "output_tokens": 633,
-      "thinking_tokens": 0
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001889
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6450,
+      "cached_tokens": 4052,
+      "output_tokens": 585,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002303
     }
   ]
 }

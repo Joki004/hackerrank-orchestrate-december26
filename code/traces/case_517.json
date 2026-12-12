@@ -50,9 +50,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_33"
+          },
+          "result": "{\"error\": \"no media file at 'media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg'\", \"hint\": \"Pass the ad's media path, e.g. media/<brand>/<file name>.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_34"
+          },
+          "result": "{\"media_path\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A high-angle medium shot of a person sitting, holding a dark red smartphone case with camera cutouts and circular design elements on the back. The person is looking down at the phone.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a black blazer, dark shirt, and trousers, holding a phone and looking down at it.\", \"action\": \"holding a smartphone and looking at it\"}], \"product\": {\"name\": \"smartphone case\", \"description\": \"A dark red, matte finish smartphone case with a raised camera module section and three circular decorative indents near the bottom corner.\"}, \"background\": \"Indoor setting, dark surface, neutral backdrop.\", \"dominant_colours\": [\"black\", \"dark red\", \"grey\", \"brown\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1328\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1328\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2304\",\n      \"detail\": \"Reference delivery 2304 has incomplete reporting and unavailable computed outcomes, so it does not give a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1328\",\n      \"detail\": \"Scope 1328 is eligible and has max spend USD 150.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4833\",\n      \"detail\": \"Confirmed outcomes for ad 33 in scope 1328 (delivery 2301).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2320\",\n      \"detail\": \"Confirmed secondary rate for ad 33 in scope 1328 (delivery 2301).\"\n    }\n  ],\n  \"rationale\": \"Delivery 2304 is not a usable benchmark because its outcome reports have partial or incomplete data and unavailable computed outcome/secondary metrics. We allocate the full budget of USD 150.0 to scope_1328 using ad_33 as recommended, since it achieved a cost per outcome of USD 3.66 and a return rate of 6.06%, meeting the limit of <=10.0%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2304 as the reference extract for this review.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_case_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1328\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1328\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4839\",\n      \"detail\": \"Engaged sessions report for delivery_2304 showing partial export status.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4840\",\n      \"detail\": \"Session denominator report for delivery_2304.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4833\",\n      \"detail\": \"Confirmed retained eligible Stack Leatherette orders for delivery_2301 (ad_33).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2320\",\n      \"detail\": \"Confirmed eligible case return rate for delivery_2301 (ad_33).\"\n    }\n  ],\n  \"rationale\": \"delivery_2304 has an unavailable cost per outcome and unavailable secondary rate because its final day is an incomplete/partial export, making it unsuitable as a standalone performance benchmark. However, scope_1328 is eligible, and ad_33 in scope_1328 has confirmed outcomes (cost per outcome USD 3.66 and return rate 6.06%, which meets the <=10% limit). Therefore, spend the full client budget of 150.00 USD on scope_1328 with ad_33 following the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -62,8 +86,18 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+      },
+      {
+        "type": "other",
+        "text": "Use delivery_2304 as the reference extract for this review."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "eligible_case_return_rate",
+        "operator": "<=",
+        "value": 10.0
       }
     ],
     "allocations": [
@@ -103,23 +137,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2304",
-        "detail": "Reference delivery 2304 has incomplete reporting and unavailable computed outcomes, so it does not give a usable benchmark."
+        "source_id": "outcome-report_4839",
+        "detail": "Engaged sessions report for delivery_2304 showing partial export status."
       },
       {
-        "source_id": "scope_1328",
-        "detail": "Scope 1328 is eligible and has max spend USD 150.0."
+        "source_id": "outcome-report_4840",
+        "detail": "Session denominator report for delivery_2304."
       },
       {
         "source_id": "outcome-report_4833",
-        "detail": "Confirmed outcomes for ad 33 in scope 1328 (delivery 2301)."
+        "detail": "Confirmed retained eligible Stack Leatherette orders for delivery_2301 (ad_33)."
       },
       {
         "source_id": "secondary-report_2320",
-        "detail": "Confirmed secondary rate for ad 33 in scope 1328 (delivery 2301)."
+        "detail": "Confirmed eligible case return rate for delivery_2301 (ad_33)."
       }
     ],
-    "rationale": "Delivery 2304 is not a usable benchmark because its outcome reports have partial or incomplete data and unavailable computed outcome/secondary metrics. We allocate the full budget of USD 150.0 to scope_1328 using ad_33 as recommended, since it achieved a cost per outcome of USD 3.66 and a return rate of 6.06%, meeting the limit of <=10.0%."
+    "rationale": "delivery_2304 has an unavailable cost per outcome and unavailable secondary rate because its final day is an incomplete/partial export, making it unsuitable as a standalone performance benchmark. However, scope_1328 is eligible, and ad_33 in scope_1328 has confirmed outcomes (cost per outcome USD 3.66 and return rate 6.06%, which meets the <=10% limit). Therefore, spend the full client budget of 150.00 USD on scope_1328 with ad_33 following the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -127,14 +161,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7447,
-      "cached_tokens": 0,
-      "output_tokens": 643,
-      "thinking_tokens": 0
+      "input_tokens": 7626,
+      "cached_tokens": 2032,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001792
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8001,
+      "cached_tokens": 4060,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001357
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8272,
+      "cached_tokens": 6085,
+      "output_tokens": 751,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002716
     }
   ]
 }

@@ -60,64 +60,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "args": {
-              "spend": 135,
-              "hist_spend": 988.47,
-              "hist_outcomes": 144,
-              "incentive": 0.6,
-              "value_per_outcome": 5.85,
-              "outcomes": 19,
-              "denominator": 988.47
-            },
-            "operation": "net_value"
+            "ad_id": "ad_101"
           },
-          "result": "{\"error\": \"wrong arguments for net_value: got ['denominator', 'hist_outcomes', 'hist_spend', 'incentive', 'outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "hist_outcomes": 108,
-              "spend": 135,
-              "hist_spend": 988.47,
-              "value_per_outcome": 7.1,
-              "values": [
-                135,
-                988.47
-              ],
-              "outcomes": 14,
-              "denominator": 988.47,
-              "incentive": 0.6
-            },
-            "operation": "net_value"
-          },
-          "result": "{\"error\": \"wrong arguments for net_value: got ['denominator', 'hist_outcomes', 'hist_spend', 'incentive', 'outcomes', 'spend', 'value_per_outcome', 'values']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_outcomes": 144,
-              "denominator": 988.47,
-              "hist_spend": 988.47
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'hist_outcomes', 'hist_spend']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_outcomes": 108,
-              "denominator": 988.47,
-              "hist_spend": 988.47
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'hist_outcomes', 'hist_spend']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+          "result": "{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A centered photograph showing two cups of tea'ramisu Matcha Latte, labeled with numbers 1 and 2, surrounded by descriptive text and annotations pointing to the ingredients.\", \"on_screen_text\": [{\"text\": \"CHAGEE\", \"position\": \"top\", \"from_top_pct\": 71}, {\"text\": \"tea'ramisu Matcha Latte\\n(earthy, creamy, smooth)\", \"position\": \"top\", \"from_top_pct\": 147}, {\"text\": \"1\", \"position\": \"middle\", \"from_top_pct\": 395}, {\"text\": \"tiramisu base\", \"position\": \"middle\", \"from_top_pct\": 305}, {\"text\": \"Matcha tea base\", \"position\": \"middle\", \"from_top_pct\": 691}, {\"text\": \"2\", \"position\": \"middle\", \"from_top_pct\": 447}, {\"text\": \"silky cap\", \"position\": \"middle\", \"from_top_pct\": 765}, {\"text\": \"tea'ramisu Matcha Latte\\nwith Cap\\n(layered, creamy, indulgent)\", \"position\": \"bottom\", \"from_top_pct\": 863}], \"people\": null, \"product\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap by CHAGEE\", \"background\": \"Polaroid-style photo frame against a textured light grey paper background\", \"dominant_colours\": [\"white\", \"brown\", \"green\", \"cream\"], \"cta\": null}}"
         }
       ]
     },
@@ -125,12 +72,100 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_102"
+          },
+          "result": "{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two polaroid-style photos showing a CHAGEE drink and its tea base on a textured light grey background, with handwritten descriptive notes pointing to various features and the product name at the bottom.\", \"on_screen_text\": [{\"text\": \"CHAGEE\", \"position\": \"top\", \"from_top_pct\": 72}, {\"text\": \"layered,\\ncreamy,\\nindulgent\", \"position\": \"top\", \"from_top_pct\": 149}, {\"text\": \"silky cap &\\ncocoa dusting\", \"position\": \"top\", \"from_top_pct\": 252}, {\"text\": \"tiramisu Base\", \"position\": \"bottom\", \"from_top_pct\": 756}, {\"text\": \"Da Hong Pao tea\", \"position\": \"bottom\", \"from_top_pct\": 693}, {\"text\": \"tea'ramisu Da Hong Pao\\nMilk tea with Cap\", \"position\": \"bottom\", \"from_top_pct\": 820}], \"people\": null, \"product\": \"tea'ramisu Da Hong Pao Milk tea with Cap from CHAGEE\", \"background\": \"Textured light grey paper background\", \"dominant_colours\": [\"white\", \"brown\", \"orange\", \"beige\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "limit": 8,
+              "operator": "<=",
+              "arms": 2,
+              "budget": 135,
+              "incentive": 0.6,
+              "value_per_outcome": 5.85,
+              "available_usd": 135,
+              "outcomes": 19,
+              "denominator": 988.47,
+              "value": 135,
+              "hist_outcomes": 144,
+              "spend": 135,
+              "numerator": 144,
+              "hist_spend": 988.47
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['arms', 'available_usd', 'budget', 'denominator', 'hist_outcomes', 'hist_spend', 'incentive', 'limit', 'numerator', 'operator', 'outcomes', 'spend', 'value', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "denominator": 988.47,
+              "hist_spend": 988.47,
+              "budget": 135,
+              "numerator": 19,
+              "hist_outcomes": 144
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'denominator', 'hist_outcomes', 'hist_spend', 'numerator']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "numerator": 14,
+              "denominator": 988.47,
+              "hist_spend": 988.47,
+              "hist_outcomes": 108
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'hist_outcomes', 'hist_spend', 'numerator']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
           "tool": "calculate",
           "args": {
             "args": {
+              "outcomes": 14,
+              "incentive": 0.6,
+              "denominator": 988.47,
               "hist_spend": 988.47,
-              "hist_outcomes": 144,
+              "spend": 135,
+              "value": 135,
+              "numerator": 108,
+              "limit": 8,
+              "hist_outcomes": 108,
+              "value_per_outcome": 7.1,
+              "operator": "<=",
               "budget": 135
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['budget', 'denominator', 'hist_outcomes', 'hist_spend', 'incentive', 'limit', 'numerator', 'operator', 'outcomes', 'spend', 'value', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 135,
+              "hist_spend": 988.47,
+              "hist_outcomes": 144
             },
             "operation": "project_outcomes"
           },
@@ -141,8 +176,8 @@
           "args": {
             "args": {
               "hist_outcomes": 108,
-              "hist_spend": 988.47,
-              "budget": 135
+              "budget": 135,
+              "hist_spend": 988.47
             },
             "operation": "project_outcomes"
           },
@@ -151,15 +186,15 @@
       ]
     },
     {
-      "round": 3,
+      "round": 5,
       "calls": [
         {
           "tool": "calculate",
           "args": {
             "args": {
-              "value_per_outcome": 5.85,
               "spend": 135,
               "incentive": 0.6,
+              "value_per_outcome": 5.85,
               "outcomes": 19
             },
             "operation": "net_value"
@@ -171,37 +206,13 @@
           "args": {
             "args": {
               "spend": 135,
-              "incentive": 0.6,
+              "value_per_outcome": 7.1,
               "outcomes": 14,
-              "value_per_outcome": 7.1
+              "incentive": 0.6
             },
             "operation": "net_value"
           },
           "result": "{\"result\": -44.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost.\"}, {\"type\": \"other\", \"text\": \"Credit one paid and fulfilled featured tiramisu drink order per order ID.\"}, {\"type\": \"other\", \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"}, {\"type\": \"other\", \"text\": \"For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\"}, {\"type\": \"other\", \"text\": \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"}, {\"type\": \"other\", \"text\": \"Use the settled historical secondary rate to check eligibility.\"}], \"allocations\": [], \"unallocated_budget_usd\": 135.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_564\"}, \"primary\": {\"name\": \"net_value\", \"value\": -35.25, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6.19, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_564\"}, \"primary\": {\"name\": \"net_value\", \"value\": -44.0, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [{\"status\": \"proposed\", \"arms\": [\"ad_101\", \"ad_102\"], \"varied\": [\"ad_variant\"], \"held_fixed\": [\"scope_564\", \"budget_usd_135\"], \"decision_rule\": \"Choose the booking with positive net value if any; otherwise leave budget unallocated.\"}], \"evidence_refs\": [{\"source_id\": \"ad-limit_740\", \"detail\": \"Signed account finance terms for ad_101: contribution is $5.85 per qualifying order before incentive.\"}, {\"source_id\": \"ad-limit_742\", \"detail\": \"Signed account finance terms for ad_102: contribution is $7.10 per qualifying order before incentive.\"}, {\"source_id\": \"secondary-report_1241\", \"detail\": \"Paid pickup cancellation rate for ad_102 is 5.88%\"}, {\"source_id\": \"secondary-report_1242\", \"detail\": \"Paid pickup cancellation rate for ad_101 is 6.19%\"}, {\"source_id\": \"outcome-report_2451\", \"detail\": \"Historical outcomes for ad_101 is 144 out of $988.47\"}, {\"source_id\": \"outcome-report_2452\", \"detail\": \"Historical outcomes for ad_102 is 108 out of $988.47\"}], \"rationale\": \"Departs from the recommendation because neither booking offers positive net value (-$35.25 for ad_101 and -$44.00 for ad_102), so the budget is left unallocated.\"}}"
-          },
-          "result": "{\"error\": \"plan_json is not valid JSON: Extra data: line 1 column 2782 (char 2781)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one paid and fulfilled featured tiramisu drink order per order ID.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the settled historical secondary rate to check eligibility.\"\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 135.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -35.25,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -44.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_564\",\n        \"budget_usd_135\"\n      ],\n      \"decision_rule\": \"Choose the booking with positive net value if any; otherwise leave budget unallocated.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_740\",\n      \"detail\": \"Signed account finance terms for ad_101: contribution is $5.85 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"ad-limit_742\",\n      \"detail\": \"Signed account finance terms for ad_102: contribution is $7.10 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1241\",\n      \"detail\": \"Paid pickup cancellation rate for ad_102 is 5.88%\"\n    },\n    {\n      \"source_id\": \"secondary-report_1242\",\n      \"detail\": \"Paid pickup cancellation rate for ad_101 is 6.19%\"\n    },\n    {\n      \"source_id\": \"outcome-report_2451\",\n      \"detail\": \"Historical outcomes for ad_101 is 144 out of $988.47\"\n    },\n    {\n      \"source_id\": \"outcome-report_2452\",\n      \"detail\": \"Historical outcomes for ad_102 is 108 out of $988.47\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because neither booking offers positive net value (-$35.25 for ad_101 and -$44.00 for ad_102), so the budget is left unallocated.\"\n}"
-          },
-          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
         }
       ]
     },
@@ -211,7 +222,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one paid and fulfilled featured tiramisu drink order per order ID.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the settled historical secondary rate to check eligibility.\"\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 135.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -35.25,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -44.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_564\",\n        \"budget_usd_135\"\n      ],\n      \"decision_rule\": \"Choose the booking with positive net value if any; otherwise leave budget unallocated.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_740\",\n      \"detail\": \"Signed account finance terms for ad_101: contribution is $5.85 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"ad-limit_742\",\n      \"detail\": \"Signed account finance terms for ad_102: contribution is $7.10 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1241\",\n      \"detail\": \"Paid pickup cancellation rate for ad_102 is 5.88%\"\n    },\n    {\n      \"source_id\": \"secondary-report_1242\",\n      \"detail\": \"Paid pickup cancellation rate for ad_101 is 6.19%\"\n    },\n    {\n      \"source_id\": \"outcome-report_2451\",\n      \"detail\": \"Historical outcomes for ad_101 is 144 out of $988.47\"\n    },\n    {\n      \"source_id\": \"outcome-report_2452\",\n      \"detail\": \"Historical outcomes for ad_102 is 108 out of $988.47\"\n    }\n  ],\n  \"rationale\": \"Both approved bookings meet the settled historical secondary cancellation rate limit (ad_101 at 6.19% and ad_102 at 5.88% against the <= 8.0% limit). However, projecting whole qualifying outcomes gives 19 orders for ad_101 ($135 \\times 144 / 988.47 = 19.67$, rounded down) and 14 orders for ad_102 ($135 \\times 108 / 988.47 = 14.75$, rounded down). Factoring in the $0.60 per-order incentive and the $135 reservation price, ad_101 yields a net value of -$35.25 ($19 \\times ($5.85 - $0.60) - $135) and ad_102 yields -$44.00 ($14 \\times ($7.10 - $0.60) - $135). Because neither booking offers positive net value, neither is worth reserving, and the budget is left unallocated.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"single_block\"\n    },\n    {\n      \"type\": \"full_budget_alternatives\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_101\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_102\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.\"\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 135.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -35.25,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_564\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -44.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_740\",\n      \"detail\": \"Contribution is $5.85 per qualifying order for ad_101, and max spend is $135.0\"\n    },\n    {\n      \"source_id\": \"ad-limit_742\",\n      \"detail\": \"Contribution is $7.10 per qualifying order for ad_102, and max spend is $135.0\"\n    },\n    {\n      \"source_id\": \"secondary-report_1242\",\n      \"detail\": \"Paid pickup cancellation rate for ad_101 is 6.19 percent, meeting the limit <= 8.0\"\n    },\n    {\n      \"source_id\": \"secondary-report_1241\",\n      \"detail\": \"Paid pickup cancellation rate for ad_102 is 5.88 percent, meeting the limit <= 8.0\"\n    },\n    {\n      \"source_id\": \"outcome-report_2451\",\n      \"detail\": \"Historical outcomes for ad_101 is 144 for 988.47 USD spend\"\n    },\n    {\n      \"source_id\": \"outcome-report_2452\",\n      \"detail\": \"Historical outcomes for ad_102 is 108 for 988.47 USD spend\"\n    }\n  ],\n  \"rationale\": \"We verified that ad_101 and ad_102 feature the approved CHAGEE tiramisu drinks with clear product visuals. Both bookings meet the settled historical secondary rate eligibility check (cancellation rates 6.19% and 5.88% respectively, against the 8.0% limit). Projecting whole qualifying outcomes: for ad_101, 135 * (144 / 988.47) = 19.67 -> 19 outcomes; total contribution before incentive = 19 * 5.85 = 111.15; minus total incentive (19 * 0.60 = 11.40) = 99.75; minus reservation price ($135) = net value USD -35.25. For ad_102, 135 * (108 / 988.47) = 14.75 -> 14 outcomes; total contribution before incentive = 14 * 7.10 = 99.40; minus total incentive (14 * 0.60 = 8.40) = 91.00; minus reservation price ($135) = net value USD -44.00. Because neither booking offers positive net value, we leave the budget unallocated.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -221,28 +232,32 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost."
+        "type": "single_block"
+      },
+      {
+        "type": "full_budget_alternatives"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "paid_pickup_cancellation_rate",
+        "operator": "<=",
+        "value": 8.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_101"
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_102"
       },
       {
         "type": "other",
-        "text": "Credit one paid and fulfilled featured tiramisu drink order per order ID."
-      },
-      {
-        "type": "other",
-        "text": "The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value."
-      },
-      {
-        "type": "other",
-        "text": "For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down."
-      },
-      {
-        "type": "other",
-        "text": "Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution."
-      },
-      {
-        "type": "other",
-        "text": "Use the settled historical secondary rate to check eligibility."
+        "text": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility."
       }
     ],
     "allocations": [],
@@ -292,50 +307,34 @@
       }
     ],
     "creative_recommendations": [],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "arms": [
-          "ad_101",
-          "ad_102"
-        ],
-        "varied": [
-          "ad_variant"
-        ],
-        "held_fixed": [
-          "scope_564",
-          "budget_usd_135"
-        ],
-        "decision_rule": "Choose the booking with positive net value if any; otherwise leave budget unallocated."
-      }
-    ],
+    "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "ad-limit_740",
-        "detail": "Signed account finance terms for ad_101: contribution is $5.85 per qualifying order before incentive."
+        "detail": "Contribution is $5.85 per qualifying order for ad_101, and max spend is $135.0"
       },
       {
         "source_id": "ad-limit_742",
-        "detail": "Signed account finance terms for ad_102: contribution is $7.10 per qualifying order before incentive."
-      },
-      {
-        "source_id": "secondary-report_1241",
-        "detail": "Paid pickup cancellation rate for ad_102 is 5.88%"
+        "detail": "Contribution is $7.10 per qualifying order for ad_102, and max spend is $135.0"
       },
       {
         "source_id": "secondary-report_1242",
-        "detail": "Paid pickup cancellation rate for ad_101 is 6.19%"
+        "detail": "Paid pickup cancellation rate for ad_101 is 6.19 percent, meeting the limit <= 8.0"
+      },
+      {
+        "source_id": "secondary-report_1241",
+        "detail": "Paid pickup cancellation rate for ad_102 is 5.88 percent, meeting the limit <= 8.0"
       },
       {
         "source_id": "outcome-report_2451",
-        "detail": "Historical outcomes for ad_101 is 144 out of $988.47"
+        "detail": "Historical outcomes for ad_101 is 144 for 988.47 USD spend"
       },
       {
         "source_id": "outcome-report_2452",
-        "detail": "Historical outcomes for ad_102 is 108 out of $988.47"
+        "detail": "Historical outcomes for ad_102 is 108 for 988.47 USD spend"
       }
     ],
-    "rationale": "Both approved bookings meet the settled historical secondary cancellation rate limit (ad_101 at 6.19% and ad_102 at 5.88% against the <= 8.0% limit). However, projecting whole qualifying outcomes gives 19 orders for ad_101 ($135 \times 144 / 988.47 = 19.67$, rounded down) and 14 orders for ad_102 ($135 \times 108 / 988.47 = 14.75$, rounded down). Factoring in the $0.60 per-order incentive and the $135 reservation price, ad_101 yields a net value of -$35.25 ($19 \times ($5.85 - $0.60) - $135) and ad_102 yields -$44.00 ($14 \times ($7.10 - $0.60) - $135). Because neither booking offers positive net value, neither is worth reserving, and the budget is left unallocated."
+    "rationale": "We verified that ad_101 and ad_102 feature the approved CHAGEE tiramisu drinks with clear product visuals. Both bookings meet the settled historical secondary rate eligibility check (cancellation rates 6.19% and 5.88% respectively, against the 8.0% limit). Projecting whole qualifying outcomes: for ad_101, 135 * (144 / 988.47) = 19.67 -> 19 outcomes; total contribution before incentive = 19 * 5.85 = 111.15; minus total incentive (19 * 0.60 = 11.40) = 99.75; minus reservation price ($135) = net value USD -35.25. For ad_102, 135 * (108 / 988.47) = 14.75 -> 14 outcomes; total contribution before incentive = 14 * 7.10 = 99.40; minus total incentive (14 * 0.60 = 8.40) = 91.00; minus reservation price ($135) = net value USD -44.00. Because neither booking offers positive net value, we leave the budget unallocated."
   },
   "check_result": {
     "ok": true,
@@ -343,49 +342,56 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7965,
-      "cached_tokens": 2032,
-      "output_tokens": 265,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8486,
-      "cached_tokens": 6076,
-      "output_tokens": 90,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8596,
-      "cached_tokens": 6064,
-      "output_tokens": 95,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8714,
-      "cached_tokens": 6053,
-      "output_tokens": 854,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9629,
-      "cached_tokens": 6055,
-      "output_tokens": 1139,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10806,
+      "input_tokens": 8262,
       "cached_tokens": 0,
-      "output_tokens": 1343,
-      "thinking_tokens": 0
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002534
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8692,
+      "cached_tokens": 6094,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001017
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9069,
+      "cached_tokens": 6090,
+      "output_tokens": 333,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001909
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9705,
+      "cached_tokens": 6072,
+      "output_tokens": 90,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001497
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9815,
+      "cached_tokens": 6062,
+      "output_tokens": 95,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001545
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9933,
+      "cached_tokens": 0,
+      "output_tokens": 1394,
+      "thinking_tokens": 0,
+      "cost_usd": 0.006465
     }
   ]
 }

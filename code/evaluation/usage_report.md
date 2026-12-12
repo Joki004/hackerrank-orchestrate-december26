@@ -11,8 +11,8 @@ From the usage saved in the 500 scored traces (successful calls).
 
 | | Calls | Input | Cached input | Output | Thinking | Est. cost |
 |---|---|---|---|---|---|---|
-| Total | 1,360 | 11,192,881 | 4,959,568 | 898,124 | 0 | $4.2641 |
-| Average per request | 2.72 | 22,386 | 9,919 | 1,796 | 0 | $0.008528 |
+| Total | 1,719 | 14,814,607 | 7,104,161 | 943,966 | 0 | $4.8862 |
+| Average per request | 3.44 | 29,629 | 14,208 | 1,888 | 0 | $0.009772 |
 
 ## Media descriptions (one-off)
 
@@ -29,20 +29,20 @@ From the usage saved with the judgements in `code/evaluation/judgements/`, inclu
 
 | | Calls | Input | Cached input | Output | Thinking | Est. cost |
 |---|---|---|---|---|---|---|
-| Total | 506 | 1,390,105 | 0 | 69,764 | 0 | $0.5914 |
-| Average per request | 1.01 | 2,780 | 0 | 140 | 0 | $0.001183 |
+| Total | 500 | 1,600,644 | 0 | 69,107 | 0 | $0.6530 |
+| Average per request | 1.00 | 3,201 | 0 | 138 | 0 | $0.001306 |
 
 ## Overall
 
 | Part | Calls | Input | Cached input | Output | Thinking | Est. cost |
 |---|---|---|---|---|---|---|
-| Agent | 1,360 | 11,192,881 | 4,959,568 | 898,124 | 0 | $4.2641 |
+| Agent | 1,719 | 14,814,607 | 7,104,161 | 943,966 | 0 | $4.8862 |
 | Media descriptions | 88 | 136,587 | 0 | 53,698 | 0 | $0.1752 |
-| Judge | 506 | 1,390,105 | 0 | 69,764 | 0 | $0.5914 |
-| **All** | 1,954 | 12,719,573 | 4,959,568 | 1,021,586 | 0 | $5.0308 |
+| Judge | 500 | 1,600,644 | 0 | 69,107 | 0 | $0.6530 |
+| **All** | 2,307 | 16,551,838 | 7,104,161 | 1,066,771 | 0 | $5.7144 |
 
-Overall average per request: $0.010062.
+Overall average per request: $0.011429.
 
 ## Not included
 
-Development and tuning runs: the worked samples, smoke-test cases, single-case tests and the two earlier prompt tests of the Starbucks video description (about 2 calls).
+Development and tuning runs: the worked samples, smoke-test cases, single-case tests, an earlier full scored run and its evaluation (replaced by this one), and the two earlier prompt tests of the Starbucks video description (about 2 calls).

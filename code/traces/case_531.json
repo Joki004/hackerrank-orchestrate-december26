@@ -78,6 +78,18 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_177"
+          },
+          "result": "{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:46\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"Medium close up, eye-level, a man talking to the camera\", \"on_screen\": \"A man wearing glasses and a cap talking directly to the camera.\", \"on_screen_text\": [\"TESTING\", \"SYSTEMS\", \"CONSULTING\"], \"audio\": {\"voiceover\": \"I was testing countless payment systems for my consulting business,\", \"other\": \"light background music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"Medium close up, eye-level, a man talking to the camera\", \"on_screen\": \"A man wearing glasses and a cap talking directly to the camera.\", \"on_screen_text\": [\"AND I\", \"FOUND\"], \"audio\": {\"voiceover\": \"and I finally found something that actually\", \"other\": \"light background music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"Medium close up, eye-level, a man talking to the camera\", \"on_screen\": \"A man wearing glasses and a cap talking directly to the camera.\", \"on_screen_text\": [\"CHANGED\", \"HOW I\"], \"audio\": {\"voiceover\": \"changed how I work.\", \"other\": \"light background music\"}}, {\"start\": \"00:06\", \"end\": \"00:13\", \"framing\": \"Split-screen: top half shows Stripe user interface, bottom half shows a man talking\", \"on_screen\": \"Stripe payment link creation interface on top, man talking on the bottom\", \"on_screen_text\": [\"STRIPE'S\", \"LINKS\", \"LIKE\", \"SECONDS\", \"CREATE\", \"PAID\"], \"audio\": {\"voiceover\": \"I use Stripe's payment links and it literally takes like 30 seconds. Simply create a link, send it to the client and get paid instantly.\", \"other\": \"light background music\"}}, {\"start\": \"00:13\", \"end\": \"00:17\", \"framing\": \"Split-screen: top half shows Stripe interface for buy buttons, bottom half shows a man talking\", \"on_screen\": \"Stripe buy button configuration page on top, man talking on the bottom\", \"on_screen_text\": [\"HERE'S\", \"EMBED\", \"ANYWHERE\"], \"audio\": {\"voiceover\": \"But "
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "get_ab_test",
           "args": {
             "comparison_id": "ab-test_531"
@@ -87,24 +99,24 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"live_mode_misrouting_rate\", \"operator\": \"<=\", \"value\": 2.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"allocation_usd\": 140.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"scope\": {\"scope_id\": \"scope_219\"},\n      \"primary\": {\"name\": \"cost_per_completed_test_checkout\", \"value\": 4.11, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 1.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Add the opening instruction line 'Open the assigned Payment Link in test mode before starting checkout.' to instruct merchants properly.\",\n      \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_531\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added opening line to ad copy: 'Open the assigned Payment Link in test mode before starting checkout.'\"],\n      \"held_fixed\": [\"Audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm B (ad_177) with the added copy instruction achieved a lower cost per completed test checkout (USD 4.11 vs USD 8.21) and 168 qualifying outcomes compared to 84 for Arm A (ad_107), while satisfying the secondary misrouting rate limit (1.18% <= 2.0%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"ab-test_531\", \"detail\": \"A/B test comparing ad_107 and ad_177 in scope_219.\"},\n    {\"source_id\": \"outcome-report_1384\", \"detail\": \"Confirmed first completed assigned test mode checkouts count for ad_177.\"},\n    {\"source_id\": \"secondary-report_759\", \"detail\": \"Confirmed live_mode_misrouting_rate for ad_177 is 1.18%.\"}\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the entire USD 140.0 budget to ad_177 in scope_219. Ad_177 successfully meets the secondary limit for live_mode_misrouting_rate (1.18% <= 2.0%) and achieves an efficient cost per outcome of USD 4.11.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Credit the merchant\\u2019s first completed checkout on the assigned Payment Link in test mode.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"allocation_usd\": 140.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 1.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_177\", \"element\": \"ad copy\", \"proposed_change\": \"Include the opening instruction line: 'Open the assigned Payment Link in test mode before starting checkout.'\", \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_531\", \"arms\": [\"ad_107\", \"ad_177\"], \"varied\": [\"Added an opening line to the existing ad copy ('Open the assigned Payment Link in test mode before starting checkout.')\"], \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"], \"finding\": \"Adding the single opening instruction line ('Open the assigned Payment Link in test mode before starting checkout.') to ad_177 improved the first completed assigned test-mode checkouts from 84 (at $8.21 CPO) to 168 (at $4.11 CPO) while keeping the live mode misrouting rate well within the limit (1.18% <= 2.0%).\"}], \"evidence_refs\": [{\"source_id\": \"ab-test_531\", \"detail\": \"A/B test comparing ad_107 and ad_177 showing the effect of the creative edit.\"}, {\"source_id\": \"outcome-report_1384\", \"detail\": \"Confirmed first completed test checkouts (168) for ad_177.\"}, {\"source_id\": \"secondary-report_759\", \"detail\": \"Confirmed live mode misrouting rate (1.18%) for ad_177.\"}], \"rationale\": \"We allocate the full budget of $140.0 to ad_177 in scope_219, as recommended, because it achieved 168 completed test checkouts at $4.11 CPO with a 1.18% live_mode_misrouting_rate (passing the <= 2.0% limit). The single creative edit ('Open the assigned Payment Link in test mode before starting checkout.') successfully improved performance over the control ad_107.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 3,
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"live_mode_misrouting_rate\", \"operator\": \"<=\", \"value\": 2.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"allocation_usd\": 140.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"scope\": {\"scope_id\": \"scope_219\"},\n      \"primary\": {\"name\": \"cost_per_completed_test_checkout\", \"value\": 4.11, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 1.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Add the opening instruction line 'Open the assigned Payment Link in test mode before starting checkout.' to instruct merchants properly.\",\n      \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_531\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added opening line to ad copy: 'Open the assigned Payment Link in test mode before starting checkout.'\"],\n      \"held_fixed\": [\"Audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body core\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm B (ad_177) with the added copy instruction achieved a lower cost per completed test checkout (USD 4.11 vs USD 8.21) and 168 qualifying outcomes compared to 84 for Arm A (ad_107), while satisfying the secondary misrouting rate limit (1.18% <= 2.0%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"ab-test_531\", \"detail\": \"A/B test comparing ad_107 and ad_177 in scope_219.\"},\n    {\"source_id\": \"outcome-report_1384\", \"detail\": \"Confirmed first completed assigned test mode checkouts count for ad_177.\"},\n    {\"source_id\": \"secondary-report_759\", \"detail\": \"Confirmed live_mode_misrouting_rate for ad_177 is 1.18%.\"}\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the entire USD 140.0 budget to ad_177 in scope_219. Ad_177 successfully meets the secondary limit for live_mode_misrouting_rate (1.18% <= 2.0%) and achieves an efficient cost per outcome of USD 4.11.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Credit the merchant\\u2019s first completed checkout on the assigned Payment Link in test mode.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"allocation_usd\": 140.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 1.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_177\", \"element\": \"ad copy\", \"proposed_change\": \"Include the opening instruction line: 'Open the assigned Payment Link in test mode before starting checkout.'\", \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_531\", \"arms\": [\"ad_107\", \"ad_177\"], \"varied\": [\"Added an opening line to the existing ad copy ('Open the assigned Payment Link in test mode before starting checkout.')\"], \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"], \"finding\": \"Adding the single opening instruction line ('Open the assigned Payment Link in test mode before starting checkout.') to ad_177 improved the first completed assigned test-mode checkouts from 84 (at $8.21 CPO) to 168 (at $4.11 CPO) while keeping the live mode misrouting rate well within the limit (1.18% <= 2.0%).\"}], \"evidence_refs\": [{\"source_id\": \"ab-test_531\", \"detail\": \"A/B test comparing ad_107 and ad_177 showing the effect of the creative edit.\"}, {\"source_id\": \"outcome-report_1384\", \"detail\": \"Confirmed first completed test checkouts (168) for ad_177.\"}, {\"source_id\": \"secondary-report_759\", \"detail\": \"Confirmed live mode misrouting rate (1.18%) for ad_177.\"}], \"rationale\": \"We allocate the full budget of $140.0 to ad_177 in scope_219, as recommended, because it achieved 168 completed test checkouts at $4.11 CPO with a 1.18% live_mode_misrouting_rate (passing the <= 2.0% limit). The single creative edit ('Open the assigned Payment Link in test mode before starting checkout.') successfully improved performance over the control ad_107.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -114,10 +126,8 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "audit_floor",
-        "metric": "live_mode_misrouting_rate",
-        "operator": "<=",
-        "value": 2.0
+        "type": "other",
+        "text": "Credit the merchant’s first completed checkout on the assigned Payment Link in test mode."
       }
     ],
     "allocations": [
@@ -137,7 +147,7 @@
           "scope_id": "scope_219"
         },
         "primary": {
-          "name": "cost_per_completed_test_checkout",
+          "name": "cost_per_outcome",
           "value": 4.11,
           "unit": "USD",
           "status": "confirmed"
@@ -156,8 +166,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_177",
-        "element": "ad_copy",
-        "proposed_change": "Add the opening instruction line 'Open the assigned Payment Link in test mode before starting checkout.' to instruct merchants properly.",
+        "element": "ad copy",
+        "proposed_change": "Include the opening instruction line: 'Open the assigned Payment Link in test mode before starting checkout.'",
         "reference": "Open the assigned Payment Link in test mode before starting checkout."
       }
     ],
@@ -166,40 +176,40 @@
         "status": "analyzed",
         "comparison_id": "ab-test_531",
         "arms": [
-          "arm_01",
-          "arm_02"
+          "ad_107",
+          "ad_177"
         ],
         "varied": [
-          "Added opening line to ad copy: 'Open the assigned Payment Link in test mode before starting checkout.'"
+          "Added an opening line to the existing ad copy ('Open the assigned Payment Link in test mode before starting checkout.')"
         ],
         "held_fixed": [
-          "Audience eligibility",
+          "audience eligibility",
           "platform and placement",
           "delivery dates",
           "media asset",
           "offer",
-          "original body core",
+          "original body copy",
           "CTA label",
           "total arm spend"
         ],
-        "finding": "Arm B (ad_177) with the added copy instruction achieved a lower cost per completed test checkout (USD 4.11 vs USD 8.21) and 168 qualifying outcomes compared to 84 for Arm A (ad_107), while satisfying the secondary misrouting rate limit (1.18% <= 2.0%)."
+        "finding": "Adding the single opening instruction line ('Open the assigned Payment Link in test mode before starting checkout.') to ad_177 improved the first completed assigned test-mode checkouts from 84 (at $8.21 CPO) to 168 (at $4.11 CPO) while keeping the live mode misrouting rate well within the limit (1.18% <= 2.0%)."
       }
     ],
     "evidence_refs": [
       {
         "source_id": "ab-test_531",
-        "detail": "A/B test comparing ad_107 and ad_177 in scope_219."
+        "detail": "A/B test comparing ad_107 and ad_177 showing the effect of the creative edit."
       },
       {
         "source_id": "outcome-report_1384",
-        "detail": "Confirmed first completed assigned test mode checkouts count for ad_177."
+        "detail": "Confirmed first completed test checkouts (168) for ad_177."
       },
       {
         "source_id": "secondary-report_759",
-        "detail": "Confirmed live_mode_misrouting_rate for ad_177 is 1.18%."
+        "detail": "Confirmed live mode misrouting rate (1.18%) for ad_177."
       }
     ],
-    "rationale": "Following the recommendation, we allocate the entire USD 140.0 budget to ad_177 in scope_219. Ad_177 successfully meets the secondary limit for live_mode_misrouting_rate (1.18% <= 2.0%) and achieves an efficient cost per outcome of USD 4.11."
+    "rationale": "We allocate the full budget of $140.0 to ad_177 in scope_219, as recommended, because it achieved 168 completed test checkouts at $4.11 CPO with a 1.18% live_mode_misrouting_rate (passing the <= 2.0% limit). The single creative edit ('Open the assigned Payment Link in test mode before starting checkout.') successfully improved performance over the control ad_107."
   },
   "check_result": {
     "ok": true,
@@ -207,28 +217,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9142,
-      "cached_tokens": 2034,
+      "input_tokens": 9321,
+      "cached_tokens": 0,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002851
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10739,
+      "cached_tokens": 8138,
       "output_tokens": 26,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.001089
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10182,
+      "input_tokens": 11779,
       "cached_tokens": 8136,
-      "output_tokens": 806,
-      "thinking_tokens": 0
+      "output_tokens": 741,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003189
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11006,
-      "cached_tokens": 8132,
-      "output_tokens": 806,
-      "thinking_tokens": 0
+      "input_tokens": 12538,
+      "cached_tokens": 10167,
+      "output_tokens": 741,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002869
     }
   ]
 }

@@ -43,9 +43,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_127"
+          },
+          "result": "{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium closeup\", \"on_screen\": \"a blonde woman holding a Hershey's chocolate bar on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music, muffled voices\"}}, {\"start\": \"00:01\", \"end\": \"00:02\", \"framing\": \"closeup\", \"on_screen\": \"the blonde woman eating the chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:02\", \"end\": \"00:03\", \"framing\": \"extreme closeup\", \"on_screen\": \"chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:03\", \"end\": \"00:04\", \"framing\": \"high-angle shot\", \"on_screen\": \"blonde woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:05\", \"framing\": \"medium closeup\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:05\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"medium shot\", \"on_screen\": \"a woman and a man sitting on the subway, the man holding a Hershey's chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"high-angle shot\", \"on_screen\": \"woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:09\", \"end\": \"00:11\", \"framing\": \"medium shot\", \"on_screen\": \"woman with long black hair standing on a subway platform\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:11\", \"end\": \"00:14\", \"framing\": \"medium shot\","
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"}, {\"type\": \"other\", \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_352\"}, \"allocation_usd\": 160.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_352\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.53, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.27, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_1708\", \"detail\": \"Confirmed 22 retained qualifying orders for ad_127 in scope_352.\"}, {\"source_id\": \"secondary-report_917\", \"detail\": \"Confirmed featured bar substitution rate of 7.27% for ad_127 in scope_352, meeting the <= 10.0% limit.\"}, {\"source_id\": \"delivery_848\", \"detail\": \"Delivery record for ad_127 showing spend and cost per outcome.\"}], \"rationale\": \"Can we commit the last $160 today? Yes. We allocate the full $160 budget to ad_127 in scope_352. Ad_127 has 22 confirmed outcomes (exceeding the required 11 confirmed outcomes before funding an unproven option), a confirmed cost per outcome of $3.53, and a confirmed secondary substitution rate of 7.27%, which meets the limit of <= 10.0%. Ad_128 has an ad limit of $80.0 max spend, so it cannot take the full $160 budget, whereas ad_127 has no ad limit restricting the $160 allocation. We verified ad_127's media via describe_media showing HERSHEY'S Creme Bars.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 11\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"featured_bar_substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.53,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.27,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1708\",\n      \"detail\": \"Confirmed 22 retained orders with featured Creme Bar for ad_127 in scope_352.\"\n    },\n    {\n      \"source_id\": \"secondary-report_917\",\n      \"detail\": \"Confirmed featured bar substitution rate of 7.27% for ad_127 in scope_352, meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 127 achieved a confirmed cost per outcome of $3.53 and a substitution rate of 7.27% (passing the <= 10.0% limit), with 22 confirmed outcomes (exceeding the required minimum of 11). Following the recommendation, the full $160 budget is allocated to ad_127 in scope_352.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"}, {\"type\": \"other\", \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_352\"}, \"allocation_usd\": 160.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_352\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.53, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.27, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_1708\", \"detail\": \"Confirmed 22 retained qualifying orders for ad_127 in scope_352.\"}, {\"source_id\": \"secondary-report_917\", \"detail\": \"Confirmed featured bar substitution rate of 7.27% for ad_127 in scope_352, meeting the <= 10.0% limit.\"}, {\"source_id\": \"delivery_848\", \"detail\": \"Delivery record for ad_127 showing spend and cost per outcome.\"}], \"rationale\": \"Can we commit the last $160 today? Yes. We allocate the full $160 budget to ad_127 in scope_352. Ad_127 has 22 confirmed outcomes (exceeding the required 11 confirmed outcomes before funding an unproven option), a confirmed cost per outcome of $3.53, and a confirmed secondary substitution rate of 7.27%, which meets the limit of <= 10.0%. Ad_128 has an ad limit of $80.0 max spend, so it cannot take the full $160 budget, whereas ad_127 has no ad limit restricting the $160 allocation. We verified ad_127's media via describe_media showing HERSHEY'S Creme Bars.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -56,21 +80,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline."
-      },
-      {
-        "type": "min_outcomes",
-        "value": 11
+        "text": "Require at least 11 confirmed outcomes before funding an unproven option."
       },
       {
         "type": "other",
         "text": "Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "featured_bar_substitution_rate",
-        "operator": "<=",
-        "value": 10.0
       }
     ],
     "allocations": [
@@ -111,14 +125,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1708",
-        "detail": "Confirmed 22 retained orders with featured Creme Bar for ad_127 in scope_352."
+        "detail": "Confirmed 22 retained qualifying orders for ad_127 in scope_352."
       },
       {
         "source_id": "secondary-report_917",
         "detail": "Confirmed featured bar substitution rate of 7.27% for ad_127 in scope_352, meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "delivery_848",
+        "detail": "Delivery record for ad_127 showing spend and cost per outcome."
       }
     ],
-    "rationale": "Ad 127 achieved a confirmed cost per outcome of $3.53 and a substitution rate of 7.27% (passing the <= 10.0% limit), with 22 confirmed outcomes (exceeding the required minimum of 11). Following the recommendation, the full $160 budget is allocated to ad_127 in scope_352."
+    "rationale": "Can we commit the last $160 today? Yes. We allocate the full $160 budget to ad_127 in scope_352. Ad_127 has 22 confirmed outcomes (exceeding the required 11 confirmed outcomes before funding an unproven option), a confirmed cost per outcome of $3.53, and a confirmed secondary substitution rate of 7.27%, which meets the limit of <= 10.0%. Ad_128 has an ad limit of $80.0 max spend, so it cannot take the full $160 budget, whereas ad_127 has no ad limit restricting the $160 allocation. We verified ad_127's media via describe_media showing HERSHEY'S Creme Bars."
   },
   "check_result": {
     "ok": true,
@@ -126,14 +144,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5808,
+      "input_tokens": 5987,
       "cached_tokens": 0,
-      "output_tokens": 676,
-      "thinking_tokens": 0
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001851
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6780,
+      "cached_tokens": 4054,
+      "output_tokens": 579,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002387
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7377,
+      "cached_tokens": 4052,
+      "output_tokens": 579,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002567
     }
   ]
 }

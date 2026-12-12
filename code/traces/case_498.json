@@ -40,9 +40,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_68"
+          },
+          "result": "{\"media_path\": \"media/red-bull/festive-plans-2-4732549503647523.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:06\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot\", \"on_screen\": \"an animation of a man, a woman and two reindeer dancing at a Christmas party\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"upbeat instrumental music, cheerful bells and singing\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot\", \"on_screen\": \"an animation of a man and a woman dancing while holding Red Bull cans, and a reindeer dancing\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"upbeat instrumental music, cheerful bells and singing\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"Red Bull cans in a sled\", \"on_screen_text\": [\"RED BULL ZERO\", \"THE PINK EDITION SUGARED\", \"FOREST FRUITS\", \"Red Bull gives you wiiings.\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat instrumental music, cheerful bells, singing and sound effects\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"the animation and text clearly convey the Christmas party theme and the product being advertised.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"Red Bull cans\"}, \"offer_first_appears\": {\"time\": null, \"what\": null}, \"cta_first_appears\": {\"time\": null, \"what\": null}}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"}, {\"type\": \"other\", \"text\": \"Count each paid order for the featured multipack once it is fulfilled.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"allocation_usd\": 72.0}], \"unallocated_budget_usd\": 73.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_2513\", \"detail\": \"ad_68 confirmed 13 fulfilled featured multipack orders\"}, {\"source_id\": \"secondary-report_1271\", \"detail\": \"ad_68 stock_related_cancellation_rate is 5.41% which meets the limit <= 8.0%\"}, {\"source_id\": \"ad-limit_115\", \"detail\": \"ad_68 has a max spend limit of 72.0 USD\"}], \"rationale\": \"We fund ad_68 with 72.0 USD in scope_583 because it has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option) and meets the secondary metric limit. We leave 73.0 USD unallocated because ad_68 is capped at 72.0 USD by ad-limit_115, and ad_67 has pending outcomes so it cannot be funded.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"stock_related_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_583\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 73.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_583\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 5.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2513\",\n      \"detail\": \"Ad 68 achieved 13 confirmed fulfilled featured multipack orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1271\",\n      \"detail\": \"Ad 68 stock-related cancellation rate is 5.41%, meeting the <=8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_115\",\n      \"detail\": \"Ad 68 has an ad limit of USD 72.0 in scope_583.\"\n    }\n  ],\n  \"rationale\": \"We allocate USD 72.0 to ad_68 in scope_583, matching its ad limit. Ad 67 has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option, as ad_67 has pending outcomes). The remaining USD 73.0 is left unallocated because ad_68 has reached its ad limit of USD 72.0 and no other ad meets the confirmed outcomes requirement.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"min_outcomes\", \"value\": 11}, {\"type\": \"other\", \"text\": \"Count each paid order for the featured multipack once it is fulfilled.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"allocation_usd\": 72.0}], \"unallocated_budget_usd\": 73.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_2513\", \"detail\": \"ad_68 confirmed 13 fulfilled featured multipack orders\"}, {\"source_id\": \"secondary-report_1271\", \"detail\": \"ad_68 stock_related_cancellation_rate is 5.41% which meets the limit <= 8.0%\"}, {\"source_id\": \"ad-limit_115\", \"detail\": \"ad_68 has a max spend limit of 72.0 USD\"}], \"rationale\": \"We fund ad_68 with 72.0 USD in scope_583 because it has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option) and meets the secondary metric limit. We leave 73.0 USD unallocated because ad_68 is capped at 72.0 USD by ad-limit_115, and ad_67 has pending outcomes so it cannot be funded.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -52,14 +76,12 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Require at least 11 confirmed outcomes before funding an unproven option."
+        "type": "min_outcomes",
+        "value": 11
       },
       {
-        "type": "audit_floor",
-        "metric": "stock_related_cancellation_rate",
-        "operator": "<=",
-        "value": 8.0
+        "type": "other",
+        "text": "Count each paid order for the featured multipack once it is fulfilled."
       }
     ],
     "allocations": [
@@ -100,18 +122,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2513",
-        "detail": "Ad 68 achieved 13 confirmed fulfilled featured multipack orders."
+        "detail": "ad_68 confirmed 13 fulfilled featured multipack orders"
       },
       {
         "source_id": "secondary-report_1271",
-        "detail": "Ad 68 stock-related cancellation rate is 5.41%, meeting the <=8.0% limit."
+        "detail": "ad_68 stock_related_cancellation_rate is 5.41% which meets the limit <= 8.0%"
       },
       {
         "source_id": "ad-limit_115",
-        "detail": "Ad 68 has an ad limit of USD 72.0 in scope_583."
+        "detail": "ad_68 has a max spend limit of 72.0 USD"
       }
     ],
-    "rationale": "We allocate USD 72.0 to ad_68 in scope_583, matching its ad limit. Ad 67 has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option, as ad_67 has pending outcomes). The remaining USD 73.0 is left unallocated because ad_68 has reached its ad limit of USD 72.0 and no other ad meets the confirmed outcomes requirement."
+    "rationale": "We fund ad_68 with 72.0 USD in scope_583 because it has 13 confirmed outcomes (satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option) and meets the secondary metric limit. We leave 73.0 USD unallocated because ad_68 is capped at 72.0 USD by ad-limit_115, and ad_67 has pending outcomes so it cannot be funded."
   },
   "check_result": {
     "ok": true,
@@ -119,14 +141,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5417,
+      "input_tokens": 5596,
       "cached_tokens": 0,
-      "output_tokens": 656,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001731
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6023,
+      "cached_tokens": 2024,
+      "output_tokens": 492,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00249
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6533,
+      "cached_tokens": 4046,
+      "output_tokens": 483,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002075
     }
   ]
 }

@@ -51,15 +51,18 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "outcomes": 105,
-              "spend": 328.35
-            }
+            "ad_id": "ad_05"
           },
-          "result": "{\"result\": 3.13}"
+          "result": "{\"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman stands on the right side of the frame, gesturing toward a white chest of drawers with open drawers on the left, which has items and a lamp on top.\", \"on_screen_text\": [], \"people\": [{\"description\": \"An adult woman wearing a red cardigan, a floral patterned top, and dark pants. She is gesturing toward the drawers with one hand and holding up two fingers with the other hand.\"}], \"product\": {\"name\": \"chest of drawers\", \"description\": \"A white chest of drawers with four open drawers revealing stored items and a stuffed animal perched on the top open drawer. A lamp, picture frame, and decorative items sit on top.\"}, \"background\": \"A simple studio background with a light grey wall and a darker grey floor.\", \"dominant_colours\": [\"white\", \"red\", \"grey\", \"blue\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_01"
+          },
+          "result": "{\"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"An older woman stands in the foreground with her arms crossed, holding a drill, while a young child sits on the floor playing with blocks in the background. White text is visible at the top against a grey background.\", \"on_screen_text\": [{\"text\": \"Anchoring furniture\\nkeeps homes safer\", \"position\": \"top\", \"from_top_pct\": 14}], \"people\": [{\"description\": \"An older woman with short dark hair, wearing a red cardigan and patterned blue shirt, holding a drill with arms crossed.\"}, {\"description\": \"A young child sitting on the floor playing with colorful wooden building blocks.\"}], \"product\": \"Furniture anchoring system/safety product\", \"background\": \"A grey indoor room with a white chest of drawers and a small white lamp on top.\", \"dominant_colours\": [\"red\", \"blue\", \"grey\", \"white\", \"brown\"], \"cta\": null}}"
         }
       ]
     },
@@ -67,15 +70,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "outcomes": 75,
-              "spend": 328.35
-            },
-            "operation": "cost_per_outcome"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"},\n    {\"type\": \"other\", \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"},\n    {\"type\": \"other\", \"text\": \"The latest performance deck credits one creative for verified eligible kit requests.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.81,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"media and copy\",\n      \"proposed_change\": \"Fund ad_05 as it achieved the lowest cost per confirmed eligible kit request while meeting the eligibility rejection rate limit.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3264\",\n      \"detail\": \"Confirmed eligible kit requests and cost per outcome for ad_05 in scope_804.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1621\",\n      \"detail\": \"Kit eligibility rejection rate for ad_05 in scope_804.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3266\",\n      \"detail\": \"Confirmed eligible kit requests and cost per outcome for ad_05 in scope_805.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1622\",\n      \"detail\": \"Kit eligibility rejection rate for ad_05 in scope_805.\"\n    },\n    {\n      \"source_id\": \"ad-limit_235\",\n      \"detail\": \"Placement approval and max spend limit for ad_05 in scope_804.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_05 across both approved markets (scope_804 and scope_805) up to their respective capacity limits, allocating USD 60.0 to scope_804 and USD 35.0 to scope_805. Ad_05 achieved a lower cost per outcome ($3.13 in NYC and $5.81 in Chicago) compared to ad_01 ($4.38 in NYC), and both deliveries successfully met the kit eligibility rejection rate limit (<= 12.0%). Media inspection verified ad_05 shows a woman gesturing toward a white chest of drawers. USD 25.0 remains unallocated because scope caps and available market room have been fully utilized.\"\n}"
           },
-          "result": "{\"result\": 4.38}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -83,25 +82,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "outcomes": 60,
-              "spend": 348.9
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"result\": 5.81}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The latest performance deck credits one creative for verified eligible kit requests (ad_05 credited in planning deck / deliveries).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"kit_eligibility_rejection_rate\",\n      \"operator\": \"<=\",\n      \"value\": 12.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.81,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"creative\",\n      \"proposed_change\": \"Fund ad_05 as credited in the performance deck and supported by delivery results.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3264\",\n      \"detail\": \"ad_05 confirmed eligible kit requests in New York City (scope_804)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1621\",\n      \"detail\": \"ad_05 kit eligibility rejection rate in scope_804 is 9.38%, meeting the <= 12.0% limit\"\n    },\n    {\n      \"source_id\": \"outcome-report_3266\",\n      \"detail\": \"ad_05 confirmed eligible kit requests in Chicago (scope_805)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1622\",\n      \"detail\": \"ad_05 kit eligibility rejection rate in scope_805 is 9.73%, meeting the <= 12.0% limit\"\n    }\n  ],\n  \"rationale\": \"We fund ad_05 in both approved markets (New York City scope_804 and Chicago scope_805) up to each scope's max spend limit (USD 60.0 for scope_804 and USD 35.0 for scope_805), totaling USD 95.0, leaving USD 25.0 unallocated because no further approved market capacity remains. Ad_05 is credited in the performance deck / delivery history with confirmed eligible kit requests, achieving lower cost per outcome ($3.13 in NYC and $5.81 in Chicago) and satisfying the secondary rejection rate limit (9.38% and 9.73% <= 12.0%).\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"},\n    {\"type\": \"other\", \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"},\n    {\"type\": \"other\", \"text\": \"The latest performance deck credits one creative for verified eligible kit requests.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_804\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_805\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.81,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"media and copy\",\n      \"proposed_change\": \"Fund ad_05 as it achieved the lowest cost per confirmed eligible kit request while meeting the eligibility rejection rate limit.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3264\",\n      \"detail\": \"Confirmed eligible kit requests and cost per outcome for ad_05 in scope_804.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1621\",\n      \"detail\": \"Kit eligibility rejection rate for ad_05 in scope_804.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3266\",\n      \"detail\": \"Confirmed eligible kit requests and cost per outcome for ad_05 in scope_805.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1622\",\n      \"detail\": \"Kit eligibility rejection rate for ad_05 in scope_805.\"\n    },\n    {\n      \"source_id\": \"ad-limit_235\",\n      \"detail\": \"Placement approval and max spend limit for ad_05 in scope_804.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_05 across both approved markets (scope_804 and scope_805) up to their respective capacity limits, allocating USD 60.0 to scope_804 and USD 35.0 to scope_805. Ad_05 achieved a lower cost per outcome ($3.13 in NYC and $5.81 in Chicago) compared to ad_01 ($4.38 in NYC), and both deliveries successfully met the kit eligibility rejection rate limit (<= 12.0%). Media inspection verified ad_05 shows a woman gesturing toward a white chest of drawers. USD 25.0 remains unallocated because scope caps and available market room have been fully utilized.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -112,13 +95,15 @@
     "constraints": [
       {
         "type": "other",
-        "text": "The latest performance deck credits one creative for verified eligible kit requests (ad_05 credited in planning deck / deliveries)."
+        "text": "Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
       },
       {
-        "type": "audit_floor",
-        "metric": "kit_eligibility_rejection_rate",
-        "operator": "<=",
-        "value": 12.0
+        "type": "other",
+        "text": "Use the available room in each approved market where the delivery-level results support it."
+      },
+      {
+        "type": "other",
+        "text": "The latest performance deck credits one creative for verified eligible kit requests."
       }
     ],
     "allocations": [
@@ -185,8 +170,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_05",
-        "element": "creative",
-        "proposed_change": "Fund ad_05 as credited in the performance deck and supported by delivery results.",
+        "element": "media and copy",
+        "proposed_change": "Fund ad_05 as it achieved the lowest cost per confirmed eligible kit request while meeting the eligibility rejection rate limit.",
         "reference": null
       }
     ],
@@ -194,22 +179,26 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_3264",
-        "detail": "ad_05 confirmed eligible kit requests in New York City (scope_804)"
+        "detail": "Confirmed eligible kit requests and cost per outcome for ad_05 in scope_804."
       },
       {
         "source_id": "secondary-report_1621",
-        "detail": "ad_05 kit eligibility rejection rate in scope_804 is 9.38%, meeting the <= 12.0% limit"
+        "detail": "Kit eligibility rejection rate for ad_05 in scope_804."
       },
       {
         "source_id": "outcome-report_3266",
-        "detail": "ad_05 confirmed eligible kit requests in Chicago (scope_805)"
+        "detail": "Confirmed eligible kit requests and cost per outcome for ad_05 in scope_805."
       },
       {
         "source_id": "secondary-report_1622",
-        "detail": "ad_05 kit eligibility rejection rate in scope_805 is 9.73%, meeting the <= 12.0% limit"
+        "detail": "Kit eligibility rejection rate for ad_05 in scope_805."
+      },
+      {
+        "source_id": "ad-limit_235",
+        "detail": "Placement approval and max spend limit for ad_05 in scope_804."
       }
     ],
-    "rationale": "We fund ad_05 in both approved markets (New York City scope_804 and Chicago scope_805) up to each scope's max spend limit (USD 60.0 for scope_804 and USD 35.0 for scope_805), totaling USD 95.0, leaving USD 25.0 unallocated because no further approved market capacity remains. Ad_05 is credited in the performance deck / delivery history with confirmed eligible kit requests, achieving lower cost per outcome ($3.13 in NYC and $5.81 in Chicago) and satisfying the secondary rejection rate limit (9.38% and 9.73% <= 12.0%)."
+    "rationale": "We fund ad_05 across both approved markets (scope_804 and scope_805) up to their respective capacity limits, allocating USD 60.0 to scope_804 and USD 35.0 to scope_805. Ad_05 achieved a lower cost per outcome ($3.13 in NYC and $5.81 in Chicago) compared to ad_01 ($4.38 in NYC), and both deliveries successfully met the kit eligibility rejection rate limit (<= 12.0%). Media inspection verified ad_05 shows a woman gesturing toward a white chest of drawers. USD 25.0 remains unallocated because scope caps and available market room have been fully utilized."
   },
   "check_result": {
     "ok": true,
@@ -217,35 +206,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6723,
+      "input_tokens": 6902,
       "cached_tokens": 0,
-      "output_tokens": 36,
-      "thinking_tokens": 0
+      "output_tokens": 42,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002176
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6772,
-      "cached_tokens": 4054,
-      "output_tokens": 35,
-      "thinking_tokens": 0
+      "input_tokens": 7487,
+      "cached_tokens": 4053,
+      "output_tokens": 1096,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003892
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6820,
-      "cached_tokens": 4048,
-      "output_tokens": 34,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6867,
-      "cached_tokens": 4043,
-      "output_tokens": 1081,
-      "thinking_tokens": 0
+      "input_tokens": 8601,
+      "cached_tokens": 6081,
+      "output_tokens": 1096,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003678
     }
   ]
 }

@@ -65,6 +65,13 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_148"
+          },
+          "result": "{\"media_path\": \"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:06\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"a postal service counter opens up with a roller shutter\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"mechanical sound of a rolling shutter\"}}, {\"start\": \"00:01\", \"end\": \"00:04\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"a postal worker smiling and holding a purple sign with text\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"Send a free gift secretly\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": \"Send a free gift secretly to someone special.\", \"other\": null}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"the purple shutter rolls back down covering the counter\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"Cadbury\", \"Secret\", \"Santa\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"mechanical sound of a rolling shutter\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"the text on screen clearly communicates the campaign name and offer to send a free gift\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"Cadbury Secret Santa Postal Service branding\"}, \"offer_first_appears\": {\"time\": \"00:01\", \"what\": \"Send a free gift secretly\"}, \"cta_first"
+        },
+        {
           "tool": "get_ab_test",
           "args": {
             "comparison_id": "ab-test_134"
@@ -79,7 +86,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_143 is not eligible for funding.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.37,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"element\": \"ad copy and cta\",\n      \"proposed_change\": \"Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' and the CTA 'See Details'.\",\n      \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_134\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy ('Find a participating Secret Santa poster to start your gift claim.')\",\n        \"Changed CTA from 'Learn More' to 'See Details'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_148) improved confirmed free-gift claims from 66 to 150, lowered cost per confirmed free-gift claim from USD 7.67 to USD 3.37, and maintained a rejected eligible area claim rate of 6.54% (meeting the limit <= 8.0%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1150\",\n      \"detail\": \"Ad ad_148 achieved 150 confirmed eligible gift claims in scope_142.\"\n    },\n    {\n      \"source_id\": \"secondary-report_637\",\n      \"detail\": \"Ad ad_148 achieved a rejected eligible area claim rate of 6.54% in scope_142.\"\n    },\n    {\n      \"source_id\": \"ab-test_134\",\n      \"detail\": \"A/B test ab-test_134 compared ad_21 (control) and ad_148 (treatment) in scope_142.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the full scope cap of USD 135.0 to ad_148 in scope_142. Ad_148 successfully met the secondary metric limit with 6.54% (<= 8.0%) and achieved a lower cost per outcome (USD 3.37) compared to ad_21 (USD 7.67).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"rejected_eligible_area_claim_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_148\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.37,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"element\": \"Ad copy and CTA\",\n      \"proposed_change\": \"Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' and CTA 'See Details', which outperformed the control creative.\",\n      \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_134\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Ad copy opening line and CTA button\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"The single creative edit (adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing CTA from 'Learn More' to 'See Details') improved confirmed free-gift claims from 66 to 150 and lowered cost per confirmed free-gift claim from USD 7.67 to USD 3.37, while meeting the secondary limit with a rejected eligible area claim rate of 6.54% versus 7.27%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_134\",\n      \"detail\": \"Compares ad_21 (control) and ad_148 (treatment) in Greater London for cost per confirmed free-gift claim and rejected eligible area claim rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1150\",\n      \"detail\": \"Confirmed 150 free-gift claims for ad_148 in scope_142.\"\n    },\n    {\n      \"source_id\": \"secondary-report_637\",\n      \"detail\": \"Confirmed rejected eligible area claim rate of 6.54% for ad_148 in scope_142.\"\n    },\n    {\n      \"source_id\": \"delivery_547\",\n      \"delivery_id\": \"delivery_547\",\n      \"detail\": \"Delivery details for ad_148 in scope_142 showing spend of USD 506.16 and cost per outcome of USD 3.37.\"\n    }\n  ],\n  \"rationale\": \"The account team credits a single creative edit for the improvement in confirmed free-gift claims. We can claim that adding the opening instruction line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA to 'See Details' successfully lowered the cost per confirmed free-gift claim from USD 7.67 to USD 3.37 in Greater London (scope_142). We can repeat this creative in eligible scopes and campaign placements where the Secret Santa postal service is promoted. The recommended allocation funds ad_148 up to the max spend of USD 135.0 in scope_142.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -91,7 +98,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_143 is not eligible for funding.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.37,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"element\": \"ad copy and cta\",\n      \"proposed_change\": \"Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' and the CTA 'See Details'.\",\n      \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_134\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy ('Find a participating Secret Santa poster to start your gift claim.')\",\n        \"Changed CTA from 'Learn More' to 'See Details'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_148) improved confirmed free-gift claims from 66 to 150, lowered cost per confirmed free-gift claim from USD 7.67 to USD 3.37, and maintained a rejected eligible area claim rate of 6.54% (meeting the limit <= 8.0%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1150\",\n      \"detail\": \"Ad ad_148 achieved 150 confirmed eligible gift claims in scope_142.\"\n    },\n    {\n      \"source_id\": \"secondary-report_637\",\n      \"detail\": \"Ad ad_148ergic achieved a rejected eligible area claim rate of 6.54% in scope_142.\"\n    },\n    {\n      \"source_id\": \"ab-test_134\",\n      \"detail\": \"A/B test ab-test_134 compared ad_21 (control) and ad_148 (treatment) in scope_142.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the full scope cap of USD 135.0 to ad_148 in scope_142. Ad_148 successfully met the secondary metric limit with 6.54% (<= 8.0%) and achieved a lower cost per outcome (USD 3.37) compared to ad_21 (USD 7.67).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"rejected_eligible_area_claim_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_148\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"scope\": {\n        \"scope_id\": \"scope_142\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.37,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_148\",\n      \"element\": \"Ad copy and CTA\",\n      \"proposed_change\": \"Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' and CTA 'See Details', which outperformed the control creative.\",\n      \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_134\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Ad copy opening line and CTA button\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"The single creative edit (adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing CTA from 'Learn More' to 'See Details') improved confirmed free-gift claims from 66 to 150 and lowered cost per confirmed free-gift claim from USD 7.67 to USD 3.37, while meeting the secondary limit with a rejected eligible area claim rate of 6.54% versus 7.27%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_134\",\n      \"detail\": \"Compares ad_21 (control) and ad_148 (treatment) in Greater London for cost per confirmed free-gift claim and rejected eligible area claim rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1150\",\n      \"detail\": \"Confirmed 150 free-gift claims for ad_148 in scope_142.\"\n    },\n    {\n      \"source_id\": \"secondary-report_637\",\n      \"detail\": \"Confirmed rejected eligible area claim rate of 6.54% for ad_148 in scope_142.\"\n    },\n    {\n      \"source_id\": \"delivery_547\",\n      \"source_type\": \"delivery\",\n      \"detail\": \"Delivery details for ad_148 in scope_142 showing spend of USD 506.16 and cost per outcome of USD 3.37.\"\n    }\n  ],\n  \"rationale\": \"The account team credits a single creative edit for the improvement in confirmed free-gift claims. We can claim that adding the opening instruction line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA to 'See Details' successfully lowered the cost per confirmed free-gift claim from USD 7.67 to USD 3.37 in Greater London (scope_142). We can repeat this creative in eligible scopes and campaign placements where the Secret Santa postal service is promoted. The recommended allocation funds ad_148 up to the max spend of USD 135.0 in scope_142.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -101,8 +108,14 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Scope scope_143 is not eligible for funding."
+        "type": "audit_floor",
+        "metric": "rejected_eligible_area_claim_rate",
+        "operator": "<=",
+        "value": 8.0
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_148"
       }
     ],
     "allocations": [
@@ -141,8 +154,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_148",
-        "element": "ad copy and cta",
-        "proposed_change": "Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' and the CTA 'See Details'.",
+        "element": "Ad copy and CTA",
+        "proposed_change": "Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' and CTA 'See Details', which outperformed the control creative.",
         "reference": "Find a participating Secret Santa poster to start your gift claim."
       }
     ],
@@ -155,8 +168,7 @@
           "arm_02"
         ],
         "varied": [
-          "Added opening line to ad copy ('Find a participating Secret Santa poster to start your gift claim.')",
-          "Changed CTA from 'Learn More' to 'See Details'"
+          "Ad copy opening line and CTA button"
         ],
         "held_fixed": [
           "Audience eligibility",
@@ -167,24 +179,29 @@
           "Original body copy",
           "Total arm spend"
         ],
-        "finding": "Arm B (ad_148) improved confirmed free-gift claims from 66 to 150, lowered cost per confirmed free-gift claim from USD 7.67 to USD 3.37, and maintained a rejected eligible area claim rate of 6.54% (meeting the limit <= 8.0%)."
+        "finding": "The single creative edit (adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing CTA from 'Learn More' to 'See Details') improved confirmed free-gift claims from 66 to 150 and lowered cost per confirmed free-gift claim from USD 7.67 to USD 3.37, while meeting the secondary limit with a rejected eligible area claim rate of 6.54% versus 7.27%."
       }
     ],
     "evidence_refs": [
       {
+        "source_id": "ab-test_134",
+        "detail": "Compares ad_21 (control) and ad_148 (treatment) in Greater London for cost per confirmed free-gift claim and rejected eligible area claim rate."
+      },
+      {
         "source_id": "outcome-report_1150",
-        "detail": "Ad ad_148 achieved 150 confirmed eligible gift claims in scope_142."
+        "detail": "Confirmed 150 free-gift claims for ad_148 in scope_142."
       },
       {
         "source_id": "secondary-report_637",
-        "detail": "Ad ad_148ergic achieved a rejected eligible area claim rate of 6.54% in scope_142."
+        "detail": "Confirmed rejected eligible area claim rate of 6.54% for ad_148 in scope_142."
       },
       {
-        "source_id": "ab-test_134",
-        "detail": "A/B test ab-test_134 compared ad_21 (control) and ad_148 (treatment) in scope_142."
+        "source_id": "delivery_547",
+        "source_type": "delivery",
+        "detail": "Delivery details for ad_148 in scope_142 showing spend of USD 506.16 and cost per outcome of USD 3.37."
       }
     ],
-    "rationale": "Following the recommendation, we allocate the full scope cap of USD 135.0 to ad_148 in scope_142. Ad_148 successfully met the secondary metric limit with 6.54% (<= 8.0%) and achieved a lower cost per outcome (USD 3.37) compared to ad_21 (USD 7.67)."
+    "rationale": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. We can claim that adding the opening instruction line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA to 'See Details' successfully lowered the cost per confirmed free-gift claim from USD 7.67 to USD 3.37 in Greater London (scope_142). We can repeat this creative in eligible scopes and campaign placements where the Secret Santa postal service is promoted. The recommended allocation funds ad_148 up to the max spend of USD 135.0 in scope_142."
   },
   "check_result": {
     "ok": true,
@@ -192,28 +209,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8083,
+      "input_tokens": 8262,
       "cached_tokens": 0,
-      "output_tokens": 26,
-      "thinking_tokens": 0
+      "output_tokens": 48,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002599
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9139,
-      "cached_tokens": 6097,
-      "output_tokens": 944,
-      "thinking_tokens": 0
+      "input_tokens": 10004,
+      "cached_tokens": 6096,
+      "output_tokens": 1117,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004148
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10101,
-      "cached_tokens": 6095,
-      "output_tokens": 945,
-      "thinking_tokens": 0
+      "input_tokens": 11139,
+      "cached_tokens": 8127,
+      "output_tokens": 1113,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00393
     }
   ]
 }

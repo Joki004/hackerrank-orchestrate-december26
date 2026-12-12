@@ -52,9 +52,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_28"
+          },
+          "result": "{\"media_path\": \"media/att/bring-your-phone-still-1448495016928983.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"Four hands holding different colored smartphones centered in the lower portion against a solid blue background, with promotional text and the AT&T logo positioned in the upper portion.\", \"on_screen_text\": [{\"text\": \"AT&T\", \"position\": \"top\", \"from_top_pct\": 16}, {\"text\": \"Learn how to get\", \"position\": \"top\", \"from_top_pct\": 24}, {\"text\": \"AT&T unlimited\\nstarting at\", \"position\": \"top\", \"from_top_pct\": 27}, {\"text\": \"$25 mo\\nper line\", \"position\": \"middle\", \"from_top_pct\": 41}, {\"text\": \"for 4 lines\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"AT&T may temporarily slow data speeds if the network is busy.\\nTaxes & fees extra. Terms & rest's apply.\", \"position\": \"middle\", \"from_top_pct\": 55}], \"people\": [{\"description\": \"Four hands of different individuals holding colorful smartphones up towards the camera.\"}], \"product\": \"AT&T wireless service and smartphones\", \"background\": \"Solid bright blue background\", \"dominant_colours\": [\"blue\", \"white\", \"yellow\", \"orange\", \"green\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4520\",\n      \"detail\": \"Confirmed outcomes for ad_28 in scope_1220 (delivery_2152).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2194\",\n      \"detail\": \"Confirmed secondary metric number_transfer_failure_rate for ad_28 in scope_1220 (delivery_2152).\"\n    }\n  ],\n  \"rationale\": \"delivery_2155 (reference extract) has unavailable computed outcomes and secondary status because its reporting window ended with partial data and no confirmed outcomes, meaning it does not provide a usable benchmark for this client. For households with four active lines and completed ports, we fund scope_1220 with ad_28 up to its max spend of USD 145.0, following the recommendation since ad_28 achieves a lower cost per outcome ($5.40) than ad_29 ($6.66) while meeting the transfer failure rate limit of 10.0%.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4520\",\n      \"detail\": \"Confirms outcomes for delivery_2152 in scope_1220.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2194\",\n      \"detail\": \"Confirms number transfer failure rate for delivery_2152 in scope_1220.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4526\",\n      \"detail\": \"Shows delivery_2155 is a past campaign report with unavailable outcome metrics due to partial window/incomplete data.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2155 is a past campaign report from an ineligible scope (eligible: 0) with unavailable outcome data, so it does not provide a usable benchmark for this client. For households with four active lines and completed ports, spending should be allocated to scope_1220 using ad_28 up to its maximum spend of USD 145.0, following the recommendation. Ad_28 achieves a cost per outcome of USD 5.4 with a secondary number transfer failure rate of 6.67%, which meets the <= 10.0% limit.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1220\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4520\",\n      \"detail\": \"Confirmed outcomes for ad_28 in scope_1220 (delivery_2152).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2194\",\n      \"detail\": \"Confirmed secondary metric number_transfer_failure_rate for ad_28 in scope_1220 (delivery_2152).\"\n    }\n  ],\n  \"rationale\": \"delivery_2155 (reference extract) has unavailable computed outcomes and secondary status because its reporting window ended with partial data and no confirmed outcomes, meaning it does not provide a usable benchmark for this client. For households with four active lines and completed ports, we fund scope_1220 with ad_28 up to its max spend of USD 145.0, following the recommendation since ad_28 achieves a lower cost per outcome ($5.40) than ad_29 ($6.66) while meeting the transfer failure rate limit of 10.0%.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -106,18 +130,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_4520",
-        "detail": "Confirms outcomes for delivery_2152 in scope_1220."
+        "detail": "Confirmed outcomes for ad_28 in scope_1220 (delivery_2152)."
       },
       {
         "source_id": "secondary-report_2194",
-        "detail": "Confirms number transfer failure rate for delivery_2152 in scope_1220."
-      },
-      {
-        "source_id": "outcome-report_4526",
-        "detail": "Shows delivery_2155 is a past campaign report with unavailable outcome metrics due to partial window/incomplete data."
+        "detail": "Confirmed secondary metric number_transfer_failure_rate for ad_28 in scope_1220 (delivery_2152)."
       }
     ],
-    "rationale": "Delivery_2155 is a past campaign report from an ineligible scope (eligible: 0) with unavailable outcome data, so it does not provide a usable benchmark for this client. For households with four active lines and completed ports, spending should be allocated to scope_1220 using ad_28 up to its maximum spend of USD 145.0, following the recommendation. Ad_28 achieves a cost per outcome of USD 5.4 with a secondary number transfer failure rate of 6.67%, which meets the <= 10.0% limit."
+    "rationale": "delivery_2155 (reference extract) has unavailable computed outcomes and secondary status because its reporting window ended with partial data and no confirmed outcomes, meaning it does not provide a usable benchmark for this client. For households with four active lines and completed ports, we fund scope_1220 with ad_28 up to its max spend of USD 145.0, following the recommendation since ad_28 achieves a lower cost per outcome ($5.40) than ad_29 ($6.66) while meeting the transfer failure rate limit of 10.0%."
   },
   "check_result": {
     "ok": true,
@@ -125,14 +145,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6965,
+      "input_tokens": 7144,
       "cached_tokens": 0,
-      "output_tokens": 642,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002196
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7525,
+      "cached_tokens": 4058,
+      "output_tokens": 604,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002672
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8147,
+      "cached_tokens": 6084,
+      "output_tokens": 604,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002311
     }
   ]
 }

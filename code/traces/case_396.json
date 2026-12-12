@@ -48,11 +48,18 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Placement approval for this variant and segment.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3558\",\n      \"detail\": \"Ad 46 confirmed unique confirmed AI factory guide downloads in scope_898.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1762\",\n      \"detail\": \"Ad 46 failed guide delivery rate in scope_898 meets limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3562\",\n      \"detail\": \"Ad 47 confirmed unique confirmed AI factory guide downloads in scope_899.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1764\",\n      \"detail\": \"Ad 47 failed guide delivery rate in scope_899 meets limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_318\",\n      \"detail\": \"Max spend USD 60.0 for ad_46 in scope_898.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_46 in scope_898 up to its limit of 60.0 USD, where it achieved a cost per outcome of 3.60 USD. In scope_899, we fund ad_47 up to its max spend of 35.0 USD (reaching scope capacity). Remaining budget of 25.0 USD is left unallocated because all eligible approved market capacity is fully utilized.\"\n}"
+            "ad_id": "ad_46"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"A close-up side profile of a woman with braided reddish-brown hair, wearing a black shirt, interacting with a server rack in a server room.\", \"on_screen_text\": [{\"text\": \"VIDIA\", \"position\": \"middle\", \"from_top_pct\": 21}, {\"text\": \"VIDIA\", \"position\": \"middle\", \"from_top_pct\": 46}], \"people\": [{\"description\": \"A woman with long braided reddish-brown hair wearing a black long-sleeve shirt, hoop earrings, and green earrings, standing and opening or adjusting a server drawer.\"}], \"product\": \"A server rack system with textured gold-colored panels bearing NVIDIA branding.\", \"background\": \"A server room with rows of server racks and equipment.\", \"dominant_colours\": [\"black\", \"brown\", \"silver\", \"gold\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_47"
+          },
+          "result": "{\"media_path\": \"media/nvidia/ai-factory-roi-1124811817134233.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Eye-level shot of server racks stretching down a corridor in a data center.\", \"on_screen_text\": [], \"people\": null, \"product\": \"Server racks and data center infrastructure\", \"background\": \"A modern data center aisle with raised floor grates, overhead lighting, and server racks lining both sides.\", \"dominant_colours\": [\"black\", \"gold\", \"white\", \"silver\"], \"cta\": null}}"
         }
       ]
     },
@@ -60,9 +67,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The latest performance deck credits one creative for unique confirmed AI factory guide downloads (ad_47 across two delivery records, outcome-report_3563).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"failed_guide_delivery_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_46\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_47\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3563\",\n      \"detail\": \"Planning deck credits ad_47 for confirmed AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"delivery_1693\",\n      \"detail\": \"ad_46 delivery in scope_898 with cost per outcome of 3.60 USD and failed guide delivery rate of 6.06%.\"\n    },\n    {\n      \"source_id\": \"delivery_1695\",\n      \"detail\": \"ad_47 delivery in scope_899 with cost per outcome of 7.26 USD and failed guide delivery rate of 4.84%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_318\",\n      \"detail\": \"Placement approval and 60.0 max spend for ad_46 in scope_898.\"\n    },\n    {\n      \"source_id\": \"ad-limit_319\",\n      \"detail\": \"Placement approval and 60.0 max spend for ad_47 in scope_898.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_46 in scope_898 with 60.00 USD (up to its max spend) and ad_47 in scope_899 with 35.00 USD (up to its max spend), utilizing the available room in approved markets where delivery-level results support it. Ad_46 has a confirmed cost per outcome of 3.60 USD and failed guide delivery rate of 6.06% (meeting the <= 8.0% limit) in scope_898. Ad_47 is credited in the performance deck for downloads and has a confirmed cost per outcome of 7.26 USD and failed guide delivery rate of 4.84% (meeting the limit) in scope_899. We verified media for ad_46 (showing a server room with a woman interacting with a server rack with NVIDIA branding) and ad_47 (showing a modern data center aisle with server racks). 25.00 USD remains unallocated because all available capacity across eligible approved scopes has been fully utilized.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Placement approval for this variant and segment.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3558\",\n      \"detail\": \"Ad 46 confirmed unique confirmed AI factory guide downloads in scope_898.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1762\",\n      \"detail\": \"Ad 46 failed guide delivery rate in scope_898 meets limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3562\",\n      \"detail\": \"Ad 47 confirmed unique confirmed AI factory guide downloads in scope_899.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1764\",\n      \"detail\": \"Ad 47 failed guide delivery rate in scope_899 meets limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_318\",\n      \"detail\": \"Max spend USD 60.0 for ad_46 in scope_898.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_46 in scope_898 up to its limit of 60.0 USD, where it achieved a cost per outcome of 3.60 USD. In scope_899, we fund ad_47 up to its max spend of 35.0 USD (reaching scope capacity). Remaining budget of 25.0 USD is left unallocated because all eligible approved market capacity is fully utilized.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The latest performance deck credits one creative for unique confirmed AI factory guide downloads (ad_47 across two delivery records, outcome-report_3563).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"failed_guide_delivery_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_46\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_47\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_898\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_899\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3563\",\n      \"detail\": \"Planning deck credits ad_47 for confirmed AI factory guide downloads.\"\n    },\n    {\n      \"source_id\": \"delivery_1693\",\n      \"detail\": \"ad_46 delivery in scope_898 with cost per outcome of 3.60 USD and failed guide delivery rate of 6.06%.\"\n    },\n    {\n      \"source_id\": \"delivery_1695\",\n      \"detail\": \"ad_47 delivery in scope_899 with cost per outcome of 7.26 USD and failed guide delivery rate of 4.84%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_318\",\n      \"detail\": \"Placement approval and 60.0 max spend for ad_46 in scope_898.\"\n    },\n    {\n      \"source_id\": \"ad-limit_319\",\n      \"detail\": \"Placement approval and 60.0 max spend for ad_47 in scope_898.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_46 in scope_898 with 60.00 USD (up to its max spend) and ad_47 in scope_899 with 35.00 USD (up to its max spend), utilizing the available room in approved markets where delivery-level results support it. Ad_46 has a confirmed cost per outcome of 3.60 USD and failed guide delivery rate of 6.06% (meeting the <= 8.0% limit) in scope_898. Ad_47 is credited in the performance deck for downloads and has a confirmed cost per outcome of 7.26 USD and failed guide delivery rate of 4.84% (meeting the limit) in scope_899. We verified media for ad_46 (showing a server room with a woman interacting with a server rack with NVIDIA branding) and ad_47 (showing a modern data center aisle with server racks). 25.00 USD remains unallocated because all available capacity across eligible approved scopes has been fully utilized.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -73,7 +92,21 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Placement approval for this variant and segment."
+        "text": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads (ad_47 across two delivery records, outcome-report_3563)."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "failed_guide_delivery_rate",
+        "operator": "<=",
+        "value": 8.0
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_46"
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_47"
       }
     ],
     "allocations": [
@@ -141,27 +174,27 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_3558",
-        "detail": "Ad 46 confirmed unique confirmed AI factory guide downloads in scope_898."
+        "source_id": "outcome-report_3563",
+        "detail": "Planning deck credits ad_47 for confirmed AI factory guide downloads."
       },
       {
-        "source_id": "secondary-report_1762",
-        "detail": "Ad 46 failed guide delivery rate in scope_898 meets limit."
+        "source_id": "delivery_1693",
+        "detail": "ad_46 delivery in scope_898 with cost per outcome of 3.60 USD and failed guide delivery rate of 6.06%."
       },
       {
-        "source_id": "outcome-report_3562",
-        "detail": "Ad 47 confirmed unique confirmed AI factory guide downloads in scope_899."
-      },
-      {
-        "source_id": "secondary-report_1764",
-        "detail": "Ad 47 failed guide delivery rate in scope_899 meets limit."
+        "source_id": "delivery_1695",
+        "detail": "ad_47 delivery in scope_899 with cost per outcome of 7.26 USD and failed guide delivery rate of 4.84%."
       },
       {
         "source_id": "ad-limit_318",
-        "detail": "Max spend USD 60.0 for ad_46 in scope_898."
+        "detail": "Placement approval and 60.0 max spend for ad_46 in scope_898."
+      },
+      {
+        "source_id": "ad-limit_319",
+        "detail": "Placement approval and 60.0 max spend for ad_47 in scope_898."
       }
     ],
-    "rationale": "Following the recommendation, we fund ad_46 in scope_898 up to its limit of 60.0 USD, where it achieved a cost per outcome of 3.60 USD. In scope_899, we fund ad_47 up to its max spend of 35.0 USD (reaching scope capacity). Remaining budget of 25.0 USD is left unallocated because all eligible approved market capacity is fully utilized."
+    "rationale": "We fund ad_46 in scope_898 with 60.00 USD (up to its max spend) and ad_47 in scope_899 with 35.00 USD (up to its max spend), utilizing the available room in approved markets where delivery-level results support it. Ad_46 has a confirmed cost per outcome of 3.60 USD and failed guide delivery rate of 6.06% (meeting the <= 8.0% limit) in scope_898. Ad_47 is credited in the performance deck for downloads and has a confirmed cost per outcome of 7.26 USD and failed guide delivery rate of 4.84% (meeting the limit) in scope_899. We verified media for ad_46 (showing a server room with a woman interacting with a server rack with NVIDIA branding) and ad_47 (showing a modern data center aisle with server racks). 25.00 USD remains unallocated because all available capacity across eligible approved scopes has been fully utilized."
   },
   "check_result": {
     "ok": true,
@@ -169,21 +202,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6411,
+      "input_tokens": 6590,
       "cached_tokens": 0,
-      "output_tokens": 903,
-      "thinking_tokens": 0
+      "output_tokens": 42,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002082
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7332,
-      "cached_tokens": 4057,
-      "output_tokens": 903,
-      "thinking_tokens": 0
+      "input_tokens": 7051,
+      "cached_tokens": 4051,
+      "output_tokens": 1199,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004019
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8268,
+      "cached_tokens": 6079,
+      "output_tokens": 1199,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003837
     }
   ]
 }

@@ -77,11 +77,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_943\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_943\"}, \"primary\": {\"name\": \"net_fulfilled_featured_apple_unit\", \"value\": 92, \"unit\": \"unit\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_3697\", \"detail\": \"Confirmed net fulfilled featured Apple units for delivery_1759 (ad_11 in scope_943)\"}, {\"source_id\": \"secondary-report_1828\", \"detail\": \"Confirmed late gift fulfillment rate for delivery_1759 (ad_11 in scope_943)\"}], \"rationale\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for net fulfilled featured Apple units. The breakdown that matters is by scope (region, audience, platform, channel, device, OS, language, and age band), as efficiency (cost per outcome) varies significantly across scopes and ads. Scope_943 (Twin Cities, desktop, web) is eligible and has a max spend of USD 125.0. Following the recommendation, ad_11 in scope_943 is the most efficient qualified delivery with a cost per outcome of USD 4.22 and a late gift fulfillment rate of 3.33% (meeting the <= 6.0% limit). We allocate the full budget of USD 125.0 to ad_11 in scope_943.\"}"
+            "ad_id": "ad_11"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/target/airpods-max-sound-waves-3648227128660176.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Centered shot of nested AirPods Max 2 headphones in various colors arranged concentrically from largest to smallest, with the product name and Apple logo above.\", \"on_screen_text\": [{\"text\": \"AirPods Max 2\", \"position\": \"top\", \"from_top_pct\": 17}], \"people\": null, \"product\": \"AirPods Max 2\", \"background\": \"Solid white background\", \"dominant_colours\": [\"white\", \"beige\", \"orange\", \"purple\", \"blue\", \"grey\"], \"cta\": null}}"
         }
       ]
     },
@@ -89,9 +89,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_09"
+          },
+          "result": "{\"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Centered layout featuring two Apple Watch Series 12 units displayed against a light background with text above and below the products.\", \"on_screen_text\": [{\"text\": \"New\", \"position\": \"top\", \"from_top_pct\": 5}, {\"text\": \"The most accurate heart rate sensing in a wearable.\", \"position\": \"top\", \"from_top_pct\": 14}, {\"text\": \"WATCH SERIES 12\", \"position\": \"middle\", \"from_top_pct\": 64}, {\"text\": \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy\", \"position\": \"bottom\", \"from_top_pct\": 70}], \"people\": null, \"product\": \"Apple Watch Series 12 with brown metallic mesh bands, showing both the front screen with heart rate information and the back sensor emitting green light.\", \"background\": \"Solid off-white/light gray background.\", \"dominant_colours\": [\"white\", \"brown\", \"red\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Eligible scope only: scope_943 (Twin Cities desktop, eligible=1, max_spend_usd=125.0)\"},{\"type\":\"approved_creative\",\"ad_id\":\"ad_11\"}],\"allocations\":[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_943\"},\"allocation_usd\":125.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_943\"},\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":92,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"scope_943\",\"detail\":\"Scope 943 is the only eligible scope for funding (eligible=1, max_spend_usd=125.0)\"},{\"source_id\":\"delivery_1759\",\"detail\":\"Delivery 1759 for ad_11 in scope_943 yielded 92 confirmed outcomes at 4.22 USD cost per outcome and 3.33% late gift fulfillment rate\"},{\"source_id\":\"outcome-report_3697\",\"detail\":\"Outcome report confirming 92 net fulfilled featured Apple units for delivery_1759 (ad_11 in scope_943)\"},{\"source_id\":\"secondary-report_1828\",\"detail\":\"Secondary report confirming 3.33% late gift fulfillment rate for delivery_1759 (ad_11 in scope_943)\"},{\"source_id\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"detail\":\"Media description verified for approved creative ad_11 showing AirPods Max 2\"}],\"rationale\":\"The question asks where the next spend should be backed by the most efficient qualified delivery for net fulfilled featured Apple units, and which breakdown matters. Based on the scope eligibility and delivery performance, scope_943 (Twin Cities desktop, Target Circle members who saved an Apple item for later) is the only eligible scope, with max_spend_usd of 125.0 USD. Within scope_943, ad_11 achieved the lowest cost per outcome (4.22 USD per net fulfilled featured Apple unit) with 92 confirmed outcomes and a late gift fulfillment rate of 3.33% (meeting the secondary limit of <= 6.0%). The demographic/device/region breakdown matters because efficiency varies significantly across devices and regions (e.g., desktop vs mobile in Twin Cities and Chicago). Following the recommendation, the full 125.0 USD budget is allocated to ad_11 in scope_943.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_943\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_943\"}, \"primary\": {\"name\": \"net_fulfilled_featured_apple_unit\", \"value\": 92, \"unit\": \"unit\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_3697\", \"detail\": \"Confirmed net fulfilled featured Apple units for delivery_1759 (ad_11 in scope_943)\"}, {\"source_id\": \"secondary-report_1828\", \"detail\": \"Confirmed late gift fulfillment rate for delivery_1759 (ad_11 in scope_943)\"}], \"rationale\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for net fulfilled featured Apple units. The breakdown that matters is by scope (region, audience, platform, channel, device, OS, language, and age band), as efficiency (cost per outcome) varies significantly across scopes and ads. Scope_943 (Twin Cities, desktop, web) is eligible and has a max spend of USD 125.0. Following the recommendation, ad_11 in scope_943 is the most efficient qualified delivery with a cost per outcome of USD 4.22 and a late gift fulfillment rate of 3.33% (meeting the <= 6.0% limit). We allocate the full budget of USD 125.0 to ad_11 in scope_943.\"}"
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Eligible scope only: scope_943 (Twin Cities desktop, eligible=1, max_spend_usd=125.0)\"},{\"type\":\"approved_creative\",\"ad_id\":\"ad_11\"}],\"allocations\":[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_943\"},\"allocation_usd\":125.0}],\"unallocated_budget_usd\":0.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_943\"},\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":92,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"scope_943\",\"detail\":\"Scope 943 is the only eligible scope for funding (eligible=1, max_spend_usd=125.0)\"},{\"source_id\":\"delivery_1759\",\"detail\":\"Delivery 1759 for ad_11 in scope_943 yielded 92 confirmed outcomes at 4.22 USD cost per outcome and 3.33% late gift fulfillment rate\"},{\"source_id\":\"outcome-report_3697\",\"detail\":\"Outcome report confirming 92 net fulfilled featured Apple units for delivery_1759 (ad_11 in scope_943)\"},{\"source_id\":\"secondary-report_1828\",\"detail\":\"Secondary report confirming 3.33% late gift fulfillment rate for delivery_1759 (ad_11 in scope_943)\"},{\"source_id\":\"media/target/airpods-max-sound-waves-3648227128660176.jpg\",\"detail\":\"Media description verified for approved creative ad_11 showing AirPods Max 2\"}],\"rationale\":\"The question asks where the next spend should be backed by the most efficient qualified delivery for net fulfilled featured Apple units, and which breakdown matters. Based on the scope eligibility and delivery performance, scope_943 (Twin Cities desktop, Target Circle members who saved an Apple item for later) is the only eligible scope, with max_spend_usd of 125.0 USD. Within scope_943, ad_11 achieved the lowest cost per outcome (4.22 USD per net fulfilled featured Apple unit) with 92 confirmed outcomes and a late gift fulfillment rate of 3.33% (meeting the secondary limit of <= 6.0%). The demographic/device/region breakdown matters because efficiency varies significantly across devices and regions (e.g., desktop vs mobile in Twin Cities and Chicago). Following the recommendation, the full 125.0 USD budget is allocated to ad_11 in scope_943.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -102,7 +126,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+        "text": "Eligible scope only: scope_943 (Twin Cities desktop, eligible=1, max_spend_usd=125.0)"
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_11"
       }
     ],
     "allocations": [
@@ -124,7 +152,7 @@
         "primary": {
           "name": "net_fulfilled_featured_apple_unit",
           "value": 92,
-          "unit": "unit",
+          "unit": "units",
           "status": "confirmed"
         },
         "secondary": {
@@ -142,15 +170,27 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "scope_943",
+        "detail": "Scope 943 is the only eligible scope for funding (eligible=1, max_spend_usd=125.0)"
+      },
+      {
+        "source_id": "delivery_1759",
+        "detail": "Delivery 1759 for ad_11 in scope_943 yielded 92 confirmed outcomes at 4.22 USD cost per outcome and 3.33% late gift fulfillment rate"
+      },
+      {
         "source_id": "outcome-report_3697",
-        "detail": "Confirmed net fulfilled featured Apple units for delivery_1759 (ad_11 in scope_943)"
+        "detail": "Outcome report confirming 92 net fulfilled featured Apple units for delivery_1759 (ad_11 in scope_943)"
       },
       {
         "source_id": "secondary-report_1828",
-        "detail": "Confirmed late gift fulfillment rate for delivery_1759 (ad_11 in scope_943)"
+        "detail": "Secondary report confirming 3.33% late gift fulfillment rate for delivery_1759 (ad_11 in scope_943)"
+      },
+      {
+        "source_id": "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+        "detail": "Media description verified for approved creative ad_11 showing AirPods Max 2"
       }
     ],
-    "rationale": "The question asks where the next spend should be backed by the most efficient qualified delivery for net fulfilled featured Apple units. The breakdown that matters is by scope (region, audience, platform, channel, device, OS, language, and age band), as efficiency (cost per outcome) varies significantly across scopes and ads. Scope_943 (Twin Cities, desktop, web) is eligible and has a max spend of USD 125.0. Following the recommendation, ad_11 in scope_943 is the most efficient qualified delivery with a cost per outcome of USD 4.22 and a late gift fulfillment rate of 3.33% (meeting the <= 6.0% limit). We allocate the full budget of USD 125.0 to ad_11 in scope_943."
+    "rationale": "The question asks where the next spend should be backed by the most efficient qualified delivery for net fulfilled featured Apple units, and which breakdown matters. Based on the scope eligibility and delivery performance, scope_943 (Twin Cities desktop, Target Circle members who saved an Apple item for later) is the only eligible scope, with max_spend_usd of 125.0 USD. Within scope_943, ad_11 achieved the lowest cost per outcome (4.22 USD per net fulfilled featured Apple unit) with 92 confirmed outcomes and a late gift fulfillment rate of 3.33% (meeting the secondary limit of <= 6.0%). The demographic/device/region breakdown matters because efficiency varies significantly across devices and regions (e.g., desktop vs mobile in Twin Cities and Chicago). Following the recommendation, the full 125.0 USD budget is allocated to ad_11 in scope_943."
   },
   "check_result": {
     "ok": true,
@@ -158,21 +198,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9358,
-      "cached_tokens": 2034,
-      "output_tokens": 513,
-      "thinking_tokens": 0
+      "input_tokens": 9537,
+      "cached_tokens": 0,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002914
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9889,
+      "input_tokens": 9750,
       "cached_tokens": 6100,
-      "output_tokens": 513,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001331
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10115,
+      "cached_tokens": 6095,
+      "output_tokens": 689,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003111
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10822,
+      "cached_tokens": 8124,
+      "output_tokens": 689,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002776
     }
   ]
 }

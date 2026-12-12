@@ -51,9 +51,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_64"
+          },
+          "result": "{\"media_path\": \"media/draftkings/football-season-app-1321092556798997.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A promotional advertisement for DraftKings displaying large winning text on the left, a DraftKings and NFL logo at the top left, an orange 'WINNING LINEUP!' badge, and a screenshot of a smartphone showing the winning lineup on the right. A football field background with yardage markers is blurred in the background, and legal gambling disclaimers are located at the bottom.\", \"on_screen_text\": [{\"text\": \"DRAFT\\nKINGS\", \"position\": \"top\", \"from_top_pct\": 15}, {\"text\": \"NFL\", \"position\": \"top\", \"from_top_pct\": 16}, {\"text\": \"Official Daily Fantasy Partner of the NFL\", \"position\": \"top\", \"from_top_pct\": 23}, {\"text\": \"THIS PLAYER WON\\n$50,000\\nWITH ONE $3 LINEUP\", \"position\": \"middle\", \"from_top_pct\": 26}, {\"text\": \"Could your lineup be next?\\nPlay for BIG weekly prizes.\", \"position\": \"middle\", \"from_top_pct\": 42}, {\"text\": \"Winning lineup for NFL Play-Action contest\", \"position\": \"middle\", \"from_top_pct\": 48}, {\"text\": \"WINNING\\nLINEUP!\", \"position\": \"middle\", \"from_top_pct\": 19}, {\"text\": \"NFL $700K Play-Action Contest\", \"position\": \"top\", \"from_top_pct\": 15}, {\"text\": \"RANK 1\", \"position\": \"top\", \"from_top_pct\": 20}, {\"text\": \"WINNING $50,000\", \"position\": \"top\", \"from_top_pct\": 20}, {\"text\": \"PLAYER FPTS\", \"position\": \"top\", \"from_top_pct\": 23}, {\"text\": \"J. Winston | 6.8%\\n$4,300\", \"position\": \"top\", \"from_top_pct\": 25}, {\"text\": \"29.74\", \"position\": \"top\", \"from_top_pct\": 25}, {\"text\": \"A. Jones Sr. | 14.7%\\n$6,500\", \"position\": \"top\", \"from_top_pct\": 30}, {\"text\": \"22.70\", \"position\": \"top\", \"from_top_pct\": 30}, {\"text\": \"D. Swift | 18.6%\\n$6,200\", \"position\": \"top\", \"from_top_pct\": 34}, {\"text\": \"17.30\", \"position\": \"top\", \"from_top_pct\": 34}, {\"text\": \"C. Watson | 8.6%\\n$4,400\", \"position\": \"top\", \"from_top_pct\": 38}, {\"text\": \"35.30\", \"position\": \"top\", \"from_top_pct\": 38}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd limit of 140.0.\"},\n    {\"type\": \"other\", \"text\": \"Secondary metric install_eligibility_rejection_rate must meet the limit <= 5.0%.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_eligible_first_app_open\",\n        \"value\": 5.68,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3613\",\n      \"detail\": \"Confirmed outcome count of 195 eligible attributed first app opens for ad_64 in scope_918.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1788\",\n      \"detail\": \"Confirmed install eligibility rejection rate of 2.63% for ad_64 in scope_918.\"\n    }\n  ],\n  \"rationale\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for eligible attributed first app opens and which breakdown matters. Based on the scope eligibility, only scopes_916 and 918 are eligible. Scope 918 (ad_64, desktop/web) achieved a cost per outcome of $5.68 with an install eligibility rejection rate of 2.63% (meeting the <= 5.0% limit). Scope 916 (ad_63, desktop/web) had a higher cost per outcome of $9.47 and a 2.38% rejection rate. Therefore, scope 918 is the most efficient qualified delivery. The breakdown that matters is by region and device/OS (scope), as performance varies significantly between designated area B desktop (scope 918, $5.68/outcome) and designated area A desktop (scope 916, $9.47/outcome), while mobile scopes in areas A and B were ineligible. The allocation fully uses the $140.0 budget cap on scope 918.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Only eligible scopes can be funded (eligible=1).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"install_eligibility_rejection_rate\",\n      \"operator\": \"<=\",\n      \"value\": 5.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_eligible_first_app_open\",\n        \"value\": 5.68,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1719\",\n      \"detail\": \"Delivery for ad_64 in scope_918 showing cost per outcome of 5.68 USD and install eligibility rejection rate of 2.63%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3613\",\n      \"detail\": \"Confirmed outcome report for eligible attributed first app opens in scope_918.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1788\",\n      \"detail\": \"Confirmed secondary report for install eligibility rejection rate in scope_918.\"\n    }\n  ],\n  \"rationale\": \"The next spend is funded in scope_918 using ad_64, which achieved the most efficient qualified delivery for eligible attributed first app opens with a cost per outcome of 5.68 USD and an install eligibility rejection rate of 2.63% (meeting the <= 5.0% limit). Scopes 915 and 917 are not eligible (eligible=0). Between the eligible scopes (scope_916 and scope_918), scope_918 with ad_64 provides a lower cost per outcome (5.68 USD vs 9.47 USD for ad_63 in scope_916). The breakdown across scopes and devices/regions matters to identify which target segments are eligible and perform most efficiently.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd limit of 140.0.\"},\n    {\"type\": \"other\", \"text\": \"Secondary metric install_eligibility_rejection_rate must meet the limit <= 5.0%.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_918\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_eligible_first_app_open\",\n        \"value\": 5.68,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3613\",\n      \"detail\": \"Confirmed outcome count of 195 eligible attributed first app opens for ad_64 in scope_918.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1788\",\n      \"detail\": \"Confirmed install eligibility rejection rate of 2.63% for ad_64 in scope_918.\"\n    }\n  ],\n  \"rationale\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for eligible attributed first app opens and which breakdown matters. Based on the scope eligibility, only scopes 916 and 918 are eligible. Scope 918 (ad_64, desktop/web) achieved a cost per outcome of $5.68 with an install eligibility rejection rate of 2.63% (meeting the <= 5.0% limit). Scope 916 (ad_63, desktop/web) had a higher cost per outcome of $9.47 and a 2.38% rejection rate. Therefore, scope 918 is the most efficient qualified delivery. The breakdown that matters is by region and device/OS (scope), as performance varies significantly between designated area B desktop (scope 918, $5.68/outcome) and designated area A desktop (scope 916, $9.47/outcome), while mobile scopes in areas A and B were ineligible. The allocation fully uses the $140.0 budget cap on scope 918.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -64,13 +88,15 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Only eligible scopes can be funded (eligible=1)."
+        "text": "Fund only eligible scopes and ads with ad_source campaign."
       },
       {
-        "type": "audit_floor",
-        "metric": "install_eligibility_rejection_rate",
-        "operator": "<=",
-        "value": 5.0
+        "type": "other",
+        "text": "Respect each scope's max_spend_usd limit of 140.0."
+      },
+      {
+        "type": "other",
+        "text": "Secondary metric install_eligibility_rejection_rate must meet the limit <= 5.0%."
       }
     ],
     "allocations": [
@@ -110,19 +136,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1719",
-        "detail": "Delivery for ad_64 in scope_918 showing cost per outcome of 5.68 USD and install eligibility rejection rate of 2.63%."
-      },
-      {
         "source_id": "outcome-report_3613",
-        "detail": "Confirmed outcome report for eligible attributed first app opens in scope_918."
+        "detail": "Confirmed outcome count of 195 eligible attributed first app opens for ad_64 in scope_918."
       },
       {
         "source_id": "secondary-report_1788",
-        "detail": "Confirmed secondary report for install eligibility rejection rate in scope_918."
+        "detail": "Confirmed install eligibility rejection rate of 2.63% for ad_64 in scope_918."
       }
     ],
-    "rationale": "The next spend is funded in scope_918 using ad_64, which achieved the most efficient qualified delivery for eligible attributed first app opens with a cost per outcome of 5.68 USD and an install eligibility rejection rate of 2.63% (meeting the <= 5.0% limit). Scopes 915 and 917 are not eligible (eligible=0). Between the eligible scopes (scope_916 and scope_918), scope_918 with ad_64 provides a lower cost per outcome (5.68 USD vs 9.47 USD for ad_63 in scope_916). The breakdown across scopes and devices/regions matters to identify which target segments are eligible and perform most efficiently."
+    "rationale": "The question asks where the next spend should be backed by the most efficient qualified delivery for eligible attributed first app opens and which breakdown matters. Based on the scope eligibility, only scopes 916 and 918 are eligible. Scope 918 (ad_64, desktop/web) achieved a cost per outcome of $5.68 with an install eligibility rejection rate of 2.63% (meeting the <= 5.0% limit). Scope 916 (ad_63, desktop/web) had a higher cost per outcome of $9.47 and a 2.38% rejection rate. Therefore, scope 918 is the most efficient qualified delivery. The breakdown that matters is by region and device/OS (scope), as performance varies significantly between designated area B desktop (scope 918, $5.68/outcome) and designated area A desktop (scope 916, $9.47/outcome), while mobile scopes in areas A and B were ineligible. The allocation fully uses the $140.0 budget cap on scope 918."
   },
   "check_result": {
     "ok": true,
@@ -130,14 +152,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6710,
+      "input_tokens": 6889,
       "cached_tokens": 0,
-      "output_tokens": 726,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002119
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8090,
+      "cached_tokens": 4060,
+      "output_tokens": 766,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003246
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8874,
+      "cached_tokens": 6089,
+      "output_tokens": 766,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002933
     }
   ]
 }

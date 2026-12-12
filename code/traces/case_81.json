@@ -41,11 +41,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 10},\n    {\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1720\",\n      \"detail\": \"Confirmed 21 retained eligible Coastal Collection orders for ad_123.\"\n    },\n    {\n      \"source_id\": \"secondary-report_922\",\n      \"detail\": \"Confirmed return rate of 5.56% for ad_123, meeting the limit <= 8.0%.\"\n    }\n  ],\n  \"rationale\": \"We can commit the last $155 today to ad_123 in scope_355. ad_123 has 21 confirmed outcomes (satisfying the requirement of at least 10 confirmed outcomes) and a secondary return rate of 5.56%, meeting the limit of <= 8.0%. It is recommended by the pack with a suggested allocation of $155.0.\"\n}"
+            "ad_id": "ad_123"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
         }
       ]
     },
@@ -55,7 +55,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"min_outcomes\", \"value\": 10},\n    {\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1720\",\n      \"detail\": \"Confirmed 21 retained eligible Coastal Collection orders for ad_123.\"\n    },\n    {\n      \"source_id\": \"secondary-report_922\",\n      \"detail\": \"Confirmed return rate of 5.56% for ad_123, meeting the limit <= 8.0%.\"\n    }\n  ],\n  \"rationale\": \"We can commit the last $155 today to ad_123 in scope_355. ad_123 has 21 confirmed outcomes (satisfying the requirement of at least 10 confirmed outcomes) and a secondary return rate of 5.56%, meeting the limit of <= 8.0%. It is recommended by the pack with a suggested allocation of $155.0.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 10\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Current approved ceiling for ad_124 is max_spend_usd 77.0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1720\",\n      \"detail\": \"Confirmed 21 outcomes for ad_123 in scope_355, exceeding the 10-outcome requirement for unproven options.\"\n    },\n    {\n      \"source_id\": \"secondary-report_922\",\n      \"detail\": \"Confirmed return rate for ad_123 is 5.56%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_853\",\n      \"detail\": \"Delivery data for ad_123 in scope_355.\"\n    }\n  ],\n  \"rationale\": \"We can commit the last $155 today to ad_123 in scope_355. Ad_123 has 21 confirmed outcomes (exceeding the 10-confirmed-outcomes minimum) and a confirmed return rate of 5.56%, meeting the <= 8.0% secondary limit. We verified via describe_media that ad_123 displays the Bose Sport Open Earbuds. The recommendation allocates the full $155 to ad_123.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -69,8 +69,14 @@
         "value": 10
       },
       {
+        "type": "audit_floor",
+        "metric": "coastal_collection_return_rate",
+        "operator": "<=",
+        "value": 8.0
+      },
+      {
         "type": "other",
-        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+        "text": "Current approved ceiling for ad_124 is max_spend_usd 77.0."
       }
     ],
     "allocations": [
@@ -111,14 +117,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1720",
-        "detail": "Confirmed 21 retained eligible Coastal Collection orders for ad_123."
+        "detail": "Confirmed 21 outcomes for ad_123 in scope_355, exceeding the 10-outcome requirement for unproven options."
       },
       {
         "source_id": "secondary-report_922",
-        "detail": "Confirmed return rate of 5.56% for ad_123, meeting the limit <= 8.0%."
+        "detail": "Confirmed return rate for ad_123 is 5.56%, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "delivery_853",
+        "detail": "Delivery data for ad_123 in scope_355."
       }
     ],
-    "rationale": "We can commit the last $155 today to ad_123 in scope_355. ad_123 has 21 confirmed outcomes (satisfying the requirement of at least 10 confirmed outcomes) and a secondary return rate of 5.56%, meeting the limit of <= 8.0%. It is recommended by the pack with a suggested allocation of $155.0."
+    "rationale": "We can commit the last $155 today to ad_123 in scope_355. Ad_123 has 21 confirmed outcomes (exceeding the 10-confirmed-outcomes minimum) and a confirmed return rate of 5.56%, meeting the <= 8.0% secondary limit. We verified via describe_media that ad_123 displays the Bose Sport Open Earbuds. The recommendation allocates the full $155 to ad_123."
   },
   "check_result": {
     "ok": true,
@@ -126,21 +136,24 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5583,
+      "input_tokens": 5762,
       "cached_tokens": 0,
-      "output_tokens": 555,
-      "thinking_tokens": 0
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001784
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6156,
+      "input_tokens": 6097,
       "cached_tokens": 4049,
-      "output_tokens": 555,
-      "thinking_tokens": 0
+      "output_tokens": 696,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002476
     }
   ]
 }

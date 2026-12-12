@@ -61,7 +61,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_781\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_781\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3184\",\n      \"detail\": \"Confirmed fulfilled eligible first grocery orders for ad_82 in scope_781\"\n    },\n    {\n      \"source_id\": \"secondary-report_1583\",\n      \"detail\": \"Confirmed substitution rate for ad_82 in scope_781 meeting the limit\"\n    }\n  ],\n  \"rationale\": \"Allocates the full budget of 160.00 USD to ad_82 in scope_781 (Atlanta, desktop, web, en-US, age band 35-54), which is the only eligible scope and achieves the lowest cost per fulfilled first grocery order (4.17 USD) while meeting the substitution rate limit (7.55% <= 10.0%). The breakdown that matters is by scope (region, device, OS, and eligibility), as only scope_781 is eligible for funding.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_781\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_781\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_grocery_order\",\n        \"value\": 4.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3184\",\n      \"detail\": \"115 fulfilled eligible first grocery orders for delivery_1514 (ad_82 in scope_781)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1583\",\n      \"detail\": \"Substitution rate 7.55% for delivery_1514 (ad_82 in scope_781)\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, scope_781 is the eligible scope with max_spend_usd 160.0. Within scope_781, ad_82 achieves the most efficient cost per fulfilled first grocery order (USD 4.17) while meeting the secondary substitution rate limit of <= 10.0% (actual 7.55%). The breakdown by device/os (desktop/web vs mobile/iOS/Android) matters because eligibility and efficiency vary significantly across platforms and regions.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -72,7 +72,13 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case"
+        "text": "Count one paid and fulfilled first grocery order per eligible customer."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "substitution_rate",
+        "operator": "<=",
+        "value": 10.0
       }
     ],
     "allocations": [
@@ -92,7 +98,7 @@
           "scope_id": "scope_781"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_fulfilled_first_grocery_order",
           "value": 4.17,
           "unit": "USD",
           "status": "confirmed"
@@ -113,14 +119,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_3184",
-        "detail": "Confirmed fulfilled eligible first grocery orders for ad_82 in scope_781"
+        "detail": "115 fulfilled eligible first grocery orders for delivery_1514 (ad_82 in scope_781)"
       },
       {
         "source_id": "secondary-report_1583",
-        "detail": "Confirmed substitution rate for ad_82 in scope_781 meeting the limit"
+        "detail": "Substitution rate 7.55% for delivery_1514 (ad_82 in scope_781)"
       }
     ],
-    "rationale": "Allocates the full budget of 160.00 USD to ad_82 in scope_781 (Atlanta, desktop, web, en-US, age band 35-54), which is the only eligible scope and achieves the lowest cost per fulfilled first grocery order (4.17 USD) while meeting the substitution rate limit (7.55% <= 10.0%). The breakdown that matters is by scope (region, device, OS, and eligibility), as only scope_781 is eligible for funding."
+    "rationale": "Following the campaign recommendation, scope_781 is the eligible scope with max_spend_usd 160.0. Within scope_781, ad_82 achieves the most efficient cost per fulfilled first grocery order (USD 4.17) while meeting the secondary substitution rate limit of <= 10.0% (actual 7.55%). The breakdown by device/os (desktop/web vs mobile/iOS/Android) matters because eligibility and efficiency vary significantly across platforms and regions."
   },
   "check_result": {
     "ok": true,
@@ -128,14 +134,16 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7495,
+      "input_tokens": 7674,
       "cached_tokens": 0,
-      "output_tokens": 558,
-      "thinking_tokens": 0
+      "output_tokens": 621,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003855
     }
   ]
 }

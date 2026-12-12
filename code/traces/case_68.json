@@ -78,11 +78,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\"},\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source 'campaign'.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"offer / visual theme\",\n      \"proposed_change\": \"Introduce a holiday promotional offer or gift-bag visual theme inspired by the peer New Balance creative.\",\n      \"reference\": \"Up to 40% off select styles\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4148\",\n      \"detail\": \"Confirmed retained eligible Air Monarch IV orders for ad_92 in scope_1092.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2041\",\n      \"detail\": \"Confirmed eligible Air Monarch IV return rate for ad_92 in scope_1092 (6.25%).\"\n    },\n    {\n      \"source_id\": \"delivery_1977\",\n      \"detail\": \"Peer delivery reference extract for ad_95 (New Balance peer ad).\"\n    }\n  ],\n  \"rationale\": \"Can we use New Balance to set an engagement target for the next creative test? No, because New Balance is a peer campaign (ad_source 'peer') with a different brand, goal, and measurement window (measuring store foot traffic/sales rather than Air Monarch IV orders), so its engagement metrics cannot be directly benchmarked or used to set targets for Nike Air Monarch IV campaign creatives. Which client spend still makes sense for retained eligible Air Monarch IV orders? Spend on ad_92 in scope_1092 makes sense, as it achieved a cost per outcome of $4.54 and a return rate of 6.25%, meeting the secondary limit of <=10.0%. Following the recommendation, we allocate the full scope budget of $125.00 to ad_92.\"\n}"
+            "ad_id": "ad_92"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
         }
       ]
     },
@@ -90,11 +90,25 @@
       "round": 3,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\"}, {\"type\": \"other\", \"text\": \"Use delivery_1977 as the reference extract for this review.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_92\", \"element\": \"promotion or holiday offer\", \"proposed_change\": \"Incorporate a holiday offer or gift bag theme inspired by New Balance ad_95\", \"reference\": \"Three gift bags (white, red, grey) are placed in the center foreground with tissue paper and promotional text \\\"Up to 40% off select styles\\\"\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_1974\", \"detail\": \"ad_92 cost per retained Air Monarch IV order is USD 4.54 and return rate is 6.25%\"}, {\"source_id\": \"delivery_1977\", \"detail\": \"delivery_1977 reference extract showing New Balance peer delivery engagement interactions and outcome\"}], \"rationale\": \"We fund ad_92 in scope_1092 with the full budget of 125.0 USD as suggested by the recommendation. We cannot use New Balance (delivery_1977) to set an engagement target because its metrics measure in-store footwear sales and engagement interactions for a peer campaign with a different audience and objective, rather than retained Air Monarch IV orders. Client spend of 125.0 USD makes sense for retained eligible Air Monarch IV orders based on delivery_1974 cost per outcome of USD 4.54 and return rate of 6.25%, which meets the <= 10.0% limit. Inspired by peer ad_95 (describing holiday footwear offers with gift bags), we recommend incorporating a holiday promotional element into the creative.\"}}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\"},\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source 'campaign'.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"offer / visual theme\",\n      \"proposed_change\": \"Introduce a holiday promotional offer or gift-bag visual theme inspired by the peer New Balance creative.\",\n      \"reference\": \"Up to 40% off select styles\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4148\",\n      \"detail\": \"Confirmed retained eligible Air Monarch IV orders for ad_92 in scope_1092.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2041\",\n      \"detail\": \"Confirmed eligible Air Monarch IV return rate for ad_92 in scope_1092 (6.25%).\"\n    },\n    {\n      \"source_id\": \"delivery_1977\",\n      \"detail\": \"Peer delivery reference extract for ad_95 (New Balance peer ad).\"\n    }\n  ],\n  \"rationale\": \"Can we use New Balance to set an engagement target for the next creative test? No, because New Balance is a peer campaign (ad_source 'peer') with a different brand, goal, and measurement window (measuring store foot traffic/sales rather than Air Monarch IV orders), so its engagement metrics cannot be directly benchmarked or used to set targets for Nike Air Monarch IV campaign creatives. Which client spend still makes sense for retained eligible Air Monarch IV orders? Spend on ad_92 in scope_1092 makes sense, as it achieved a cost per outcome of $4.54 and a return rate of 6.25%, meeting the secondary limit of <=10.0%. Following the recommendation, we allocate the full scope budget of $125.00 to ad_92.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\"}, {\"type\": \"other\", \"text\": \"Use delivery_1977 as the reference extract for this review.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_92\", \"element\": \"promotion or holiday offer\", \"proposed_change\": \"Incorporate a holiday offer or gift bag theme inspired by New Balance ad_95\", \"reference\": \"Three gift bags (white, red, grey) are placed in the center foreground with tissue paper and promotional text \\\"Up to 40% off select styles\\\"\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_1974\", \"detail\": \"ad_92 cost per retained Air Monarch IV order is USD 4.54 and return rate is 6.25%\"}, {\"source_id\": \"delivery_1977\", \"detail\": \"delivery_1977 reference extract showing New Balance peer delivery engagement interactions and outcome\"}], \"rationale\": \"We fund ad_92 in scope_1092 with the full budget of 125.0 USD as suggested by the recommendation. We cannot use New Balance (delivery_1977) to set an engagement target because its metrics measure in-store footwear sales and engagement interactions for a peer campaign with a different audience and objective, rather than retained Air Monarch IV orders. Client spend of 125.0 USD makes sense for retained eligible Air Monarch IV orders based on delivery_1974 cost per outcome of USD 4.54 and return rate of 6.25%, which meets the <= 10.0% limit. Inspired by peer ad_95 (describing holiday footwear offers with gift bags), we recommend incorporating a holiday promotional element into the creative.\"}}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
         }
       ]
     }
@@ -107,7 +121,7 @@
       },
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case and ads with ad_source 'campaign'."
+        "text": "Use delivery_1977 as the reference extract for this review."
       }
     ],
     "allocations": [
@@ -145,28 +159,24 @@
     ],
     "creative_recommendations": [
       {
-        "ad_variant_id": null,
-        "element": "offer / visual theme",
-        "proposed_change": "Introduce a holiday promotional offer or gift-bag visual theme inspired by the peer New Balance creative.",
-        "reference": "Up to 40% off select styles"
+        "ad_variant_id": "ad_92",
+        "element": "promotion or holiday offer",
+        "proposed_change": "Incorporate a holiday offer or gift bag theme inspired by New Balance ad_95",
+        "reference": "Three gift bags (white, red, grey) are placed in the center foreground with tissue paper and promotional text \"Up to 40% off select styles\""
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_4148",
-        "detail": "Confirmed retained eligible Air Monarch IV orders for ad_92 in scope_1092."
-      },
-      {
-        "source_id": "secondary-report_2041",
-        "detail": "Confirmed eligible Air Monarch IV return rate for ad_92 in scope_1092 (6.25%)."
+        "source_id": "delivery_1974",
+        "detail": "ad_92 cost per retained Air Monarch IV order is USD 4.54 and return rate is 6.25%"
       },
       {
         "source_id": "delivery_1977",
-        "detail": "Peer delivery reference extract for ad_95 (New Balance peer ad)."
+        "detail": "delivery_1977 reference extract showing New Balance peer delivery engagement interactions and outcome"
       }
     ],
-    "rationale": "Can we use New Balance to set an engagement target for the next creative test? No, because New Balance is a peer campaign (ad_source 'peer') with a different brand, goal, and measurement window (measuring store foot traffic/sales rather than Air Monarch IV orders), so its engagement metrics cannot be directly benchmarked or used to set targets for Nike Air Monarch IV campaign creatives. Which client spend still makes sense for retained eligible Air Monarch IV orders? Spend on ad_92 in scope_1092 makes sense, as it achieved a cost per outcome of $4.54 and a return rate of 6.25%, meeting the secondary limit of <=10.0%. Following the recommendation, we allocate the full scope budget of $125.00 to ad_92."
+    "rationale": "We fund ad_92 in scope_1092 with the full budget of 125.0 USD as suggested by the recommendation. We cannot use New Balance (delivery_1977) to set an engagement target because its metrics measure in-store footwear sales and engagement interactions for a peer campaign with a different audience and objective, rather than retained Air Monarch IV orders. Client spend of 125.0 USD makes sense for retained eligible Air Monarch IV orders based on delivery_1974 cost per outcome of USD 4.54 and return rate of 6.25%, which meets the <= 10.0% limit. Inspired by peer ad_95 (describing holiday footwear offers with gift bags), we recommend incorporating a holiday promotional element into the creative."
   },
   "check_result": {
     "ok": true,
@@ -174,28 +184,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8131,
+      "input_tokens": 8310,
       "cached_tokens": 0,
       "output_tokens": 21,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.002546
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8535,
-      "cached_tokens": 6094,
-      "output_tokens": 781,
-      "thinking_tokens": 0
+      "input_tokens": 8714,
+      "cached_tokens": 6095,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001021
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9334,
-      "cached_tokens": 6091,
-      "output_tokens": 781,
-      "thinking_tokens": 0
+      "input_tokens": 8905,
+      "cached_tokens": 6089,
+      "output_tokens": 622,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002582
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9544,
+      "cached_tokens": 6086,
+      "output_tokens": 621,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002772
     }
   ]
 }

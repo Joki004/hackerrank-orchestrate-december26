@@ -45,61 +45,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "outcomes": 65,
-              "spend": 465.85,
-              "value_per_outcome": 7.17
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "budget": 67,
-              "hist_outcomes": 65,
-              "hist_spend": 465.85
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 9}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "value_per_outcome": 7.17,
-              "outcomes": 9,
-              "incentive": 0,
-              "spend": 67
-            },
-            "operation": "net_value"
-          },
-          "result": "{\"result\": -2.47}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"ad_58 has max_spend_usd 0.0 due to updated operations approval for workspaces that can connect both assigned test channels (ad-limit_453).\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"ad_61 has max_spend_usd 67.0 due to approved local backup capacity (ad-limit_455).\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1032\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1032\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.21,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_453\",\n      \"detail\": \"ad_58 has 0.0 max spend limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_455\",\n      \"detail\": \"ad_61 has 67.0 max spend limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1881\",\n      \"detail\": \"ad_61 delivery record showing 7.17 cost per outcome and 9.21% failure rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3955\",\n      \"detail\": \"Confirmed outcomes count for ad_61 in scope_1032.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1950\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate for ad_61 in scope_1032.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate USD 67.0 to ad_61 in scope_1032 (US Pacific), which meets the secondary limit (9.21% <= 12.0%). Scope_1031 (US Eastern) receives 0.0 USD because ad_58 has an updated ad limit of 0.0 due to operations approval constraints. USD 68.0 remains unallocated because scope_1031 has 0 capacity and scope_1032 is capped at USD 67.0 by its ad limit, leaving no additional supported ad capacity available.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"ad_58 has max_spend_usd of 0.0 due to updated operations approval (ad-limit_453)\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"ad_61 in scope_1032 has max_spend_usd of 67.0 (ad-limit_455)\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1032\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1032\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.21,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_453\",\n      \"detail\": \"ad_58 max spend is 0.0 USD\"\n    },\n    {\n      \"source_id\": \"ad-limit_455\",\n      \"detail\": \"ad_61 max spend is 67.0 USD\"\n    },\n    {\n      \"source_id\": \"secondary-report_1950\",\n      \"detail\": \"ad_61 two_channel_publication_failure_rate is 9.21 percent, meeting the limit <= 12.0\"\n    },\n    {\n      \"source_id\": \"outcome-report_3955\",\n      \"detail\": \"ad_61 first confirmed two channel cross post outcome count\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, scope_1031 has an ad limit of 0.0 USD for ad_58 due to updated operations approval, so no spend is allocated there. For scope_1032, ad_61 is allocated 67.0 USD up to its ad limit of 67.0 USD. This meets the secondary limit of 12.0% with a rate of 9.21%. The remaining budget of 68.0 USD is unallocated because no further ad capacity is available.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -110,11 +58,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "ad_58 has max_spend_usd 0.0 due to updated operations approval for workspaces that can connect both assigned test channels (ad-limit_453)."
+        "text": "ad_58 has max_spend_usd of 0.0 due to updated operations approval (ad-limit_453)"
       },
       {
         "type": "other",
-        "text": "ad_61 has max_spend_usd 67.0 due to approved local backup capacity (ad-limit_455)."
+        "text": "ad_61 in scope_1032 has max_spend_usd of 67.0 (ad-limit_455)"
       }
     ],
     "allocations": [
@@ -155,26 +103,22 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_453",
-        "detail": "ad_58 has 0.0 max spend limit."
+        "detail": "ad_58 max spend is 0.0 USD"
       },
       {
         "source_id": "ad-limit_455",
-        "detail": "ad_61 has 67.0 max spend limit."
-      },
-      {
-        "source_id": "delivery_1881",
-        "detail": "ad_61 delivery record showing 7.17 cost per outcome and 9.21% failure rate."
-      },
-      {
-        "source_id": "outcome-report_3955",
-        "detail": "Confirmed outcomes count for ad_61 in scope_1032."
+        "detail": "ad_61 max spend is 67.0 USD"
       },
       {
         "source_id": "secondary-report_1950",
-        "detail": "Confirmed two_channel_publication_failure_rate for ad_61 in scope_1032."
+        "detail": "ad_61 two_channel_publication_failure_rate is 9.21 percent, meeting the limit <= 12.0"
+      },
+      {
+        "source_id": "outcome-report_3955",
+        "detail": "ad_61 first confirmed two channel cross post outcome count"
       }
     ],
-    "rationale": "Following the recommendation, we allocate USD 67.0 to ad_61 in scope_1032 (US Pacific), which meets the secondary limit (9.21% <= 12.0%). Scope_1031 (US Eastern) receives 0.0 USD because ad_58 has an updated ad limit of 0.0 due to operations approval constraints. USD 68.0 remains unallocated because scope_1031 has 0 capacity and scope_1032 is capped at USD 67.0 by its ad limit, leaving no additional supported ad capacity available."
+    "rationale": "Following the recommendation, scope_1031 has an ad limit of 0.0 USD for ad_58 due to updated operations approval, so no spend is allocated there. For scope_1032, ad_61 is allocated 67.0 USD up to its ad limit of 67.0 USD. This meets the secondary limit of 12.0% with a rate of 9.21%. The remaining budget of 68.0 USD is unallocated because no further ad capacity is available."
   },
   "check_result": {
     "ok": true,
@@ -182,35 +126,16 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5640,
+      "input_tokens": 5819,
       "cached_tokens": 0,
-      "output_tokens": 45,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5742,
-      "cached_tokens": 2023,
-      "output_tokens": 43,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5795,
-      "cached_tokens": 2020,
-      "output_tokens": 44,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5852,
-      "cached_tokens": 2016,
-      "output_tokens": 799,
-      "thinking_tokens": 0
+      "output_tokens": 728,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003566
     }
   ]
 }

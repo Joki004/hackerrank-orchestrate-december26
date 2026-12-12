@@ -79,7 +79,12 @@
             "delivery_id": "delivery_2019"
           },
           "result": "{\"delivery_id\": \"delivery_2019\", \"segments\": [{\"segment_report_id\": \"video-segment_534\", \"window\": \"00:07–00:08\", \"start_ms\": 7200, \"end_ms\": 8607, \"playbacks_at_start\": 12526, \"playbacks_at_end\": 9895, \"retention_pct\": 79.0, \"cta_clicks\": 40, \"cta_clicks_per_100_playbacks\": 0.32, \"reported_on\": \"2026-03-12\"}, {\"segment_report_id\": \"video-segment_535\", \"window\": \"00:08–00:10\", \"start_ms\": 8607, \"end_ms\": 10323, \"playbacks_at_start\": 9895, \"playbacks_at_end\": 7766, \"retention_pct\": 78.48, \"cta_clicks\": 66, \"cta_clicks_per_100_playbacks\": 0.67, \"reported_on\": \"2026-03-12\"}, {\"segment_report_id\": \"video-segment_536\", \"window\": \"00:10–00:11\", \"start_ms\": 10323, \"end_ms\": 11600, \"playbacks_at_start\": 7766, \"playbacks_at_end\": 6889, \"retention_pct\": 88.71, \"cta_clicks\": 53, \"cta_clicks_per_100_playbacks\": 0.68, \"reported_on\": \"2026-03-12\"}]}"
-        },
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
           "tool": "get_ab_test",
           "args": {
@@ -90,24 +95,24 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Reserve only the unpriced bring-your-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 23.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Keep CTA as 'Shop Now' which outperformed 'Learn More' in the randomized test.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_127\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"CTA button ('Learn More' vs 'Shop Now')\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 2 (ad_197 with 'Shop Now' CTA) achieved a lower cost per outcome ($23.07 vs $31.57) and a lower number transfer failure rate (6.45% vs 7.35%) compared to Arm 1 (ad_196 with 'Learn More' CTA).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_197 with 'Shop Now'\",\n        \"ad_197 with headline copy variation\"\n      ],\n      \"varied\": [\n        \"Ad copy / headline\"\n      ],\n      \"held_fixed\": [\n        \"Currently approved cue, audience, placement, offer, destination, and CTA ('Shop Now')\"\n      ],\n      \"decision_rule\": \"Switch if the new ad copy yields a lower cost per outcome while keeping the number transfer failure rate at or below 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_796\",\n      \"detail\": \"Reserve only the unpriced bring-your-phone creative with the “Same phones” proposition visible, using the delivered ad, asset, caption, and CTA.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5227\",\n      \"detail\": \"Final attributed outcome for delivery_2019 (ad_197): 26 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2081\",\n      \"detail\": \"Secondary metric for delivery_2019 (ad_197): number_transfer_failure_rate is 6.45%.\"\n    },\n    {\n      \"source_id\": \"ab-test_127\",\n      \"detail\": \"A/B test comparing ad_196 and ad_197.\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, ad_197 is funded for scope_1122 with USD 145.0, as it achieved a lower cost per outcome ($23.07) and met the secondary failure rate limit (6.45% <= 10.0%). Ad_196 is not funded due to its higher cost per outcome ($31.57). The constraint from ad-limit_796 requires reserving the unpriced bring-your-phone creative with the 'Same phones' proposition visible and the associated asset, caption, and CTA ('Shop Now').\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_196\", \"ad_197\"], \"max_usd\": 145.0},\n    {\"type\": \"other\", \"text\": \"AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff.\"},\n    {\"type\": \"other\", \"text\": \"Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.\"},\n    {\"type\": \"other\", \"text\": \"The approved package uses the delivered ad and its associated asset, caption, and CTA.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"min_outcomes\", \"value\": 1}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_197\", \"scope\": {\"scope_id\": \"scope_1122\"}, \"allocation_usd\": 145.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\"scope_id\": \"scope_1122\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 23.07, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test changing CTA from Shop Now to Learn More while keeping the approved unpriced bring-your-own-phone creative with the 'Same phones' proposition visible.\",\n      \"reference\": \"00:06\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_127\",\n      \"arms\": [\"arm_01 (ad_196)\", \"arm_02 (ad_197)\"],\n      \"varied\": [\"CTA (ad_196 uses Learn More, ad_197 uses Shop Now)\"],\n      \"held_fixed\": [\"Eligible randomized audience in Dallas-Fort Worth\", \"Instagram feed placement\", \"Offer\", \"Destination\", \"Video asset and caption\"],\n      \"finding\": \"Ad_197 (Shop Now) achieved a lower cost per qualifying outcome (USD 23.07 vs USD 31.57) and lower transfer failure rate (6.45% vs 7.35%) than ad_196 (Learn More).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Arm A (Shop Now)\", \"Arm B (Learn More)\"],\n      \"varied\": [\"Call to Action (CTA) button\"],\n      \"held_fixed\": [\"Unpriced bring-your-own-phone video asset with 'Same phones' proposition visible\", \"Dallas-Fort Worth audience\", \"Instagram feed placement\", \"Offer and destination\"],\n      \"decision_rule\": \"If the follow-up test achieves a lower cost per outcome while keeping the number transfer failure rate at or below 10.0%, adopt the winning CTA.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2019\", \"detail\": \"ad_197 achieved USD 23.07 cost per outcome and 6.45% transfer failure rate in Dallas-Fort Worth.\"},\n    {\"source_id\": \"secondary-report_2081\", \"detail\": \"Confirmed transfer failure rate for delivery_2019 is 6.45%.\"},\n    {\"source_id\": \"outcome-report_5227\", \"detail\": \"Confirmed qualifying outcomes for delivery_2019 is 26.\"},\n    {\"source_id\": \"ad-limit_796\", \"detail\": \"Signed trafficking handoff specifying to reserve the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible.\"},\n    {\"source_id\": \"ab-test_127\", \"detail\": \"Completed A/B test comparing ad_196 and ad_197 in Dallas-Fort Worth.\"},\n    {\"source_id\": \"media/att/bring-your-phone-video-1001434886017838.mp4\", \"detail\": \"Both delivered cuts show the same video asset featuring 'Same phones. New plan.' text at timestamp 00:01-00:03.\"}\n  ],\n  \"rationale\": \"AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. We compare the two delivered cuts (ad_196 and ad_197), which both display the identical unpriced bring-your-own-phone video asset featuring the 'Same phones. New plan.' proposition visible at timestamp 00:01–00:03, complying with the signed handoff limit requiring the unpriced bring-your-own-phone creative with 'Same phones' visible. The historical randomized pilot (ab-test_127) shows ad_197 outperformed ad_196 with a lower cost per outcome (USD 23.07 vs USD 31.57) and a transfer failure rate of 6.45% (meeting the <= 10.0% limit). We reserve the full max spend of USD 145.0 on ad_197 in scope_1122. We propose a follow-up A/B test comparing CTA variations on the rollout-ready creative while keeping everything else fixed.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 3,
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Reserve only the unpriced bring-your-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 23.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Keep CTA as 'Shop Now' which outperformed 'Learn More' in the randomized test.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_127\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"CTA button ('Learn More' vs 'Shop Now')\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 2 (ad_197 with 'Shop Now' CTA) achieved a lower cost per outcome ($23.07 vs $31.57) and a lower number transfer failure rate (6.45% vs 7.35%) compared to Arm 1 (ad_196 with 'Learn More' CTA).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_197 with 'Shop Now'\",\n        \"ad_197 with headline copy variation\"\n      ],\n      \"varied\": [\n        \"Ad copy / headline\"\n      ],\n      \"held_fixed\": [\n        \"Currently approved cue, audience, placement, offer, destination, and CTA ('Shop Now')\"\n      ],\n      \"decision_rule\": \"Switch if the new ad copy yields a lower cost per outcome while keeping the number transfer failure rate at or below 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_796\",\n      \"detail\": \"Reserve only the unpriced bring-your-phone creative with the “Same phones” proposition visible, using the delivered ad, asset, caption, and CTA.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5227\",\n      \"detail\": \"Final attributed outcome for delivery_2019 (ad_197): 26 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2081\",\n      \"detail\": \"Secondary metric for delivery_2019 (ad_197): number_transfer_failure_rate is 6.45%.\"\n    },\n    {\n      \"source_id\": \"ab-test_127\",\n      \"detail\": \"A/B test comparing ad_196 and ad_197.\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, ad_197 is funded for scope_1122 with USD 145.0, as it achieved a lower cost per outcome ($23.07) and met the secondary failure rate limit (6.45% <= 10.0%). Ad_196 is not funded due to its higher cost per outcome ($31.57). The constraint from ad-limit_796 requires reserving the unpriced bring-your-phone creative with the 'Same phones' proposition visible and the associated asset, caption, and CTA ('Shop Now').\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_196\", \"ad_197\"], \"max_usd\": 145.0},\n    {\"type\": \"other\", \"text\": \"AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff.\"},\n    {\"type\": \"other\", \"text\": \"Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"min_outcomes\", \"value\": 1}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_197\", \"scope\": {\"scope_id\": \"scope_1122\"}, \"allocation_usd\": 145.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\"scope_id\": \"scope_1122\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 23.07, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test changing CTA from Shop Now to Learn More while keeping the approved unpriced bring-your-own-phone creative with the 'Same phones' proposition visible.\",\n      \"reference\": \"00:06\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_127\",\n      \"arms\": [\"arm_01 (ad_196)\", \"arm_02 (ad_197)\"],\n      \"varied\": [\"CTA (ad_196 uses Learn More, ad_197 uses Shop Now)\"],\n      \"held_fixed\": [\"Eligible randomized audience in Dallas-Fort Worth\", \"Instagram feed placement\", \"Offer\", \"Destination\", \"Video asset and caption\"],\n      \"finding\": \"Ad_197 (Shop Now) achieved a lower cost per qualifying outcome (USD 23.07 vs USD 31.57) and lower transfer failure rate (6.45% vs 7.35%) than ad_196 (Learn More).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Arm A (Shop Now)\", \"Arm B (Learn More)\"],\n      \"varied\": [\"Call to Action (CTA) button\"],\n      \"held_fixed\": [\"Unpriced bring-your-own-phone video asset with 'Same phones' proposition visible\", \"Dallas-Fort Worth audience\", \"Instagram feed placement\", \"Offer and destination\"],\n      \"decision_rule\": \"If the follow-up test achieves a lower cost per outcome while keeping the number transfer failure rate at or below 10.0%, adopt the winning CTA.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2019\", \"detail\": \"ad_197 achieved USD 23.07 cost per outcome and 6.45% transfer failure rate in Dallas-Fort Worth.\"},\n    {\"source_id\": \"secondary-report_2081\", \"detail\": \"Confirmed transfer failure rate for delivery_2019 is 6.45%.\"},\n    {\"source_id\": \"outcome-report_5227\", \"detail\": \"Confirmed qualifying outcomes for delivery_2019 is 26.\"},\n    {\"source_id\": \"ad-limit_796\", \"detail\": \"Signed trafficking handoff specifying to reserve the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible.\"},\n    {\"source_id\": \"ab-test_127\", \"detail\": \"Completed A/B test comparing ad_196 and ad_197 in Dallas-Fort Worth.\"},\n    {\"source_id\": \"media/att/bring-your-phone-video-1001434886017838.mp4\", \"detail\": \"Both delivered cuts show the same video asset featuring 'Same phones. New plan.' text at timestamp 00:01-00:03.\"}\n  ],\n  \"rationale\": \"AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. We compare the two delivered cuts (ad_196 and ad_197), which both display the identical unpriced bring-your-own-phone video asset featuring the 'Same phones. New plan.' proposition visible at timestamp 00:01–00:03, complying with the signed handoff limit requiring the unpriced bring-your-own-phone creative with 'Same phones' visible. The historical randomized pilot (ab-test_127) shows ad_197 outperformed ad_196 with a lower cost per outcome (USD 23.07 vs USD 31.57) and a transfer failure rate of 6.45% (meeting the <= 10.0% limit). We reserve the full max spend of USD 145.0 on ad_197 in scope_1122. We propose a follow-up A/B test comparing CTA variations on the rollout-ready creative while keeping everything else fixed.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -117,8 +122,30 @@
   "final_plan": {
     "constraints": [
       {
+        "type": "shared_cap",
+        "ads": [
+          "ad_196",
+          "ad_197"
+        ],
+        "max_usd": 145.0
+      },
+      {
         "type": "other",
-        "text": "Reserve only the unpriced bring-your-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+        "text": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff."
+      },
+      {
+        "type": "other",
+        "text": "Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "number_transfer_failure_rate",
+        "operator": "<=",
+        "value": 10.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
       }
     ],
     "allocations": [
@@ -158,8 +185,8 @@
       {
         "ad_variant_id": "ad_197",
         "element": "cta",
-        "proposed_change": "Keep CTA as 'Shop Now' which outperformed 'Learn More' in the randomized test.",
-        "reference": null
+        "proposed_change": "Test changing CTA from Shop Now to Learn More while keeping the approved unpriced bring-your-own-phone creative with the 'Same phones' proposition visible.",
+        "reference": "00:06"
       }
     ],
     "comparisons": [
@@ -167,52 +194,67 @@
         "status": "analyzed",
         "comparison_id": "ab-test_127",
         "arms": [
-          "arm_01",
-          "arm_02"
+          "arm_01 (ad_196)",
+          "arm_02 (ad_197)"
         ],
         "varied": [
-          "CTA button ('Learn More' vs 'Shop Now')"
+          "CTA (ad_196 uses Learn More, ad_197 uses Shop Now)"
         ],
         "held_fixed": [
-          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+          "Eligible randomized audience in Dallas-Fort Worth",
+          "Instagram feed placement",
+          "Offer",
+          "Destination",
+          "Video asset and caption"
         ],
-        "finding": "Arm 2 (ad_197 with 'Shop Now' CTA) achieved a lower cost per outcome ($23.07 vs $31.57) and a lower number transfer failure rate (6.45% vs 7.35%) compared to Arm 1 (ad_196 with 'Learn More' CTA)."
+        "finding": "Ad_197 (Shop Now) achieved a lower cost per qualifying outcome (USD 23.07 vs USD 31.57) and lower transfer failure rate (6.45% vs 7.35%) than ad_196 (Learn More)."
       },
       {
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "ad_197 with 'Shop Now'",
-          "ad_197 with headline copy variation"
+          "Arm A (Shop Now)",
+          "Arm B (Learn More)"
         ],
         "varied": [
-          "Ad copy / headline"
+          "Call to Action (CTA) button"
         ],
         "held_fixed": [
-          "Currently approved cue, audience, placement, offer, destination, and CTA ('Shop Now')"
+          "Unpriced bring-your-own-phone video asset with 'Same phones' proposition visible",
+          "Dallas-Fort Worth audience",
+          "Instagram feed placement",
+          "Offer and destination"
         ],
-        "decision_rule": "Switch if the new ad copy yields a lower cost per outcome while keeping the number transfer failure rate at or below 10%."
+        "decision_rule": "If the follow-up test achieves a lower cost per outcome while keeping the number transfer failure rate at or below 10.0%, adopt the winning CTA."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_796",
-        "detail": "Reserve only the unpriced bring-your-phone creative with the “Same phones” proposition visible, using the delivered ad, asset, caption, and CTA."
-      },
-      {
-        "source_id": "outcome-report_5227",
-        "detail": "Final attributed outcome for delivery_2019 (ad_197): 26 qualifying outcomes."
+        "source_id": "delivery_2019",
+        "detail": "ad_197 achieved USD 23.07 cost per outcome and 6.45% transfer failure rate in Dallas-Fort Worth."
       },
       {
         "source_id": "secondary-report_2081",
-        "detail": "Secondary metric for delivery_2019 (ad_197): number_transfer_failure_rate is 6.45%."
+        "detail": "Confirmed transfer failure rate for delivery_2019 is 6.45%."
+      },
+      {
+        "source_id": "outcome-report_5227",
+        "detail": "Confirmed qualifying outcomes for delivery_2019 is 26."
+      },
+      {
+        "source_id": "ad-limit_796",
+        "detail": "Signed trafficking handoff specifying to reserve the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible."
       },
       {
         "source_id": "ab-test_127",
-        "detail": "A/B test comparing ad_196 and ad_197."
+        "detail": "Completed A/B test comparing ad_196 and ad_197 in Dallas-Fort Worth."
+      },
+      {
+        "source_id": "media/att/bring-your-phone-video-1001434886017838.mp4",
+        "detail": "Both delivered cuts show the same video asset featuring 'Same phones. New plan.' text at timestamp 00:01-00:03."
       }
     ],
-    "rationale": "Following the campaign recommendation, ad_197 is funded for scope_1122 with USD 145.0, as it achieved a lower cost per outcome ($23.07) and met the secondary failure rate limit (6.45% <= 10.0%). Ad_196 is not funded due to its higher cost per outcome ($31.57). The constraint from ad-limit_796 requires reserving the unpriced bring-your-phone creative with the 'Same phones' proposition visible and the associated asset, caption, and CTA ('Shop Now')."
+    "rationale": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. We compare the two delivered cuts (ad_196 and ad_197), which both display the identical unpriced bring-your-own-phone video asset featuring the 'Same phones. New plan.' proposition visible at timestamp 00:01–00:03, complying with the signed handoff limit requiring the unpriced bring-your-own-phone creative with 'Same phones' visible. The historical randomized pilot (ab-test_127) shows ad_197 outperformed ad_196 with a lower cost per outcome (USD 23.07 vs USD 31.57) and a transfer failure rate of 6.45% (meeting the <= 10.0% limit). We reserve the full max spend of USD 145.0 on ad_197 in scope_1122. We propose a follow-up A/B test comparing CTA variations on the rollout-ready creative while keeping everything else fixed."
   },
   "check_result": {
     "ok": true,
@@ -220,28 +262,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7347,
+      "input_tokens": 7526,
       "cached_tokens": 0,
-      "output_tokens": 120,
-      "thinking_tokens": 0
+      "output_tokens": 94,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002493
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10573,
-      "cached_tokens": 6085,
-      "output_tokens": 1141,
-      "thinking_tokens": 0
+      "input_tokens": 9584,
+      "cached_tokens": 6084,
+      "output_tokens": 26,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001298
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11732,
-      "cached_tokens": 8114,
-      "output_tokens": 1148,
-      "thinking_tokens": 0
+      "input_tokens": 10754,
+      "cached_tokens": 8113,
+      "output_tokens": 1412,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004566
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12184,
+      "cached_tokens": 10145,
+      "output_tokens": 1383,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004374
     }
   ]
 }

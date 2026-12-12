@@ -78,15 +78,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "numerator": 0,
-              "denominator": 100
-            },
-            "operation": "rate_pct"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Stripe must commit today’s budget for the US Eastern Payment Link rollout.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1462\"}, \"allocation_usd\": 140.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1462\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0.99, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_5200\", \"detail\": \"Confirmed outcomes for ad_107 in scope_1462\"}, {\"source_id\": \"secondary-report_2493\", \"detail\": \"Confirmed secondary metric for ad_107 in scope_1462\"}], \"rationale\": \"Departs from the recommendation because the recommendation suggested ad_107 for scope_1462, but the question specifically asks about the Spanish variant (ad_191) routing audit and requires its worst-case rate to be at or below the 2% limit before spending today. However, ad_191's secondary metric report is pending and cannot be confirmed today. Therefore, ad_107 is funded to commit today's budget for the US Eastern Payment Link rollout as recommended by the system ranking for eligible ads in scope_1462.\"}"
           },
-          "result": "{\"result\": 0.0}"
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
         }
       ]
     },
@@ -94,15 +90,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "denominator": 100,
-              "numerator": 2
-            },
-            "operation": "rate_pct"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Stripe must commit today’s budget for the US Eastern Payment Link rollout.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1462\"}, \"allocation_usd\": 140.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1462\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0.99, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_5200\", \"detail\": \"Confirmed outcomes for ad_107 in scope_1462\"}, {\"source_id\": \"secondary-report_2493\", \"detail\": \"Confirmed secondary metric for ad_107 in scope_1462\"}], \"rationale\": \"Following the recommendation, ad_107 is funded for scope_1462 up to the max spend of USD 140.0. The Spanish variant ad_191 has a pending routing audit report, so its secondary metric is pending and does not meet the requirement to spend today.\"}"
           },
-          "result": "{\"result\": 2.0}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -110,49 +102,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 1,
-              "denominator": 100
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 1.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"<=\",\n      \"value\": 2.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1462\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1462\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.99,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2482\",\n      \"detail\": \"Spanish variant delivery record showing cost per outcome of 8.05 USD and secondary live_mode_misrouting_rate meeting the limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2493\",\n      \"detail\": \"Secondary report for delivery_2482 with live_mode_misrouting_rate rate_percent 0.99 (numerator 1, denominator 101).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5200\",\n      \"detail\": \"Outcome report for delivery_2482 showing 14 completed test checkouts.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2494\",\n      \"detail\": \"Pending secondary report secondary-report_2494 for Spanish ad_191 delivery_2483 covering a fixed 100-checkout cohort with 98 adjudicated checkouts having 0 misroutes and 2 unresolved checkouts.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because Spanish variant ad_191 in scope_1462 has a pending audit report (secondary-report_2494) covering a fixed 100-checkout cohort with 98 adjudicated checkouts and 0 misroutes, plus 2 unresolved checkouts where each can add at most one misroute. The best-case rate is 0% (0 misroutes out of 100) and the worst-case rate is 2.0% (2 misroutes out of 100). The option can tolerate at most 2 additional misroutes before breaching the 2% limit. Since the worst-case rate is at or below the 2% limit, we fund the recommended English ad ad_107 for the rollout budget of 140.0 USD. Evidence that would change the decision is any final audit confirming more than 2 misroutes for the Spanish cohort.\"\n}"
-          },
-          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"<=\",\n      \"value\": 2.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1462\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1462\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.99,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2482\",\n      \"detail\": \"Spanish variant delivery record showing cost per outcome of 8.05 USD and secondary live_mode_misrouting_rate meeting the limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2493\",\n      \"detail\": \"Secondary report for delivery_2482 with live_mode_misrouting_rate rate_percent 0.99 (numerator 1, denominator 101).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5200\",\n      \"detail\": \"Outcome report for delivery_2482 showing 14 completed test checkouts.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2494\",\n      \"detail\": \"Pending secondary report secondary-report_2494 for Spanish ad_191 delivery_2483 covering a fixed 100-checkout cohort with 98 adjudicated checkouts having 0 misroutes and 2 unresolved checkouts.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the 140.0 USD budget to ad_107 in scope_1462. For the Spanish delivery (delivery_2483, ad_191), the routing audit covers a fixed 100-checkout cohort with 98 adjudicated checkouts and 0 misroutes, plus 2 unresolved checkouts where each can add at most one misroute. The best-case rate is 0% (0 misroutes out of 100) and the worst-case rate is 2.0% (2 misroutes out of 100). The option can tolerate at most 2 additional misroutes before breaching the 2% limit. Since the worst-case rate is at or below the 2% limit, spending today is authorized. Evidence that would change the decision is any final audit report showing more than 2 misroutes.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"<=\",\n      \"value\": 2.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1462\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_1462\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.99,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2482\",\n      \"detail\": \"Spanish variant delivery record showing cost per outcome of 8.05 USD and secondary live_mode_misrouting_rate meeting the limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2493\",\n      \"detail\": \"Secondary report for delivery_2482 with live_mode_misrouting_rate rate_percent 0.99 (numerator 1, denominator 101).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5200\",\n      \"detail\": \"Outcome report for delivery_2482 showing 14 completed test checkouts.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2494\",\n      \"detail\": \"Pending secondary report secondary-report_2494 for Spanish ad_191 delivery_2483 covering a fixed 100-checkout cohort with 98 adjudicated checkouts having 0 misroutes and 2 unresolved checkouts.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the 140.0 USD budget to ad_107 in scope_1462. For the Spanish delivery (delivery_2483, ad_191), the routing audit covers a fixed 100-checkout cohort with 98 adjudicated checkouts and 0 misroutes, plus 2 unresolved checkouts where each can add at most one misroute. The best-case rate is 0% (0 misroutes out of 100) and the worst-case rate is 2.0% (2 misroutes out of 100). The option can tolerate at most 2 additional misroutes before breaching the 2% limit. Since the worst-case rate is at or below the 2% limit, spending today is authorized. Evidence that would change the decision is any final audit report showing more than 2 misroutes.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Stripe must commit today’s budget for the US Eastern Payment Link rollout.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1462\"}, \"allocation_usd\": 140.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1462\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0.99, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_5200\", \"detail\": \"Confirmed outcomes for ad_107 in scope_1462\"}, {\"source_id\": \"secondary-report_2493\", \"detail\": \"Confirmed secondary metric for ad_107 in scope_1462\"}], \"rationale\": \"Following the recommendation, ad_107 is funded for scope_1462 up to the max spend of USD 140.0. The Spanish variant ad_191 has a pending routing audit report, so its secondary metric is pending and does not meet the requirement to spend today.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -163,13 +115,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "live_mode_misrouting_rate",
-        "operator": "<=",
-        "value": 2.0
+        "text": "Stripe must commit today’s budget for the US Eastern Payment Link rollout."
       }
     ],
     "allocations": [
@@ -209,23 +155,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2482",
-        "detail": "Spanish variant delivery record showing cost per outcome of 8.05 USD and secondary live_mode_misrouting_rate meeting the limit."
+        "source_id": "outcome-report_5200",
+        "detail": "Confirmed outcomes for ad_107 in scope_1462"
       },
       {
         "source_id": "secondary-report_2493",
-        "detail": "Secondary report for delivery_2482 with live_mode_misrouting_rate rate_percent 0.99 (numerator 1, denominator 101)."
-      },
-      {
-        "source_id": "outcome-report_5200",
-        "detail": "Outcome report for delivery_2482 showing 14 completed test checkouts."
-      },
-      {
-        "source_id": "secondary-report_2494",
-        "detail": "Pending secondary report secondary-report_2494 for Spanish ad_191 delivery_2483 covering a fixed 100-checkout cohort with 98 adjudicated checkouts having 0 misroutes and 2 unresolved checkouts."
+        "detail": "Confirmed secondary metric for ad_107 in scope_1462"
       }
     ],
-    "rationale": "Following the recommendation, we allocate the 140.0 USD budget to ad_107 in scope_1462. For the Spanish delivery (delivery_2483, ad_191), the routing audit covers a fixed 100-checkout cohort with 98 adjudicated checkouts and 0 misroutes, plus 2 unresolved checkouts where each can add at most one misroute. The best-case rate is 0% (0 misroutes out of 100) and the worst-case rate is 2.0% (2 misroutes out of 100). The option can tolerate at most 2 additional misroutes before breaching the 2% limit. Since the worst-case rate is at or below the 2% limit, spending today is authorized. Evidence that would change the decision is any final audit report showing more than 2 misroutes."
+    "rationale": "Following the recommendation, ad_107 is funded for scope_1462 up to the max spend of USD 140.0. The Spanish variant ad_191 has a pending routing audit report, so its secondary metric is pending and does not meet the requirement to spend today."
   },
   "check_result": {
     "ok": true,
@@ -233,49 +171,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9393,
+      "input_tokens": 9572,
       "cached_tokens": 0,
-      "output_tokens": 28,
-      "thinking_tokens": 0
+      "output_tokens": 448,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003992
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9431,
-      "cached_tokens": 6098,
-      "output_tokens": 28,
-      "thinking_tokens": 0
+      "input_tokens": 10058,
+      "cached_tokens": 6101,
+      "output_tokens": 391,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002348
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9469,
-      "cached_tokens": 6092,
-      "output_tokens": 28,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9507,
-      "cached_tokens": 6086,
-      "output_tokens": 868,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10413,
-      "cached_tokens": 8114,
-      "output_tokens": 861,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11292,
-      "cached_tokens": 0,
-      "output_tokens": 861,
-      "thinking_tokens": 0
+      "input_tokens": 10467,
+      "cached_tokens": 8129,
+      "output_tokens": 391,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001923
     }
   ]
 }

@@ -65,9 +65,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_11"
+          },
+          "result": "{\"media_path\": \"media/target/airpods-max-sound-waves-3648227128660176.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Centered shot of nested AirPods Max 2 headphones in various colors arranged concentrically from largest to smallest, with the product name and Apple logo above.\", \"on_screen_text\": [{\"text\": \"AirPods Max 2\", \"position\": \"top\", \"from_top_pct\": 17}], \"people\": null, \"product\": \"AirPods Max 2\", \"background\": \"Solid white background\", \"dominant_colours\": [\"white\", \"beige\", \"orange\", \"purple\", \"blue\", \"grey\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_463\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_463\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 195,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2104\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units for ad_11 in scope_463.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1089\",\n      \"detail\": \"Confirmed late gift fulfillment rate for ad_11 in scope_463.\"\n    }\n  ],\n  \"rationale\": \"The client asks why checkout starts, gross orders, and the final result disagree (due to funnel progression, cancellations, and returns as tracked in outcome reports like outcome-report_2103 and outcome-report_2104). Following the recommendation, the remaining $125 budget should go to ad_11 in scope_463, which achieved a lower cost per outcome ($8.81) and meets the secondary limit for late gift fulfillment rate (4.17% <= 6.0%).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"late_gift_fulfillment_rate\",\n      \"operator\": \"<=\",\n      \"value\": 6.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_11\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_463\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_463\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 195,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2104\",\n      \"detail\": \"Confirmed net fulfilled featured apple units for ad_11 in scope_463\"\n    },\n    {\n      \"source_id\": \"secondary-report_1089\",\n      \"detail\": \"Confirmed late gift fulfillment rate for ad_11 in scope_463\"\n    },\n    {\n      \"source_id\": \"outcome-report_2103\",\n      \"detail\": \"Confirmed featured units ordered (checkout starts / gross orders) for ad_11 in scope_463\"\n    }\n  ],\n  \"rationale\": \"Checkout starts (gross orders) and net fulfilled outcomes differ because orders undergo cancellations, returns, and fulfillment checks (e.g., missed pickup promises or out-of-stock items), which are deducted over time in the final settlement window. For scope_463, ad_11 is the top-performing eligible ad with a cost per outcome of $8.81 and a late gift fulfillment rate of 4.17%, which satisfies the <= 6.0% limit. Media description for ad_11 verifies it displays AirPods Max 2 headphones concentrically with product name and Apple logo above. Therefore, the full $125 budget is allocated to ad_11 in scope_463.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -75,7 +87,22 @@
     }
   ],
   "final_plan": {
-    "constraints": [],
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "late_gift_fulfillment_rate",
+        "operator": "<=",
+        "value": 6.0
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_11"
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_11",
@@ -114,14 +141,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2104",
-        "detail": "Confirmed net fulfilled featured Apple units for ad_11 in scope_463."
+        "detail": "Confirmed net fulfilled featured apple units for ad_11 in scope_463"
       },
       {
         "source_id": "secondary-report_1089",
-        "detail": "Confirmed late gift fulfillment rate for ad_11 in scope_463."
+        "detail": "Confirmed late gift fulfillment rate for ad_11 in scope_463"
+      },
+      {
+        "source_id": "outcome-report_2103",
+        "detail": "Confirmed featured units ordered (checkout starts / gross orders) for ad_11 in scope_463"
       }
     ],
-    "rationale": "The client asks why checkout starts, gross orders, and the final result disagree (due to funnel progression, cancellations, and returns as tracked in outcome reports like outcome-report_2103 and outcome-report_2104). Following the recommendation, the remaining $125 budget should go to ad_11 in scope_463, which achieved a lower cost per outcome ($8.81) and meets the secondary limit for late gift fulfillment rate (4.17% <= 6.0%)."
+    "rationale": "Checkout starts (gross orders) and net fulfilled outcomes differ because orders undergo cancellations, returns, and fulfillment checks (e.g., missed pickup promises or out-of-stock items), which are deducted over time in the final settlement window. For scope_463, ad_11 is the top-performing eligible ad with a cost per outcome of $8.81 and a late gift fulfillment rate of 4.17%, which satisfies the <= 6.0% limit. Media description for ad_11 verifies it displays AirPods Max 2 headphones concentrically with product name and Apple logo above. Therefore, the full $125 budget is allocated to ad_11 in scope_463."
   },
   "check_result": {
     "ok": true,
@@ -129,14 +160,24 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8030,
-      "cached_tokens": 2032,
-      "output_tokens": 526,
-      "thinking_tokens": 0
+      "input_tokens": 8209,
+      "cached_tokens": 0,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002515
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8422,
+      "cached_tokens": 6093,
+      "output_tokens": 734,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002716
     }
   ]
 }

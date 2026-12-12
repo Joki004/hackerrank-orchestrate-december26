@@ -51,9 +51,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_72"
+          },
+          "result": "{\"media_path\": \"media/amul/parbhani-parlour-1705825387657865.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A centered photograph of an Amul parlour kiosk set against a light blue background with clouds, overlaid with text at the top and bottom, featuring a location pin icon above the address.\", \"on_screen_text\": [{\"text\": \"ALL OF AMUL. ALL IN ONE PLACE.\", \"position\": \"top\", \"from_top_pct\": 77}, {\"text\": \"Amul\", \"position\": \"middle\", \"from_top_pct\": 266}, {\"text\": \"Amul Milk\", \"position\": \"middle\", \"from_top_pct\": 386}, {\"text\": \"Amul Milk\", \"position\": \"middle\", \"from_top_pct\": 386}, {\"text\": \"AMUL PARLOUR NOW OPEN AT\", \"position\": \"bottom\", \"from_top_pct\": 772}, {\"text\": \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\", \"position\": \"bottom\", \"from_top_pct\": 825}], \"people\": [{\"description\": \"Two male store workers wearing red polo shirts and caps, standing inside the Amul parlour.\"}], \"product\": \"Amul Parlour franchise store offering Amul dairy and food products\", \"background\": \"Solid light blue sky background with two white clouds at the top, a red and white Amul kiosk structure in the center, and a white curved wave section at the bottom with a red polka-dot pattern.\", \"dominant_colours\": [\"red\", \"blue\", \"white\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_verified_in_store_purchase\",\n        \"value\": 5.98,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.59,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2811\",\n      \"detail\": \"Confirmed verified eligible in-store purchase outcomes for delivery_1335 (ad_72 in scope_666).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1404\",\n      \"detail\": \"Confirmed invalid campaign code rate of 7.59% for delivery_1335 (ad_72 in scope_666), meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope_666 (Parbhani, Mobile iOS), which achieved the lowest cost per verified in-store purchase at USD 5.98 with an invalid campaign code rate of 7.59%, well below the 10.0% limit. The breakdown that matters is by eligible mobile/desktop and regional delivery context (specifically mobile iOS in Parbhani versus Android in Nashik and desktop environments), as device and regional targeting significantly affect cost-efficiency for in-store foot traffic and purchase verification.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_campaign_code_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n    \"primary\": {\n      \"name\": \"cost_per_outcome\",\n      \"value\": 5.98,\n      \"unit\": \"USD\",\n      \"status\": \"confirmed\"\n    },\n    \"secondary\": {\n      \"name\": \"invalid_campaign_code_rate\",\n      \"value\": 7.59,\n      \"unit\": \"percent\",\n      \"status\": \"confirmed\",\n      \"operator\": \"<=\",\n      \"limit\": 10.0,\n      \"meets_limit\": true\n    }\n  }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1335\",\n      \"detail\": \"Delivery for ad_72 in scope_666 with cost per outcome USD 5.98 and invalid campaign code rate 7.59%\"\n    },\n    {\n      \"source_id\": \"outcome-report_2811\",\n      \"detail\": \"Confirmed outcome report for verified eligible in-store purchases in delivery_1335\"\n    },\n    {\n      \"source_id\": \"secondary-report_1404\",\n      \"detail\": \"Confirmed secondary report for invalid campaign code rate in delivery_1335\"\n    }\n  ],\n  \"rationale\": \"Verified media for ad_72 shows the Amul parlour in Parbhani, matching scope_666's region (Parbhani). Scope_666 is eligible with a max spend of USD 150.0 and delivers the most efficient qualified cost per outcome (USD 5.98) while meeting the secondary metric limit of 10.0% (actual 7.59%). The breakdown that matters is device/OS/region breakdown (mobile iOS in Parbhani versus mobile Android in Nashik or desktop), with mobile iOS in Parbhani providing the most efficient qualified delivery for receipt-verified eligible in-store purchases. We allocate the full USD 150.0 budget to ad_72 in scope_666.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -64,7 +76,13 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "invalid_campaign_code_rate",
+        "operator": "<=",
+        "value": 10.0
       }
     ],
     "allocations": [
@@ -84,7 +102,7 @@
           "scope_id": "scope_666"
         },
         "primary": {
-          "name": "cost_per_verified_in_store_purchase",
+          "name": "cost_per_outcome",
           "value": 5.98,
           "unit": "USD",
           "status": "confirmed"
@@ -104,15 +122,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_1335",
+        "detail": "Delivery for ad_72 in scope_666 with cost per outcome USD 5.98 and invalid campaign code rate 7.59%"
+      },
+      {
         "source_id": "outcome-report_2811",
-        "detail": "Confirmed verified eligible in-store purchase outcomes for delivery_1335 (ad_72 in scope_666)."
+        "detail": "Confirmed outcome report for verified eligible in-store purchases in delivery_1335"
       },
       {
         "source_id": "secondary-report_1404",
-        "detail": "Confirmed invalid campaign code rate of 7.59% for delivery_1335 (ad_72 in scope_666), meeting the <=10.0% limit."
+        "detail": "Confirmed secondary report for invalid campaign code rate in delivery_1335"
       }
     ],
-    "rationale": "The next spend should be backed by scope_666 (Parbhani, Mobile iOS), which achieved the lowest cost per verified in-store purchase at USD 5.98 with an invalid campaign code rate of 7.59%, well below the 10.0% limit. The breakdown that matters is by eligible mobile/desktop and regional delivery context (specifically mobile iOS in Parbhani versus Android in Nashik and desktop environments), as device and regional targeting significantly affect cost-efficiency for in-store foot traffic and purchase verification."
+    "rationale": "Verified media for ad_72 shows the Amul parlour in Parbhani, matching scope_666's region (Parbhani). Scope_666 is eligible with a max spend of USD 150.0 and delivers the most efficient qualified cost per outcome (USD 5.98) while meeting the secondary metric limit of 10.0% (actual 7.59%). The breakdown that matters is device/OS/region breakdown (mobile iOS in Parbhani versus mobile Android in Nashik or desktop), with mobile iOS in Parbhani providing the most efficient qualified delivery for receipt-verified eligible in-store purchases. We allocate the full USD 150.0 budget to ad_72 in scope_666."
   },
   "check_result": {
     "ok": true,
@@ -120,14 +142,24 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6726,
+      "input_tokens": 6905,
       "cached_tokens": 0,
-      "output_tokens": 605,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002124
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7338,
+      "cached_tokens": 4057,
+      "output_tokens": 720,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002906
     }
   ]
 }

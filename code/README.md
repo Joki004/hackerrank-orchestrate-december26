@@ -45,7 +45,7 @@ pip install -r code/requirements.txt
 Copy-Item code/.env.example code/.env   # then put your GEMINI_API_KEY in code/.env
 ```
 
-The key needs a paid-tier Gemini project: a full run makes about 1,400 calls.
+The key needs a paid-tier Gemini project: a full run makes about 1,700 calls.
 
 code/cache/media/ is included on purpose: it holds the media descriptions the scored run used, so a rerun reads the same media descriptions without new vision calls; deleting it makes the first run regenerate them (~$0.18).
 
@@ -55,7 +55,7 @@ code/cache/media/ is included on purpose: it holds the media descriptions the sc
 python code/main.py --cases scored --workers 8 --force
 ```
 
-It takes about 5 minutes and writes `output.csv` next to `code/`. `--force` reruns every case even
+It takes about 6 minutes and writes `output.csv` next to `code/`. `--force` reruns every case even
 though `traces/` already holds the submitted run, and **overwrites those traces**; copy the folder
 first if you want to keep them.
 
@@ -106,8 +106,18 @@ Judgements are cached in `evaluation/judgements/` by a hash of their input, so r
 same run is free and a changed plan is judged again.
 
 Limits: the judge is the same model as the agent and can share its mistakes, and it sees a summary
-rather than the whole pack. `evaluation/hand_checks.md` records a manual check of the failing cases
-of the submitted run; after a new run it no longer applies and should be removed or redone.
+rather than the whole pack. A PASS is not proof: a plan that spends nothing, or departs from the
+ranking for a weak reason, can pass. `evaluation/hand_checks.md` records a manual check of the
+submitted run, including errors the evaluator passed; after a new run it no longer applies.
+
+## Results of the submitted run
+
+| | |
+|---|---|
+| Evaluator verdicts (500 cases) | 480 PASS, 12 PASS WITH NOTES, 8 FAIL |
+| FAIL verdicts confirmed by hand | 4 of 8 (the rest are judge or code-check false alarms) |
+| Fallbacks | 0 |
+| Exact allocation matches on the 37 worked samples | 36 (the rules were tuned on these) |
 
 ## Cost
 
@@ -116,9 +126,9 @@ $2.50 output per million tokens:
 
 | Part | Cost |
 |---|---|
-| Agent, 500 cases | about $4.26 ($0.0085 per case) |
+| Agent, 500 cases | about $4.89 ($0.0098 per case) |
 | Media descriptions, one-off (cached in `cache/media/`) | about $0.18 |
-| Evaluator's judge | about $0.59 |
+| Evaluator's judge | about $0.65 |
 
 Token counts are in [evaluation/usage_report.md](evaluation/usage_report.md).
 

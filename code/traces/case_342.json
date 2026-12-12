@@ -70,11 +70,18 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.58,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3435\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_101 in scope_860.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1702\",\n      \"detail\": \"Confirmed secondary metric paid_pickup_cancellation_rate for ad_101 in scope_860.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed in scope_860 (Los Angeles, desktop, web) using ad_101, which achieved the most efficient qualified delivery with a cost per outcome of USD 6.62 and a paid pickup cancellation rate of 5.58% (meeting the limit of <= 8.0%). The device/platform breakdown matters because delivery performance varies significantly across device types and regions. Scope_859 has a max spend cap of 0, and scope_861 is not eligible.\"\n}"
+            "ad_id": "ad_101"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A centered photograph showing two cups of tea'ramisu Matcha Latte, labeled with numbers 1 and 2, surrounded by descriptive text and annotations pointing to the ingredients.\", \"on_screen_text\": [{\"text\": \"CHAGEE\", \"position\": \"top\", \"from_top_pct\": 71}, {\"text\": \"tea'ramisu Matcha Latte\\n(earthy, creamy, smooth)\", \"position\": \"top\", \"from_top_pct\": 147}, {\"text\": \"1\", \"position\": \"middle\", \"from_top_pct\": 395}, {\"text\": \"tiramisu base\", \"position\": \"middle\", \"from_top_pct\": 305}, {\"text\": \"Matcha tea base\", \"position\": \"middle\", \"from_top_pct\": 691}, {\"text\": \"2\", \"position\": \"middle\", \"from_top_pct\": 447}, {\"text\": \"silky cap\", \"position\": \"middle\", \"from_top_pct\": 765}, {\"text\": \"tea'ramisu Matcha Latte\\nwith Cap\\n(layered, creamy, indulgent)\", \"position\": \"bottom\", \"from_top_pct\": 863}], \"people\": null, \"product\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap by CHAGEE\", \"background\": \"Polaroid-style photo frame against a textured light grey paper background\", \"dominant_colours\": [\"white\", \"brown\", \"green\", \"cream\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_102"
+          },
+          "result": "{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two polaroid-style photos showing a CHAGEE drink and its tea base on a textured light grey background, with handwritten descriptive notes pointing to various features and the product name at the bottom.\", \"on_screen_text\": [{\"text\": \"CHAGEE\", \"position\": \"top\", \"from_top_pct\": 72}, {\"text\": \"layered,\\ncreamy,\\nindulgent\", \"position\": \"top\", \"from_top_pct\": 149}, {\"text\": \"silky cap &\\ncocoa dusting\", \"position\": \"top\", \"from_top_pct\": 252}, {\"text\": \"tiramisu Base\", \"position\": \"bottom\", \"from_top_pct\": 756}, {\"text\": \"Da Hong Pao tea\", \"position\": \"bottom\", \"from_top_pct\": 693}, {\"text\": \"tea'ramisu Da Hong Pao\\nMilk tea with Cap\", \"position\": \"bottom\", \"from_top_pct\": 820}], \"people\": null, \"product\": \"tea'ramisu Da Hong Pao Milk tea with Cap from CHAGEE\", \"background\": \"Textured light grey paper background\", \"dominant_colours\": [\"white\", \"brown\", \"orange\", \"beige\"], \"cta\": null}}"
         }
       ]
     },
@@ -82,9 +89,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_101\", \"ad_102\"], \"max_usd\": 135.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_101\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_859 max_spend_usd is 0\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_861 eligible is 0\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.58,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"Product image and ad copy\",\n      \"proposed_change\": \"Maintain ad_101 creative showing matcha tiramisu teas with correct copy for the pickup audience.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3435\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_101 in scope_860\"\n    },\n    {\n      \"source_id\": \"secondary-report_1702\",\n      \"detail\": \"Confirmed secondary rate for ad_101 in scope_860 meeting limit\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope_860 using ad_101, which achieved the most efficient qualified delivery for fulfilled paid featured-drink orders with a cost per outcome of USD 6.62 and a paid pickup cancellation rate of 5.58% (meeting the limit <= 8.0%). Ad_101 creative was verified as showing CHAGEE tiramisu drinks. The breakdown that matters is by scope (region, platform, device, os, age band), where desktop users in Los Angeles (scope_860) demonstrated significantly higher efficiency for ad_101 compared to mobile users or Orange County. Scope_859 has a 0 spend cap and scope_861 is not eligible, so scope_860 receives the full 135.00 USD budget following the recommendation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.58,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3435\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_101 in scope_860.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1702\",\n      \"detail\": \"Confirmed secondary metric paid_pickup_cancellation_rate for ad_101 in scope_860.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed in scope_860 (Los Angeles, desktop, web) using ad_101, which achieved the most efficient qualified delivery with a cost per outcome of USD 6.62 and a paid pickup cancellation rate of 5.58% (meeting the limit of <= 8.0%). The device/platform breakdown matters because delivery performance varies significantly across device types and regions. Scope_859 has a max spend cap of 0, and scope_861 is not eligible.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_101\", \"ad_102\"], \"max_usd\": 135.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_101\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_859 max_spend_usd is 0\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_861 eligible is 0\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_860\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.58,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"Product image and ad copy\",\n      \"proposed_change\": \"Maintain ad_101 creative showing matcha tiramisu teas with correct copy for the pickup audience.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3435\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_101 in scope_860\"\n    },\n    {\n      \"source_id\": \"secondary-report_1702\",\n      \"detail\": \"Confirmed secondary rate for ad_101 in scope_860 meeting limit\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope_860 using ad_101, which achieved the most efficient qualified delivery for fulfilled paid featured-drink orders with a cost per outcome of USD 6.62 and a paid pickup cancellation rate of 5.58% (meeting the limit <= 8.0%). Ad_101 creative was verified as showing CHAGEE tiramisu drinks. The breakdown that matters is by scope (region, platform, device, os, age band), where desktop users in Los Angeles (scope_860) demonstrated significantly higher efficiency for ad_101 compared to mobile users or Orange County. Scope_859 has a 0 spend cap and scope_861 is not eligible, so scope_860 receives the full 135.00 USD budget following the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -94,14 +113,24 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+        "type": "shared_cap",
+        "ads": [
+          "ad_101",
+          "ad_102"
+        ],
+        "max_usd": 135.0
       },
       {
-        "type": "audit_floor",
-        "metric": "paid_pickup_cancellation_rate",
-        "operator": "<=",
-        "value": 8.0
+        "type": "approved_creative",
+        "ad_id": "ad_101"
+      },
+      {
+        "type": "other",
+        "text": "Scope scope_859 max_spend_usd is 0"
+      },
+      {
+        "type": "other",
+        "text": "Scope scope_861 eligible is 0"
       }
     ],
     "allocations": [
@@ -137,19 +166,26 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "Product image and ad copy",
+        "proposed_change": "Maintain ad_101 creative showing matcha tiramisu teas with correct copy for the pickup audience.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg"
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_3435",
-        "detail": "Confirmed outcomes and cost per outcome for ad_101 in scope_860."
+        "detail": "Confirmed outcomes and cost per outcome for ad_101 in scope_860"
       },
       {
         "source_id": "secondary-report_1702",
-        "detail": "Confirmed secondary metric paid_pickup_cancellation_rate for ad_101 in scope_860."
+        "detail": "Confirmed secondary rate for ad_101 in scope_860 meeting limit"
       }
     ],
-    "rationale": "The next spend should be backed in scope_860 (Los Angeles, desktop, web) using ad_101, which achieved the most efficient qualified delivery with a cost per outcome of USD 6.62 and a paid pickup cancellation rate of 5.58% (meeting the limit of <= 8.0%). The device/platform breakdown matters because delivery performance varies significantly across device types and regions. Scope_859 has a max spend cap of 0, and scope_861 is not eligible."
+    "rationale": "The next spend should be backed by scope_860 using ad_101, which achieved the most efficient qualified delivery for fulfilled paid featured-drink orders with a cost per outcome of USD 6.62 and a paid pickup cancellation rate of 5.58% (meeting the limit <= 8.0%). Ad_101 creative was verified as showing CHAGEE tiramisu drinks. The breakdown that matters is by scope (region, platform, device, os, age band), where desktop users in Los Angeles (scope_860) demonstrated significantly higher efficiency for ad_101 compared to mobile users or Orange County. Scope_859 has a 0 spend cap and scope_861 is not eligible, so scope_860 receives the full 135.00 USD budget following the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -157,21 +193,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9015,
-      "cached_tokens": 2034,
-      "output_tokens": 608,
-      "thinking_tokens": 0
+      "input_tokens": 9194,
+      "cached_tokens": 0,
+      "output_tokens": 44,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002868
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9641,
-      "cached_tokens": 6099,
-      "output_tokens": 608,
-      "thinking_tokens": 0
+      "input_tokens": 9999,
+      "cached_tokens": 6096,
+      "output_tokens": 820,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003404
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10837,
+      "cached_tokens": 8126,
+      "output_tokens": 820,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003107
     }
   ]
 }

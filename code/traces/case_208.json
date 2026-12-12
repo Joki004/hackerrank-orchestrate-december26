@@ -62,7 +62,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 5.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3123\",\n      \"detail\": \"Confirms 132 outcomes for ad_28 in scope_766.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1553\",\n      \"detail\": \"Confirms number transfer failure rate of 5.71% for ad_28 in scope_766, meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, scope_766 is funded with ad_28 up to the scope max spend of 145.0 USD, achieving the lowest cost per outcome (5.58 USD) and meeting the number transfer failure rate limit (5.71% <= 10.0%). Scopes 767 and 768 are excluded due to their respective spend cap of 0 or ineligibility. The breakdown that matters is by scope (region, audience, platform, device, OS, language, age band), identifying scope_766 as eligible and efficient.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and campaign ads\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect scope max_spend_usd limits\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 5.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3123\",\n      \"detail\": \"Confirmed four_distinct_lines_active_and_ports_complete outcomes for ad_28 in scope_766\"\n    },\n    {\n      \"source_id\": \"secondary-report_1553\",\n      \"detail\": \"Confirmed number_transfer_failure_rate for ad_28 in scope_766 meeting the limit\"\n    }\n  ],\n  \"rationale\": \"The next spend is backed by scope_766 (Dallas-Fort Worth, mobile iOS), where ad_28 achieved the most efficient qualified delivery with a cost per outcome of 5.58 USD and a secondary number transfer failure rate of 5.71 percent, comfortably meeting the <=10.0 percent limit. Other scopes are either capped at 0.0 USD spend or marked as ineligible. Allocations follow the recommendation exactly.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -73,7 +73,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+        "text": "Fund only eligible scopes and campaign ads"
+      },
+      {
+        "type": "other",
+        "text": "Respect scope max_spend_usd limits"
       }
     ],
     "allocations": [
@@ -114,14 +118,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_3123",
-        "detail": "Confirms 132 outcomes for ad_28 in scope_766."
+        "detail": "Confirmed four_distinct_lines_active_and_ports_complete outcomes for ad_28 in scope_766"
       },
       {
         "source_id": "secondary-report_1553",
-        "detail": "Confirms number transfer failure rate of 5.71% for ad_28 in scope_766, meeting the <=10.0% limit."
+        "detail": "Confirmed number_transfer_failure_rate for ad_28 in scope_766 meeting the limit"
       }
     ],
-    "rationale": "Following the recommendation, scope_766 is funded with ad_28 up to the scope max spend of 145.0 USD, achieving the lowest cost per outcome (5.58 USD) and meeting the number transfer failure rate limit (5.71% <= 10.0%). Scopes 767 and 768 are excluded due to their respective spend cap of 0 or ineligibility. The breakdown that matters is by scope (region, audience, platform, device, OS, language, age band), identifying scope_766 as eligible and efficient."
+    "rationale": "The next spend is backed by scope_766 (Dallas-Fort Worth, mobile iOS), where ad_28 achieved the most efficient qualified delivery with a cost per outcome of 5.58 USD and a secondary number transfer failure rate of 5.71 percent, comfortably meeting the <=10.0 percent limit. Other scopes are either capped at 0.0 USD spend or marked as ineligible. Allocations follow the recommendation exactly."
   },
   "check_result": {
     "ok": true,
@@ -129,14 +133,16 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7821,
+      "input_tokens": 8000,
       "cached_tokens": 0,
-      "output_tokens": 606,
-      "thinking_tokens": 0
+      "output_tokens": 582,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003855
     }
   ]
 }

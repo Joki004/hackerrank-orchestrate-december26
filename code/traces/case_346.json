@@ -67,6 +67,20 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_92"
+          },
+          "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_93"
+          },
+          "result": "{\"media_path\": \"media/nike/air-monarch-work-3422506447952881.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A single black athletic sneaker is shown from the side against a white background, angled slightly towards the left.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A black Nike sneaker with a thick sole and prominent swoosh logo on the side.\", \"background\": \"Solid white background.\", \"dominant_colours\": [\"black\", \"white\"], \"cta\": null}}"
+        },
+        {
           "tool": "calculate",
           "args": {
             "args": {
@@ -81,12 +95,12 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "project_outcomes",
             "args": {
+              "hist_outcomes": 153,
               "budget": 125,
-              "hist_spend": 899.19,
-              "hist_outcomes": 153
-            },
-            "operation": "project_outcomes"
+              "hist_spend": 899.19
+            }
           },
           "result": "{\"result\": 21}"
         }
@@ -100,10 +114,10 @@
           "args": {
             "operation": "net_value",
             "args": {
-              "value_per_outcome": 17.8,
               "outcomes": 28,
               "spend": 125,
-              "incentive": 3
+              "incentive": 3,
+              "value_per_outcome": 17.8
             }
           },
           "result": "{\"result\": 289.4}"
@@ -111,13 +125,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "net_value",
             "args": {
               "spend": 125,
-              "value_per_outcome": 27.85,
               "incentive": 3,
-              "outcomes": 21
-            }
+              "outcomes": 21,
+              "value_per_outcome": 27.85
+            },
+            "operation": "net_value"
           },
           "result": "{\"result\": 396.85}"
         }
@@ -129,7 +143,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Nike wants to maximize contribution from one California Air Monarch IV booking. Reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_504\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_504\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 396.85,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_754\",\n      \"detail\": \"Contribution is $27.85 per qualifying order for ad_93.\"\n    },\n    {\n      \"source_id\": \"ad-limit_752\",\n      \"detail\": \"Contribution is $17.80 per qualifying order for ad_92.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2246\",\n      \"detail\": \"Confirmed historical outcomes of 153 for delivery_1082 (ad_93).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2244\",\n      \"detail\": \"Confirmed historical outcomes of 207 for delivery_1081 (ad_92).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1151\",\n      \"detail\": \"Confirmed historical return rate of 7.0% for ad_93.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas ad limits specify contribution per qualifying order ($17.80 for ad_92 and $27.85 for ad_93). Projecting whole qualifying outcomes gives 28 outcomes for ad_92 and 21 outcomes for ad_93. Net value for ad_92 is USD 289.40, and for ad_93 is USD 396.85. Both are positive, and ad_93 yields higher net value, so we allocate the full $125 budget to ad_93 in scope_504.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Count one retained qualifying paid and fulfilled Air Monarch IV order once its returns window has settled.\"}, {\"type\": \"other\", \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"}, {\"type\": \"audit_floor\", \"metric\": \"eligible_air_monarch_iv_return_rate\", \"operator\": \"<=\", \"value\": 10.0}], \"allocations\": [{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_504\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_504\"}, \"primary\": {\"name\": \"net_value\", \"value\": 396.85, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_1082\", \"detail\": \"Historical delivery for ad_93 in scope_504\"}, {\"source_id\": \"ad-limit_754\", \"detail\": \"Signed account finance terms and max spend for ad_93\"}, {\"source_id\": \"secondary-report_1151\", \"detail\": \"Confirmed secondary rate for ad_93\"}], \"rationale\": \"Ad 93 in scope_504 satisfies the secondary limit of 7.00% <= 10.0%. Projected outcomes are 21. Net value is USD 396.85, which is positive and higher than ad 92 (USD 289.40). Therefore, allocate the full budget of USD 125.00 to ad_93.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -141,19 +155,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Nike wants to maximize contribution from one California Air Monarch IV booking. Reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_504\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_504\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 396.85,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_754\",\n      \"detail\": \"Contribution is $27.85 per qualifying order for ad_93.\"\n    },\n    {\n      \"source_id\": \"ad-limit_752\",\n      \"detail\": \"Contribution is $17.80 per qualifying order for ad_92.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2246\",\n      \"detail\": \"Confirmed historical outcomes of 153 for delivery_1082 (ad_93).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2244\",\n      \"detail\": \"Confirmed historical outcomes of 207 for delivery_1081 (ad_92).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1151\",\n      \"detail\": \"Confirmed historical return rate of 7.0% for ad_93.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas ad limits specify contribution per qualifying order ($17.80 for ad_92 and $27.85 for ad_93). Projecting whole qualifying outcomes gives 28 outcomes for ad_92 and 21 outcomes for ad_93. Net value for ad_92 is USD 289.40, and for ad_93 is USD 396.85. Both are positive, and ad_93 yields higher net value, so we allocate the full $125 budget to ad_93 in scope_504.\"\n}"
-          },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_93 in scope_504: recommended USD 0, your plan USD 125\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Nike wants to maximize contribution from one California Air Monarch IV booking. Reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_504\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_504\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 396.85,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_754\",\n      \"detail\": \"Contribution is $27.85 per qualifying order for ad_93.\"\n    },\n    {\n      \"source_id\": \"ad-limit_752\",\n      \"detail\": \"Contribution is $17.80 per qualifying order for ad_92.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2246\",\n      \"detail\": \"Confirmed historical outcomes of 153 for delivery_1082 (ad_93).\"\n    },\n    {\n      \"source_id\": \"outcome-report_2244\",\n      \"detail\": \"Confirmed historical outcomes of 207 for delivery_1081 (ad_92).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1151\",\n      \"detail\": \"Confirmed historical return rate of 7.0% for ad_93.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas ad limits specify contribution per qualifying order ($17.80 for ad_92 and $27.85 for ad_93). Projecting whole qualifying outcomes gives 28 outcomes for ad_92 and 21 outcomes for ad_93. Net value for ad_92 is USD 289.40, and for ad_93 is USD 396.85. Both are positive, and ad_93 yields higher net value, so we allocate the full $125 budget to ad_93 in scope_504.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"min_outcomes\", \"value\": 1}, {\"type\": \"full_budget_alternatives\"}, {\"type\": \"audit_floor\", \"metric\": \"eligible_air_monarch_iv_return_rate\", \"operator\": \"<=\", \"value\": 10.0}, {\"type\": \"other\", \"text\": \"Count one retained qualifying paid and fulfilled Air Monarch IV order once its returns window has settled.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_504\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_504\"}, \"primary\": {\"name\": \"net_value\", \"value\": 396.85, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_1082\", \"detail\": \"Historical delivery for ad_93 in scope_504\"}, {\"source_id\": \"ad-limit_754\", \"detail\": \"Signed account finance terms and max spend for ad_93\"}, {\"source_id\": \"secondary-report_1151\", \"detail\": \"Confirmed secondary rate for ad_93\"}], \"rationale\": \"Ad 93 in scope_504 satisfies the secondary limit of 7.00% <= 10.0%. Projected outcomes are 21. Net value is USD 396.85, which is positive and higher than ad 92 (USD 289.40). Therefore, allocate the full budget of USD 125.00 to ad_93.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -163,12 +165,21 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Nike wants to maximize contribution from one California Air Monarch IV booking. Reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget."
+        "type": "min_outcomes",
+        "value": 1
+      },
+      {
+        "type": "full_budget_alternatives"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "eligible_air_monarch_iv_return_rate",
+        "operator": "<=",
+        "value": 10.0
       },
       {
         "type": "other",
-        "text": "The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value."
+        "text": "Count one retained qualifying paid and fulfilled Air Monarch IV order once its returns window has settled."
       }
     ],
     "allocations": [
@@ -208,27 +219,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_1082",
+        "detail": "Historical delivery for ad_93 in scope_504"
+      },
+      {
         "source_id": "ad-limit_754",
-        "detail": "Contribution is $27.85 per qualifying order for ad_93."
-      },
-      {
-        "source_id": "ad-limit_752",
-        "detail": "Contribution is $17.80 per qualifying order for ad_92."
-      },
-      {
-        "source_id": "outcome-report_2246",
-        "detail": "Confirmed historical outcomes of 153 for delivery_1082 (ad_93)."
-      },
-      {
-        "source_id": "outcome-report_2244",
-        "detail": "Confirmed historical outcomes of 207 for delivery_1081 (ad_92)."
+        "detail": "Signed account finance terms and max spend for ad_93"
       },
       {
         "source_id": "secondary-report_1151",
-        "detail": "Confirmed historical return rate of 7.0% for ad_93."
+        "detail": "Confirmed secondary rate for ad_93"
       }
     ],
-    "rationale": "Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas ad limits specify contribution per qualifying order ($17.80 for ad_92 and $27.85 for ad_93). Projecting whole qualifying outcomes gives 28 outcomes for ad_92 and 21 outcomes for ad_93. Net value for ad_92 is USD 289.40, and for ad_93 is USD 396.85. Both are positive, and ad_93 yields higher net value, so we allocate the full $125 budget to ad_93 in scope_504."
+    "rationale": "Ad 93 in scope_504 satisfies the secondary limit of 7.00% <= 10.0%. Projected outcomes are 21. Net value is USD 396.85, which is positive and higher than ad 92 (USD 289.40). Therefore, allocate the full budget of USD 125.00 to ad_93."
   },
   "check_result": {
     "ok": true,
@@ -236,42 +239,40 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_departure": true,
+  "fallback_kind": null,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8312,
+      "input_tokens": 8626,
       "cached_tokens": 0,
-      "output_tokens": 90,
-      "thinking_tokens": 0
+      "output_tokens": 136,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002928
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8422,
-      "cached_tokens": 6087,
+      "input_tokens": 9098,
+      "cached_tokens": 6081,
       "output_tokens": 93,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.00132
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8542,
-      "cached_tokens": 6075,
-      "output_tokens": 809,
-      "thinking_tokens": 0
+      "input_tokens": 9218,
+      "cached_tokens": 6070,
+      "output_tokens": 511,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002404
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9369,
-      "cached_tokens": 6075,
-      "output_tokens": 809,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10261,
-      "cached_tokens": 8100,
-      "output_tokens": 809,
-      "thinking_tokens": 0
+      "input_tokens": 9747,
+      "cached_tokens": 6068,
+      "output_tokens": 503,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002543
     }
   ]
 }

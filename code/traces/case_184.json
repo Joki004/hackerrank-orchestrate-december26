@@ -71,6 +71,18 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_169"
+          },
+          "result": "{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The white Renault Kangoo van is centered in the upper-middle section, angled towards the left. The top-left corner features the white text 'RENAULT KANGOO VAN', and the bottom right features the large white Renault logo. The background is a gradient of grey.\", \"on_screen_text\": [{\"text\": \"RENAULT\\nKANGOO VAN\", \"position\": \"top\", \"from_top_pct\": 15}], \"people\": null, \"product\": \"Renault Kangoo Van\", \"background\": \"Studio background with a gradient from light grey at the top to darker grey at the bottom, and a spotlight effect under the van.\", \"dominant_colours\": [\"white\", \"grey\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "get_ab_test",
           "args": {
             "comparison_id": "ab-test_184"
@@ -80,24 +92,24 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"primary\": {\"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 17.36, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_169\", \"element\": \"ad copy and cta\", \"proposed_change\": \"Prepend the line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change CTA from 'Learn More' to 'See Details'.\", \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_184\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.').\", \"The CTA changed from 'Learn More' to 'See Details'.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"], \"finding\": \"Arm B (ad_169) achieved 156 attended eligible test drives at $4.71 per outcome with a 17.36% dealer no-show rate, outperforming Arm A (ad_75) which achieved 72 attended eligible test drives at $10.20 per outcome with a 16.67% dealer no-show rate.\"}], \"evidence_refs\": [{\"source_id\": \"delivery_629\", \"detail\": \"ad_169 cost per outcome and secondary rate in scope_196\"}, {\"source_id\": \"outcome-report_1314\", \"detail\": \"attended_eligible_kangoo_e_tech_test_drive count for ad_169\"}, {\"source_id\": \"secondary-report_722\", \"detail\": \"dealer_no_show_rate for ad_169\"}, {\"source_id\": \"ab-test_184\", \"detail\": \"Comparison details between ad_75 and ad_169\"}], \"rationale\": \"Following the recommendation, we allocate the full budget of $155.00 to ad_169 in Greater London (scope_196). Ad_169 meets all criteria and stays within the scope cap of $155.00 while meeting the secondary limit of <= 18.0% dealer no-show rate.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"},\n    {\"type\": \"other\", \"text\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope\": {\n        \"scope_id\": \"scope_196\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope\": {\n        \"scope_id\": \"scope_196\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 17.36,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"element\": \"ad copy and CTA\",\n      \"proposed_change\": \"Add the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change the button from 'Learn More' to 'See Details'.\",\n      \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_184\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')\",\n        \"Changed CTA from 'Learn More' to 'See Details'\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA from 'Learn More' to 'See Details' (ad_169) improved attended eligible Kangoo E-Tech test drives from 72 to 156 and reduced cost per outcome from USD 10.20 to USD 4.71, while keeping the dealer no-show rate at 17.36% (meeting the <= 18.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1314\",\n      \"detail\": \"Ad ad_169 generated 156 attended eligible Kangoo E-Tech test drives in Greater London.\"\n    },\n    {\n      \"source_id\": \"secondary-report_722\",\n      \"detail\": \"Ad ad_169 achieved a 17.36% dealer no-show rate, meeting the <= 18.0% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_184\",\n      \"detail\": \"A/B test ab-test_184 compared ad_75 and ad_1, showing the impact of the single creative edit.\"\n    },\n    {\n      \"source_id\": \"media/renault/discover-kangoo-28046608111677272.jpg\",\n      \"detail\": \"Verified the media description for ad_169 showing the white Renault Kangoo van.\"\n    }\n  ],\n  \"rationale\": \"We verified that ad_169 displays the white Renault Kangoo Van in the studio with the Renault logo and headline. Based on A/B test ab-test_184, we can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA from 'Learn More' to 'See Details' improved attended eligible test drives from 72 to 156 and lowered the cost per outcome from USD 10.20 to USD 4.71 while keeping the dealer no-show rate at 17.36% (below the 18.0% limit). We can repeat this creative edit on Instagram feed for small fleet buyers in Greater London and other eligible scopes like West Midlands (scope_197) where appropriate.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 3,
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"primary\": {\"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 17.36, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_169\", \"element\": \"ad copy and cta\", \"proposed_change\": \"Prepend the line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change CTA from 'Learn More' to 'See Details'.\", \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_184\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.').\", \"The CTA changed from 'Learn More' to 'See Details'.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"], \"finding\": \"Arm B (ad_169) achieved 156 attended eligible test drives at $4.71 per outcome with a 17.36% dealer no-show rate, outperforming Arm_A (ad_75) which achieved 72 attended eligible test drives at $10.20 per outcome with a 16.67% dealer no-show rate.\"}], \"evidence_refs\": [{\"source_id\": \"delivery_629\", \"detail\": \"ad_169 cost per outcome and secondary rate in scope_196\"}, {\"source_id\": \"outcome-report_1314\", \"detail\": \"attended_eligible_kangoo_e_tech_test_drive count for ad_169\"}, {\"source_id\": \"secondary-report_722\", \"detail\": \"dealer_no_show_rate for ad_169\"}, {\"source_id\": \"ab-test_184\", \"detail\": \"Comparison details between ad_75 and ad_169\"}], \"rationale\": \"Following the recommendation, we allocate the full budget of $155.00 to ad_169 in Greater London (scope_196). Ad_169 meets all criteria and stays within the scope cap of $155.00 while meeting the secondary limit of <= 18.0% dealer no-show rate.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"},\n    {\"type\": \"other\", \"text\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope\": {\n        \"scope_id\": \"scope_196\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope\": {\n        \"scope_id\": \"scope_196\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 17.36,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"element\": \"ad copy and CTA\",\n      \"proposed_change\": \"Add the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change the button from 'Learn More' to 'See Details'.\",\n      \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_184\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')\",\n        \"Changed CTA from 'Learn More' to 'See Details'\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA from 'Learn More' to 'See Details' (ad_169) improved attended eligible Kangoo E-Tech test drives from 72 to 156 and reduced cost per outcome from USD 10.20 to USD 4.71, while keeping the dealer no-show rate at 17.36% (meeting the <= 18.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1314\",\n      \"detail\": \"Ad ad_169 generated 156 attended eligible Kangoo E-Tech test drives in Greater London.\"\n    },\n    {\n      \"source_id\": \"secondary-report_722\",\n      \"detail\": \"Ad ad_169 achieved a 17.36% dealer no-show rate, meeting the <= 18.0% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_184\",\n      \"detail\": \"A/B test ab-test_184 compared ad_75 and ad_1, showing the impact of the single creative edit.\"\n    },\n    {\n      \"source_id\": \"media/renault/discover-kangoo-28046608111677272.jpg\",\n      \"detail\": \"Verified the media description for ad_169 showing the white Renault Kangoo van.\"\n    }\n  ],\n  \"rationale\": \"We verified that ad_169 displays the white Renault Kangoo Van in the studio with the Renault logo and headline. Based on A/B test ab-test_184, we can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA from 'Learn More' to 'See Details' improved attended eligible test drives from 72 to 156 and lowered the cost per outcome from USD 10.20 to USD 4.71 while keeping the dealer no-show rate at 17.36% (below the 18.0% limit). We can repeat this creative edit on Instagram feed for small fleet buyers in Greater London and other eligible scopes like West Midlands (scope_197) where appropriate.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -109,6 +121,10 @@
       {
         "type": "other",
         "text": "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+      },
+      {
+        "type": "other",
+        "text": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer."
       }
     ],
     "allocations": [
@@ -128,7 +144,7 @@
           "scope_id": "scope_196"
         },
         "primary": {
-          "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+          "name": "cost_per_outcome",
           "value": 4.71,
           "unit": "USD",
           "status": "confirmed"
@@ -147,8 +163,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_169",
-        "element": "ad copy and cta",
-        "proposed_change": "Prepend the line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change CTA from 'Learn More' to 'See Details'.",
+        "element": "ad copy and CTA",
+        "proposed_change": "Add the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change the button from 'Learn More' to 'See Details'.",
         "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive."
       }
     ],
@@ -161,34 +177,40 @@
           "arm_02"
         ],
         "varied": [
-          "Added an opening line to the existing ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.').",
-          "The CTA changed from 'Learn More' to 'See Details'."
+          "Added opening line to ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')",
+          "Changed CTA from 'Learn More' to 'See Details'"
         ],
         "held_fixed": [
-          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend."
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
         ],
-        "finding": "Arm B (ad_169) achieved 156 attended eligible test drives at $4.71 per outcome with a 17.36% dealer no-show rate, outperforming Arm_A (ad_75) which achieved 72 attended eligible test drives at $10.20 per outcome with a 16.67% dealer no-show rate."
+        "finding": "Adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA from 'Learn More' to 'See Details' (ad_169) improved attended eligible Kangoo E-Tech test drives from 72 to 156 and reduced cost per outcome from USD 10.20 to USD 4.71, while keeping the dealer no-show rate at 17.36% (meeting the <= 18.0% limit)."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "delivery_629",
-        "detail": "ad_169 cost per outcome and secondary rate in scope_196"
-      },
-      {
         "source_id": "outcome-report_1314",
-        "detail": "attended_eligible_kangoo_e_tech_test_drive count for ad_169"
+        "detail": "Ad ad_169 generated 156 attended eligible Kangoo E-Tech test drives in Greater London."
       },
       {
         "source_id": "secondary-report_722",
-        "detail": "dealer_no_show_rate for ad_169"
+        "detail": "Ad ad_169 achieved a 17.36% dealer no-show rate, meeting the <= 18.0% limit."
       },
       {
         "source_id": "ab-test_184",
-        "detail": "Comparison details between ad_75 and ad_169"
+        "detail": "A/B test ab-test_184 compared ad_75 and ad_1, showing the impact of the single creative edit."
+      },
+      {
+        "source_id": "media/renault/discover-kangoo-28046608111677272.jpg",
+        "detail": "Verified the media description for ad_169 showing the white Renault Kangoo van."
       }
     ],
-    "rationale": "Following the recommendation, we allocate the full budget of $155.00 to ad_169 in Greater London (scope_196). Ad_169 meets all criteria and stays within the scope cap of $155.00 while meeting the secondary limit of <= 18.0% dealer no-show rate."
+    "rationale": "We verified that ad_169 displays the white Renault Kangoo Van in the studio with the Renault logo and headline. Based on A/B test ab-test_184, we can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA from 'Learn More' to 'See Details' improved attended eligible test drives from 72 to 156 and lowered the cost per outcome from USD 10.20 to USD 4.71 while keeping the dealer no-show rate at 17.36% (below the 18.0% limit). We can repeat this creative edit on Instagram feed for small fleet buyers in Greater London and other eligible scopes like West Midlands (scope_197) where appropriate."
   },
   "check_result": {
     "ok": true,
@@ -196,28 +218,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8470,
+      "input_tokens": 8649,
       "cached_tokens": 0,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00265
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8902,
+      "cached_tokens": 6096,
       "output_tokens": 26,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.00109
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9537,
-      "cached_tokens": 6099,
-      "output_tokens": 774,
-      "thinking_tokens": 0
+      "input_tokens": 9969,
+      "cached_tokens": 6095,
+      "output_tokens": 1198,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00434
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10329,
-      "cached_tokens": 8129,
-      "output_tokens": 775,
-      "thinking_tokens": 0
+      "input_tokens": 11185,
+      "cached_tokens": 8126,
+      "output_tokens": 1198,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004156
     }
   ]
 }

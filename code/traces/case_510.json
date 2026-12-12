@@ -44,9 +44,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_132"
+          },
+          "result": "{\"media_path\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A medium shot of a woman standing in an office kitchen setting, with a smoke effect or steam in the foreground and text overlaying the left side of the image.\", \"on_screen_text\": [{\"text\": \"Cut the\\nbull$pend.\", \"position\": \"middle\", \"from_top_pct\": 37}, {\"text\": \"Linked in\", \"position\": \"middle\", \"from_top_pct\": 60}], \"people\": \"A woman with light brown hair wearing a reddish-brown top and necklaces is holding a white coffee mug and looking up with a slightly concerned or confused expression.\", \"product\": \"LinkedIn\", \"background\": \"An office or modern workspace with glass partitions, a counter with a wooden tray of coffee beans, a small glass flask, and another person blurred in the background.\", \"dominant_colours\": [\"reddish-brown\", \"white\", \"brown\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"First sandbox publish failure rate must be <= 10.0%\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_591 is not eligible\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1213\",\n      \"detail\": \"ad_132 meets the secondary limit with an 8.0% failure rate and cost per outcome of $6.05 in scope_590.\"\n    },\n    {\n      \"source_id\": \"delivery_1212\",\n      \"detail\": \"ad_131 fails the secondary limit with an 11.0% failure rate in scope_590.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, ad_132 is funded for the full budget of $120.0 in scope_590 because it meets the secondary limit of <= 10% first sandbox publish failure rate (achieving 8.0%), whereas ad_131 fails the secondary limit with an 11.0% failure rate. Scope_591 is ineligible.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_sandbox_publish_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2538\",\n      \"detail\": \"Confirmed verified first sandbox campaign published outcomes for ad_132 in scope_590\"\n    },\n    {\n      \"source_id\": \"secondary-report_1282\",\n      \"detail\": \"Confirmed first sandbox publish failure rate for ad_132 in scope_590 meets the 10% limit at 8.0%\"\n    }\n  ],\n  \"rationale\": \"Ad 132 is funded with $120 in scope_590 because it meets the secondary limit for first sandbox publish failure rate (8.0% <= 10.0%) and follows the recommendation. Ad 131 fails the secondary limit (11.0% > 10.0%). Media description for ad_132 verified: an office workspace with a woman holding a white coffee mug and text overlay 'Cut the bull$pend'.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -56,12 +68,10 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "First sandbox publish failure rate must be <= 10.0%"
-      },
-      {
-        "type": "other",
-        "text": "Scope scope_591 is not eligible"
+        "type": "audit_floor",
+        "metric": "first_sandbox_publish_failure_rate",
+        "operator": "<=",
+        "value": 10.0
       }
     ],
     "allocations": [
@@ -101,15 +111,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1213",
-        "detail": "ad_132 meets the secondary limit with an 8.0% failure rate and cost per outcome of $6.05 in scope_590."
+        "source_id": "outcome-report_2538",
+        "detail": "Confirmed verified first sandbox campaign published outcomes for ad_132 in scope_590"
       },
       {
-        "source_id": "delivery_1212",
-        "detail": "ad_131 fails the secondary limit with an 11.0% failure rate in scope_590."
+        "source_id": "secondary-report_1282",
+        "detail": "Confirmed first sandbox publish failure rate for ad_132 in scope_590 meets the 10% limit at 8.0%"
       }
     ],
-    "rationale": "Following the recommendation, ad_132 is funded for the full budget of $120.0 in scope_590 because it meets the secondary limit of <= 10% first sandbox publish failure rate (achieving 8.0%), whereas ad_131 fails the secondary limit with an 11.0% failure rate. Scope_591 is ineligible."
+    "rationale": "Ad 132 is funded with $120 in scope_590 because it meets the secondary limit for first sandbox publish failure rate (8.0% <= 10.0%) and follows the recommendation. Ad 131 fails the secondary limit (11.0% > 10.0%). Media description for ad_132 verified: an office workspace with a woman holding a white coffee mug and text overlay 'Cut the bull$pend'."
   },
   "check_result": {
     "ok": true,
@@ -117,14 +127,24 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5840,
-      "cached_tokens": 0,
-      "output_tokens": 588,
-      "thinking_tokens": 0
+      "input_tokens": 6019,
+      "cached_tokens": 2027,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001313
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6313,
+      "cached_tokens": 4051,
+      "output_tokens": 585,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002263
     }
   ]
 }

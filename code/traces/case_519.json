@@ -53,11 +53,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and ad_source campaign\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect max_spend_usd per scope\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"primary\": {\n        \"name\": \"unique_confirmed_intended_guide_download\",\n        \"value\": 2.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1814\",\n      \"detail\": \"Delivery 1814 for ad_24 in scope_984 achieved cost per outcome of 2.73 USD and failed_guide_delivery_rate of 6.35 percent, meeting the <= 8.0 limit.\"\n    },\n    {\n      \"source_id\": \"scope_984\",\n      \"detail\": \"Scope 984 is eligible and has max_spend_usd of 140.0.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope 984 using ad_24, as it has the most efficient qualified delivery for unique intended PDF downloads with a cost per outcome of 2.73 USD and a failed guide delivery rate of 6.35%, which meets the limit of <= 8.0%. The breakdown that matters is the scope/device/country breakdown (scope_984 vs scope_986 and others), where scope_984 (US mobile) yields the lowest cost per outcome (2.73 USD) among eligible scopes. The full budget of 140.0 USD is allocated to scope_984 matching the recommendation.\"\n}"
+            "ad_id": "ad_24"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The image features bold typography on the left along with a CTA button and an illustration of a book titled 'API Platform Engineering: From API Sprawl to Governed by Default' on the right. The Postman logo is at the top left.\", \"on_screen_text\": [{\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 74}, {\"text\": \"A faster way to tame API sprawl.\", \"position\": \"middle\", \"from_top_pct\": 204}, {\"text\": \"Platform engineering tips for a growing API footprint.\", \"position\": \"middle\", \"from_top_pct\": 464}, {\"text\": \"Read the guide\", \"position\": \"bottom\", \"from_top_pct\": 732}, {\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 468}, {\"text\": \"API Platform Engineering: From API Sprawl to Governed by Default\", \"position\": \"middle\", \"from_top_pct\": 516}], \"people\": null, \"product\": \"A guide/book titled 'API Platform Engineering: From API Sprawl to Governed by Default' by Postman.\", \"background\": \"A gradient background shifting from white at the top to a peach/orange tone towards the bottom and left side.\", \"dominant_colours\": [\"white\", \"orange\", \"black\", \"peach\"], \"cta\": \"Read the guide\"}}"
         }
       ]
     },
@@ -65,9 +65,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd limit.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3811\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_24 in scope_984.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1883\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_24 in scope_984.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the entire budget of 140.0 USD to scope_984 using ad_24, which achieves the lowest cost per outcome (2.73 USD) and successfully meets the secondary limit for failed guide delivery rate (6.35% <= 8.0%). Media inspection of ad_24 confirmed the appropriate guide artwork and messaging.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and ad_source campaign\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect max_spend_usd per scope\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"primary\": {\n        \"name\": \"unique_confirmed_intended_guide_download\",\n        \"value\": 2.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1814\",\n      \"detail\": \"Delivery 1814 for ad_24 in scope_984 achieved cost per outcome of 2.73 USD and failed_guide_delivery_rate of 6.35 percent, meeting the <= 8.0 limit.\"\n    },\n    {\n      \"source_id\": \"scope_984\",\n      \"detail\": \"Scope 984 is eligible and has max_spend_usd of 140.0.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope 984 using ad_24, as it has the most efficient qualified delivery for unique intended PDF downloads with a cost per outcome of 2.73 USD and a failed guide delivery rate of 6.35%, which meets the limit of <= 8.0%. The breakdown that matters is the scope/device/country breakdown (scope_984 vs scope_986 and others), where scope_984 (US mobile) yields the lowest cost per outcome (2.73 USD) among eligible scopes. The full budget of 140.0 USD is allocated to scope_984 matching the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and campaign ads respecting max_spend_usd limits.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3811\",\n      \"detail\": \"Confirmed outcomes for ad_24 in scope_984.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1883\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_24 in scope_984.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the entire budget of 140.0 USD to scope_984 using ad_24, which achieves the lowest cost per outcome (2.73 USD) and successfully meets the secondary limit for failed guide delivery rate (6.35% <= 8.0%). Media inspection of ad_24 confirmed the appropriate guide artwork and messaging.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -78,11 +90,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes and ad_source campaign"
-      },
-      {
-        "type": "other",
-        "text": "Respect max_spend_usd per scope"
+        "text": "Fund only eligible scopes and campaign ads respecting max_spend_usd limits."
       }
     ],
     "allocations": [
@@ -102,7 +110,7 @@
           "scope_id": "scope_984"
         },
         "primary": {
-          "name": "unique_confirmed_intended_guide_download",
+          "name": "cost_per_outcome",
           "value": 2.73,
           "unit": "USD",
           "status": "confirmed"
@@ -122,15 +130,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1814",
-        "detail": "Delivery 1814 for ad_24 in scope_984 achieved cost per outcome of 2.73 USD and failed_guide_delivery_rate of 6.35 percent, meeting the <= 8.0 limit."
+        "source_id": "outcome-report_3811",
+        "detail": "Confirmed outcomes for ad_24 in scope_984."
       },
       {
-        "source_id": "scope_984",
-        "detail": "Scope 984 is eligible and has max_spend_usd of 140.0."
+        "source_id": "secondary-report_1883",
+        "detail": "Confirmed failed guide delivery rate for ad_24 in scope_984."
       }
     ],
-    "rationale": "The next spend should be backed by scope 984 using ad_24, as it has the most efficient qualified delivery for unique intended PDF downloads with a cost per outcome of 2.73 USD and a failed guide delivery rate of 6.35%, which meets the limit of <= 8.0%. The breakdown that matters is the scope/device/country breakdown (scope_984 vs scope_986 and others), where scope_984 (US mobile) yields the lowest cost per outcome (2.73 USD) among eligible scopes. The full budget of 140.0 USD is allocated to scope_984 matching the recommendation."
+    "rationale": "Following the recommendation, we allocate the entire budget of 140.0 USD to scope_984 using ad_24, which achieves the lowest cost per outcome (2.73 USD) and successfully meets the secondary limit for failed guide delivery rate (6.35% <= 8.0%). Media inspection of ad_24 confirmed the appropriate guide artwork and messaging."
   },
   "check_result": {
     "ok": true,
@@ -138,21 +146,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6921,
+      "input_tokens": 7100,
       "cached_tokens": 0,
-      "output_tokens": 658,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002182
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7597,
+      "input_tokens": 7505,
       "cached_tokens": 4058,
-      "output_tokens": 658,
-      "thinking_tokens": 0
+      "output_tokens": 546,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002521
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8069,
+      "cached_tokens": 4055,
+      "output_tokens": 528,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002646
     }
   ]
 }

@@ -53,7 +53,12 @@
             "ad_id": "ad_131"
           },
           "result": "{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A vertically oriented shot of a person reclining uncomfortably in a large, modern green armchair, holding a laptop. Large white text and the LinkedIn logo are overlaid on the left side.\", \"on_screen_text\": [{\"text\": \"Cut the\\nbull$pend.\", \"position\": \"middle\", \"from_top_pct\": 37}, {\"text\": \"Linked in\", \"position\": \"middle\", \"from_top_pct\": 59}], \"people\": [\"An East Asian man wearing a red sweater, blue pants, and dress shoes, reclining in a green chair while looking at a laptop.\"], \"product\": \"LinkedIn platform / B2B marketing services\", \"background\": \"An office or modern interior with a light-colored wooden floor and pale walls with windows in the background.\", \"dominant_colours\": [\"green\", \"red\", \"blue\", \"beige\"], \"cta\": null}}"
-        },
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
           "tool": "describe_media",
           "args": {
@@ -64,24 +69,24 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2089 as the reference extract for this review.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2089\",\n      \"detail\": \"Reference extract delivery_2089 for review of past campaign report.\"\n    },\n    {\n      \"source_id\": \"delivery_2086\",\n      \"detail\": \"Delivery for ad_131 in scope_1172 showing confirmed cost per outcome of 7.18 USD and secondary failure rate of 8.33 percent.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4389\",\n      \"detail\": \"Outcome report for delivery_2089 showing outbound clicks without confirmed first sandbox campaign published outcomes.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2089 is not a usable benchmark for this client because its outcome reports only show outbound clicks and have unavailable computed outcomes/secondary metrics for verified first sandbox campaign published. For verified first sandbox campaigns published, we should spend in scope_1172 (Texas), funding ad_131 with 120.00 USD, which has a confirmed cost per outcome of 7.18 USD and a secondary failure rate of 8.33 percent (meeting the 10.0 percent limit). Scope_1171 and scope_1173 are not eligible.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Use delivery_2089 as the reference extract for this review.\"}, {\"type\": \"min_outcomes\", \"value\": 1}, {\"type\": \"audit_floor\", \"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}], \"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"allocation_usd\": 120.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_131\", \"element\": \"image\", \"proposed_change\": \"Retain image showing person in green armchair with text 'Cut the bull$pend.'\", \"reference\": \"media/linkedin/designed-to-work-1117316390974202.jpg\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_2089\", \"detail\": \"Reference extract used to review past campaign reporting where outcomes were unavailable.\"}, {\"source_id\": \"delivery_2086\", \"detail\": \"Delivery in scope_1172 with ad_131 showing cost_per_outcome of 7.18 USD and secondary rate 8.33%.\"}, {\"source_id\": \"secondary-report_2137\", \"detail\": \"Confirms first_sandbox_publish_failure_rate of 8.33% for delivery_2086 meeting the limit.\"}, {\"source_id\": \"outcome-report_4383\", \"detail\": \"Confirms 72 verified first sandbox campaign published outcomes for delivery_2086.\"}], \"rationale\": \"delivery_2089 is a past campaign report in scope_1171 (Texas, Facebook) that recorded outbound clicks but had null/unavailable verified outcomes and failure rates, showing that clicks alone are insufficient as a direct benchmark without conversion tracking. For verified first sandbox campaigns published, we spend in scope_1172 (Texas, Facebook desktop) where eligible organizations can be reached. Ad ad_131 achieved the best cost per outcome of 7.18 USD in scope_1172 with a failure rate of 8.33% (meeting the 10.0% limit). We allocate the full budget of 120.0 USD to ad_131 in scope_1172 following the recommendation.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 3,
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2089 as the reference extract for this review.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2089\",\n      \"detail\": \"Reference extract delivery_2089 for review of past campaign report.\"\n    },\n    {\n      \"source_id\": \"delivery_2086\",\n      \"detail\": \"Delivery for ad_131 in scope_1172 showing confirmed cost per outcome of 7.18 USD and secondary failure rate of 8.33 percent.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4389\",\n      \"detail\": \"Outcome report for delivery_2089 showing outbound clicks without confirmed first sandbox campaign published outcomes.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2089 is not a usable benchmark for this client because its outcome reports only show outbound clicks and have unavailable computed outcomes/secondary metrics for verified first sandbox campaign published. For verified first sandbox campaigns published, we should spend in scope_1172 (Texas), funding ad_131 with 120.00 USD, which has a confirmed cost per outcome of 7.18 USD and a secondary failure rate of 8.33 percent (meeting the 10.0 percent limit). Scope_1171 and scope_1173 are not eligible.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Use delivery_2089 as the reference extract for this review.\"}, {\"type\": \"min_outcomes\", \"value\": 1}, {\"type\": \"audit_floor\", \"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}], \"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"allocation_usd\": 120.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_131\", \"element\": \"image\", \"proposed_change\": \"Retain image showing person in green armchair with text 'Cut the bull$pend.'\", \"reference\": \"media/linkedin/designed-to-work-1117316390974202.jpg\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_2089\", \"detail\": \"Reference extract used to review past campaign reporting where outcomes were unavailable.\"}, {\"source_id\": \"delivery_2086\", \"detail\": \"Delivery in scope_1172 with ad_131 showing cost_per_outcome of 7.18 USD and secondary rate 8.33%.\"}, {\"source_id\": \"secondary-report_2137\", \"detail\": \"Confirms first_sandbox_publish_failure_rate of 8.33% for delivery_2086 meeting the limit.\"}, {\"source_id\": \"outcome-report_4383\", \"detail\": \"Confirms 72 verified first sandbox campaign published outcomes for delivery_2086.\"}], \"rationale\": \"delivery_2089 is a past campaign report in scope_1171 (Texas, Facebook) that recorded outbound clicks but had null/unavailable verified outcomes and failure rates, showing that clicks alone are insufficient as a direct benchmark without conversion tracking. For verified first sandbox campaigns published, we spend in scope_1172 (Texas, Facebook desktop) where eligible organizations can be reached. Ad ad_131 achieved the best cost per outcome of 7.18 USD in scope_1172 with a failure rate of 8.33% (meeting the 10.0% limit). We allocate the full budget of 120.0 USD to ad_131 in scope_1172 following the recommendation.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -92,11 +97,17 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Count each eligible organization once when its first campaign is verified as published in the sandbox."
+        "text": "Use delivery_2089 as the reference extract for this review."
       },
       {
-        "type": "other",
-        "text": "Use delivery_2089 as the reference extract for this review."
+        "type": "min_outcomes",
+        "value": 1
+      },
+      {
+        "type": "audit_floor",
+        "metric": "first_sandbox_publish_failure_rate",
+        "operator": "<=",
+        "value": 10.0
       }
     ],
     "allocations": [
@@ -132,23 +143,34 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "image",
+        "proposed_change": "Retain image showing person in green armchair with text 'Cut the bull$pend.'",
+        "reference": "media/linkedin/designed-to-work-1117316390974202.jpg"
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "delivery_2089",
-        "detail": "Reference extract delivery_2089 for review of past campaign report."
+        "detail": "Reference extract used to review past campaign reporting where outcomes were unavailable."
       },
       {
         "source_id": "delivery_2086",
-        "detail": "Delivery for ad_131 in scope_1172 showing confirmed cost per outcome of 7.18 USD and secondary failure rate of 8.33 percent."
+        "detail": "Delivery in scope_1172 with ad_131 showing cost_per_outcome of 7.18 USD and secondary rate 8.33%."
       },
       {
-        "source_id": "outcome-report_4389",
-        "detail": "Outcome report for delivery_2089 showing outbound clicks without confirmed first sandbox campaign published outcomes."
+        "source_id": "secondary-report_2137",
+        "detail": "Confirms first_sandbox_publish_failure_rate of 8.33% for delivery_2086 meeting the limit."
+      },
+      {
+        "source_id": "outcome-report_4383",
+        "detail": "Confirms 72 verified first sandbox campaign published outcomes for delivery_2086."
       }
     ],
-    "rationale": "Delivery_2089 is not a usable benchmark for this client because its outcome reports only show outbound clicks and have unavailable computed outcomes/secondary metrics for verified first sandbox campaign published. For verified first sandbox campaigns published, we should spend in scope_1172 (Texas), funding ad_131 with 120.00 USD, which has a confirmed cost per outcome of 7.18 USD and a secondary failure rate of 8.33 percent (meeting the 10.0 percent limit). Scope_1171 and scope_1173 are not eligible."
+    "rationale": "delivery_2089 is a past campaign report in scope_1171 (Texas, Facebook) that recorded outbound clicks but had null/unavailable verified outcomes and failure rates, showing that clicks alone are insufficient as a direct benchmark without conversion tracking. For verified first sandbox campaigns published, we spend in scope_1172 (Texas, Facebook desktop) where eligible organizations can be reached. Ad ad_131 achieved the best cost per outcome of 7.18 USD in scope_1172 with a failure rate of 8.33% (meeting the 10.0% limit). We allocate the full budget of 120.0 USD to ad_131 in scope_1172 following the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -156,28 +178,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6426,
+      "input_tokens": 6605,
       "cached_tokens": 0,
-      "output_tokens": 44,
-      "thinking_tokens": 0
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002037
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7004,
+      "input_tokens": 6891,
+      "cached_tokens": 4054,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001028
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7185,
       "cached_tokens": 4050,
-      "output_tokens": 685,
-      "thinking_tokens": 0
+      "output_tokens": 714,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002847
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7707,
+      "input_tokens": 7917,
       "cached_tokens": 4049,
-      "output_tokens": 685,
-      "thinking_tokens": 0
+      "output_tokens": 714,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003067
     }
   ]
 }

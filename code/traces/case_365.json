@@ -45,9 +45,55 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_127"
+          },
+          "result": "{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium closeup\", \"on_screen\": \"a blonde woman holding a Hershey's chocolate bar on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music, muffled voices\"}}, {\"start\": \"00:01\", \"end\": \"00:02\", \"framing\": \"closeup\", \"on_screen\": \"the blonde woman eating the chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:02\", \"end\": \"00:03\", \"framing\": \"extreme closeup\", \"on_screen\": \"chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:03\", \"end\": \"00:04\", \"framing\": \"high-angle shot\", \"on_screen\": \"blonde woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:05\", \"framing\": \"medium closeup\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:05\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"medium shot\", \"on_screen\": \"a woman and a man sitting on the subway, the man holding a Hershey's chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"high-angle shot\", \"on_screen\": \"woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:09\", \"end\": \"00:11\", \"framing\": \"medium shot\", \"on_screen\": \"woman with long black hair standing on a subway platform\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:11\", \"end\": \"00:14\", \"framing\": \"medium shot\","
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "b": 160,
+              "a": 160
+            },
+            "operation": "total"
+          },
+          "result": "{\"error\": \"wrong arguments for total: got ['a', 'b']\", \"hint\": \"total takes exactly: values.\"}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "values": [
+                160,
+                0
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"result\": 160.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Availability is local and cannot be transferred.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"featured_bar_substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3495\",\n      \"detail\": \"Confirmed outcomes for ad_127 in scope_877\"\n    },\n    {\n      \"source_id\": \"secondary-report_1731\",\n      \"detail\": \"Confirmed secondary rate for ad_127 in scope_877\"\n    },\n    {\n      \"source_id\": \"ad-limit_297\",\n      \"detail\": \"Ad limit for ad_127 in scope_877\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, scope_877 is funded with ad_127 up to its max spend of USD 160.0, meeting the secondary limit with a substitution rate of 6.38% (<= 10.0%). Scope_878's ad_128 is not funded because the total budget of USD 160.0 is fully allocated to scope_877.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Approved local backup capacity.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3495\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for delivery_1662 in scope_877.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1731\",\n      \"detail\": \"Confirmed secondary metric featured_bar_substitution_rate for delivery_1662 in scope_877.\"\n    },\n    {\n      \"source_id\": \"ad-limit_297\",\n      \"detail\": \"Ad limit and max spend of USD 160.0 for ad_127 in scope_877.\"\n    }\n  ],\n  \"rationale\": \"Funded scope_877 with ad_127 up to its max spend of USD 160.0, following the recommendation. Verified via describe_media that ad_127 shows Hershey's Creme Bars. Scope_878 has a limit of USD 80.0, but following the recommendation and filling the best scope first uses the entire USD 160.0 budget on scope_877.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -58,13 +104,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Availability is local and cannot be transferred."
+        "text": "Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred."
       },
       {
-        "type": "audit_floor",
-        "metric": "featured_bar_substitution_rate",
-        "operator": "<=",
-        "value": 10.0
+        "type": "other",
+        "text": "Approved local backup capacity."
       }
     ],
     "allocations": [
@@ -105,18 +149,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_3495",
-        "detail": "Confirmed outcomes for ad_127 in scope_877"
+        "detail": "Confirmed outcomes and cost per outcome for delivery_1662 in scope_877."
       },
       {
         "source_id": "secondary-report_1731",
-        "detail": "Confirmed secondary rate for ad_127 in scope_877"
+        "detail": "Confirmed secondary metric featured_bar_substitution_rate for delivery_1662 in scope_877."
       },
       {
         "source_id": "ad-limit_297",
-        "detail": "Ad limit for ad_127 in scope_877"
+        "detail": "Ad limit and max spend of USD 160.0 for ad_127 in scope_877."
       }
     ],
-    "rationale": "Following the recommendation, scope_877 is funded with ad_127 up to its max spend of USD 160.0, meeting the secondary limit with a substitution rate of 6.38% (<= 10.0%). Scope_878's ad_128 is not funded because the total budget of USD 160.0 is fully allocated to scope_877."
+    "rationale": "Funded scope_877 with ad_127 up to its max spend of USD 160.0, following the recommendation. Verified via describe_media that ad_127 shows Hershey's Creme Bars. Scope_878 has a limit of USD 80.0, but following the recommendation and filling the best scope first uses the entire USD 160.0 budget on scope_877."
   },
   "check_result": {
     "ok": true,
@@ -124,14 +168,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6037,
-      "cached_tokens": 2027,
-      "output_tokens": 624,
-      "thinking_tokens": 0
+      "input_tokens": 6216,
+      "cached_tokens": 2028,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001372
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7009,
+      "cached_tokens": 4055,
+      "output_tokens": 32,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001088
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7071,
+      "cached_tokens": 4050,
+      "output_tokens": 24,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001088
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7107,
+      "cached_tokens": 4044,
+      "output_tokens": 639,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002638
     }
   ]
 }

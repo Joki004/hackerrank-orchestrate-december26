@@ -50,7 +50,12 @@
             "ad_id": "ad_46"
           },
           "result": "{\"media_path\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"A close-up side profile of a woman with braided reddish-brown hair, wearing a black shirt, interacting with a server rack in a server room.\", \"on_screen_text\": [{\"text\": \"VIDIA\", \"position\": \"middle\", \"from_top_pct\": 21}, {\"text\": \"VIDIA\", \"position\": \"middle\", \"from_top_pct\": 46}], \"people\": [{\"description\": \"A woman with long braided reddish-brown hair wearing a black long-sleeve shirt, hoop earrings, and green earrings, standing and opening or adjusting a server drawer.\"}], \"product\": \"A server rack system with textured gold-colored panels bearing NVIDIA branding.\", \"background\": \"A server room with rows of server racks and equipment.\", \"dominant_colours\": [\"black\", \"brown\", \"silver\", \"gold\"], \"cta\": null}}"
-        },
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
           "tool": "describe_media",
           "args": {
@@ -61,58 +66,12 @@
       ]
     },
     {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "hist_spend": 400.56,
-              "hist_outcomes": 90,
-              "value_per_outcome": 10
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
-        }
-      ]
-    },
-    {
       "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "budget": 120,
-              "hist_outcomes": 90,
-              "hist_spend": 400.56
-            }
-          },
-          "result": "{\"result\": 26}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Placement approval requires the shipped creative to use AI factory build and infrastructure guide message.\"},\n    {\"type\": \"min_outcomes\", \"value\": 1}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"image\",\n      \"proposed_change\": \"Keep the server room woman interaction visible\",\n      \"reference\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\"\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"image\",\n      \"proposed_change\": \"The sizing guide image should show its audience (engineers/people interacting with infrastructure) more explicitly, similar to ad_46.\",\n      \"reference\": \"media/nvidia/ai-factory-roi-1124811817134233.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4480\",\n      \"detail\": \"Confirmed outcomes for ad_46 in scope_1204\"\n    },\n    {\n      \"source_id\": \"secondary-report_2179\",\n      \"detail\": \"Confirmed secondary metric for ad_46 in scope_1204\"\n    }\n  ],\n  \"rationale\": \"Fund existing ad ad_46 under scope_1204 for USD 120.0 as recommended. Placement approval requires the shipped creative to use the AI factory build and infrastructure guide message, which ad_46 provides (ad_47 uses an ROI/cost messaging and lacks human elements in its image). The sizing guide (ad_47) should show its audience more explicitly by incorporating human interaction with infrastructure similar to ad_46.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Placement approval requires the shipped creative to use AI factory build and infrastructure guide message.\"},\n    {\"type\": \"min_outcomes\", \"value\": 1}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"image\",\n      \"proposed_change\": \"Keep the server room woman interaction visible\",\n      \"reference\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\"\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"image\",\n      \"proposed_change\": \"The sizing guide image should show its audience (engineers/people interacting with infrastructure) more explicitly, similar to ad_46.\",\n      \"reference\": \"media/nvidia/ai-factory-roi-1124811817134233.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4480\",\n      \"detail\": \"Confirmed outcomes for ad_46 in scope_1204\"\n    },\n    {\n      \"source_id\": \"secondary-report_2179\",\n      \"detail\": \"Confirmed secondary metric for ad_46 in scope_1204\"\n    }\n  ],\n  \"rationale\": \"Fund existing ad ad_46 under scope_1204 for USD 120.0 as recommended. Placement approval requires the shipped creative to use the AI factory build and infrastructure guide message, which ad_46 provides (ad_47 uses an ROI/cost messaging and lacks human elements in its image). The sizing guide (ad_47) should show its audience more explicitly by incorporating human interaction with infrastructure similar to ad_46.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_46\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Placement approval requires the shipped creative to use AI factory build and infrastructure guide message.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"image\",\n      \"proposed_change\": \"Keep the woman interacting with the server rack and NVIDIA branding visible in the image.\",\n      \"reference\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4480\",\n      \"detail\": \"Confirmed unique confirmed AI factory guide downloads for ad_46 in scope_1204.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2179\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_46 in scope_1204.\"\n    },\n    {\n      \"source_id\": \"delivery_2133\",\n      \"detail\": \"Delivery details for ad_46 in scope_1204.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_46 for scope_1204 with the full available budget of 120.0 USD, matching the recommendation. Ad_46 uses the AI factory build media and infrastructure guide message, satisfying the placement approval condition. Media description verification confirms NVIDIA branding and a person interacting with server equipment. Ad_46 achieved a cost per outcome of 4.45 USD and a failed guide delivery rate of 5.0%, which successfully meets the secondary limit of <=8.0%.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -122,12 +81,16 @@
   "final_plan": {
     "constraints": [
       {
+        "type": "approved_creative",
+        "ad_id": "ad_46"
+      },
+      {
         "type": "other",
         "text": "Placement approval requires the shipped creative to use AI factory build and infrastructure guide message."
       },
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
       }
     ],
     "allocations": [
@@ -167,28 +130,26 @@
       {
         "ad_variant_id": "ad_46",
         "element": "image",
-        "proposed_change": "Keep the server room woman interaction visible",
+        "proposed_change": "Keep the woman interacting with the server rack and NVIDIA branding visible in the image.",
         "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg"
-      },
-      {
-        "ad_variant_id": "ad_47",
-        "element": "image",
-        "proposed_change": "The sizing guide image should show its audience (engineers/people interacting with infrastructure) more explicitly, similar to ad_46.",
-        "reference": "media/nvidia/ai-factory-roi-1124811817134233.jpg"
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_4480",
-        "detail": "Confirmed outcomes for ad_46 in scope_1204"
+        "detail": "Confirmed unique confirmed AI factory guide downloads for ad_46 in scope_1204."
       },
       {
         "source_id": "secondary-report_2179",
-        "detail": "Confirmed secondary metric for ad_46 in scope_1204"
+        "detail": "Confirmed failed guide delivery rate for ad_46 in scope_1204."
+      },
+      {
+        "source_id": "delivery_2133",
+        "detail": "Delivery details for ad_46 in scope_1204."
       }
     ],
-    "rationale": "Fund existing ad ad_46 under scope_1204 for USD 120.0 as recommended. Placement approval requires the shipped creative to use the AI factory build and infrastructure guide message, which ad_46 provides (ad_47 uses an ROI/cost messaging and lacks human elements in its image). The sizing guide (ad_47) should show its audience more explicitly by incorporating human interaction with infrastructure similar to ad_46."
+    "rationale": "We fund ad_46 for scope_1204 with the full available budget of 120.0 USD, matching the recommendation. Ad_46 uses the AI factory build media and infrastructure guide message, satisfying the placement approval condition. Media description verification confirms NVIDIA branding and a person interacting with server equipment. Ad_46 achieved a cost per outcome of 4.45 USD and a failed guide delivery rate of 5.0%, which successfully meets the secondary limit of <=8.0%."
   },
   "check_result": {
     "ok": true,
@@ -196,42 +157,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6026,
-      "cached_tokens": 2027,
-      "output_tokens": 42,
-      "thinking_tokens": 0
+      "input_tokens": 6205,
+      "cached_tokens": 2028,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001366
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6487,
+      "input_tokens": 6485,
+      "cached_tokens": 4052,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.000904
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6668,
       "cached_tokens": 4047,
-      "output_tokens": 47,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6595,
-      "cached_tokens": 4042,
-      "output_tokens": 46,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6650,
-      "cached_tokens": 4036,
-      "output_tokens": 735,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7403,
-      "cached_tokens": 4037,
-      "output_tokens": 735,
-      "thinking_tokens": 0
+      "output_tokens": 762,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002813
     }
   ]
 }

@@ -61,9 +61,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_05"
+          },
+          "result": "{\"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman stands on the right side of the frame, gesturing toward a white chest of drawers with open drawers on the left, which has items and a lamp on top.\", \"on_screen_text\": [], \"people\": [{\"description\": \"An adult woman wearing a red cardigan, a floral patterned top, and dark pants. She is gesturing toward the drawers with one hand and holding up two fingers with the other hand.\"}], \"product\": {\"name\": \"chest of drawers\", \"description\": \"A white chest of drawers with four open drawers revealing stored items and a stuffed animal perched on the top open drawer. A lamp, picture frame, and decorative items sit on top.\"}, \"background\": \"A simple studio background with a light grey wall and a darker grey floor.\", \"dominant_colours\": [\"white\", \"red\", \"grey\", \"blue\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible scope is New York City (scope_400) only; Toronto (scope_401) is not eligible.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it, using the latest signed seven-day reconciliation.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_400\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_400\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.3,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"ad_copy and media\",\n      \"proposed_change\": \"Fund ad_01 for New York City anchoring kit requests as recommended.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1879\",\n      \"detail\": \"Confirmed 23 eligible kit requests in New York City via signed seven-day reconciliation for ad_01.\"\n    },\n    {\n      \"source_id\": \"secondary-report_992\",\n      \"detail\": \"Kit eligibility rejection rate of 9.3% for ad_01, meeting the <=12.0% limit.\"\n    }\n  ],\n  \"rationale\": \"IKEA has $120 left for eligible New York City anchoring kit requests in scope_400. Following the recommendation, ad_01 is funded with the full $120 budget because it achieved a lower cost per outcome ($4.86) and a passing rejection rate (9.3%) compared to ad_05 ($6.58 cost per outcome, 9.62% rejection rate). Toronto (scope_401) is ineligible. Count is based on confirmed eligible kit requests from the signed seven-day reconciliation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"IKEA has $120 left for eligible New York City anchoring kit requests.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The account counts one eligible request per household within seven days.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_400\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_400\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.3,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1879\",\n      \"detail\": \"Confirmed eligible kit request count of 23 from signed seven-day reconciliation for delivery_923 (ad_01)\"\n    },\n    {\n      \"source_id\": \"secondary-report_992\",\n      \"detail\": \"Kit eligibility rejection rate of 9.3% (numerator 12, denominator 129) for delivery_923 (ad_01)\"\n    }\n  ],\n  \"rationale\": \"Ad_01 in scope_400 (New York City) is funded with the remaining $120.00 budget as recommended. Described media for ad_01 shows an older woman holding a drill with a child playing in the background and on-screen text 'Anchoring furniture keeps homes safer'. Its cost per outcome is $4.86 with a confirmed kit eligibility rejection rate of 9.3%, which satisfies the secondary limit of <=12.0%.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -74,11 +86,19 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Eligible scope is New York City (scope_400) only; Toronto (scope_401) is not eligible."
+        "text": "IKEA has $120 left for eligible New York City anchoring kit requests."
       },
       {
         "type": "other",
-        "text": "Count each eligible wall-anchoring kit request once, after fulfillment confirms it, using the latest signed seven-day reconciliation."
+        "text": "The account counts one eligible request per household within seven days."
+      },
+      {
+        "type": "other",
+        "text": "For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots."
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
       }
     ],
     "allocations": [
@@ -114,26 +134,19 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_01",
-        "element": "ad_copy and media",
-        "proposed_change": "Fund ad_01 for New York City anchoring kit requests as recommended.",
-        "reference": null
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_1879",
-        "detail": "Confirmed 23 eligible kit requests in New York City via signed seven-day reconciliation for ad_01."
+        "detail": "Confirmed eligible kit request count of 23 from signed seven-day reconciliation for delivery_923 (ad_01)"
       },
       {
         "source_id": "secondary-report_992",
-        "detail": "Kit eligibility rejection rate of 9.3% for ad_01, meeting the <=12.0% limit."
+        "detail": "Kit eligibility rejection rate of 9.3% (numerator 12, denominator 129) for delivery_923 (ad_01)"
       }
     ],
-    "rationale": "IKEA has $120 left for eligible New York City anchoring kit requests in scope_400. Following the recommendation, ad_01 is funded with the full $120 budget because it achieved a lower cost per outcome ($4.86) and a passing rejection rate (9.3%) compared to ad_05 ($6.58 cost per outcome, 9.62% rejection rate). Toronto (scope_401) is ineligible. Count is based on confirmed eligible kit requests from the signed seven-day reconciliation."
+    "rationale": "Ad_01 in scope_400 (New York City) is funded with the remaining $120.00 budget as recommended. Described media for ad_01 shows an older woman holding a drill with a child playing in the background and on-screen text 'Anchoring furniture keeps homes safer'. Its cost per outcome is $4.86 with a confirmed kit eligibility rejection rate of 9.3%, which satisfies the secondary limit of <=12.0%."
   },
   "check_result": {
     "ok": true,
@@ -141,21 +154,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6521,
-      "cached_tokens": 4058,
+      "input_tokens": 6700,
+      "cached_tokens": 2029,
       "output_tokens": 21,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.001515
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6811,
-      "cached_tokens": 4054,
-      "output_tokens": 705,
-      "thinking_tokens": 0
+      "input_tokens": 6990,
+      "cached_tokens": 4055,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001055
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7287,
+      "cached_tokens": 4051,
+      "output_tokens": 678,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002787
     }
   ]
 }

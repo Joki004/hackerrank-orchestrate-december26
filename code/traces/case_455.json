@@ -86,6 +86,20 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_216"
+          },
+          "result": "{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A full-length medium shot of a male model posing against a plain white background, wearing a black Nike polo shirt and black trousers.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A man with short dark hair, wearing a black polo shirt, posing for the camera with his head turned slightly to his left.\"}], \"product\": {\"brand\": \"Nike\", \"type\": \"polo shirt\", \"color\": \"black\", \"details\": \"short sleeves, collared neckline with button placket, white Nike logo embroidered on the left chest\"}, \"background\": \"plain white studio backdrop\", \"dominant_colours\": [\"black\", \"white\", \"grey\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_217"
+          },
+          "result": "{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A full-length medium shot of a male model posing against a plain white background, wearing a black Nike polo shirt and black trousers.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A man with short dark hair, wearing a black polo shirt, posing for the camera with his head turned slightly to his left.\"}], \"product\": {\"brand\": \"Nike\", \"type\": \"polo shirt\", \"color\": \"black\", \"details\": \"short sleeves, collared neckline with button placket, white Nike logo embroidered on the left chest\"}, \"background\": \"plain white studio backdrop\", \"dominant_colours\": [\"black\", \"white\", \"grey\"], \"cta\": null}}"
+        },
+        {
           "tool": "get_ab_test",
           "args": {
             "comparison_id": "ab-test_455"
@@ -98,11 +112,16 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English body copy or button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_217\", \"scope\": {\"scope_id\": \"scope_1301\"}, \"allocation_usd\": 120.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_217\", \"scope\": {\"scope_id\": \"scope_1301\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.81, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_217\", \"element\": \"ad_copy\", \"proposed_change\": \"Test a variation with CTA Learn More (ad_190) instead of Shop Now while keeping the Telugu body copy.\", \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_455\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"ad_copy (English body copy in ad_216 vs Telugu body copy in ad_217)\"], \"held_fixed\": [\"Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination\"], \"finding\": \"Arm 01 (ad_216, English body copy) achieved a cost per outcome of USD 5.47 with 93 outcomes and a secondary delivery failure rate of 7.46%. Arm 02 (ad_217, Telugu body copy) achieved a cost per outcome of USD 7.38 with 69 outcomes and a secondary delivery failure rate of 7.81%. Both arms met the secondary failure rate limit of <= 10.0%.\"}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_217\", \"ad_190\"], \"varied\": [\"cta (Shop Now vs Learn More)\"], \"held_fixed\": [\"Telugu body copy (ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.)\", \"audience\", \"placement\", \"offer\", \"destination\"], \"decision_rule\": \"Switch to ad_190 if its cost per outcome is lower than ad_217 while maintaining a first_order_delivery_failure_rate <= 10.0%.\"}], \"evidence_refs\": [{\"source_id\": \"ad-limit_922\", \"detail\": \"Signed trafficking handoff requiring Telugu body copy for the Hyderabad inventory.\"}, {\"source_id\": \"outcome-report_5269\", \"detail\": \"Final attributed outcomes for ad_217 in scope_1301.\"}, {\"source_id\": \"secondary-report_2291\", \"detail\": \"Delivery failure rate for ad_217 in scope_1301.\"}, {\"source_id\": \"outcome-report_5268\", \"detail\": \"Final attributed outcomes for ad_216 in scope_1301.\"}, {\"source_id\": \"secondary-report_2290\", \"detail\": \"Delivery failure rate for ad_216 in scope_1301.\"}], \"rationale\": \"Departs from the recommendation because the signed trafficking handoff (ad-limit_922) states that the current Hyderabad inventory requires the offer explanation in Telugu body copy (ad_217), superseding the preliminary English body copy recommendation (ad_216). ad_217 meets the secondary limit with a failure rate of 7.81%.\"}}"
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 509.04,
+              "budget": 120,
+              "hist_outcomes": 93
+            }
           },
-          "result": "{\"error\": \"plan_json is not valid JSON: Extra data: line 1 column 3148 (char 3147)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+          "result": "{\"result\": 21}"
         }
       ]
     },
@@ -110,11 +129,17 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English body copy or button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test a variation with CTA Learn More (ad_190) instead of Shop Now while keeping the Telugu body copy.\",\n      \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_copy (English body copy in ad_216 vs Telugu body copy in ad_217)\"\n      ],\n      \"held_fixed\": [\n        \"Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination\"\n      ],\n      \"finding\": \"Arm 01 (ad_216, English body copy) achieved a cost per outcome of USD 5.47 with 93 outcomes and a secondary delivery failure rate of 7.46%. Arm 02 (ad_217, Telugu body copy) achieved a cost per outcome of USD 7.38 with 69 outcomes and a secondary delivery failure rate of 7.81%. Both arms met the secondary failure rate limit of <= 10.0%.\",\n      \"decision_rule\": null\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_217\",\n        \"ad_190\"\n      ],\n      \"varied\": [\n        \"cta (Shop Now vs Learn More)\"\n      ],\n      \"held_fixed\": [\n        \"Telugu body copy (ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.)\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Switch to ad_190 if its cost per outcome is lower than ad_217 while maintaining a first_order_delivery_failure_rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_922\",\n      \"detail\": \"Signed trafficking handoff requiring Telugu body copy for the Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5269\",\n      \"detail\": \"Final attributed outcomes for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2291\",\n      \"detail\": \"Delivery failure rate for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5268\",\n      \"detail\": \"Final attributed outcomes for ad_216 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2290\",\n      \"detail\": \"Delivery failure rate for ad_216 in scope_1301.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the signed trafficking handoff (ad-limit_922) states that the current Hyderabad inventory requires the offer explanation in Telugu body copy (ad_217), superseding the preliminary English body copy recommendation (ad_216). ad_217 meets the secondary limit with a failure rate of 7.81%.\"\n}\n"
+            "args": {
+              "outcomes": 21,
+              "spend": 120,
+              "value_per_outcome": 5.47,
+              "incentive": 0
+            },
+            "operation": "net_value"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"result\": -5.13}"
         }
       ]
     },
@@ -122,11 +147,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English body copy or button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test a variation with CTA Learn More (ad_190) instead of Shop Now while keeping the Telugu body copy.\",\n      \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_copy (English body copy in ad_216 vs Telugu body copy in ad_217)\"\n      ],\n      \"held_fixed\": [\n        \"Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination\"\n      ],\n      \"finding\": \"Arm 01 (ad_216, English body copy) achieved a cost per outcome of USD 5.47 with 93 outcomes and a secondary delivery failure rate of 7.46%. Arm 02 (ad_217, Telugu body copy) achieved a cost per outcome of USD 7.38 with 69 outcomes and a secondary delivery failure rate of 7.81%. Both arms met the secondary failure rate limit of <= 10.0%.\",\n      \"decision_rule\": null\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_217\",\n        \"ad_190\"\n      ],\n      \"varied\": [\n        \"cta (Shop Now vs Learn More)\"\n      ],\n      \"held_fixed\": [\n        \"Telugu body copy (ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.)\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Switch to ad_190 if its cost per outcome is lower than ad_217 while maintaining a first_order_delivery_failure_rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_922\",\n      \"detail\": \"Signed trafficking handoff requiring Telugu body copy for the Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5269\",\n      \"detail\": \"Final attributed outcomes for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2291\",\n      \"detail\": \"Delivery failure rate for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5268\",\n      \"detail\": \"Final attributed outcomes for ad_216 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2290\",\n      \"detail\": \"Delivery failure rate for ad_216 in scope_1301.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the signed trafficking handoff (ad-limit_922) states that the current Hyderabad inventory requires the offer explanation in Telugu body copy (ad_217), superseding the preliminary English body copy recommendation (ad_216). ad_217 meets the secondary limit with a failure rate of 7.81%.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"The placement partner has signed off only the Telugu body copy for this booking in Hyderabad inventory. Check the media as served.\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_217\"},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"audit_floor\", \"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test 'Learn More' CTA instead of 'Shop Now' while keeping the approved Telugu body copy, image, offer, and destination fixed.\",\n      \"reference\": \"Shop Now\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"body copy language (English vs Telugu)\"\n      ],\n      \"held_fixed\": [\n        \"same eligible randomized audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"The comparison supports that the Telugu body copy ad (ad_217) complies with the signed trafficking handoff and Hyderabad inventory requirements, whereas the English body copy variant (ad_216) violates the signed placement handoff. Both arms met the secondary delivery failure rate limit (7.46% and 7.81% vs 10.0% limit).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Shop Now\",\n        \"Learn More\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Telugu body copy\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"image\"\n      ],\n      \"decision_rule\": \"If the Learn More CTA lowers the cost per completed first app order while keeping the delivery failure rate at or below 10.0%, adopt Learn More.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_922\",\n      \"detail\": \"Signed trafficking handoff for ad_217 requires Telugu body copy for Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5269\",\n      \"detail\": \"Final attributed outcome count for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2291\",\n      \"detail\": \"First order delivery failure rate for ad_217 is 7.81%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_455\",\n      \"comparison_id\": \"ab-test_455\",\n      \"detail\": \"Comparison between ad_216 and ad_217 testing body copy language.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the signed trafficking handoff (ad-limit_922) requires Telugu body copy for Hyderabad inventory, ruling out the recommended English ad_216. ad_217 is funded with 120.0 USD, meeting the secondary delivery failure rate limit of 7.81% <= 10.0% (secondary-report_2291). Projected outcomes for 120.0 USD spend are 21, yielding a net value of -5.13 USD at a reservation price of 5.47 USD per outcome. A follow-up A/B test is proposed to test the CTA ('Learn More' vs 'Shop Now') within the approved Telugu language ad.\"\n}\n"
           },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_216 in scope_1301: recommended USD 120, your plan USD 0; ad_217 in scope_1301: recommended USD 0, your plan USD 120\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -136,7 +161,19 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English body copy or button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test a variation with CTA Learn More (ad_190) instead of Shop Now while keeping the Telugu body copy.\",\n      \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_copy (English body copy in ad_216 vs Telugu body copy in ad_217)\"\n      ],\n      \"held_fixed\": [\n        \"Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination\"\n      ],\n      \"finding\": \"Arm 01 (ad_216, English body copy) achieved a cost per outcome of USD 5.47 with 93 outcomes and a secondary delivery failure rate of 7.46%. Arm 02 (ad_217, Telugu body copy) achieved a cost per outcome of USD 7.38 with 69 outcomes and a secondary delivery failure rate of 7.81%. Both arms met the secondary failure rate limit of <= 10.0%.\",\n      \"decision_rule\": null\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_217\",\n        \"ad_190\"\n      ],\n      \"varied\": [\n        \"cta (Shop Now vs Learn More)\"\n      ],\n      \"held_fixed\": [\n        \"Telugu body copy (ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.)\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Switch to ad_190 if its cost per outcome is lower than ad_217 while maintaining a first_order_delivery_failure_rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_922\",\n      \"detail\": \"Signed trafficking handoff requiring Telugu body copy for the Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5269\",\n      \"detail\": \"Final attributed outcomes for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2291\",\n      \"detail\": \"Delivery failure rate for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5268\",\n      \"detail\": \"Final attributed outcomes for ad_216 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2290\",\n      \"detail\": \"Delivery failure rate for ad_216 in scope_1301.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the signed trafficking handoff (ad-limit_922) states that the current Hyderabad inventory requires the offer explanation in Telugu body copy (ad_217), superseding the preliminary English body copy recommendation (ad_216). ad_217 meets the secondary limit with a failure rate of 7.81%.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"The placement partner has signed off only the Telugu body copy for this booking in Hyderabad inventory. Check the media as served.\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_217\"},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"audit_floor\", \"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test 'Learn More' CTA instead of 'Shop Now' while keeping the approved Telugu body copy, image, offer, and destination fixed.\",\n      \"reference\": \"Shop Now\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"body copy language (English vs Telugu)\"\n      ],\n      \"held_fixed\": [\n        \"same eligible randomized audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"The comparison supports that the Telugu body copy ad (ad_217) complies with the signed trafficking handoff and Hyderabad inventory requirements, whereas the English body copy variant (ad_216) violates the signed placement handoff. Both arms met the secondary delivery failure rate limit (7.46% and 7.81% vs 10.0% limit).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Shop Now\",\n        \"Learn More\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Telugu body copy\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"image\"\n      ],\n      \"decision_rule\": \"If the Learn More CTA lowers the cost per completed first app order while keeping the delivery failure rate at or below 10.0%, adopt Learn More.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_922\",\n      \"detail\": \"Signed trafficking handoff for ad_217 requires Telugu body copy for Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5269\",\n      \"detail\": \"Final attributed outcome count for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2291\",\n      \"detail\": \"First order delivery failure rate for ad_217 is 7.81%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_455\",\n      \"detail\": \"Comparison between ad_216 and ad_217 testing body copy language.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the signed trafficking handoff (ad-limit_922) requires Telugu body copy for Hyderabad inventory, ruling out the recommended English ad_216. ad_217 is funded with 120.0 USD, meeting the secondary delivery failure rate limit of 7.81% <= 10.0% (secondary-report_2291). Projected outcomes for 120.0 USD spend are 21, yielding a net value of -5.13 USD at a reservation price of 5.47 USD per outcome. A follow-up A/B test is proposed to test the CTA ('Learn More' vs 'Shop Now') within the approved Telugu language ad.\"\n}\n"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_216 in scope_1301: recommended USD 120, your plan USD 0; ad_217 in scope_1301: recommended USD 0, your plan USD 120\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"The placement partner has signed off only the Telugu body copy for this booking in Hyderabad inventory. Check the media as served.\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_217\"},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"audit_floor\", \"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Test 'Learn More' CTA instead of 'Shop Now' while keeping the approved Telugu body copy, image, offer, and destination fixed.\",\n      \"reference\": \"Shop Now\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"body copy language (English vs Telugu)\"\n      ],\n      \"held_fixed\": [\n        \"same eligible randomized audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"The comparison supports that the Telugu body copy ad (ad_217) complies with the signed trafficking handoff and Hyderabad inventory requirements, whereas the English body copy variant (ad_216) violates the signed placement handoff. Both arms met the secondary delivery failure rate limit (7.46% and 7.81% vs 10.0% limit).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Shop Now\",\n        \"Learn More\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Telugu body copy\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"image\"\n      ],\n      \"decision_rule\": \"If the Learn More CTA lowers the cost per completed first app order while keeping the delivery failure rate at or below 10.0%, adopt Learn More.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_922\",\n      \"detail\": \"Signed trafficking handoff for ad_217 requires Telugu body copy for Hyderabad inventory.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5269\",\n      \"detail\": \"Final attributed outcome count for ad_217 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2291\",\n      \"detail\": \"First order delivery failure rate for ad_217 is 7.81%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_455\",\n      \"comparison_id\": \"ab-test_455\",\n      \"detail\": \"Comparison between ad_216 and ad_217 testing body copy language.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the signed trafficking handoff (ad-limit_922) requires Telugu body copy for Hyderabad inventory, ruling out the recommended English ad_216. ad_217 is funded with 120.0 USD, meeting the secondary delivery failure rate limit of 7.81% <= 10.0% (secondary-report_2291). Projected outcomes for 120.0 USD spend are 21, yielding a net value of -5.13 USD at a reservation price of 5.47 USD per outcome. A follow-up A/B test is proposed to test the CTA ('Learn More' vs 'Shop Now') within the approved Telugu language ad.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -147,7 +184,21 @@
     "constraints": [
       {
         "type": "other",
-        "text": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English body copy or button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA."
+        "text": "The placement partner has signed off only the Telugu body copy for this booking in Hyderabad inventory. Check the media as served."
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_217"
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      },
+      {
+        "type": "audit_floor",
+        "metric": "first_order_delivery_failure_rate",
+        "operator": "<=",
+        "value": 10.0
       }
     ],
     "allocations": [
@@ -187,8 +238,8 @@
       {
         "ad_variant_id": "ad_217",
         "element": "cta",
-        "proposed_change": "Test a variation with CTA Learn More (ad_190) instead of Shop Now while keeping the Telugu body copy.",
-        "reference": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి."
+        "proposed_change": "Test 'Learn More' CTA instead of 'Shop Now' while keeping the approved Telugu body copy, image, offer, and destination fixed.",
+        "reference": "Shop Now"
       }
     ],
     "comparisons": [
@@ -200,58 +251,59 @@
           "arm_02"
         ],
         "varied": [
-          "ad_copy (English body copy in ad_216 vs Telugu body copy in ad_217)"
+          "body copy language (English vs Telugu)"
         ],
         "held_fixed": [
-          "Eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination"
+          "same eligible randomized audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
         ],
-        "finding": "Arm 01 (ad_216, English body copy) achieved a cost per outcome of USD 5.47 with 93 outcomes and a secondary delivery failure rate of 7.46%. Arm 02 (ad_217, Telugu body copy) achieved a cost per outcome of USD 7.38 with 69 outcomes and a secondary delivery failure rate of 7.81%. Both arms met the secondary failure rate limit of <= 10.0%.",
-        "decision_rule": null
+        "finding": "The comparison supports that the Telugu body copy ad (ad_217) complies with the signed trafficking handoff and Hyderabad inventory requirements, whereas the English body copy variant (ad_216) violates the signed placement handoff. Both arms met the secondary delivery failure rate limit (7.46% and 7.81% vs 10.0% limit)."
       },
       {
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "ad_217",
-          "ad_190"
+          "Shop Now",
+          "Learn More"
         ],
         "varied": [
-          "cta (Shop Now vs Learn More)"
+          "CTA"
         ],
         "held_fixed": [
-          "Telugu body copy (ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.)",
+          "Telugu body copy",
           "audience",
           "placement",
           "offer",
-          "destination"
+          "destination",
+          "image"
         ],
-        "finding": null,
-        "decision_rule": "Switch to ad_190 if its cost per outcome is lower than ad_217 while maintaining a first_order_delivery_failure_rate <= 10.0%."
+        "decision_rule": "If the Learn More CTA lowers the cost per completed first app order while keeping the delivery failure rate at or below 10.0%, adopt Learn More."
       }
     ],
     "evidence_refs": [
       {
         "source_id": "ad-limit_922",
-        "detail": "Signed trafficking handoff requiring Telugu body copy for the Hyderabad inventory."
+        "detail": "Signed trafficking handoff for ad_217 requires Telugu body copy for Hyderabad inventory."
       },
       {
         "source_id": "outcome-report_5269",
-        "detail": "Final attributed outcomes for ad_217 in scope_1301."
+        "detail": "Final attributed outcome count for ad_217 in scope_1301."
       },
       {
         "source_id": "secondary-report_2291",
-        "detail": "Delivery failure rate for ad_217 in scope_1301."
+        "detail": "First order delivery failure rate for ad_217 is 7.81%, meeting the limit."
       },
       {
-        "source_id": "outcome-report_5268",
-        "detail": "Final attributed outcomes for ad_216 in scope_1301."
-      },
-      {
-        "source_id": "secondary-report_2290",
-        "detail": "Delivery failure rate for ad_216 in scope_1301."
+        "source_id": "ab-test_455",
+        "comparison_id": "ab-test_455",
+        "detail": "Comparison between ad_216 and ad_217 testing body copy language."
       }
     ],
-    "rationale": "Departs from the recommendation because the signed trafficking handoff (ad-limit_922) states that the current Hyderabad inventory requires the offer explanation in Telugu body copy (ad_217), superseding the preliminary English body copy recommendation (ad_216). ad_217 meets the secondary limit with a failure rate of 7.81%."
+    "rationale": "Departs from the recommendation because the signed trafficking handoff (ad-limit_922) requires Telugu body copy for Hyderabad inventory, ruling out the recommended English ad_216. ad_217 is funded with 120.0 USD, meeting the secondary delivery failure rate limit of 7.81% <= 10.0% (secondary-report_2291). Projected outcomes for 120.0 USD spend are 21, yielding a net value of -5.13 USD at a reservation price of 5.47 USD per outcome. A follow-up A/B test is proposed to test the CTA ('Learn More' vs 'Shop Now') within the approved Telugu language ad."
   },
   "check_result": {
     "ok": true,
@@ -259,42 +311,56 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": true,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10532,
+      "input_tokens": 10711,
       "cached_tokens": 0,
-      "output_tokens": 26,
-      "thinking_tokens": 0
+      "output_tokens": 70,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003388
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11694,
-      "cached_tokens": 8143,
-      "output_tokens": 1003,
-      "thinking_tokens": 0
+      "input_tokens": 12353,
+      "cached_tokens": 10169,
+      "output_tokens": 44,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00107
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12759,
-      "cached_tokens": 10176,
-      "output_tokens": 1276,
-      "thinking_tokens": 0
+      "input_tokens": 12408,
+      "cached_tokens": 10161,
+      "output_tokens": 46,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001094
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14053,
-      "cached_tokens": 10174,
-      "output_tokens": 1276,
-      "thinking_tokens": 0
+      "input_tokens": 12467,
+      "cached_tokens": 10153,
+      "output_tokens": 1239,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004096
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15440,
-      "cached_tokens": 12208,
-      "output_tokens": 1276,
-      "thinking_tokens": 0
+      "input_tokens": 13724,
+      "cached_tokens": 10154,
+      "output_tokens": 1223,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004433
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 15058,
+      "cached_tokens": 0,
+      "output_tokens": 1239,
+      "thinking_tokens": 0,
+      "cost_usd": 0.007615
     }
   ]
 }

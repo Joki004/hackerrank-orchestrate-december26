@@ -77,11 +77,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Client needs first paid delivered eligible app orders and wants a plan before the booking deadline.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2743\",\n      \"detail\": \"Ad 85 achieved 22 confirmed first paid delivered eligible app orders in scope_648.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1371\",\n      \"detail\": \"Ad 85 achieved a confirmed first order delivery failure rate of 7.08% in scope_648, meeting the limit of <= 10.0%.\"\n    }\n  ],\n  \"rationale\": \"Ad 85 is the top-ranked ad in scope_648 with a confirmed cost per outcome of $4.46 and a secondary failure rate of 7.08%, satisfying the secondary limit of <=10.0%. It also has more than 11 confirmed outcomes (22 outcomes), satisfying the requirement for proven options. Therefore, we allocate the full remaining budget of $120.0 to ad_85 in scope_648 following the recommendation.\"\n}"
+            "ad_id": "ad_85"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A full-length medium shot of a male model posing against a plain white background, wearing a black Nike polo shirt and black trousers.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A man with short dark hair, wearing a black polo shirt, posing for the camera with his head turned slightly to his left.\"}], \"product\": {\"brand\": \"Nike\", \"type\": \"polo shirt\", \"color\": \"black\", \"details\": \"short sleeves, collared neckline with button placket, white Nike logo embroidered on the left chest\"}, \"background\": \"plain white studio backdrop\", \"dominant_colours\": [\"black\", \"white\", \"grey\"], \"cta\": null}}"
         }
       ]
     },
@@ -91,7 +91,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Client needs first paid delivered eligible app orders and wants a plan before the booking deadline.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2743\",\n      \"detail\": \"Ad 85 achieved 22 confirmed first paid delivered eligible app orders in scope_648.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1371\",\n      \"detail\": \"Ad 85 achieved a confirmed first order delivery failure rate of 7.08% in scope_648, meeting the limit of <= 10.0%.\"\n    }\n  ],\n  \"rationale\": \"Ad 85 is the top-ranked ad in scope_648 with a confirmed cost per outcome of $4.46 and a secondary failure rate of 7.08%, satisfying the secondary limit of <=10.0%. It also has more than 11 confirmed outcomes (22 outcomes), satisfying the requirement for proven options. Therefore, we allocate the full remaining budget of $120.0 to ad_85 in scope_648 following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 11\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_order_delivery_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The client needs first paid delivered eligible app orders and wants a plan before the booking deadline.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2743\",\n      \"detail\": \"Confirmed 22 outcomes for ad_85 in scope_648, meeting the min_outcomes threshold of 11.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1371\",\n      \"detail\": \"Confirmed first_order_delivery_failure_rate of 7.08% for ad_85 in scope_648, meeting the secondary limit of <=10.0%.\"\n    }\n  ],\n  \"rationale\": \"We can commit the last $120 today to ad_85 in scope_648. Ad_85 has 22 confirmed qualifying outcomes (exceeding the required minimum of 11) and a confirmed secondary failure rate of 7.08%, which satisfies the <=10.0% requirement. Media description of ad_85 was verified. The allocation follows the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -101,12 +101,18 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Require at least 11 confirmed outcomes before funding an unproven option."
+        "type": "min_outcomes",
+        "value": 11
+      },
+      {
+        "type": "audit_floor",
+        "metric": "first_order_delivery_failure_rate",
+        "operator": "<=",
+        "value": 10.0
       },
       {
         "type": "other",
-        "text": "Client needs first paid delivered eligible app orders and wants a plan before the booking deadline."
+        "text": "The client needs first paid delivered eligible app orders and wants a plan before the booking deadline."
       }
     ],
     "allocations": [
@@ -147,14 +153,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2743",
-        "detail": "Ad 85 achieved 22 confirmed first paid delivered eligible app orders in scope_648."
+        "detail": "Confirmed 22 outcomes for ad_85 in scope_648, meeting the min_outcomes threshold of 11."
       },
       {
         "source_id": "secondary-report_1371",
-        "detail": "Ad 85 achieved a confirmed first order delivery failure rate of 7.08% in scope_648, meeting the limit of <= 10.0%."
+        "detail": "Confirmed first_order_delivery_failure_rate of 7.08% for ad_85 in scope_648, meeting the secondary limit of <=10.0%."
       }
     ],
-    "rationale": "Ad 85 is the top-ranked ad in scope_648 with a confirmed cost per outcome of $4.46 and a secondary failure rate of 7.08%, satisfying the secondary limit of <=10.0%. It also has more than 11 confirmed outcomes (22 outcomes), satisfying the requirement for proven options. Therefore, we allocate the full remaining budget of $120.0 to ad_85 in scope_648 following the recommendation."
+    "rationale": "We can commit the last $120 today to ad_85 in scope_648. Ad_85 has 22 confirmed qualifying outcomes (exceeding the required minimum of 11) and a confirmed secondary failure rate of 7.08%, which satisfies the <=10.0% requirement. Media description of ad_85 was verified. The allocation follows the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -162,21 +168,24 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9218,
+      "input_tokens": 9397,
       "cached_tokens": 0,
-      "output_tokens": 604,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002872
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9840,
-      "cached_tokens": 6100,
-      "output_tokens": 619,
-      "thinking_tokens": 0
+      "input_tokens": 9638,
+      "cached_tokens": 6099,
+      "output_tokens": 651,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002872
     }
   ]
 }

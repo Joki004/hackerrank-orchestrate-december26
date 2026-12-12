@@ -52,9 +52,9 @@
           "args": {
             "operation": "project_outcomes",
             "args": {
-              "budget": 160,
+              "hist_outcomes": 308,
               "hist_spend": 1059.52,
-              "hist_outcomes": 308
+              "budget": 160
             }
           },
           "result": "{\"result\": 46}"
@@ -64,12 +64,26 @@
           "args": {
             "operation": "project_outcomes",
             "args": {
-              "budget": 160,
               "hist_spend": 1059.52,
-              "hist_outcomes": 242
+              "hist_outcomes": 242,
+              "budget": 160
             }
           },
           "result": "{\"result\": 36}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_127"
+          },
+          "result": "{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium closeup\", \"on_screen\": \"a blonde woman holding a Hershey's chocolate bar on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music, muffled voices\"}}, {\"start\": \"00:01\", \"end\": \"00:02\", \"framing\": \"closeup\", \"on_screen\": \"the blonde woman eating the chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:02\", \"end\": \"00:03\", \"framing\": \"extreme closeup\", \"on_screen\": \"chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:03\", \"end\": \"00:04\", \"framing\": \"high-angle shot\", \"on_screen\": \"blonde woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:05\", \"framing\": \"medium closeup\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:05\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"medium shot\", \"on_screen\": \"a woman and a man sitting on the subway, the man holding a Hershey's chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"high-angle shot\", \"on_screen\": \"woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:09\", \"end\": \"00:11\", \"framing\": \"medium shot\", \"on_screen\": \"woman with long black hair standing on a subway platform\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:11\", \"end\": \"00:14\", \"framing\": \"medium shot\","
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_128"
+          },
+          "result": "{\"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:06\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium closeup\", \"on_screen\": \"a hand holding a Hershey's Salted Caramel Creme bar, then a Hershey's Affogato bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"new Hershey's salted caramel and affogato creme bars\", \"other\": null}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot\", \"on_screen\": \"several women dancing in a subway car\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"I love you, you love me\", \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"four women dancing in a subway car\", \"on_screen_text\": [\"NEW HERSHEY'S Creme Bars\"], \"audio\": {\"voiceover\": \"it's Hershey's we we\", \"other\": \"music\"}}], \"understandable_without_sound\": {\"answer\": false, \"reason\": \"the products and the brand are shown visually, but the flavor details and the upbeat mood are primarily communicated through voiceover and music\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"HERSHEY'S Salted Caramel Creme\"}, \"offer_first_appears\": {\"time\": null, \"what\": null}, \"cta_first_appears\": {\"time\": null, \"what\": null}}}"
         }
       ]
     },
@@ -79,13 +93,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "net_value",
             "args": {
-              "outcomes": 46,
-              "spend": 160,
               "incentive": 0.65,
+              "spend": 160,
+              "outcomes": 46,
               "value_per_outcome": 5.2
-            }
+            },
+            "operation": "net_value"
           },
           "result": "{\"result\": 49.3}"
         },
@@ -93,10 +107,10 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "outcomes": 36,
               "spend": 160,
               "value_per_outcome": 7.55,
-              "incentive": 0.65
+              "incentive": 0.65,
+              "outcomes": 36
             },
             "operation": "net_value"
           },
@@ -108,11 +122,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"full_budget_alternatives\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"featured_bar_substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 88.4,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_763\",\n      \"detail\": \"Contribution is $7.55 per qualifying order for ad_128\"\n    },\n    {\n      \"source_id\": \"secondary-report_1107\",\n      \"detail\": \"Settled historical secondary rate for ad_128 is 7.46% (meets limit <= 10%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_2145\",\n      \"detail\": \"Historical outcomes for ad_128 in scope_475 is 242 out of 1059.52 USD\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the ad limit and question provide the signed basket contribution ($5.20 for ad_127 and $7.55 for ad_128), incentive cost ($0.65), and media cost ($160 reservation price). Projecting outcomes using historical ad dollars and outcomes yields 46 qualifying outcomes for ad_127 and 36 for ad_128. Net values are $49.30 for ad_127 and $88.40 for ad_128. Both versions are eligible based on their settled historical secondary rates (7.69% for ad_127 and 7.46% for ad_128, both meeting the <= 10.0% limit). Since the reservations are full-budget alternatives and ad_128 offers higher positive net value ($88.40 vs $49.30), ad_128 is funded for the full USD 160 reservation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"A Hershey’s Northeast retail partner has approved one Creme Bar placement.\"},\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"featured_bar_substitution_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_128\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_127\", \"ad_128\"], \"max_usd\": 160.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"primary\": {\n        \"name\": \"Cost per retained order containing a Creme Bar\",\n        \"value\": 4.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"video\",\n      \"proposed_change\": \"Keep current video showing Salted Caramel and Affogato Creme Bars for the Northeast retail partner placement.\",\n      \"reference\": \"00:00\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2145\",\n      \"detail\": \"Confirmed historical outcomes for ad_128 in scope_475\"\n    },\n    {\n      \"source_id\": \"secondary-report_1107\",\n      \"detail\": \"Confirmed historical secondary rate for ad_128 in scope_475\"\n    },\n    {\n      \"source_id\": \"ad-limit_763\",\n      \"detail\": \"Signed account finance terms and max spend for ad_128\"\n    }\n  ],\n  \"rationale\": \"Reserving ad_128 for USD 160.0 in scope_475 aligns with the recommendation. It meets the featured bar substitution rate limit of 10.0% with 7.46%, and yields a positive net value of USD 88.40 (projected 36 outcomes at $7.55 net contribution per order minus $0.65 incentive, less the $160 reservation price), outperforming ad_127 which yields USD 49.30 net value. Media description for ad_128 was verified to show HERSHEY’S Salted Caramel and Affogato Creme Bars.\"\n}"
           },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_128 in scope_475: recommended USD 0, your plan USD 160\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -122,7 +136,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"full_budget_alternatives\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"featured_bar_substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 88.4,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_763\",\n      \"detail\": \"Contribution is $7.55 per qualifying order for ad_128\"\n    },\n    {\n      \"source_id\": \"secondary-report_1107\",\n      \"detail\": \"Settled historical secondary rate for ad_128 is 7.46% (meets limit <= 10%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_2145\",\n      \"detail\": \"Historical outcomes for ad_128 in scope_475 is 242 out of 1059.52 USD\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the ad limit and question provide the signed basket contribution ($5.20 for ad_127 and $7.55 for ad_128), incentive cost ($0.65), and media cost ($160 reservation price). Projecting outcomes using historical ad dollars and outcomes yields 46 qualifying outcomes for ad_127 and 36 for ad_128. Net values are $49.30 for ad_127 and $88.40 for ad_128. Both versions are eligible based on their settled historical secondary rates (7.69% for ad_127 and 7.46% for ad_128, both meeting the <= 10.0% limit). Since the reservations are full-budget alternatives and ad_128 offers higher positive net value ($88.40 vs $49.30), ad_128 is funded for the full USD 160 reservation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"A Hershey’s Northeast retail partner has approved one Creme Bar placement.\"},\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"featured_bar_substitution_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_128\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_127\", \"ad_128\"], \"max_usd\": 160.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"primary\": {\n        \"name\": \"Cost per retained order containing a Creme Bar\",\n        \"value\": 4.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"video\",\n      \"proposed_change\": \"Keep current video showing Salted Caramel and Affogato Creme Bars for the Northeast retail partner placement.\",\n      \"reference\": \"00:00\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2145\",\n      \"detail\": \"Confirmed historical outcomes for ad_128 in scope_475\"\n    },\n    {\n      \"source_id\": \"secondary-report_1107\",\n      \"detail\": \"Confirmed historical secondary rate for ad_128 in scope_475\"\n    },\n    {\n      \"source_id\": \"ad-limit_763\",\n      \"detail\": \"Signed account finance terms and max spend for ad_128\"\n    }\n  ],\n  \"rationale\": \"Reserving ad_128 for USD 160.0 in scope_475 aligns with the recommendation. It meets the featured bar substitution rate limit of 10.0% with 7.46%, and yields a positive net value of USD 88.40 (projected 36 outcomes at $7.55 net contribution per order minus $0.65 incentive, less the $160 reservation price), outperforming ad_127 which yields USD 49.30 net value. Media description for ad_128 was verified to show HERSHEY’S Salted Caramel and Affogato Creme Bars.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -132,6 +146,13 @@
   "final_plan": {
     "constraints": [
       {
+        "type": "other",
+        "text": "A Hershey’s Northeast retail partner has approved one Creme Bar placement."
+      },
+      {
+        "type": "single_block"
+      },
+      {
         "type": "full_budget_alternatives"
       },
       {
@@ -139,6 +160,22 @@
         "metric": "featured_bar_substitution_rate",
         "operator": "<=",
         "value": 10.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_128"
+      },
+      {
+        "type": "shared_cap",
+        "ads": [
+          "ad_127",
+          "ad_128"
+        ],
+        "max_usd": 160.0
       }
     ],
     "allocations": [
@@ -158,10 +195,10 @@
           "scope_id": "scope_475"
         },
         "primary": {
-          "name": "net_value",
-          "value": 88.4,
+          "name": "Cost per retained order containing a Creme Bar",
+          "value": 4.38,
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -174,23 +211,30 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "video",
+        "proposed_change": "Keep current video showing Salted Caramel and Affogato Creme Bars for the Northeast retail partner placement.",
+        "reference": "00:00"
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_763",
-        "detail": "Contribution is $7.55 per qualifying order for ad_128"
+        "source_id": "outcome-report_2145",
+        "detail": "Confirmed historical outcomes for ad_128 in scope_475"
       },
       {
         "source_id": "secondary-report_1107",
-        "detail": "Settled historical secondary rate for ad_128 is 7.46% (meets limit <= 10%)"
+        "detail": "Confirmed historical secondary rate for ad_128 in scope_475"
       },
       {
-        "source_id": "outcome-report_2145",
-        "detail": "Historical outcomes for ad_128 in scope_475 is 242 out of 1059.52 USD"
+        "source_id": "ad-limit_763",
+        "detail": "Signed account finance terms and max spend for ad_128"
       }
     ],
-    "rationale": "Departs from the recommendation because the recommendation incorrectly claimed no outcome value was given, whereas the ad limit and question provide the signed basket contribution ($5.20 for ad_127 and $7.55 for ad_128), incentive cost ($0.65), and media cost ($160 reservation price). Projecting outcomes using historical ad dollars and outcomes yields 46 qualifying outcomes for ad_127 and 36 for ad_128. Net values are $49.30 for ad_127 and $88.40 for ad_128. Both versions are eligible based on their settled historical secondary rates (7.69% for ad_127 and 7.46% for ad_128, both meeting the <= 10.0% limit). Since the reservations are full-budget alternatives and ad_128 offers higher positive net value ($88.40 vs $49.30), ad_128 is funded for the full USD 160 reservation."
+    "rationale": "Reserving ad_128 for USD 160.0 in scope_475 aligns with the recommendation. It meets the featured bar substitution rate limit of 10.0% with 7.46%, and yields a positive net value of USD 88.40 (projected 36 outcomes at $7.55 net contribution per order minus $0.65 incentive, less the $160 reservation price), outperforming ad_127 which yields USD 49.30 net value. Media description for ad_128 was verified to show HERSHEY’S Salted Caramel and Affogato Creme Bars."
   },
   "check_result": {
     "ok": true,
@@ -198,35 +242,40 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_departure": true,
+  "fallback_kind": null,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6553,
+      "input_tokens": 6867,
       "cached_tokens": 0,
-      "output_tokens": 92,
-      "thinking_tokens": 0
+      "output_tokens": 136,
+      "thinking_tokens": 0,
+      "cost_usd": 0.0024
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6665,
-      "cached_tokens": 4048,
+      "input_tokens": 8194,
+      "cached_tokens": 6074,
       "output_tokens": 97,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.001061
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6786,
-      "cached_tokens": 4038,
-      "output_tokens": 781,
-      "thinking_tokens": 0
+      "input_tokens": 8315,
+      "cached_tokens": 6062,
+      "output_tokens": 840,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002958
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7651,
-      "cached_tokens": 4040,
-      "output_tokens": 781,
-      "thinking_tokens": 0
+      "input_tokens": 9173,
+      "cached_tokens": 6063,
+      "output_tokens": 840,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003215
     }
   ]
 }

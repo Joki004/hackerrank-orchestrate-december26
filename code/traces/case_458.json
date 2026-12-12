@@ -56,11 +56,16 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Apply the proposed creative edit adding the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' to the ad copy in Northeast.\",\n      \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_458\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy: 'Check when the Cozy Cottage playset can arrive before ordering.'\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_159) outperformed Arm A (ad_50), achieving 161 retained eligible playset orders compared to 98, with a lower cost per outcome ($4.52 vs $7.43) and meeting the secondary late gift delivery rate limit (7.08% <= 8.0%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_458\",\n      \"detail\": \"A/B test comparing ad_50 (control) and ad_159 (treatment) in Northeast region.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1232\",\n      \"detail\": \"Confirmed 161 retained eligible playset orders for ad_159 in delivery_588.\"\n    },\n    {\n      \"source_id\": \"secondary-report_679\",\n      \"detail\": \"Confirmed late gift delivery rate of 7.08% for ad_159, meeting the limit of <= 8.0%.\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can apply the proposed creative edit in Northeast before the next flight. The A/B test (ab-test_458) demonstrates that ad_159 with the added opening line outperforms the control ad_50, delivering 161 qualifying retained orders at a cost of $4.52 per outcome while maintaining a late gift delivery rate of 7.08%, which meets the requirement of <= 8.0%. Allocating the full region budget of $125.00 to ad_159 follows the recommendation.\"\n}"
+            "args": {
+              "hist_spend": 728.28,
+              "hist_outcomes": 161,
+              "budget": 125
+            },
+            "operation": "project_outcomes"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"result\": 27}"
         }
       ]
     },
@@ -68,9 +73,39 @@
       "round": 3,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "outcomes": 27,
+              "incentive": 0,
+              "value_per_outcome": 26,
+              "spend": 125
+            }
+          },
+          "result": "{\"result\": 577.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 577.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the winning creative edit with the opening line 'Check when the Cozy Cottage playset can arrive before ordering.'\",\n      \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_458\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy: 'Check when the Cozy Cottage playset can arrive before ordering.'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_159) with the proposed creative edit outperformed Arm A (ad_50), achieving 161 retained eligible playset orders at a cost per outcome of USD 4.52 (compared to 98 outcomes and USD 7.43 for ad_50) while successfully meeting the late gift delivery rate limit of 7.08% <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_458\",\n      \"detail\": \"A/B test comparing ad_50 and ad_159 in Northeast.\"\n    },\n    {\n      \"source_id\": \"delivery_588\",\n      \"detail\": \"Delivery results for ad_159 showing 161 retained eligible playset orders and 7.08% late gift delivery rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1232\",\n      \"detail\": \"Confirmed outcome report for ad_159 showing 161 retained eligible playset orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_679\",\n      \"detail\": \"Confirmed secondary report for ad_159 showing 7.08% late gift delivery rate meeting the 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can and should apply the proposed creative edit in Northeast. The A/B test (ab-test_458) analyzed in Northeast showed that the proposed creative edit (ad_159) significantly outperformed the control (ad_50), generating 161 retained eligible playset orders at a lower cost per outcome (USD 4.52 vs USD 7.43) while maintaining a late gift delivery rate of 7.08%, which successfully meets the secondary limit of <= 8.0%. Following the recommendation, the full budget of USD 125.0 is allocated to ad_159 in scope_169.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Apply the proposed creative edit adding the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' to the ad copy in Northeast.\",\n      \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_458\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy: 'Check when the Cozy Cottage playset can arrive before ordering.'\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_159) outperformed Arm A (ad_50), achieving 161 retained eligible playset orders compared to 98, with a lower cost per outcome ($4.52 vs $7.43) and meeting the secondary late gift delivery rate limit (7.08% <= 8.0%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_458\",\n      \"detail\": \"A/B test comparing ad_50 (control) and ad_159 (treatment) in Northeast region.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1232\",\n      \"detail\": \"Confirmed 161 retained eligible playset orders for ad_159 in delivery_588.\"\n    },\n    {\n      \"source_id\": \"secondary-report_679\",\n      \"detail\": \"Confirmed late gift delivery rate of 7.08% for ad_159, meeting the limit of <= 8.0%.\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can apply the proposed creative edit in Northeast before the next flight. The A/B test (ab-test_458) demonstrates that ad_159 with the added opening line outperforms the control ad_50, delivering 161 qualifying retained orders at a cost of $4.52 per outcome while maintaining a late gift delivery rate of 7.08%, which meets the requirement of <= 8.0%. Allocating the full region budget of $125.00 to ad_159 follows the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 577.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the winning creative edit with the opening line 'Check when the Cozy Cottage playset can arrive before ordering.'\",\n      \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_458\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy: 'Check when the Cozy Cottage playset can arrive before ordering.'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_159) with the proposed creative edit outperformed Arm A (ad_50), achieving 161 retained eligible playset orders at a cost per outcome of USD 4.52 (compared to 98 outcomes and USD 7.43 for ad_50) while successfully meeting the late gift delivery rate limit of 7.08% <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_458\",\n      \"detail\": \"A/B test comparing ad_50 and ad_159 in Northeast.\"\n    },\n    {\n      \"source_id\": \"delivery_588\",\n      \"detail\": \"Delivery results for ad_159 showing 161 retained eligible playset orders and 7.08% late gift delivery rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1232\",\n      \"detail\": \"Confirmed outcome report for ad_159 showing 161 retained eligible playset orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_679\",\n      \"detail\": \"Confirmed secondary report for ad_159 showing 7.08% late gift delivery rate meeting the 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can and should apply the proposed creative edit in Northeast. The A/B test (ab-test_458) analyzed in Northeast showed that the proposed creative edit (ad_159) significantly outperformed the control (ad_50), generating 161 retained eligible playset orders at a lower cost per outcome (USD 4.52 vs USD 7.43) while maintaining a late gift delivery rate of 7.08%, which successfully meets the secondary limit of <= 8.0%. Following the recommendation, the full budget of USD 125.0 is allocated to ad_159 in scope_169.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -102,9 +137,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": null,
+          "value": 577.0,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
@@ -121,7 +156,7 @@
       {
         "ad_variant_id": "ad_159",
         "element": "ad_copy",
-        "proposed_change": "Apply the proposed creative edit adding the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' to the ad copy in Northeast.",
+        "proposed_change": "Keep the winning creative edit with the opening line 'Check when the Cozy Cottage playset can arrive before ordering.'",
         "reference": "Check when the Cozy Cottage playset can arrive before ordering."
       }
     ],
@@ -134,10 +169,10 @@
           "arm_02"
         ],
         "varied": [
-          "Added an opening line to the existing ad copy: 'Check when the Cozy Cottage playset can arrive before ordering.'"
+          "Added opening line to ad copy: 'Check when the Cozy Cottage playset can arrive before ordering.'"
         ],
         "held_fixed": [
-          "audience eligibility",
+          "Audience eligibility",
           "platform and placement",
           "delivery dates",
           "media asset",
@@ -146,24 +181,28 @@
           "CTA label",
           "total arm spend"
         ],
-        "finding": "Arm B (ad_159) outperformed Arm A (ad_50), achieving 161 retained eligible playset orders compared to 98, with a lower cost per outcome ($4.52 vs $7.43) and meeting the secondary late gift delivery rate limit (7.08% <= 8.0%)."
+        "finding": "Arm B (ad_159) with the proposed creative edit outperformed Arm A (ad_50), achieving 161 retained eligible playset orders at a cost per outcome of USD 4.52 (compared to 98 outcomes and USD 7.43 for ad_50) while successfully meeting the late gift delivery rate limit of 7.08% <= 8.0%."
       }
     ],
     "evidence_refs": [
       {
         "source_id": "ab-test_458",
-        "detail": "A/B test comparing ad_50 (control) and ad_159 (treatment) in Northeast region."
+        "detail": "A/B test comparing ad_50 and ad_159 in Northeast."
+      },
+      {
+        "source_id": "delivery_588",
+        "detail": "Delivery results for ad_159 showing 161 retained eligible playset orders and 7.08% late gift delivery rate."
       },
       {
         "source_id": "outcome-report_1232",
-        "detail": "Confirmed 161 retained eligible playset orders for ad_159 in delivery_588."
+        "detail": "Confirmed outcome report for ad_159 showing 161 retained eligible playset orders."
       },
       {
         "source_id": "secondary-report_679",
-        "detail": "Confirmed late gift delivery rate of 7.08% for ad_159, meeting the limit of <= 8.0%."
+        "detail": "Confirmed secondary report for ad_159 showing 7.08% late gift delivery rate meeting the 8.0% limit."
       }
     ],
-    "rationale": "Yes, the team can apply the proposed creative edit in Northeast before the next flight. The A/B test (ab-test_458) demonstrates that ad_159 with the added opening line outperforms the control ad_50, delivering 161 qualifying retained orders at a cost of $4.52 per outcome while maintaining a late gift delivery rate of 7.08%, which meets the requirement of <= 8.0%. Allocating the full region budget of $125.00 to ad_159 follows the recommendation."
+    "rationale": "Yes, the team can and should apply the proposed creative edit in Northeast. The A/B test (ab-test_458) analyzed in Northeast showed that the proposed creative edit (ad_159) significantly outperformed the control (ad_50), generating 161 retained eligible playset orders at a lower cost per outcome (USD 4.52 vs USD 7.43) while maintaining a late gift delivery rate of 7.08%, which successfully meets the secondary limit of <= 8.0%. Following the recommendation, the full budget of USD 125.0 is allocated to ad_159 in scope_169."
   },
   "check_result": {
     "ok": true,
@@ -171,28 +210,48 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6017,
+      "input_tokens": 6196,
       "cached_tokens": 0,
       "output_tokens": 26,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.001924
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7059,
-      "cached_tokens": 4055,
-      "output_tokens": 964,
-      "thinking_tokens": 0
+      "input_tokens": 7238,
+      "cached_tokens": 4056,
+      "output_tokens": 47,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001194
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8041,
-      "cached_tokens": 4055,
-      "output_tokens": 964,
-      "thinking_tokens": 0
+      "input_tokens": 7294,
+      "cached_tokens": 4051,
+      "output_tokens": 44,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001204
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7350,
+      "cached_tokens": 4046,
+      "output_tokens": 1038,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003708
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8406,
+      "cached_tokens": 6071,
+      "output_tokens": 1038,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003478
     }
   ]
 }

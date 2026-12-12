@@ -43,11 +43,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Count the first assigned workflow after an attributed new install if its output matches the expected result.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_654\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_654\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2766\",\n      \"detail\": \"Confirmed 21 outcomes for ad_139 in scope_654.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1381\",\n      \"detail\": \"Confirmed workflow verification failure rate of 10.53% for ad_139 in scope_654, meeting the <= 12.0% limit.\"\n    }\n  ],\n  \"rationale\": \"We commit the full $130 budget to ad_139 in scope_654, following the recommendation. Ad 139 achieved 21 confirmed outcomes (exceeding the requirement of at least 10 confirmed outcomes) at a cost per outcome of $5.09, and its secondary workflow verification failure rate of 10.53% meets the <= 12.0% limit.\"\n}"
+            "ad_id": "ad_39"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"ad_39 is not an ad in this pack\", \"hint\": \"Use an ad_id from ads.\"}"
         }
       ]
     },
@@ -55,9 +55,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_139"
+          },
+          "result": "{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:12\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, close-up on the mouse cursor\", \"on_screen\": \"a mouse cursor clicking on the \\\"New automation\\\" button in the GitHub Copilot app\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on\", \"auto-repeat.\", \"New automation\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot, application interface\", \"on_screen\": \"a pop-up window titled \\\"New automation\\\" with form fields being filled out\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on\", \"auto-repeat.\", \"New automation\", \"Name\", \"Changelog Draft\", \"Trigger\", \"Weekly\", \"Time of day\", \"10:00 AM\", \"Day of week\", \"Friday\", \"Run in the cloud\", \"Run even when your computer is off, triggered by events or on a schedule\", \"Prompt\", \"Summarize key merged PRs\", \"Cancel\", \"Create\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, application interface\", \"on_screen\": \"the application interface showing the newly created automation \\\"Changelog draft\\\"\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on\", \"auto-repeat.\", \"Automations\", \"Changelog draft Weekly\", \"Summarize key merged PRs this week into a release-note draft.\", \"Run automation\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"medium shot, application interface\", \"on_screen\": \"the automation running and generating a response in the chat interface\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on\", \"auto-repeat.\", \"Automations\", \"Changelog draft Weekly\", \"I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise releas"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Count the first assigned workflow after an attributed new install if its output matches the expected result.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_654\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_654\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2766\",\n      \"detail\": \"Confirmed 21 outcomes for ad_139 in scope_654.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1381\",\n      \"detail\": \"Confirmed workflow verification failure rate of 10.53% for ad_139 in scope_654, meeting the <= 12.0% limit.\"\n    }\n  ],\n  \"rationale\": \"We commit the full $130 budget to ad_139 in scope_654, following the recommendation. Ad 139 achieved 21 confirmed outcomes (exceeding the requirement of at least 10 confirmed outcomes) at a cost per outcome of $5.09, and its secondary workflow verification failure rate of 10.53% meets the <= 12.0% limit.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The client needs first verified assigned workflows after install and wants a plan before the booking deadline.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 10\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_654\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_654\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2766\",\n      \"detail\": \"Confirmed 21 outcomes for ad_139 in scope_654\"\n    },\n    {\n      \"source_id\": \"secondary-report_1381\",\n      \"detail\": \"Workflow verification failure rate for ad_139 is 10.53%, which meets the limit of <= 12.0%\"\n    }\n  ],\n  \"rationale\": \"Ad 139 meets all requirements with 21 confirmed outcomes (exceeding the minimum of 10) and a workflow verification failure rate of 10.53%, which satisfies the secondary limit of <= 12.0%. The requested budget of $130 is fully allocated to ad_139 in scope_654.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -68,11 +80,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Require at least 10 confirmed outcomes before funding an unproven option."
+        "text": "The client needs first verified assigned workflows after install and wants a plan before the booking deadline."
       },
       {
-        "type": "other",
-        "text": "Count the first assigned workflow after an attributed new install if its output matches the expected result."
+        "type": "min_outcomes",
+        "value": 10
       }
     ],
     "allocations": [
@@ -113,14 +125,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2766",
-        "detail": "Confirmed 21 outcomes for ad_139 in scope_654."
+        "detail": "Confirmed 21 outcomes for ad_139 in scope_654"
       },
       {
         "source_id": "secondary-report_1381",
-        "detail": "Confirmed workflow verification failure rate of 10.53% for ad_139 in scope_654, meeting the <= 12.0% limit."
+        "detail": "Workflow verification failure rate for ad_139 is 10.53%, which meets the limit of <= 12.0%"
       }
     ],
-    "rationale": "We commit the full $130 budget to ad_139 in scope_654, following the recommendation. Ad 139 achieved 21 confirmed outcomes (exceeding the requirement of at least 10 confirmed outcomes) at a cost per outcome of $5.09, and its secondary workflow verification failure rate of 10.53% meets the <= 12.0% limit."
+    "rationale": "Ad 139 meets all requirements with 21 confirmed outcomes (exceeding the minimum of 10) and a workflow verification failure rate of 10.53%, which satisfies the secondary limit of <= 12.0%. The requested budget of $130 is fully allocated to ad_139 in scope_654."
   },
   "check_result": {
     "ok": true,
@@ -128,21 +140,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5781,
-      "cached_tokens": 0,
-      "output_tokens": 588,
-      "thinking_tokens": 0
+      "input_tokens": 5960,
+      "cached_tokens": 2027,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001293
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6387,
-      "cached_tokens": 4051,
-      "output_tokens": 588,
-      "thinking_tokens": 0
+      "input_tokens": 6018,
+      "cached_tokens": 2024,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001314
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7457,
+      "cached_tokens": 4052,
+      "output_tokens": 572,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002573
     }
   ]
 }

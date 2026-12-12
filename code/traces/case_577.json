@@ -44,17 +44,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "args": {
-              "hist_spend": 1191.36,
-              "hist_outcomes": 168,
-              "budget": 125,
-              "value_per_outcome": 26
-            },
-            "operation": "project_outcomes"
+            "ad_id": "ad_51"
           },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+          "result": "{\"media_path\": \"media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:29\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"a Calico Critters toy house with a red roof on a table\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\": \"Calico critters\", \"other\": \"music, fairy-like sound effect\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"the Calico Critters house opening up, showing furniture and toy figures inside\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\": \"Come and see!\", \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"a girl playing with the toy house\", \"on_screen_text\": [\"Calico Critters\", \"Each set sold separately.\"], \"audio\": {\"voiceover\": \"It's holiday time.\", \"other\": \"music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"a girl playing with the toy house\", \"on_screen_text\": [\"Calico Critters\", \"Each set sold separately.\"], \"audio\": {\"voiceover\": \"Everyone is full of joy,\", \"other\": \"music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"close-up, static, eye level\", \"on_screen\": \"hands turning on a light in a doll house\", \"on_screen_text\": [\"Calico Critters\", \"Batteries not included.\"], \"audio\": {\"voiceover\": \"waiting for the party to begin.\", \"other\": \"music\"}}, {\"start\": \"00:09\", \"end\": \"00:11\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"two toy rabbits in front of a toy house door\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:11\", \"end\": \"00:13\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"toy figures holding presents against a snowy background\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\""
         }
       ]
     },
@@ -62,16 +56,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_spend": 1191.36,
-              "hist_outcomes": 168,
-              "budget": 125
-            }
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"secondary_metric late_gift_delivery_rate must be <= 8.0%\"}], \"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_630\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_630\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"secondary-report_1345\", \"detail\": \"ad_51 late_gift_delivery_rate is 6.0% (meets limit <= 8.0%)\"}, {\"source_id\": \"outcome-report_2681\", \"detail\": \"ad_51 outcomes count for delivery_1276\"}], \"rationale\": \"Following the recommendation, ad_51 is funded in scope_630 with 125.0 USD because it is the best passing ad meeting the late gift delivery rate limit of 8% (its rate is 6.0%). Media description for ad_51 was checked and verified.\"}"
           },
-          "result": "{\"result\": 17}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -79,39 +68,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "outcomes": 17,
-              "spend": 125,
-              "value_per_outcome": 26,
-              "incentive": 0
-            },
-            "operation": "net_value"
-          },
-          "result": "{\"result\": 317.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 317.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2681\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51 in scope_630.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1345\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 in scope_630 is 6.0%, meeting the <= 8% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 51 in scope 630 is the top-ranked eligible ad meeting the late gift delivery rate limit of 8% (its rate is 6.0%). Projecting past performance for delivery_1276 gives 17 outcomes for $125 spend, yielding a net value of $317.00. Therefore, all $125 is allocated to ad_51 in scope_630.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_630\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 317.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2681\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51 in scope_630.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1345\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 in scope_630 is 6.0%, meeting the <= 8% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 51 in scope 630 is the top-ranked eligible ad meeting the late gift delivery rate limit of 8% (its rate is 6.0%). Projecting past performance for delivery_1276 gives 17 outcomes for $125 spend, yielding a net value of $317.00. Therefore, all $125 is allocated to ad_51 in scope_630.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"secondary_metric late_gift_delivery_rate must be <= 8.0%\"}, {\"type\": \"other\", \"text\": \"scope scope_631 is not eligible\"}], \"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_630\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_630\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"secondary-report_1345\", \"detail\": \"ad_51 late_gift_delivery_rate is 6.0%, meeting the limit of <= 8.0%\"}, {\"source_id\": \"outcome-report_2681\", \"detail\": \"ad_51 retained eligible playset order count is 168\"}], \"rationale\": \"Following the recommendation, ad_51 is funded in scope_630 with an allocation of 125.0 USD. It meets the secondary limit for late gift delivery rate (6.0% <= 8.0%), whereas ad_50 fails the secondary limit (9.0% > 8.0%). The media for ad_51 was checked via describe_media confirming the Calico Critters Country Home playset video.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -122,13 +81,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+        "text": "secondary_metric late_gift_delivery_rate must be <= 8.0%"
       },
       {
-        "type": "audit_floor",
-        "metric": "late_gift_delivery_rate",
-        "operator": "<=",
-        "value": 8.0
+        "type": "other",
+        "text": "scope scope_631 is not eligible"
       }
     ],
     "allocations": [
@@ -149,9 +106,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 317.0,
+          "value": null,
           "unit": "USD",
-          "status": "projected"
+          "status": "pending"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
@@ -168,15 +125,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_2681",
-        "detail": "Confirmed retained eligible playset orders for ad_51 in scope_630."
+        "source_id": "secondary-report_1345",
+        "detail": "ad_51 late_gift_delivery_rate is 6.0%, meeting the limit of <= 8.0%"
       },
       {
-        "source_id": "secondary-report_1345",
-        "detail": "Confirmed late gift delivery rate for ad_51 in scope_630 is 6.0%, meeting the <= 8% limit."
+        "source_id": "outcome-report_2681",
+        "detail": "ad_51 retained eligible playset order count is 168"
       }
     ],
-    "rationale": "Ad 51 in scope 630 is the top-ranked eligible ad meeting the late gift delivery rate limit of 8% (its rate is 6.0%). Projecting past performance for delivery_1276 gives 17 outcomes for $125 spend, yielding a net value of $317.00. Therefore, all $125 is allocated to ad_51 in scope_630."
+    "rationale": "Following the recommendation, ad_51 is funded in scope_630 with an allocation of 125.0 USD. It meets the secondary limit for late gift delivery rate (6.0% <= 8.0%), whereas ad_50 fails the secondary limit (9.0% > 8.0%). The media for ad_51 was checked via describe_media confirming the Calico Critters Country Home playset video."
   },
   "check_result": {
     "ok": true,
@@ -184,42 +141,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5980,
+      "input_tokens": 6159,
       "cached_tokens": 0,
-      "output_tokens": 55,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.0019
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6099,
-      "cached_tokens": 4049,
-      "output_tokens": 46,
-      "thinking_tokens": 0
+      "input_tokens": 7496,
+      "cached_tokens": 4058,
+      "output_tokens": 390,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002128
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6156,
-      "cached_tokens": 4043,
-      "output_tokens": 44,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6212,
-      "cached_tokens": 4037,
-      "output_tokens": 584,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6814,
-      "cached_tokens": 4036,
-      "output_tokens": 584,
-      "thinking_tokens": 0
+      "input_tokens": 7904,
+      "cached_tokens": 4054,
+      "output_tokens": 442,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002382
     }
   ]
 }

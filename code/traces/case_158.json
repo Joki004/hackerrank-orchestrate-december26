@@ -39,14 +39,87 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_123"
+          },
+          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_124"
+          },
+          "result": "{\"media_path\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:12\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, centered composition\", \"on_screen\": \"Bose headphones and earbuds arranged in a stack against a blue background\", \"on_screen_text\": [\"BOSE\", \"COASTAL\", \"LIMITED-EDITION COLLECTION\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot\", \"on_screen\": \"A young woman wearing light blue headphones and a denim jacket, posing against a blue background\", \"on_screen_text\": [\"BOSE\", \"Soak up\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"The same woman dancing with her arms raised in the air\", \"on_screen_text\": [\"BOSE\", \"Soak up epic sound\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"close-up\", \"on_screen\": \"Close-up of the woman looking at the camera wearing the headphones\", \"on_screen_text\": [\"BOSE\", \"QUIETCOMFORT\", \"Headphones (2nd Gen)\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"medium shot\", \"on_screen\": \"Light blue headphones placed over a rolled-up denim jacket\", \"on_screen_text\": [\"BOSE\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:09\", \"end\": \"00:12\", \"framing\": \"close-up\", \"on_screen\": \"Profile shot of the woman enjoying the music with her hair blowing in the wind\", \"on_screen_text\": [\"BOSE\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"The visual elements clearly display the Bose coastal collection products, brand logo, model name, and the aesthetic context of the li"
+        },
+        {
           "tool": "calculate",
           "args": {
-            "operation": "project_outcomes",
+            "operation": "net_value",
             "args": {
+              "outcomes": 220,
+              "spend": 155,
               "hist_spend": 996.93,
-              "budget": 155,
+              "value_per_outcome": 22,
               "hist_outcomes": 220
             }
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['hist_outcomes', 'hist_spend', 'outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "spend": 155,
+              "hist_spend": 996.93,
+              "value_per_outcome": 25,
+              "hist_outcomes": 176,
+              "outcomes": 176
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['hist_outcomes', 'hist_spend', 'outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "budget": 155,
+              "spend": 155,
+              "hist_outcomes": 220,
+              "hist_spend": 996.93
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_outcomes', 'hist_spend', 'spend']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "spend": 155,
+              "budget": 155,
+              "hist_outcomes": 176,
+              "hist_spend": 996.93
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_outcomes', 'hist_spend', 'spend']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_outcomes": 220,
+              "budget": 155,
+              "hist_spend": 996.93
+            },
+            "operation": "project_outcomes"
           },
           "result": "{\"result\": 34}"
         },
@@ -65,45 +138,33 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
       "calls": [
         {
           "tool": "calculate",
           "args": {
-            "operation": "net_value",
             "args": {
+              "spend": 155,
               "value_per_outcome": 22,
-              "incentive": 0,
               "outcomes": 34,
-              "spend": 155
-            }
+              "incentive": 0
+            },
+            "operation": "net_value"
           },
           "result": "{\"result\": 593.0}"
         },
         {
           "tool": "calculate",
           "args": {
-            "operation": "net_value",
             "args": {
-              "incentive": 0,
-              "value_per_outcome": 25,
               "outcomes": 27,
-              "spend": 155
-            }
+              "spend": 155,
+              "value_per_outcome": 25,
+              "incentive": 0
+            },
+            "operation": "net_value"
           },
           "result": "{\"result\": 520.0}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"retained_eligible_coastal_collection_order\", \"value\": 34, \"unit\": \"orders\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Historical performance for ad_123 in scope_1387\"},\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed return rate for ad_123\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -111,11 +172,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"retained_eligible_coastal_collection_order\", \"value\": 34, \"unit\": \"orders\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Historical performance for ad_123 in scope_1387\"},\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed return rate for ad_123\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"},\n    {\"type\": \"audit_floor\", \"metric\": \"coastal_collection_return_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 593.0, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.13,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed coastal collection return rate for ad_123\"},\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Delivery details for ad_123 in scope_1387\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because calculating signed contribution per qualifying unit ($22 for ad_123 yielding $593 net value vs $25 for ad_124 yielding $520 net value) shows ad_123 generates higher net contribution for the $155 block. Verified ad_123 creative shows Bose Sport Open Earbuds. Both ads meet the return rate service limit of <=8.0%.\"\n}"
           },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_123 in scope_1387: recommended USD 0, your plan USD 155\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -125,7 +186,19 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"retained_eligible_coastal_collection_order\", \"value\": 34, \"unit\": \"orders\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Historical performance for ad_123 in scope_1387\"},\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed return rate for ad_123\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"},\n    {\"type\": \"audit_floor\", \"metric\": \"coastal_collection_return_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 593.0, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.13,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed coastal collection return rate for ad_123\"},\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Delivery details for ad_123 in scope_1387\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because calculating signed contribution per qualifying unit ($22 for ad_123 yielding $593 net value vs $25 for ad_124 yielding $520 net value) shows ad_123 generates higher net contribution for the $155 block. Verified ad_123 creative shows Bose Sport Open Earbuds. Both ads meet the return rate service limit of <=8.0%.\"\n}"
+          },
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_123 in scope_1387: recommended USD 0, your plan USD 155\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"},\n    {\"type\": \"audit_floor\", \"metric\": \"coastal_collection_return_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\"scope_id\": \"scope_1387\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 593.0, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.13,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"Confirmed coastal collection return rate for ad_123\"},\n    {\"source_id\": \"delivery_2383\", \"detail\": \"Delivery details for ad_123 in scope_1387\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because calculating signed contribution per qualifying unit ($22 for ad_123 yielding $593 net value vs $25 for ad_124 yielding $520 net value) shows ad_123 generates higher net contribution for the $155 block. Verified ad_123 creative shows Bose Sport Open Earbuds. Both ads meet the return rate service limit of <=8.0%.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -136,7 +209,13 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Run one more $155 block for Bose to maximize contribution from retained eligible units while preserving service limit"
+        "text": "Maximize contribution from retained eligible units while preserving service limit"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "coastal_collection_return_rate",
+        "operator": "<=",
+        "value": 8.0
       }
     ],
     "allocations": [
@@ -156,9 +235,9 @@
           "scope_id": "scope_1387"
         },
         "primary": {
-          "name": "retained_eligible_coastal_collection_order",
-          "value": 34,
-          "unit": "orders",
+          "name": "net_value",
+          "value": 593.0,
+          "unit": "USD",
           "status": "projected"
         },
         "secondary": {
@@ -176,19 +255,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2383",
-        "detail": "Historical performance for ad_123 in scope_1387"
-      },
-      {
         "source_id": "outcome-report_5002",
         "detail": "Confirmed retained eligible coastal collection orders for ad_123"
       },
       {
         "source_id": "secondary-report_2394",
-        "detail": "Confirmed return rate for ad_123"
+        "detail": "Confirmed coastal collection return rate for ad_123"
+      },
+      {
+        "source_id": "delivery_2383",
+        "detail": "Delivery details for ad_123 in scope_1387"
       }
     ],
-    "rationale": "Departs from the recommendation because the recommendation returned no candidate due to missing unit value in the automated template, whereas the prompt explicitly provides signed contribution per qualifying unit ($22 for ad_123, $25 for ad_124). Projecting outcomes for the $155 budget yields 34 orders for ad_123 (projected net value $593) and 27 orders for ad_124 (projected net value $520). ad_123 yields higher net value and should lead."
+    "rationale": "Departs from the recommendation because calculating signed contribution per qualifying unit ($22 for ad_123 yielding $593 net value vs $25 for ad_124 yielding $520 net value) shows ad_123 generates higher net contribution for the $155 block. Verified ad_123 creative shows Bose Sport Open Earbuds. Both ads meet the return rate service limit of <=8.0%."
   },
   "check_result": {
     "ok": true,
@@ -196,42 +275,56 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": true,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5386,
+      "input_tokens": 5565,
       "cached_tokens": 0,
-      "output_tokens": 94,
-      "thinking_tokens": 0
+      "output_tokens": 266,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002335
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5496,
-      "cached_tokens": 2019,
+      "input_tokens": 7030,
+      "cached_tokens": 4032,
+      "output_tokens": 90,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001245
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7140,
+      "cached_tokens": 4023,
       "output_tokens": 88,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.001276
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5606,
-      "cached_tokens": 2013,
-      "output_tokens": 533,
-      "thinking_tokens": 0
+      "input_tokens": 7250,
+      "cached_tokens": 4015,
+      "output_tokens": 549,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002463
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6157,
-      "cached_tokens": 4026,
-      "output_tokens": 533,
-      "thinking_tokens": 0
+      "input_tokens": 7817,
+      "cached_tokens": 4015,
+      "output_tokens": 549,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002634
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6775,
-      "cached_tokens": 4027,
-      "output_tokens": 533,
-      "thinking_tokens": 0
+      "input_tokens": 8451,
+      "cached_tokens": 0,
+      "output_tokens": 549,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003908
     }
   ]
 }

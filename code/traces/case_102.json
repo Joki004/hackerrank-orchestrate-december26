@@ -62,9 +62,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_13"
+          },
+          "result": "{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:09\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium shot, slightly angled\", \"on_screen\": \"a smiling woman holds out a green Starbucks drink to someone off-camera\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Coffee break?\", \"We've got you.\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:01\", \"end\": \"00:03\", \"framing\": \"medium close-up, outdoors\", \"on_screen\": \"a person's hands holding a smartphone and keys while wearing a denim jacket\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Order ahead in the app\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:03\", \"end\": \"00:05\", \"framing\": \"extreme close-up\", \"on_screen\": \"macro view of coffee swirling with crema and bubbles\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Pick the time that works for you\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:05\", \"end\": \"00:07\", \"framing\": \"extreme close-up\", \"on_screen\": \"coffee background with a mobile app pickup time menu overlay\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}, {\"start\": \"00:07\", \"end\": \"00:09\", \"framing\": \"extreme close-up\", \"on_screen\": \"coffee background with fine print and download call to action\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"audio\": {\"voiceover\": null, \"other\": \"[FUNKY MUSIC]\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"All narrative information, instructions, and calls to action are presented clearly through on-screen text.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"Star"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Can we commit the last $130 today?\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 11\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1744\",\n      \"detail\": \"Ad ad_13 has 22 confirmed first_fulfilled_attributed_app_order outcomes in scope_361, which satisfies the requirement of at least 11 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_932\",\n      \"detail\": \"Ad ad_13 has a seven_day_uninstall_rate of 7.38 percent in scope_361, meeting the limit of <= 10.0 percent.\"\n    },\n    {\n      \"source_id\": \"delivery_863\",\n      \"detail\": \"Delivery details for ad_13 in scope_361 showing spend of 73.99 USD and computed cost per outcome of 3.36 USD.\"\n    }\n  ],\n  \"rationale\": \"We can commit the last $130 today to ad_13 in scope_361. Ad ad_13 meets the minimum requirement of at least 11 confirmed outcomes with 22 confirmed outcomes (outcome-report_1744), and its secondary metric seven_day_uninstall_rate is 7.38 percent, which successfully meets the limit of <= 10.0 percent (secondary-report_932). Media verification confirms ad_13 features the correct Starbucks scheduled pickup creative and appropriate branding.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1744\",\n      \"detail\": \"Confirmed 22 first fulfilled attributed app orders for ad_13 in scope_361.\"\n    },\n    {\n      \"source_id\": \"secondary-report_932\",\n      \"detail\": \"Confirmed 7.38% seven-day uninstall rate for ad_13 in scope_361.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the full remaining budget of $130.00 to ad_13 in scope_361. Ad_13 achieved a confirmed cost per outcome of $3.36 with 22 confirmed outcomes (exceeding the requirement of at least 11 confirmed outcomes) and a seven-day uninstall rate of 7.38%, which meets the <=10.0% limit.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Can we commit the last $130 today?\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 11\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1744\",\n      \"detail\": \"Ad ad_13 has 22 confirmed first_fulfilled_attributed_app_order outcomes in scope_361, which satisfies the requirement of at least 11 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_932\",\n      \"detail\": \"Ad ad_13 has a seven_day_uninstall_rate of 7.38 percent in scope_361, meeting the limit of <= 10.0 percent.\"\n    },\n    {\n      \"source_id\": \"delivery_863\",\n      \"detail\": \"Delivery details for ad_13 in scope_361 showing spend of 73.99 USD and computed cost per outcome of 3.36 USD.\"\n    }\n  ],\n  \"rationale\": \"We can commit the last $130 today to ad_13 in scope_361. Ad ad_13 meets the minimum requirement of at least 11 confirmed outcomes with 22 confirmed outcomes (outcome-report_1744), and its secondary metric seven_day_uninstall_rate is 7.38 percent, which successfully meets the limit of <= 10.0 percent (secondary-report_932). Media verification confirms ad_13 features the correct Starbucks scheduled pickup creative and appropriate branding.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -75,7 +99,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Require at least 11 confirmed outcomes before funding an unproven option."
+        "text": "Can we commit the last $130 today?"
+      },
+      {
+        "type": "min_outcomes",
+        "value": 11
       },
       {
         "type": "other",
@@ -120,14 +148,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1744",
-        "detail": "Confirmed 22 first fulfilled attributed app orders for ad_13 in scope_361."
+        "detail": "Ad ad_13 has 22 confirmed first_fulfilled_attributed_app_order outcomes in scope_361, which satisfies the requirement of at least 11 confirmed outcomes."
       },
       {
         "source_id": "secondary-report_932",
-        "detail": "Confirmed 7.38% seven-day uninstall rate for ad_13 in scope_361."
+        "detail": "Ad ad_13 has a seven_day_uninstall_rate of 7.38 percent in scope_361, meeting the limit of <= 10.0 percent."
+      },
+      {
+        "source_id": "delivery_863",
+        "detail": "Delivery details for ad_13 in scope_361 showing spend of 73.99 USD and computed cost per outcome of 3.36 USD."
       }
     ],
-    "rationale": "Following the recommendation, we allocate the full remaining budget of $130.00 to ad_13 in scope_361. Ad_13 achieved a confirmed cost per outcome of $3.36 with 22 confirmed outcomes (exceeding the requirement of at least 11 confirmed outcomes) and a seven-day uninstall rate of 7.38%, which meets the <=10.0% limit."
+    "rationale": "We can commit the last $130 today to ad_13 in scope_361. Ad ad_13 meets the minimum requirement of at least 11 confirmed outcomes with 22 confirmed outcomes (outcome-report_1744), and its secondary metric seven_day_uninstall_rate is 7.38 percent, which successfully meets the limit of <= 10.0 percent (secondary-report_932). Media verification confirms ad_13 features the correct Starbucks scheduled pickup creative and appropriate branding."
   },
   "check_result": {
     "ok": true,
@@ -135,14 +167,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7716,
+      "input_tokens": 7895,
       "cached_tokens": 0,
-      "output_tokens": 596,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002421
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8602,
+      "cached_tokens": 6094,
+      "output_tokens": 736,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002775
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9356,
+      "cached_tokens": 6091,
+      "output_tokens": 736,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003002
     }
   ]
 }

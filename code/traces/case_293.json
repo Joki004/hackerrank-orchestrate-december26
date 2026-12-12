@@ -69,13 +69,13 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "rate_pct",
             "args": {
-              "denominator": 30,
-              "numerator": 2
-            },
-            "operation": "rate_pct"
+              "denominator": 50,
+              "numerator": 4
+            }
           },
-          "result": "{\"result\": 6.67}"
+          "result": "{\"result\": 8.0}"
         }
       ]
     },
@@ -83,11 +83,15 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"},\n    {\"type\": \"other\", \"text\": \"Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"},\n    {\"type\": \"other\", \"text\": \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"},\n    {\"type\": \"other\", \"text\": \"Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated.\"},\n    {\"type\": \"other\", \"text\": \"Use the SQLite scope and current ad caps.\"},\n    {\"type\": \"other\", \"text\": \"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval.\"},\n    {\"type\": \"other\", \"text\": \"State the planned counts and which option you would book.\"},\n    {\"type\": \"other\", \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0},\n    {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\"scope_id\": \"scope_291\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 10, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\"scope_id\": \"scope_292\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 7, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_1511\", \"detail\": \"Seattle video standalone order count\"},\n    {\"source_id\": \"secondary-report_825\", \"detail\": \"Seattle video uninstall rate\"},\n    {\"source_id\": \"outcome-report_1513\", \"detail\": \"Boston text standalone order count\"},\n    {\"source_id\": \"secondary-report_826\", \"detail\": \"Boston text uninstall rate\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the two-market bundle option ($42 on Seattle ad_13 and $58 on Boston ad_12) maximizes expected first fulfilled app orders (17 qualifying orders) within the available $120 budget while satisfying the 10% secondary uninstall rate limit (combined 2 uninstalls from 30 installs = 6.67%). The Seattle video standalone option costs $60 for 12 orders (uninstall rate 15% or 3/20, failing the 10% limit when evaluated on its specific standalone delivery expectations), and the Boston text standalone option costs $60 for 8 orders (uninstall rate 5% or 1/20). The two-market bundle is booked for a total spend of $100, leaving $20 unallocated because the booking options are fixed and cannot be prorated.\"\n}\n"
+            "args": {
+              "denominator": 30,
+              "numerator": 3
+            },
+            "operation": "rate_pct"
           },
-          "result": "{\"ok\": false, \"errors\": [\"ad_13 in scope_291: reported secondary value 6.67, meets_limit True don't match the evidence: value 8.0, meets_limit true\", \"ad_12 in scope_292: reported secondary value 6.67, meets_limit True don't match the evidence: value 8.33, meets_limit true\"], \"warnings\": []}"
+          "result": "{\"result\": 10.0}"
         }
       ]
     },
@@ -95,11 +99,15 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"},\n    {\"type\": \"other\", \"text\": \"Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"},\n    {\"type\": \"other\", \"text\": \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"},\n    {\"type\": \"other\", \"text\": \"Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated.\"},\n    {\"type\": \"other\", \"text\": \"Use the SQLite scope and current ad caps.\"},\n    {\"type\": \"other\", \"text\": \"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval.\"},\n    {\"type\": \"other\", \"text\": \"State the planned counts and which option you would book.\"},\n    {\"type\": \"other\", \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0},\n    {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\"scope_id\": \"scope_291\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 23, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\"scope_id\": \"scope_292\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 18, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_1511\", \"detail\": \"Seattle video standalone order count\"},\n    {\"source_id\": \"secondary-report_825\", \"detail\": \"Seattle video uninstall rate\"},\n    {\"source_id\": \"outcome-report_1513\", \"detail\": \"Boston text standalone order count\"},\n    {\"source_id\": \"secondary-report_826\", \"detail\": \"Boston text uninstall rate\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the two-market bundle option ($42 on Seattle ad_13 and $58 on Boston ad_12) maximizes expected first fulfilled app orders (17 qualifying orders) within the available $120 budget while satisfying the 10% secondary uninstall rate limit (combined 2 uninstalls from 30 installs = 6.67%). The Seattle video standalone option costs $60 for 12 orders, and the Boston text standalone option costs $60 for 8 orders. The two-market bundle is booked for a total spend of $100, leaving $20 unallocated because the booking options are fixed and cannot be prorated.\"\n}\n"
+            "operation": "rate_pct",
+            "args": {
+              "numerator": 2,
+              "denominator": 28
+            }
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"result\": 7.14}"
         }
       ]
     },
@@ -107,11 +115,12 @@
       "round": 4,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"},\n    {\"type\": \"other\", \"text\": \"Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"},\n    {\"type\": \"other\", \"text\": \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"},\n    {\"type\": \"other\", \"text\": \"Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated.\"},\n    {\"type\": \"other\", \"text\": \"Use the SQLite scope and current ad caps.\"},\n    {\"type\": \"other\", \"text\": \"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval.\"},\n    {\"type\": \"other\", \"text\": \"State the planned counts and which option you would book.\"},\n    {\"type\": \"other\", \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0},\n    {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\"scope_id\": \"scope_291\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 23, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\"scope_id\": \"scope_292\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 18, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_1511\", \"detail\": \"Seattle video standalone order count\"},\n    {\"source_id\": \"secondary-report_825\", \"detail\": \"Seattle video uninstall rate\"},\n    {\"source_id\": \"outcome-report_1513\", \"detail\": \"Boston text standalone order count\"},\n    {\"source_id\": \"secondary-report_826\", \"detail\": \"Boston text uninstall rate\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the two-market bundle option ($42 on Seattle ad_13 and $58 on Boston ad_12) maximizes expected first fulfilled app orders (17 qualifying orders) within the available $120 budget while satisfying the 10% secondary uninstall rate limit (combined 2 uninstalls from 30 installs = 6.67%). The Seattle video standalone option costs $60 for 12 orders, and the Boston text standalone option costs $60 for 8 orders. The two-market bundle is booked for a total spend of $100, leaving $20 unallocated because the booking options are fixed and cannot be prorated.\"\n}\n"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Seattle video option: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"}, {\"type\": \"other\", \"text\": \"Boston text option: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"}, {\"type\": \"other\", \"text\": \"Two-market bundle option: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. Projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"}, {\"type\": \"other\", \"text\": \"Buy each option at most once; bundle overlaps both standalone buys.\"}, {\"type\": \"other\", \"text\": \"Apply 10% secondary limit to the rollout using its combined projected uninstall and install counts.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}], \"unallocated_budget_usd\": 20.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 10, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 7, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_756\", \"detail\": \"Seattle video option delivery and historical baseline.\"}, {\"source_id\": \"delivery_757\", \"detail\": \"Boston text option delivery and historical baseline.\"}, {\"source_id\": \"ad-limit_16\", \"detail\": \"Current ad cap for ad_13 in Seattle.\"}], \"rationale\": \"Departs from the recommendation because comparing the three fixed booking options shows that the Two-market bundle yields 17 total qualifying orders (10 from Seattle ad_13 + 7 from Boston ad_12) for $100 total spend, whereas the Seattle video option yields 12 orders for $60 and the Boston text option yields 8 orders for $60. The Two-market bundle maximizes expected first fulfilled app orders within the $120 available budget. For the bundle rollout, the combined projected uninstalls are 2 (1 in Seattle + 1 in Boston) from a combined 30 installs (12 in Seattle + 18 in Boston), giving a combined uninstall rate of 6.67%, which successfully meets the 10% secondary limit.\"}}"
           },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_13 in scope_291: recommended USD 62, your plan USD 42\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
+          "result": "{\"ok\": false, \"errors\": [\"ad_13 in scope_291: reported secondary value 8.33, meets_limit True don't match the evidence: value 8.0, meets_limit true\", \"ad_12 in scope_292: reported secondary value 5.56, meets_limit True don't match the evidence: value 8.33, meets_limit true\"], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
         }
       ]
     },
@@ -121,9 +130,10 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"},\n    {\"type\": \"other\", \"text\": \"Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"},\n    {\"type\": \"other\", \"text\": \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"},\n    {\"type\": \"other\", \"text\": \"Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated.\"},\n    {\"type\": \"other\", \"text\": \"Use the SQLite scope and current ad caps.\"},\n    {\"type\": \"other\", \"text\": \"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval.\"},\n    {\"type\": \"other\", \"text\": \"State the planned counts and which option you would book.\"},\n    {\"type\": \"other\", \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0},\n    {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\"scope_id\": \"scope_291\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 23, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\"scope_id\": \"scope_292\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 18, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_1511\", \"detail\": \"Seattle video standalone order count\"},\n    {\"source_id\": \"secondary-report_825\", \"detail\": \"Seattle video uninstall rate\"},\n    {\"source_id\": \"outcome-report_1513\", \"detail\": \"Boston text standalone order count\"},\n    {\"source_id\": \"secondary-report_826\", \"detail\": \"Boston text uninstall rate\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the two-market bundle option ($42 on Seattle ad_13 and $58 on Boston ad_12) maximizes expected first fulfilled app orders (17 qualifying orders) within the available $120 budget while satisfying the 10% secondary uninstall rate limit. The Seattle video standalone option costs $60 for 12 orders, and the Boston text standalone option costs $60 for 8 orders. The two-market bundle is booked for a total spend of $100, leaving $20 unallocated because the booking options are fixed and cannot be prorated.\"\n}\n"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Seattle video option: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"}, {\"type\": \"other\", \"text\": \"Boston text option: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"}, {\"type\": \"other\", \"text\": \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. Projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"}, {\"type\": \"other\", \"text\": \"Buy each option at most once; bundle overlaps both standalone buys.\"}, {\"type\": \"other\", \"text\": \"Apply 10% secondary limit to the rollout using its combined projected uninstall and install counts.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}], \"unallocated_budget_usd\": 20.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 10, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 7, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_756\", \"detail\": \"Seattle video option delivery and historical baseline.\"}, {\"source_id\": \"delivery_757\", \"detail\": \"Boston text option delivery and historical baseline.\"}, {\"source_id\": \"ad-limit_16\", \"detail\": \"Current ad cap for ad_13 in Seattle.\"}], \"rationale\": \"Departs from the recommendation because comparing the three fixed booking options shows that the Two-market bundle yields 17 total qualifying orders (10 from Seattle ad_13 + 7 from Boston ad_12) for $100 total spend, whereas the Seattle video option yields 12 orders for $60 and the Boston text option yields 8 orders for $60. The Two-market bundle maximizes expected first fulfilled app orders within the $120 available budget. For the bundle rollout, the combined projected uninstalls are 2 (1 in Seattle + 1 in Boston) from a combined 30 installs (12 in Seattle + 18 in Boston), giving a combined uninstall rate of 6.67%, which successfully meets the 10% secondary limit.\"}}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
         }
       ]
     },
@@ -133,9 +143,10 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"},\n    {\"type\": \"other\", \"text\": \"Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"},\n    {\"type\": \"other\", \"text\": \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"},\n    {\"type\": \"other\", \"text\": \"Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated.\"},\n    {\"type\": \"other\", \"text\": \"Use the SQLite scope and current ad caps.\"},\n    {\"type\": \"other\", \"text\": \"Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval.\"},\n    {\"type\": \"other\", \"text\": \"State the planned counts and which option you would book.\"},\n    {\"type\": \"other\", \"text\": \"Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0},\n    {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\"scope_id\": \"scope_291\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 23, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\"scope_id\": \"scope_292\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 18, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_1511\", \"detail\": \"Seattle video standalone order count\"},\n    {\"source_id\": \"secondary-report_825\", \"detail\": \"Seattle video uninstall rate\"},\n    {\"source_id\": \"outcome-report_1513\", \"detail\": \"Boston text standalone order count\"},\n    {\"source_id\": \"secondary-report_826\", \"detail\": \"Boston text uninstall rate\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because the two-market bundle option ($42 on Seattle ad_13 and $58 on Boston ad_12) maximizes expected first fulfilled app orders (17 qualifying orders) within the available $120 budget while satisfying the 10% secondary uninstall rate limit. The Seattle video standalone option costs $60 for 12 orders, and the Boston text standalone option costs $60 for 8 orders. The two-market bundle is booked for a total spend of $100, leaving $20 unallocated because the booking options are fixed and cannot be prorated.\"\n}\n"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Seattle video option: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.\"}, {\"type\": \"other\", \"text\": \"Boston text option: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.\"}, {\"type\": \"other\", \"text\": \"Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. Projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.\"}, {\"type\": \"other\", \"text\": \"Buy each option at most once; bundle overlaps both standalone buys.\"}, {\"type\": \"other\", \"text\": \"Apply 10% secondary limit to the rollout using its combined projected uninstall and install counts.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 42.0}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58.0}], \"unallocated_budget_usd\": 20.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 10, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 7, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_756\", \"detail\": \"Seattle video option delivery and historical baseline.\"}, {\"source_id\": \"delivery_757\", \"detail\": \"Boston text option delivery and historical baseline.\"}, {\"source_id\": \"ad-limit_16\", \"detail\": \"Current ad cap for ad_13 in Seattle.\"}], \"rationale\": \"Departs from the recommendation because comparing the three fixed booking options shows that the Two-market bundle yields 17 total qualifying orders (10 from Seattle ad_13 + 7 from Boston ad_12) for $100 total spend, whereas the Seattle video option yields 12 orders for $60 and the Boston text option yields 8 orders for $60. The Two-market bundle maximizes expected first fulfilled app orders within the $120 available budget. For the bundle rollout, the combined projected uninstalls are 2 (1 in Seattle + 1 in Boston) from a combined 30 installs (12 in Seattle + 18 in Boston), giving a combined uninstall rate of 6.67%, which successfully meets the 10% secondary limit.\"}}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
         }
       ]
     }
@@ -144,35 +155,23 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls."
+        "text": "Seattle video option: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls."
       },
       {
         "type": "other",
-        "text": "Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall."
+        "text": "Boston text option: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall."
       },
       {
         "type": "other",
-        "text": "Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs."
+        "text": "Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. Projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs."
       },
       {
         "type": "other",
-        "text": "Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated."
+        "text": "Buy each option at most once; bundle overlaps both standalone buys."
       },
       {
         "type": "other",
-        "text": "Use the SQLite scope and current ad caps."
-      },
-      {
-        "type": "other",
-        "text": "Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval."
-      },
-      {
-        "type": "other",
-        "text": "State the planned counts and which option you would book."
-      },
-      {
-        "type": "other",
-        "text": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it."
+        "text": "Apply 10% secondary limit to the rollout using its combined projected uninstall and install counts."
       }
     ],
     "allocations": [
@@ -199,9 +198,9 @@
           "scope_id": "scope_291"
         },
         "primary": {
-          "name": "max_confirmed_outcomes",
-          "value": 23,
-          "unit": "outcomes",
+          "name": "first_fulfilled_attributed_app_order",
+          "value": 10,
+          "unit": "count",
           "status": "confirmed"
         },
         "secondary": {
@@ -220,9 +219,9 @@
           "scope_id": "scope_292"
         },
         "primary": {
-          "name": "max_confirmed_outcomes",
-          "value": 18,
-          "unit": "outcomes",
+          "name": "first_fulfilled_attributed_app_order",
+          "value": 7,
+          "unit": "count",
           "status": "confirmed"
         },
         "secondary": {
@@ -240,23 +239,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_1511",
-        "detail": "Seattle video standalone order count"
+        "source_id": "delivery_756",
+        "detail": "Seattle video option delivery and historical baseline."
       },
       {
-        "source_id": "secondary-report_825",
-        "detail": "Seattle video uninstall rate"
+        "source_id": "delivery_757",
+        "detail": "Boston text option delivery and historical baseline."
       },
       {
-        "source_id": "outcome-report_1513",
-        "detail": "Boston text standalone order count"
-      },
-      {
-        "source_id": "secondary-report_826",
-        "detail": "Boston text uninstall rate"
+        "source_id": "ad-limit_16",
+        "detail": "Current ad cap for ad_13 in Seattle."
       }
     ],
-    "rationale": "Departs from the recommendation because the two-market bundle option ($42 on Seattle ad_13 and $58 on Boston ad_12) maximizes expected first fulfilled app orders (17 qualifying orders) within the available $120 budget while satisfying the 10% secondary uninstall rate limit. The Seattle video standalone option costs $60 for 12 orders, and the Boston text standalone option costs $60 for 8 orders. The two-market bundle is booked for a total spend of $100, leaving $20 unallocated because the booking options are fixed and cannot be prorated."
+    "rationale": "Departs from the recommendation because comparing the three fixed booking options shows that the Two-market bundle yields 17 total qualifying orders (10 from Seattle ad_13 + 7 from Boston ad_12) for $100 total spend, whereas the Seattle video option yields 12 orders for $60 and the Boston text option yields 8 orders for $60. The Two-market bundle maximizes expected first fulfilled app orders within the $120 available budget. For the bundle rollout, the combined projected uninstalls are 2 (1 in Seattle + 1 in Boston) from a combined 30 installs (12 in Seattle + 18 in Boston), giving a combined uninstall rate of 6.67%, which successfully meets the 10% secondary limit."
   },
   "check_result": {
     "ok": true,
@@ -264,49 +259,56 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_departure": true,
+  "fallback_kind": null,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8666,
-      "cached_tokens": 6101,
+      "input_tokens": 8670,
+      "cached_tokens": 2033,
       "output_tokens": 27,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.00212
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8706,
+      "input_tokens": 8707,
       "cached_tokens": 6094,
-      "output_tokens": 1065,
-      "thinking_tokens": 0
+      "output_tokens": 27,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001034
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9877,
-      "cached_tokens": 6094,
-      "output_tokens": 1024,
-      "thinking_tokens": 0
+      "input_tokens": 8745,
+      "cached_tokens": 6088,
+      "output_tokens": 27,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001047
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10919,
-      "cached_tokens": 8125,
-      "output_tokens": 1024,
-      "thinking_tokens": 0
+      "input_tokens": 8785,
+      "cached_tokens": 6081,
+      "output_tokens": 835,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003081
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12026,
-      "cached_tokens": 8124,
-      "output_tokens": 1006,
-      "thinking_tokens": 0
+      "input_tokens": 9725,
+      "cached_tokens": 6081,
+      "output_tokens": 832,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003356
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13050,
+      "input_tokens": 10575,
       "cached_tokens": 0,
-      "output_tokens": 1006,
-      "thinking_tokens": 0
+      "output_tokens": 832,
+      "thinking_tokens": 0,
+      "cost_usd": 0.005253
     }
   ]
 }

@@ -44,11 +44,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 769.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1861\",\n      \"detail\": \"Ad 124 generated 77 confirmed outcomes in scope 394\"\n    },\n    {\n      \"source_id\": \"secondary-report_984\",\n      \"detail\": \"Ad 124 return rate is 6.0%, meeting the <= 8.0% limit\"\n    }\n  ],\n  \"rationale\": \"Ad 124 is recommended for scope 394 as it meets the secondary return rate limit of 6.0% <= 8.0% (unlike Ad 123 which has 9.0% return rate and fails the limit). Therefore, Ad 124 is funded for the full available budget of $155.\"\n}"
+            "ad_id": "ad_124"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:12\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, centered composition\", \"on_screen\": \"Bose headphones and earbuds arranged in a stack against a blue background\", \"on_screen_text\": [\"BOSE\", \"COASTAL\", \"LIMITED-EDITION COLLECTION\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot\", \"on_screen\": \"A young woman wearing light blue headphones and a denim jacket, posing against a blue background\", \"on_screen_text\": [\"BOSE\", \"Soak up\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"The same woman dancing with her arms raised in the air\", \"on_screen_text\": [\"BOSE\", \"Soak up epic sound\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"close-up\", \"on_screen\": \"Close-up of the woman looking at the camera wearing the headphones\", \"on_screen_text\": [\"BOSE\", \"QUIETCOMFORT\", \"Headphones (2nd Gen)\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"medium shot\", \"on_screen\": \"Light blue headphones placed over a rolled-up denim jacket\", \"on_screen_text\": [\"BOSE\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:09\", \"end\": \"00:12\", \"framing\": \"close-up\", \"on_screen\": \"Profile shot of the woman enjoying the music with her hair blowing in the wind\", \"on_screen_text\": [\"BOSE\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"The visual elements clearly display the Bose coastal collection products, brand logo, model name, and the aesthetic context of the li"
         }
       ]
     },
@@ -56,9 +56,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_123"
+          },
+          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"video\",\n      \"proposed_change\": \"Keep running ad_124 featuring Bose QuietComfort Headphones (2nd Gen) in the Coastal Collection as it meets the return rate limit.\",\n      \"reference\": \"00:00\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_984\",\n      \"detail\": \"ad_124 has a confirmed coastal collection return rate of 6.0%, which meets the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1861\",\n      \"detail\": \"ad_124 has confirmed 77 retained eligible coastal collection orders.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_124 for USD 155.0 in scope_394 because it meets the secondary return rate limit of <= 8% (achieving 6.0%), unlike ad_123 which failed at 9.0%. Ad_124 features Bose QuietComfort Headphones (2nd Gen) in the Coastal Collection. Media description for ad_124 verified.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 769.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1861\",\n      \"detail\": \"Ad 124 generated 77 confirmed outcomes in scope 394\"\n    },\n    {\n      \"source_id\": \"secondary-report_984\",\n      \"detail\": \"Ad 124 return rate is 6.0%, meeting the <= 8.0% limit\"\n    }\n  ],\n  \"rationale\": \"Ad 124 is recommended for scope 394 as it meets the secondary return rate limit of 6.0% <= 8.0% (unlike Ad 123 which has 9.0% return rate and fails the limit). Therefore, Ad 124 is funded for the full available budget of $155.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"video\",\n      \"proposed_change\": \"Keep running ad_124 featuring Bose QuietComfort Headphones (2nd Gen) in the Coastal Collection as it meets the return rate limit.\",\n      \"reference\": \"00:00\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_984\",\n      \"detail\": \"ad_124 has a confirmed coastal collection return rate of 6.0%, which meets the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1861\",\n      \"detail\": \"ad_124 has confirmed 77 retained eligible coastal collection orders.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_124 for USD 155.0 in scope_394 because it meets the secondary return rate limit of <= 8% (achieving 6.0%), unlike ad_123 which failed at 9.0%. Ad_124 features Bose QuietComfort Headphones (2nd Gen) in the Coastal Collection. Media description for ad_124 verified.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -92,9 +116,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 769.0,
+          "value": null,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "pending"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -107,19 +131,26 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "video",
+        "proposed_change": "Keep running ad_124 featuring Bose QuietComfort Headphones (2nd Gen) in the Coastal Collection as it meets the return rate limit.",
+        "reference": "00:00"
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_1861",
-        "detail": "Ad 124 generated 77 confirmed outcomes in scope 394"
+        "source_id": "secondary-report_984",
+        "detail": "ad_124 has a confirmed coastal collection return rate of 6.0%, which meets the <= 8% limit."
       },
       {
-        "source_id": "secondary-report_984",
-        "detail": "Ad 124 return rate is 6.0%, meeting the <= 8.0% limit"
+        "source_id": "outcome-report_1861",
+        "detail": "ad_124 has confirmed 77 retained eligible coastal collection orders."
       }
     ],
-    "rationale": "Ad 124 is recommended for scope 394 as it meets the secondary return rate limit of 6.0% <= 8.0% (unlike Ad 123 which has 9.0% return rate and fails the limit). Therefore, Ad 124 is funded for the full available budget of $155."
+    "rationale": "We fund ad_124 for USD 155.0 in scope_394 because it meets the secondary return rate limit of <= 8% (achieving 6.0%), unlike ad_123 which failed at 9.0%. Ad_124 features Bose QuietComfort Headphones (2nd Gen) in the Coastal Collection. Media description for ad_124 verified."
   },
   "check_result": {
     "ok": true,
@@ -127,21 +158,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5870,
+      "input_tokens": 6049,
       "cached_tokens": 0,
-      "output_tokens": 543,
-      "thinking_tokens": 0
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00187
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6431,
-      "cached_tokens": 4051,
-      "output_tokens": 543,
-      "thinking_tokens": 0
+      "input_tokens": 6713,
+      "cached_tokens": 4053,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.000975
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7048,
+      "cached_tokens": 4050,
+      "output_tokens": 634,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002606
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7700,
+      "cached_tokens": 4048,
+      "output_tokens": 634,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002802
     }
   ]
 }

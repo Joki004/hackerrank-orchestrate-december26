@@ -41,11 +41,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 11\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1911\",\n      \"detail\": \"Confirmed 22 outcomes for ad_50 in scope_408 (exceeding min_outcomes requirement of 11)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1004\",\n      \"detail\": \"Confirmed late_gift_delivery_rate of 6.06% for ad_50 meeting the limit <= 8.0%\"\n    }\n  ],\n  \"rationale\": \"We commit the full $125 budget to ad_50 in scope_408, following the recommendation. Ad_50 has 22 confirmed outcomes (exceeding the required minimum of 11) and meets the secondary limit with a late gift delivery rate of 6.06%.\"\n}"
+            "ad_id": "ad_50"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:15\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, static, doll family on a grass with a house and trees in the background\", \"on_screen\": \"a family of Calico Critters doll figures standing in front of a toy dollhouse\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\": null, \"other\": \"lively pop music, group of kids singing \\\"Calico Critters\\\"\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium-close up, static, boy playing with the dollhouse door\", \"on_screen\": \"a boy playing with the front door of the dollhouse\", \"on_screen_text\": [\"*Actual product may differ in design and specifications\"], \"audio\": {\"voiceover\": \"Hi, I'm Freya!\", \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium-close up, static, girl looking at the dollhouse\", \"on_screen\": \"a girl smiling and looking at the dollhouse\", \"on_screen_text\": [\"*Actual product may differ in design and specifications\"], \"audio\": {\"voiceover\": \"Red Roof Cozy Cottage is a lovely two-story dollhouse.\", \"other\": \"music\"}}, {\"start\": \"00:06\", \"end\": \"00:09\", \"framing\": \"medium-close up, grid of four scenes\", \"on_screen\": \"different rooms of the dollhouse with furniture and doll figures\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"So many fun things to do at the house.\", \"other\": \"music\"}}, {\"start\": \"00:09\", \"end\": \"00:12\", \"framing\": \"medium-close up, static\", \"on_screen\": \"a girl smiling while holding a rabbit doll figure\", \"on_screen_text\": [\"*Actual product may differ in design and specifications\"], \"audio\": {\"voiceover\": \"Enjoy playing with Freya and with your friends.\", \"other\": \"music\"}}, {\"start\": \"00:12\", \"end\": \"00:15\", \"framing\": \"medium shot, static\", \"on_screen\": \"the product box and the toy dollhouse set\", \"on_screen_text\": [\"Calico Critters\", \"Red Roof Cozy Cotta"
         }
       ]
     },
@@ -53,9 +53,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1911\",\n      \"detail\": \"Ad 50 achieved 22 confirmed unique qualifying outcomes (retained eligible playset orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1004\",\n      \"detail\": \"Ad 50 achieved a confirmed late gift delivery rate of 6.06% (6/99), meeting the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 50 has 22 confirmed qualifying outcomes (retained eligible playset orders), satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option. Its secondary metric late_gift_delivery_rate is 6.06%, which meets the <= 8.0% limit. We fund Ad 50 with the full $125.00 budget in scope_408, following the recommendation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 11\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1911\",\n      \"detail\": \"Confirmed 22 outcomes for ad_50 in scope_408 (exceeding min_outcomes requirement of 11)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1004\",\n      \"detail\": \"Confirmed late_gift_delivery_rate of 6.06% for ad_50 meeting the limit <= 8.0%\"\n    }\n  ],\n  \"rationale\": \"We commit the full $125 budget to ad_50 in scope_408, following the recommendation. Ad_50 has 22 confirmed outcomes (exceeding the required minimum of 11) and meets the secondary limit with a late gift delivery rate of 6.06%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 11 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_408\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1911\",\n      \"detail\": \"Ad 50 achieved 22 confirmed unique qualifying outcomes (retained eligible playset orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1004\",\n      \"detail\": \"Ad 50 achieved a confirmed late gift delivery rate of 6.06% (6/99), meeting the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 50 has 22 confirmed qualifying outcomes (retained eligible playset orders), satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option. Its secondary metric late_gift_delivery_rate is 6.06%, which meets the <= 8.0% limit. We fund Ad 50 with the full $125.00 budget in scope_408, following the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -65,8 +77,8 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "min_outcomes",
-        "value": 11
+        "type": "other",
+        "text": "Require at least 11 confirmed outcomes before funding an unproven option."
       },
       {
         "type": "other",
@@ -111,14 +123,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1911",
-        "detail": "Confirmed 22 outcomes for ad_50 in scope_408 (exceeding min_outcomes requirement of 11)"
+        "detail": "Ad 50 achieved 22 confirmed unique qualifying outcomes (retained eligible playset orders)."
       },
       {
         "source_id": "secondary-report_1004",
-        "detail": "Confirmed late_gift_delivery_rate of 6.06% for ad_50 meeting the limit <= 8.0%"
+        "detail": "Ad 50 achieved a confirmed late gift delivery rate of 6.06% (6/99), meeting the <= 8.0% limit."
       }
     ],
-    "rationale": "We commit the full $125 budget to ad_50 in scope_408, following the recommendation. Ad_50 has 22 confirmed outcomes (exceeding the required minimum of 11) and meets the secondary limit with a late gift delivery rate of 6.06%."
+    "rationale": "Ad 50 has 22 confirmed qualifying outcomes (retained eligible playset orders), satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option. Its secondary metric late_gift_delivery_rate is 6.06%, which meets the <= 8.0% limit. We fund Ad 50 with the full $125.00 budget in scope_408, following the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -126,21 +138,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5672,
+      "input_tokens": 5851,
       "cached_tokens": 0,
-      "output_tokens": 562,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001808
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6252,
-      "cached_tokens": 4050,
-      "output_tokens": 562,
-      "thinking_tokens": 0
+      "input_tokens": 6627,
+      "cached_tokens": 4053,
+      "output_tokens": 579,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002341
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7224,
+      "cached_tokens": 4051,
+      "output_tokens": 579,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002521
     }
   ]
 }

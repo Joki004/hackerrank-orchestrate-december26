@@ -49,9 +49,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_97"
+          },
+          "result": "{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"The image features two models in a vintage-themed room. On the left, a woman stands near a wooden table holding a boombox. On the right, a man wearing Puma gear sits on a speaker. A Puma logo is in the top-left corner, and a cart is in the background on the right.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a dark top, a red plaid skirt, and red shoes, standing near the back wall.\"}, {\"description\": \"A man wearing a dark patterned jacket and trousers with orange stripes, an orange shirt, a dark baseball cap, and red-and-yellow sneakers, sitting on a red speaker.\"}], \"product\": \"Puma clothing and footwear\", \"background\": \"A vintage room with beige walls, a wooden table, a boombox, framed posters, and a metal cart with a fan on top.\", \"dominant_colours\": [\"brown\", \"red\", \"beige\", \"blue\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2245\",\n      \"detail\": \"Delivery 2245 in scope_1287 has cost_per_outcome 5.66 USD and seven_day_uninstall_rate 8.51 percent, meeting the limit <= 10.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4718\",\n      \"detail\": \"Confirmed outcome report for fulfilled_first_app_order_from_new_install in delivery_2245.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2272\",\n      \"detail\": \"Confirmed secondary report for seven_day_uninstall_rate in delivery_2245.\"\n    },\n    {\n      \"source_id\": \"delivery_2248\",\n      \"detail\": \"Delivery 2248 in scope_1286 is ineligible as a past report reference extract without complete outcomes.\"\n    }\n  ],\n  \"rationale\": \"delivery_2248 is a past campaign reference extract (from scope_1286, which is marked as ineligible with max_spend_usd null and eligible 0) and does not provide a usable computed cost per outcome or complete outcome data for benchmark purposes. We fund scope_1287, the eligible scope, allocating the full budget of 130.0 USD to ad_97 following the recommendation, as ad_97 achieves a lower cost per outcome (5.66 USD) than ad_98 (7.93 USD) while both meet the seven-day uninstall rate limit of <= 10.0% (ad_97 at 8.51%, ad_98 at 7.84%).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2248 as the reference extract for this review to assess whether past campaign reports give a usable benchmark.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1287\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"image\",\n      \"proposed_change\": \"Keep current image showing two models in a vintage-themed room with Puma apparel.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2248\",\n      \"detail\": \"Delivery 2248 is from a past campaign (scope_1286) with unavailable outcome metrics and partial reporting windows, meaning it does not provide a usable benchmark for this client.\"\n    },\n    {\n      \"source_id\": \"delivery_2245\",\n      \"detail\": \"Delivery 2245 achieved a confirmed cost per fulfilled first app order of USD 5.66 and a seven-day uninstall rate of 8.51% (meeting the <= 10.0% limit).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4718\",\n      \"detail\": \"Confirmed 168 fulfilled first app orders from new installs for ad_97 in scope_1287.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2272\",\n      \"detail\": \"Confirmed 48 uninstalls out of 564 new app installs (8.51%) for delivery_2245.\"\n    }\n  ],\n  \"rationale\": \"Reviewing delivery_2248 as a reference extract shows that it lacks confirmed outcome data (cost per outcome and secondary rate are unavailable due to partial session denominator reporting and no settled outcomes), meaning past campaign reports like delivery_2248 do not give a usable benchmark for this client. For active spending, scope_1287 is the only eligible scope with max_spend_usd of 130.0 USD. Following the recommendation, ad_97 is funded in scope_1287 with the full available budget of 130.0 USD. Media description for ad_97 was verified (lifestyle image of two models in a vintage-themed room with Puma gear). Ad_97 achieved a cost per outcome of USD 5.66 and a 7-day uninstall rate of 8.51%, which satisfies the <= 10.0% limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -62,11 +74,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
-      },
-      {
-        "type": "other",
-        "text": "Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad."
+        "text": "Use delivery_2248 as the reference extract for this review to assess whether past campaign reports give a usable benchmark."
       },
       {
         "type": "audit_floor",
@@ -108,27 +116,34 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "image",
+        "proposed_change": "Keep current image showing two models in a vintage-themed room with Puma apparel.",
+        "reference": null
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_2248",
+        "detail": "Delivery 2248 is from a past campaign (scope_1286) with unavailable outcome metrics and partial reporting windows, meaning it does not provide a usable benchmark for this client."
+      },
+      {
         "source_id": "delivery_2245",
-        "detail": "Delivery 2245 in scope_1287 has cost_per_outcome 5.66 USD and seven_day_uninstall_rate 8.51 percent, meeting the limit <= 10.0."
+        "detail": "Delivery 2245 achieved a confirmed cost per fulfilled first app order of USD 5.66 and a seven-day uninstall rate of 8.51% (meeting the <= 10.0% limit)."
       },
       {
         "source_id": "outcome-report_4718",
-        "detail": "Confirmed outcome report for fulfilled_first_app_order_from_new_install in delivery_2245."
+        "detail": "Confirmed 168 fulfilled first app orders from new installs for ad_97 in scope_1287."
       },
       {
         "source_id": "secondary-report_2272",
-        "detail": "Confirmed secondary report for seven_day_uninstall_rate in delivery_2245."
-      },
-      {
-        "source_id": "delivery_2248",
-        "detail": "Delivery 2248 in scope_1286 is ineligible as a past report reference extract without complete outcomes."
+        "detail": "Confirmed 48 uninstalls out of 564 new app installs (8.51%) for delivery_2245."
       }
     ],
-    "rationale": "delivery_2248 is a past campaign reference extract (from scope_1286, which is marked as ineligible with max_spend_usd null and eligible 0) and does not provide a usable computed cost per outcome or complete outcome data for benchmark purposes. We fund scope_1287, the eligible scope, allocating the full budget of 130.0 USD to ad_97 following the recommendation, as ad_97 achieves a lower cost per outcome (5.66 USD) than ad_98 (7.93 USD) while both meet the seven-day uninstall rate limit of <= 10.0% (ad_97 at 8.51%, ad_98 at 7.84%)."
+    "rationale": "Reviewing delivery_2248 as a reference extract shows that it lacks confirmed outcome data (cost per outcome and secondary rate are unavailable due to partial session denominator reporting and no settled outcomes), meaning past campaign reports like delivery_2248 do not give a usable benchmark for this client. For active spending, scope_1287 is the only eligible scope with max_spend_usd of 130.0 USD. Following the recommendation, ad_97 is funded in scope_1287 with the full available budget of 130.0 USD. Media description for ad_97 was verified (lifestyle image of two models in a vintage-themed room with Puma gear). Ad_97 achieved a cost per outcome of USD 5.66 and a 7-day uninstall rate of 8.51%, which satisfies the <= 10.0% limit."
   },
   "check_result": {
     "ok": true,
@@ -136,14 +151,24 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6559,
-      "cached_tokens": 2029,
-      "output_tokens": 847,
-      "thinking_tokens": 0
+      "input_tokens": 6738,
+      "cached_tokens": 0,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002074
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7044,
+      "cached_tokens": 4055,
+      "output_tokens": 924,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003328
     }
   ]
 }

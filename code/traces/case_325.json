@@ -71,9 +71,9 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Scope 1237 is not eligible (eligible: 0)\"},\n    {\"type\": \"other\", \"text\": \"Scope 1239 is not eligible (eligible: 0)\"},\n    {\"type\": \"other\", \"text\": \"Scope 1238 max spend is 120.0 USD\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1237\"\n      },\n      \"allocation_usd\": 0.0\n    }\n  ],\n  \"unallocated_budget_usd\": 120.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [],\n  \"rationale\": \"delivery_2180 has unavailable cost_per_outcome and secondary rate status, so it does not give a usable benchmark. Only scope_1238 is eligible. However, budget allocation is 0 because...\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2180 as the reference extract for this review.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4573\",\n      \"detail\": \"Confirmed unique confirmed AI factory guide downloads for delivery_2177 (ad_46)\"\n    },\n    {\n      \"source_id\": \"secondary-report_2215\",\n      \"detail\": \"Failed guide delivery rate for delivery_2177 (ad_46) is 4.08%\"\n    },\n    {\n      \"source_id\": \"outcome-report_4579\",\n      \"detail\": \"Delivery_2180 reference extract has unavailable outcomes due to partial export/incomplete session data\"\n    }\n  ],\n  \"rationale\": \"Delivery_2180 is not a usable benchmark because its final day is a partial export and its computed outcome status is unavailable. We allocate the full scope cap of USD 120.0 to ad_46 in scope_1238, which achieved a confirmed cost per outcome of USD 4.86 and a failed guide delivery rate of 4.08% (meeting the limit <= 8.0%).\"\n}"
           },
-          "result": "{\"ok\": false, \"errors\": [\"Allocation must be a positive number: {'ad_variant_id': 'ad_46', 'scope': {'scope_id': 'scope_1237'}, 'allocation_usd': 0.0}\", \"scope_1237 is not eligible for funding\", \"ad_46 in scope_1237: add a decision_metrics entry with secondary value null, meets_limit null\"], \"warnings\": [\"ad_46 in scope_1237: no secondary result available at as_of\"]}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -81,21 +81,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Scope 1237 is not eligible (eligible: 0)\"},\n    {\"type\": \"other\", \"text\": \"Scope 1239 is not eligible (eligible: 0)\"},\n    {\"type\": \"other\", \"text\": \"Scope 1238 max spend is 120.0 USD\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep current ad copy for scope_1238 rollout.\",\n      \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2180\",\n      \"detail\": \"delivery_2180 has unavailable outcome and secondary rate metrics, so it does not give a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4573\",\n      \"detail\": \"Confirmed outcomes for ad_46 in scope_1238.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2215\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_46 in scope_1238 meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"delivery_2180 does not provide a usable benchmark because its cost per outcome and secondary rate metrics are unavailable (status unavailable). For unique confirmed AI factory guide downloads, we should spend in scope_1238 using ad_46, which is the top-ranked eligible ad with a confirmed cost per outcome of $4.86 and a failed guide delivery rate of 4.08%, meeting the <=8.0% secondary limit. Scope_1237 and scope_1239 are not eligible.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Scope 1237 is not eligible (eligible: 0)\"},\n    {\"type\": \"other\", \"text\": \"Scope 1239 is not eligible (eligible: 0)\"},\n    {\"type\": \"other\", \"text\": \"Scope 1238 max spend is 120.0 USD\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep current ad copy for scope_1238 rollout.\",\n      \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2180\",\n      \"detail\": \"delivery_2180 has unavailable outcome and secondary rate metrics, so it does not give a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4573\",\n      \"detail\": \"Confirmed outcomes for ad_46 in scope_1238.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2215\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_46 in scope_1238 meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"delivery_2180 does not provide a usable benchmark because its cost per outcome and secondary rate metrics are unavailable (status unavailable). For unique confirmed AI factory guide downloads, we should spend in scope_1238 using ad_46, which is the top-ranked eligible ad with a confirmed cost per outcome of $4.86 and a failed guide delivery rate of 4.08%, meeting the <=8.0% secondary limit. Scope_1237 and scope_1239 are not eligible.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2180 as the reference extract for this review.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1238\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4573\",\n      \"detail\": \"Confirmed unique confirmed AI factory guide downloads for delivery_2177 (ad_46)\"\n    },\n    {\n      \"source_id\": \"secondary-report_2215\",\n      \"detail\": \"Failed guide delivery rate for delivery_2177 (ad_46) is 4.08%\"\n    },\n    {\n      \"source_id\": \"outcome-report_4579\",\n      \"detail\": \"Delivery_2180 reference extract has unavailable outcomes due to partial export/incomplete session data\"\n    }\n  ],\n  \"rationale\": \"Delivery_2180 is not a usable benchmark because its final day is a partial export and its computed outcome status is unavailable. We allocate the full scope cap of USD 120.0 to ad_46 in scope_1238, which achieved a confirmed cost per outcome of USD 4.86 and a failed guide delivery rate of 4.08% (meeting the limit <= 8.0%).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -106,15 +94,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Scope 1237 is not eligible (eligible: 0)"
+        "text": "Use delivery_2180 as the reference extract for this review."
       },
       {
         "type": "other",
-        "text": "Scope 1239 is not eligible (eligible: 0)"
-      },
-      {
-        "type": "other",
-        "text": "Scope 1238 max spend is 120.0 USD"
+        "text": "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
       }
     ],
     "allocations": [
@@ -150,30 +134,23 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_46",
-        "element": "ad_copy",
-        "proposed_change": "Keep current ad copy for scope_1238 rollout.",
-        "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make."
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2180",
-        "detail": "delivery_2180 has unavailable outcome and secondary rate metrics, so it does not give a usable benchmark."
-      },
-      {
         "source_id": "outcome-report_4573",
-        "detail": "Confirmed outcomes for ad_46 in scope_1238."
+        "detail": "Confirmed unique confirmed AI factory guide downloads for delivery_2177 (ad_46)"
       },
       {
         "source_id": "secondary-report_2215",
-        "detail": "Confirmed failed guide delivery rate for ad_46 in scope_1238 meeting the limit."
+        "detail": "Failed guide delivery rate for delivery_2177 (ad_46) is 4.08%"
+      },
+      {
+        "source_id": "outcome-report_4579",
+        "detail": "Delivery_2180 reference extract has unavailable outcomes due to partial export/incomplete session data"
       }
     ],
-    "rationale": "delivery_2180 does not provide a usable benchmark because its cost per outcome and secondary rate metrics are unavailable (status unavailable). For unique confirmed AI factory guide downloads, we should spend in scope_1238 using ad_46, which is the top-ranked eligible ad with a confirmed cost per outcome of $4.86 and a failed guide delivery rate of 4.08%, meeting the <=8.0% secondary limit. Scope_1237 and scope_1239 are not eligible."
+    "rationale": "Delivery_2180 is not a usable benchmark because its final day is a partial export and its computed outcome status is unavailable. We allocate the full scope cap of USD 120.0 to ad_46 in scope_1238, which achieved a confirmed cost per outcome of USD 4.86 and a failed guide delivery rate of 4.08% (meeting the limit <= 8.0%)."
   },
   "check_result": {
     "ok": true,
@@ -181,35 +158,32 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6617,
+      "input_tokens": 6796,
       "cached_tokens": 0,
       "output_tokens": 42,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.002144
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7078,
-      "cached_tokens": 4051,
-      "output_tokens": 282,
-      "thinking_tokens": 0
+      "input_tokens": 7257,
+      "cached_tokens": 4052,
+      "output_tokens": 640,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002683
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7492,
-      "cached_tokens": 4048,
-      "output_tokens": 753,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8263,
-      "cached_tokens": 6071,
-      "output_tokens": 753,
-      "thinking_tokens": 0
+      "input_tokens": 7915,
+      "cached_tokens": 4050,
+      "output_tokens": 640,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002881
     }
   ]
 }

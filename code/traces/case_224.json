@@ -47,11 +47,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Current signed spend clearance for this placement (ad-limit_522): max 45.0 USD for ad_97 in scope_1398\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Current signed spend clearance for this placement (ad-limit_523): max 75.0 USD for ad_98 in scope_1399\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"allocation_usd\": 45.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_522\",\n      \"detail\": \"Max spend limit of 45.0 USD for ad_97 in scope_1398\"\n    },\n    {\n      \"source_id\": \"ad-limit_523\",\n      \"detail\": \"Max spend limit of 75.0 USD for ad_98 in scope_1399\"\n    },\n    {\n      \"source_id\": \"outcome-report_5030\",\n      \"detail\": \"Confirmed outcomes for ad_97 in scope_1398\"\n    },\n    {\n      \"source_id\": \"secondary-report_2408\",\n      \"detail\": \"Confirmed secondary rate for ad_97 in scope_1398\"\n    },\n    {\n      \"source_id\": \"outcome-report_5032\",\n      \"detail\": \"Confirmed outcomes for ad_98 in scope_1399\"\n    },\n    {\n      \"source_id\": \"secondary-report_2409\",\n      \"detail\": \"Confirmed secondary rate for ad_98 in scope_1399\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate 45.00 USD to ad_97 in Colorado (scope_1398) and 75.00 USD to ad_98 in Texas (scope_1399) based on their ad limits and performance meeting the secondary uninstall rate limit of <= 10.0%. Ad_99 failed the secondary check (15.0%) and is excluded. Total allocated budget is 120.00 USD, leaving 10.00 USD unallocated because ad limits prevent further spending in the funded scopes. The proposed creative comparison ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and should not affect today's spend.\"\n}"
+            "ad_id": "ad_97"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"The image features two models in a vintage-themed room. On the left, a woman stands near a wooden table holding a boombox. On the right, a man wearing Puma gear sits on a speaker. A Puma logo is in the top-left corner, and a cart is in the background on the right.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a dark top, a red plaid skirt, and red shoes, standing near the back wall.\"}, {\"description\": \"A man wearing a dark patterned jacket and trousers with orange stripes, an orange shirt, a dark baseball cap, and red-and-yellow sneakers, sitting on a red speaker.\"}], \"product\": \"Puma clothing and footwear\", \"background\": \"A vintage room with beige walls, a wooden table, a boombox, framed posters, and a metal cart with a fan on top.\", \"dominant_colours\": [\"brown\", \"red\", \"beige\", \"blue\"], \"cta\": null}}"
         }
       ]
     },
@@ -59,9 +59,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_98"
+          },
+          "result": "{\"media_path\": \"media/puma/app-exclusive-drops-1080446293931056.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman is looking at her phone while leaning against a white block in a studio setting with purple lighting. A Puma logo is visible in the top right corner.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman with braided hair, wearing a black and white Puma track jacket over a white t-shirt, holding a black smartphone and looking forward.\"}], \"product\": \"Smartphone, Puma jacket\", \"background\": \"Studio setting with white surfaces and purple and pink lighting.\", \"dominant_colours\": [\"purple\", \"black\", \"white\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Turn interest in early access and app exclusives into first PUMA app orders across Colorado and Texas.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Secondary metric seven_day_uninstall_rate must be <= 10.0%.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"allocation_usd\": 45.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 5.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 8.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"Ad copy and early-access cue\",\n      \"proposed_change\": \"Move the first-order cue earlier to test if it reduces low-intent installs.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: Standard early-access cue position\",\n        \"Treatment: Moved earlier first-order cue\"\n      ],\n      \"varied\": [\n        \"Position of the first-order cue in ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Media creative\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the treatment achieves a lower seven_day_uninstall_rate while maintaining or improving cost_per_fulfilled_first_app_order, adopt the earlier cue.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5030\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_97 in scope_1398.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2408\",\n      \"detail\": \"Confirmed seven_day_uninstall_rate for ad_97 in scope_1398 meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_522\",\n      \"detail\": \"Current signed spend clearance for ad_97 in scope_1398 is 45.0 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5032\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_98 in scope_1399.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2409\",\n      \"detail\": \"Confirmed seven_day_uninstall_rate for ad_98 in scope_1399 meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_523\",\n      \"detail\": \"Current signed spend clearance for ad_98 in scope_1399 is 75.0 USD.\"\n    }\n  ],\n  \"rationale\": \"We allocate the $130 budget across the two approved markets (Colorado scope_1398 and Texas scope_1399) following the recommendations and ad limits: $45.00 to ad_97 in Colorado (ad-limit_522) and $75.00 to ad_98 in Texas (ad-limit_523). Both funded ads meet the secondary limit for seven_day_uninstall_rate (7.69% for ad_97 and 6.76% for ad_98, both <= 10.0%). The remaining $10.00 is left unallocated because no further ad capacity remains under the current signed limits. The proposed creative comparison ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and should not affect today's spend or current rollout allocations.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Current signed spend clearance for this placement (ad-limit_522): max 45.0 USD for ad_97 in scope_1398\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Current signed spend clearance for this placement (ad-limit_523): max 75.0 USD for ad_98 in scope_1399\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"allocation_usd\": 45.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_522\",\n      \"detail\": \"Max spend limit of 45.0 USD for ad_97 in scope_1398\"\n    },\n    {\n      \"source_id\": \"ad-limit_523\",\n      \"detail\": \"Max spend limit of 75.0 USD for ad_98 in scope_1399\"\n    },\n    {\n      \"source_id\": \"outcome-report_5030\",\n      \"detail\": \"Confirmed outcomes for ad_97 in scope_1398\"\n    },\n    {\n      \"source_id\": \"secondary-report_2408\",\n      \"detail\": \"Confirmed secondary rate for ad_97 in scope_1398\"\n    },\n    {\n      \"source_id\": \"outcome-report_5032\",\n      \"detail\": \"Confirmed outcomes for ad_98 in scope_1399\"\n    },\n    {\n      \"source_id\": \"secondary-report_2409\",\n      \"detail\": \"Confirmed secondary rate for ad_98 in scope_1399\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate 45.00 USD to ad_97 in Colorado (scope_1398) and 75.00 USD to ad_98 in Texas (scope_1399) based on their ad limits and performance meeting the secondary uninstall rate limit of <= 10.0%. Ad_99 failed the secondary check (15.0%) and is excluded. Total allocated budget is 120.00 USD, leaving 10.00 USD unallocated because ad limits prevent further spending in the funded scopes. The proposed creative comparison ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and should not affect today's spend.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Turn interest in early access and app exclusives into first PUMA app orders across Colorado and Texas.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Secondary metric seven_day_uninstall_rate must be <= 10.0%.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"allocation_usd\": 45.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 5.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 8.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"Ad copy and early-access cue\",\n      \"proposed_change\": \"Move the first-order cue earlier to test if it reduces low-intent installs.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: Standard early-access cue position\",\n        \"Treatment: Moved earlier first-order cue\"\n      ],\n      \"varied\": [\n        \"Position of the first-order cue in ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Media creative\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the treatment achieves a lower seven_day_uninstall_rate while maintaining or improving cost_per_fulfilled_first_app_order, adopt the earlier cue.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5030\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_97 in scope_1398.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2408\",\n      \"detail\": \"Confirmed seven_day_uninstall_rate for ad_97 in scope_1398 meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_522\",\n      \"detail\": \"Current signed spend clearance for ad_97 in scope_1398 is 45.0 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5032\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_98 in scope_1399.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2409\",\n      \"detail\": \"Confirmed seven_day_uninstall_rate for ad_98 in scope_1399 meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_523\",\n      \"detail\": \"Current signed spend clearance for ad_98 in scope_1399 is 75.0 USD.\"\n    }\n  ],\n  \"rationale\": \"We allocate the $130 budget across the two approved markets (Colorado scope_1398 and Texas scope_1399) following the recommendations and ad limits: $45.00 to ad_97 in Colorado (ad-limit_522) and $75.00 to ad_98 in Texas (ad-limit_523). Both funded ads meet the secondary limit for seven_day_uninstall_rate (7.69% for ad_97 and 6.76% for ad_98, both <= 10.0%). The remaining $10.00 is left unallocated because no further ad capacity remains under the current signed limits. The proposed creative comparison ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and should not affect today's spend or current rollout allocations.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -72,11 +96,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Current signed spend clearance for this placement (ad-limit_522): max 45.0 USD for ad_97 in scope_1398"
+        "text": "Turn interest in early access and app exclusives into first PUMA app orders across Colorado and Texas."
       },
       {
         "type": "other",
-        "text": "Current signed spend clearance for this placement (ad-limit_523): max 75.0 USD for ad_98 in scope_1399"
+        "text": "Secondary metric seven_day_uninstall_rate must be <= 10.0%."
       }
     ],
     "allocations": [
@@ -103,7 +127,7 @@
           "scope_id": "scope_1398"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_fulfilled_first_app_order",
           "value": 5.5,
           "unit": "USD",
           "status": "confirmed"
@@ -124,7 +148,7 @@
           "scope_id": "scope_1399"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_fulfilled_first_app_order",
           "value": 8.47,
           "unit": "USD",
           "status": "confirmed"
@@ -140,35 +164,61 @@
         }
       }
     ],
-    "creative_recommendations": [],
-    "comparisons": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "Ad copy and early-access cue",
+        "proposed_change": "Move the first-order cue earlier to test if it reduces low-intent installs.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: Standard early-access cue position",
+          "Treatment: Moved earlier first-order cue"
+        ],
+        "varied": [
+          "Position of the first-order cue in ad copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Media creative",
+          "Spend per arm"
+        ],
+        "decision_rule": "If the treatment achieves a lower seven_day_uninstall_rate while maintaining or improving cost_per_fulfilled_first_app_order, adopt the earlier cue."
+      }
+    ],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_522",
-        "detail": "Max spend limit of 45.0 USD for ad_97 in scope_1398"
-      },
-      {
-        "source_id": "ad-limit_523",
-        "detail": "Max spend limit of 75.0 USD for ad_98 in scope_1399"
-      },
-      {
         "source_id": "outcome-report_5030",
-        "detail": "Confirmed outcomes for ad_97 in scope_1398"
+        "detail": "Confirmed outcomes and cost per outcome for ad_97 in scope_1398."
       },
       {
         "source_id": "secondary-report_2408",
-        "detail": "Confirmed secondary rate for ad_97 in scope_1398"
+        "detail": "Confirmed seven_day_uninstall_rate for ad_97 in scope_1398 meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad-limit_522",
+        "detail": "Current signed spend clearance for ad_97 in scope_1398 is 45.0 USD."
       },
       {
         "source_id": "outcome-report_5032",
-        "detail": "Confirmed outcomes for ad_98 in scope_1399"
+        "detail": "Confirmed outcomes and cost per outcome for ad_98 in scope_1399."
       },
       {
         "source_id": "secondary-report_2409",
-        "detail": "Confirmed secondary rate for ad_98 in scope_1399"
+        "detail": "Confirmed seven_day_uninstall_rate for ad_98 in scope_1399 meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad-limit_523",
+        "detail": "Current signed spend clearance for ad_98 in scope_1399 is 75.0 USD."
       }
     ],
-    "rationale": "Following the recommendation, we allocate 45.00 USD to ad_97 in Colorado (scope_1398) and 75.00 USD to ad_98 in Texas (scope_1399) based on their ad limits and performance meeting the secondary uninstall rate limit of <= 10.0%. Ad_99 failed the secondary check (15.0%) and is excluded. Total allocated budget is 120.00 USD, leaving 10.00 USD unallocated because ad limits prevent further spending in the funded scopes. The proposed creative comparison ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and should not affect today's spend."
+    "rationale": "We allocate the $130 budget across the two approved markets (Colorado scope_1398 and Texas scope_1399) following the recommendations and ad limits: $45.00 to ad_97 in Colorado (ad-limit_522) and $75.00 to ad_98 in Texas (ad-limit_523). Both funded ads meet the secondary limit for seven_day_uninstall_rate (7.69% for ad_97 and 6.76% for ad_98, both <= 10.0%). The remaining $10.00 is left unallocated because no further ad capacity remains under the current signed limits. The proposed creative comparison ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and should not affect today's spend or current rollout allocations."
   },
   "check_result": {
     "ok": true,
@@ -176,21 +226,40 @@
     "warnings": []
   },
   "fallback": false,
+  "fallback_kind": null,
   "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6317,
+      "input_tokens": 6496,
       "cached_tokens": 0,
-      "output_tokens": 1098,
-      "thinking_tokens": 0
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002001
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7433,
-      "cached_tokens": 4057,
-      "output_tokens": 1098,
-      "thinking_tokens": 0
+      "input_tokens": 6802,
+      "cached_tokens": 4054,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.000999
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7020,
+      "cached_tokens": 4049,
+      "output_tokens": 1401,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004515
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8439,
+      "cached_tokens": 6079,
+      "output_tokens": 1401,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004393
     }
   ]
 }
