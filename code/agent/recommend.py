@@ -3,6 +3,7 @@
 A recommendation for the model, not a decision: it sees numbers only, so the question, the
 creative or another constraint can still give a reason to choose differently.
 """
+from agent.booking import question_defines_options, recommend_single, single_booking_phrase
 from agent.tools.calculate import (cost_per_outcome, meets_limit, net_value, project_outcomes,
                                    rate_pct)
 
@@ -11,6 +12,15 @@ MIN_USD = 0.01
 
 def recommend(pack):
     request = pack["request"]
+    if question_defines_options(request):
+        return {
+            "objective": request["objective"], "fill_order": [], "no_candidate": [],
+            "no_suggestion": "The question defines the booking options and their counts: compare them "
+                             "and buy the one option with the most projected outcomes that passes the "
+                             "limit. A bundle is one option even if it funds two markets.",
+        }
+    if single_booking_phrase(request):
+        return recommend_single(pack)
     objective = request["objective"]
     budget = request["budget_usd"] or 0.0
     campaign_ads = [a["ad_id"] for a in pack["ads"] if a["ad_source"] == "campaign"]
@@ -46,6 +56,8 @@ def recommend(pack):
 
 def departures(plan, pack):
     """How the plan's allocations differ from the recommendation, one line per (ad, scope)."""
+    if pack["recommendation"].get("no_suggestion"):
+        return []
     suggested, planned = {}, {}
     for scope in pack["recommendation"]["fill_order"]:
         for item in scope["suggested_allocations"]:

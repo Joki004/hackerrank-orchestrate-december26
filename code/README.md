@@ -18,11 +18,15 @@ alternatives are in [DECISIONS.md](DECISIONS.md).
    are excluded; a result not yet known is marked pending. Code computes cost per outcome,
    secondary rates and whether each meets the limit.
 2. **Recommendation** (code, `agent/recommend.py`): ranks the passing ads for the client's
-   objective. The model may depart from it, but must say why.
+   objective. The model may depart from it, but must say why. When the question allows only one
+   booking, it suggests only the best complete option (`agent/booking.py`), or none; when the
+   question itself defines the options, it suggests nothing.
 3. **Agent loop** (model, at most 8 rounds): tools `describe_media`, `get_video_segments`,
    `get_ab_test`, `calculate`, `check_plan`, `submit_plan`. All arithmetic goes through code.
 4. **Rule check** (code, `agent/checks.py`): budget sum, eligible scopes, caps and ad limits, the
-   secondary limit, reported values, and the conditions the model listed from the question. A plan
+   secondary limit, reported values, the conditions the model listed from the question, one booking
+   only where the question's wording requires it, and creative advice aimed at campaign ads. On
+   submit, unknown cited IDs and A/B findings without a `get_ab_test` call are sent back. A plan
    that never passes is replaced by a fallback that spends nothing.
 5. **Trace**: `traces/<case_id>.json` holds every tool call, the final plan and token usage.
 
@@ -40,6 +44,8 @@ Copy-Item code/.env.example code/.env   # then put your GEMINI_API_KEY in code/.
 ```
 
 The key needs a paid-tier Gemini project: a full run makes about 1,400 calls.
+
+code/cache/media/ is included on purpose: it holds the media descriptions the scored run used, so a rerun reads the same media descriptions without new vision calls; deleting it makes the first run regenerate them (~$0.18).
 
 ## Reproduce output.csv
 

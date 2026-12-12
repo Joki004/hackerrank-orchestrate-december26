@@ -2,7 +2,8 @@
 import json
 import re
 
-from agent.checks import TOLERANCE, check_plan, known_ids
+from agent.booking import question_defines_options
+from agent.checks import TOLERANCE, check_plan, collect_ids, known_ids
 from agent.evidence import build_pack
 from agent.recommend import departures
 from agent.config import DEPARTURE
@@ -18,7 +19,6 @@ ARRAY_FIELDS = {  # output column -> (plan key, fields the output guide asks for
     "evidence_refs_json": ("evidence_refs", ("source_id", "detail")),
 }
 STATUSES = {"confirmed", "pending", "unavailable", "partial_window", "projected"}
-ID_PATTERN = re.compile(r"^(?:[a-z_]+-[a-z]*_?\d+|(?:ad|arm|scope|delivery|case|campaign|ab-test)_\d+)$")
 
 
 def check(case_id, row, trace):
@@ -40,8 +40,10 @@ def check(case_id, row, trace):
     notes.extend(w for w in gate["warnings"] if "not in the evidence pack" not in w)
     _check_extra_constraints(plan, pack, errors)
     _check_blocks(plan, pack, errors)
+    _check_choice(plan, pack, errors, notes)
     tool_ids = _tool_ids(calls, pack)
-    _check_citations(plan, pack, tool_ids, errors, notes)
+    read = {c["args"].get("comparison_id") for c in calls if c["tool"] == "get_ab_test"}
+    _check_citations(plan, pack, tool_ids, read & set(pack["ab_tests_available"]), errors, notes)
     _check_metrics(plan, pack, _calculated(calls), errors, notes)
 
     if trace["fallback"]:
@@ -126,6 +128,20 @@ def _check_extra_constraints(plan, pack, errors):
                     errors.append(f"audit_floor {operator} {value}: {alloc['ad_variant_id']} has {rates[0]}")
 
 
+def _check_choice(plan, pack, errors, notes):
+    """Where one booking is allowed, the funded one must be the best projection (or none)."""
+    if question_defines_options(pack["request"]):
+        notes.append("The booking options are defined in the question text: code cannot verify the choice.")
+    if not pack["recommendation"].get("single_booking"):
+        return
+    best = [(item["ad_variant_id"], scope["scope_id"])
+            for scope in pack["recommendation"]["fill_order"] for item in scope["suggested_allocations"]]
+    funded = [(a["ad_variant_id"], a["scope"].get("scope_id")) for a in plan["allocations"]]
+    if sorted(funded) != sorted(best):
+        show = lambda pairs: ", ".join(f"{ad} in {scope}" for ad, scope in pairs) or "nothing"
+        errors.append(f"Chosen booking is not the best projection: funds {show(funded)}, best is {show(best)}")
+
+
 def _check_blocks(plan, pack, errors):
     """Signed indivisible bookings (from the ad limit's own terms) are funded in full or not at all."""
     blocks = {
@@ -169,28 +185,18 @@ def _tool_ids(calls, pack):
     found, as_of = set(), pack["request"]["as_of"]
     ads = {a["ad_id"]: a for a in pack["ads"]}
 
-    def collect(value):
-        if isinstance(value, dict):
-            for item in value.values():
-                collect(item)
-        elif isinstance(value, list):
-            for item in value:
-                collect(item)
-        elif isinstance(value, str) and (ID_PATTERN.match(value) or value.startswith("media/")):
-            found.add(value)
-
     for call in calls:
         args = call["args"]
         if call["tool"] == "get_ab_test" and args.get("comparison_id") in pack["ab_tests_available"]:
-            collect(get_ab_test(args["comparison_id"], as_of))
+            collect_ids(get_ab_test(args["comparison_id"], as_of), found)
         elif call["tool"] == "get_video_segments" and args.get("delivery_id") in pack["video_segments_available"]:
-            collect(get_video_segments(args["delivery_id"], as_of))
+            collect_ids(get_video_segments(args["delivery_id"], as_of), found)
         elif call["tool"] == "describe_media" and args.get("ad_id") in ads:
             found.add(ads[args["ad_id"]]["media_path"])
     return found
 
 
-def _check_citations(plan, pack, tool_ids, errors, notes):
+def _check_citations(plan, pack, tool_ids, read_tests, errors, notes):
     known = known_ids(pack) | tool_ids | set(pack["ab_tests_available"])
     media = {a["media_path"] for a in pack["ads"] if a["media_path"]}
     for ref in plan["evidence_refs"]:
@@ -205,8 +211,8 @@ def _check_citations(plan, pack, tool_ids, errors, notes):
             errors.append(f"Cites {source!r}, which is neither in the evidence pack nor returned by a tool")
     for comparison in plan["comparisons"]:
         cid = comparison.get("comparison_id")
-        if comparison.get("status") == "analyzed" and cid not in pack["ab_tests_available"]:
-            errors.append(f"Analyzed comparison {cid!r} is not a completed test available at as_of")
+        if comparison.get("status") == "analyzed" and cid not in read_tests:
+            errors.append(f"Analyzed comparison {cid!r} was not returned by get_ab_test in this case")
 
 
 def _calculated(calls):

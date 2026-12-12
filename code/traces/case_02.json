@@ -118,11 +118,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"},\n    {\"type\": \"other\", \"text\": \"Scope 35 (Chicago 18-24 Android) is not eligible (`eligible`: 0) and cannot be booked.\"},\n    {\"type\": \"share_cap\", \"ads\": [], \"max_usd\": 0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_54\"}, \"allocation_usd\": 77.0},\n    {\"ad_variant_id\": \"ad_04\", \"scope\": {\"scope_id\": \"scope_40\"}, \"allocation_usd\": 77.0}\n  ],\n  \"unallocated_budget_usd\": 17.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\"scope_id\": \"scope_54\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.74, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_04\",\n      \"scope\": {\"scope_id\": \"scope_40\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.95, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_40\", \"detail\": \"Delivery 20 in scope_35 generated 30 confirmed eligible kit requests.\"},\n    {\"source_id\": \"secondary-report_23\", \"detail\": \"Delivery 20 rejection rate is 18.92% (fails limit <= 8%).\"},\n    {\"source_id\": \"outcome-report_12\", \"detail\": \"Delivery 06 in scope_54 generated 19 confirmed eligible kit requests at $2.74 CPA with 5.0% rejection rate.\"},\n    {\"source_id\": \"outcome-report_32\", \"detail\": \"Delivery 16 in scope_40 generated 19 confirmed eligible kit requests at $3.95 CPA with 5.0% rejection rate.\"}\n  ],\n  \"rationale\": \"The 30 Chicago kit requests came from delivery_20 in scope_35. However, scope_35 has `eligible`: 0, meaning that audience cannot be booked. Relying on the city name alone incorrectly points to scope_35 (or mixes Chicago scopes), whereas the eligible Chicago scope is scope_40 (18+, Android). Following the recommendation, we allocate USD 77.0 to ad_05 in New York City (scope_54) and USD 77.0 to ad_04 in Chicago (scope_40). Remaining budget of USD 17.0 is unallocated because scope caps prevent further spending within the eligible budget of $171.\"\n}"
+            "ad_id": "ad_04"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/ikea/wall-anchoring-dresser-1642332730796213.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman stands to the right pointing to a tall, white chest of drawers with open drawers and items on top, which is tipping forward slightly.\", \"on_screen_text\": [{\"text\": \"Anchoring furniture\\nkeeps homes safer\", \"position\": \"top\", \"from_top_pct\": 14}], \"people\": [\"A mature woman wearing a red cardigan, floral top, and burgundy trousers is standing and gesturing towards the tipping chest of drawers, making a 'no' gesture with her left hand.\"], \"product\": \"A white chest of drawers with open drawers containing clothing and items, topped with a lamp, stuffed animal, and decorative objects.\", \"background\": \"A plain gray studio background with a flat floor surface.\", \"dominant_colours\": [\"white\", \"gray\", \"red\", \"blue\"], \"cta\": null}}"
         }
       ]
     },
@@ -130,9 +130,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_05"
+          },
+          "result": "{\"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A woman stands on the right side of the frame, gesturing toward a white chest of drawers with open drawers on the left, which has items and a lamp on top.\", \"on_screen_text\": [], \"people\": [{\"description\": \"An adult woman wearing a red cardigan, a floral patterned top, and dark pants. She is gesturing toward the drawers with one hand and holding up two fingers with the other hand.\"}], \"product\": {\"name\": \"chest of drawers\", \"description\": \"A white chest of drawers with four open drawers revealing stored items and a stuffed animal perched on the top open drawer. A lamp, picture frame, and decorative items sit on top.\"}, \"background\": \"A simple studio background with a light grey wall and a darker grey floor.\", \"dominant_colours\": [\"white\", \"red\", \"grey\", \"blue\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet from delivery_20 (scope_35)\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_35 is not eligible for booking (eligible: 0)\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_05\"], \"max_usd\": 77.0},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_04\"], \"max_usd\": 77.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_54\"}, \"allocation_usd\": 77.0},\n    {\"ad_variant_id\": \"ad_04\", \"scope\": {\"scope_id\": \"scope_40\"}, \"allocation_usd\": 77.0}\n  ],\n  \"unallocated_budget_usd\": 17.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\"scope_id\": \"scope_54\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.74, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_04\",\n      \"scope\": {\"scope_id\": \"scope_40\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.95, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_40\", \"detail\": \"30 confirmed eligible kit requests came from delivery_20 in scope_35\"},\n    {\"source_id\": \"delivery_20\", \"detail\": \"delivery_20 belongs to scope_35 which has eligible: 0 and cannot be booked\"},\n    {\"source_id\": \"scope_54\", \"detail\": \"New York City scope_54 max_spend_usd is 77.0 USD and ad_05 is allocated 77.0 USD\"},\n    {\"source_id\": \"scope_40\", \"detail\": \"Chicago scope_40 max_spend_usd is 77.0 USD and ad_04 is allocated 77.0 USD\"},\n    {\"source_id\": \"secondary-report_07\", \"detail\": \"ad_05 in scope_54 has a kit_request_rejection_rate of 5.0% which meets the limit of <= 8.0%\"},\n    {\"source_id\": \"secondary-report_18\", \"detail\": \"ad_04 in scope_40 has a kit_request_rejection_rate of 5.0% which meets the limit of <= 8.0%\"}\n  ],\n  \"rationale\": \"The 30 confirmed eligible kit requests came from delivery_20 in scope_35. Checking whether that audience can be booked, scope_35 has 'eligible: 0', meaning this audience cannot be booked, demonstrating why looking at the city name alone gives the wrong answer (since scope_35 is Chicago 18–24 Android, whereas the eligible Chicago scope is scope_40 for 18+). Following the recommendation, we allocate USD 77.0 to ad_05 in New York City (scope_54) and USD 77.0 to ad_04 in Chicago (scope_40), leaving USD 17.0 unallocated out of the $171 budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"},\n    {\"type\": \"other\", \"text\": \"Scope 35 (Chicago 18-24 Android) is not eligible (`eligible`: 0) and cannot be booked.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_54\"}, \"allocation_usd\": 77.0},\n    {\"ad_variant_id\": \"ad_04\", \"scope\": {\"scope_id\": \"scope_40\"}, \"allocation_usd\": 77.0}\n  ],\n  \"unallocated_budget_usd\": 17.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\"scope_id\": \"scope_54\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.74, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_04\",\n      \"scope\": {\"scope_id\": \"scope_40\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.95, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_40\", \"detail\": \"Delivery 20 in scope_35 generated 30 confirmed eligible kit requests.\"},\n    {\"source_id\": \"secondary-report_23\", \"detail\": \"Delivery 20 rejection rate is 18.92% (fails limit <= 8%).\"},\n    {\"source_id\": \"outcome-report_12\", \"detail\": \"Delivery 06 in scope_54 generated 19 confirmed eligible kit requests at $2.74 CPA with 5.0% rejection rate.\"},\n    {\"source_id\": \"outcome-report_32\", \"detail\": \"Delivery 16 in scope_40 generated 19 confirmed eligible kit requests at $3.95 CPA with 5.0% rejection rate.\"}\n  ],\n  \"rationale\": \"The 30 Chicago kit requests came from delivery_20 in scope_35. However, scope_35 has `eligible`: 0, meaning that audience cannot be booked. Relying on the city name alone incorrectly points to scope_35, whereas the eligible Chicago scope is scope_40 (18+, Android). Following the recommendation, we allocate USD 77.0 to ad_05 in New York City (scope_54) and USD 77.0 to ad_04 in Chicago (scope_40). Remaining budget of USD 17.0 is unallocated because scope caps prevent further spending within the available budget of $171.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet from delivery_20 (scope_35)\"},\n    {\"type\": \"other\", \"text\": \"Scope scope_35 is not eligible for booking (eligible: 0)\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_54\"}, \"allocation_usd\": 77.0},\n    {\"ad_variant_id\": \"ad_04\", \"scope\": {\"scope_id\": \"scope_40\"}, \"allocation_usd\": 77.0}\n  ],\n  \"unallocated_budget_usd\": 17.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\"scope_id\": \"scope_54\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.74, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_04\",\n      \"scope\": {\"scope_id\": \"scope_40\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.95, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_40\", \"detail\": \"30 confirmed eligible kit requests came from delivery_20 in scope_35\"},\n    {\"source_id\": \"delivery_20\", \"detail\": \"delivery_20 belongs to scope_35 which has eligible: 0 and cannot be booked\"},\n    {\"source_id\": \"scope_54\", \"detail\": \"New York City scope_54 max_spend_usd is 77.0 USD and ad_05 is allocated 77.0 USD\"},\n    {\"source_id\": \"scope_40\", \"detail\": \"Chicago scope_40 max_spend_usd is 77.0 USD and ad_04 is allocated 77.0 USD\"},\n    {\"source_id\": \"secondary-report_07\", \"detail\": \"ad_05 in scope_54 has a kit_request_rejection_rate of 5.0% which meets the limit of <= 8.0%\"},\n    {\"source_id\": \"secondary-report_18\", \"detail\": \"ad_04 in scope_40 has a kit_request_rejection_rate of 5.0% which meets the limit of <= 8.0%\"}\n  ],\n  \"rationale\": \"The 30 confirmed eligible kit requests came from delivery_20 in scope_35. Checking whether that audience can be booked, scope_35 has 'eligible: 0', meaning this audience cannot be booked, demonstrating why looking at the city name alone gives the wrong answer (since scope_35 is Chicago 18–24 Android, whereas the eligible Chicago scope is scope_40 for 18+). Following the recommendation, we allocate USD 77.0 to ad_05 in New York City (scope_54) and USD 77.0 to ad_04 in Chicago (scope_40), leaving USD 17.0 unallocated out of the $171 budget.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -143,11 +167,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
+        "text": "An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet from delivery_20 (scope_35)"
       },
       {
         "type": "other",
-        "text": "Scope 35 (Chicago 18-24 Android) is not eligible (`eligible`: 0) and cannot be booked."
+        "text": "Scope scope_35 is not eligible for booking (eligible: 0)"
       }
     ],
     "allocations": [
@@ -216,22 +240,30 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_40",
-        "detail": "Delivery 20 in scope_35 generated 30 confirmed eligible kit requests."
+        "detail": "30 confirmed eligible kit requests came from delivery_20 in scope_35"
       },
       {
-        "source_id": "secondary-report_23",
-        "detail": "Delivery 20 rejection rate is 18.92% (fails limit <= 8%)."
+        "source_id": "delivery_20",
+        "detail": "delivery_20 belongs to scope_35 which has eligible: 0 and cannot be booked"
       },
       {
-        "source_id": "outcome-report_12",
-        "detail": "Delivery 06 in scope_54 generated 19 confirmed eligible kit requests at $2.74 CPA with 5.0% rejection rate."
+        "source_id": "scope_54",
+        "detail": "New York City scope_54 max_spend_usd is 77.0 USD and ad_05 is allocated 77.0 USD"
       },
       {
-        "source_id": "outcome-report_32",
-        "detail": "Delivery 16 in scope_40 generated 19 confirmed eligible kit requests at $3.95 CPA with 5.0% rejection rate."
+        "source_id": "scope_40",
+        "detail": "Chicago scope_40 max_spend_usd is 77.0 USD and ad_04 is allocated 77.0 USD"
+      },
+      {
+        "source_id": "secondary-report_07",
+        "detail": "ad_05 in scope_54 has a kit_request_rejection_rate of 5.0% which meets the limit of <= 8.0%"
+      },
+      {
+        "source_id": "secondary-report_18",
+        "detail": "ad_04 in scope_40 has a kit_request_rejection_rate of 5.0% which meets the limit of <= 8.0%"
       }
     ],
-    "rationale": "The 30 Chicago kit requests came from delivery_20 in scope_35. However, scope_35 has `eligible`: 0, meaning that audience cannot be booked. Relying on the city name alone incorrectly points to scope_35, whereas the eligible Chicago scope is scope_40 (18+, Android). Following the recommendation, we allocate USD 77.0 to ad_05 in New York City (scope_54) and USD 77.0 to ad_04 in Chicago (scope_40). Remaining budget of USD 17.0 is unallocated because scope caps prevent further spending within the available budget of $171."
+    "rationale": "The 30 confirmed eligible kit requests came from delivery_20 in scope_35. Checking whether that audience can be booked, scope_35 has 'eligible: 0', meaning this audience cannot be booked, demonstrating why looking at the city name alone gives the wrong answer (since scope_35 is Chicago 18–24 Android, whereas the eligible Chicago scope is scope_40 for 18+). Following the recommendation, we allocate USD 77.0 to ad_05 in New York City (scope_54) and USD 77.0 to ad_04 in Chicago (scope_40), leaving USD 17.0 unallocated out of the $171 budget."
   },
   "check_result": {
     "ok": true,
@@ -243,19 +275,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13686,
+      "input_tokens": 13865,
       "cached_tokens": 0,
-      "output_tokens": 865,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.006268
+      "cost_usd": 0.004212
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14569,
-      "cached_tokens": 12229,
-      "output_tokens": 839,
+      "input_tokens": 14138,
+      "cached_tokens": 10189,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.003166
+      "cost_usd": 0.001543
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 14435,
+      "cached_tokens": 12220,
+      "output_tokens": 1009,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003554
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 15462,
+      "cached_tokens": 12216,
+      "output_tokens": 949,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003713
     }
   ]
 }

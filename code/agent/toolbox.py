@@ -3,7 +3,7 @@ import json
 
 from google.genai import types
 
-from agent.checks import check_plan
+from agent.checks import check_plan, collect_ids, known_ids
 from agent.config import DEPARTURE, MAX_ROUNDS
 from agent.recommend import departures
 from agent.tools import calculate as calc
@@ -117,6 +117,9 @@ class Toolbox:
             for item in scope["ranking"] if "projected_outcomes" in item
         }
         self.test_costs = set()
+        # Citable IDs: the pack's, plus whatever tools return for this case.
+        self.source_ids = known_ids(pack) | collect_ids(pack)
+        self.ab_tests_read = set()
         self.round = 1  # set by the loop
         self.held_back = None  # (round, plan, check) sent back for departing from the ranking
 
@@ -125,7 +128,10 @@ class Toolbox:
         if handler is None:
             return _error(f"unknown tool {name!r}", "Use one of the declared tools.")
         try:
-            return handler(**args)
+            result = handler(**args)
+            if name not in ("check_plan", "submit_plan") and "error" not in result:
+                collect_ids(result, self.source_ids)
+            return result
         except Exception as error:  # a tool must report failures to the model, not crash the case
             return _error(f"{type(error).__name__}: {error}", "Check the argument names and types.")
 
@@ -147,7 +153,10 @@ class Toolbox:
         if comparison_id not in self.pack["ab_tests_available"]:
             return _error(f"{comparison_id} is not available in this case",
                           "Use an ID from ab_tests_available.")
-        return get_ab_test(comparison_id, self.as_of)
+        result = get_ab_test(comparison_id, self.as_of)
+        if "error" not in result:
+            self.ab_tests_read.add(comparison_id)
+        return result
 
     def _tool_calculate(self, operation, args):
         if operation not in OPERATIONS:
@@ -197,6 +206,9 @@ class Toolbox:
         if unpriced and self.round < MAX_ROUNDS:
             return _error(f"These test costs did not come from calculate: {unpriced}",
                           "Call calculate with test_budget and report its figures.")
+        unsupported = self._unsupported_sources(plan)
+        if unsupported and self.round < MAX_ROUNDS:
+            return unsupported
         differences = departures(plan, self.pack)
         # A departure is accepted only on a later round, once the model has read the reply
         # and states its reason. Never on the last round: there's no turn left to answer.
@@ -212,6 +224,26 @@ class Toolbox:
             )
         self.accepted = plan
         return result
+
+    def _unsupported_sources(self, plan):
+        """An error for citations or analyzed comparisons nothing in this case backs, else None."""
+        unknown = [r["source_id"] for r in plan["evidence_refs"] if r["source_id"] not in self.source_ids]
+        if unknown:
+            return _error(
+                f"These cited source_id values are neither in the pack nor returned by a tool: {unknown}",
+                "Cite exact IDs: case_, campaign_, ad_, scope_, delivery_, outcome-report_, "
+                "secondary-report_, ad-limit_ from the pack; ab-test_, arm_, video-segment_ and media/ "
+                "paths only after a tool returned them.",
+            )
+        unread = [c.get("comparison_id") for c in plan["comparisons"]
+                  if c.get("status") == "analyzed" and c.get("comparison_id") not in self.ab_tests_read]
+        if unread:
+            return _error(
+                f"These analyzed comparisons were not returned by get_ab_test: {unread}",
+                "Only a completed test you fetched with get_ab_test is 'analyzed' (a peer delivery is "
+                "not one). Fetch it, or remove the comparison and mention the benchmark in the rationale.",
+            )
+        return None
 
     def _historical_input(self, args):
         """A net value is projected for the booking, never built from past totals."""

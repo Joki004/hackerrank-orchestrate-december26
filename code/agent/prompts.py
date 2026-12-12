@@ -27,6 +27,15 @@ Rules
   A reason is a constraint or instruction that rules out the recommended amounts. Past spend is
   never one (an allocation can be larger than what was spent before), and neither is a wish to
   compare or reuse a message unless the question requires the same ad to be funded.
+- When the question sets a condition on the creative (an approved creative, the correct location
+  or address, a required visible element), call describe_media on every candidate ad before
+  funding it and state in the rationale the detail you verified. Ad copy does not show what the
+  image shows. Never fund a creative that contradicts the condition, whatever its numbers; if no
+  candidate satisfies it, fund nothing and say what would change the plan.
+- creative_recommendations target an ad of this campaign, or null for a new idea. A peer ad is
+  never the target: cite its creative only as inspiration, in proposed_change or reference.
+- A comparison is "analyzed" only for a comparison_id you fetched with get_ab_test. A peer
+  delivery is not a completed test.
 - Don't split a scope across ads unless a limit forces it. When the budget is short, fill the
   best (ad, scope) pairs first, as the suggested amounts do.
 - Leave money unallocated only when no supported ad or capacity remains, and say why in the
@@ -64,7 +73,7 @@ Rules
   result is given.
 - evidence_refs must cite the specific record behind each number: the outcome report, secondary
   report and ad limit IDs (also delivery, scope, A/B test or video segment IDs where used), not
-  only the delivery. Use only IDs from the pack or tool results.
+  only the delivery. Use only exact IDs from the pack or tool results: others are rejected.
 - The unit of a rate is "percent" and the unit of money is "USD".
 
 How to work

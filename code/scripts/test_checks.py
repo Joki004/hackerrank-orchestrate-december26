@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from agent.checks import check_plan  # noqa: E402
 from agent.config import DEPARTURE  # noqa: E402
-from agent.recommend import departures  # noqa: E402
+from agent.recommend import departures, recommend  # noqa: E402
 from agent.evidence import build_pack  # noqa: E402
 from agent.tools import calculate as calc  # noqa: E402
 from agent.tools.db import DATASET  # noqa: E402
@@ -121,6 +121,49 @@ def main():
     r = check_plan(dict(plan, rationale=f"{DEPARTURE} nothing."), pack)
     ok &= expect("false departure sentence is caught", any("remove the sentence" in e for e in r["errors"]))
 
+    for phrase in ("No partial blocks.", "These are full-budget alternatives."):
+        worded = dict(pack, request=dict(pack["request"], question=phrase))
+        r = check_plan(dict(plan, constraints=[]), worded)
+        ok &= expect(f"'{phrase}' allows one allocation without a listed constraint",
+                     any("At most one allocation" in e for e in r["errors"]))
+    peer_pack = dict(pack, ads=pack["ads"] + [{"ad_id": "ad_peer", "ad_source": "peer", "media_path": None}])
+    advice = [{"ad_variant_id": "ad_peer", "element": "headline", "proposed_change": "x"}]
+    r = check_plan(dict(plan, creative_recommendations=advice), peer_pack)
+    ok &= expect("creative advice aimed at a peer ad is caught", any("not a campaign ad" in e for e in r["errors"]))
+    idea = [dict(advice[0], ad_variant_id=None)]
+    ok &= expect("creative advice for a new idea is allowed",
+                 check_plan(dict(plan, creative_recommendations=idea), pack)["ok"])
+    # The worked plan cites a video segment, which only a tool call makes citable.
+    plan_cited = dict(plan, constraints=[], evidence_refs=[])
+    cited = dict(plan_cited, evidence_refs=[{"source_id": "campaign_brief", "detail": "x"}])
+    ok &= expect("an unknown cited ID is rejected at submit",
+                 "neither in the pack" in str(Toolbox(pack).run("submit_plan", {"plan_json": json.dumps(cited)})))
+    analyzed = dict(plan_cited, comparisons=[{"status": "analyzed", "comparison_id": "delivery_1"}])
+    ok &= expect("an analyzed comparison without get_ab_test is rejected at submit",
+                 "get_ab_test" in str(Toolbox(pack).run("submit_plan", {"plan_json": json.dumps(analyzed)})))
+
+    # One-booking ranking: two ads, one scope, built from case_01's pack shape.
+    delivery = lambda ad, count: {"ad_id": ad, "computed": {
+        "cost_per_outcome": {"value_usd": 100 / count, "spend_usd": 100, "outcomes": count},
+        "secondary": {"rate_percent": 1.0, "numerator": 1, "denominator": 100}}}
+    term = lambda ad, usd, value: {"ad_id": ad, "latest": True, "max_spend_usd": usd,
+                                   "reason": f"Contribution is ${value} per qualifying order."}
+    one = {"scopes": [{"scope_id": "scope_1", "region": "x", "eligible": 1, "max_spend_usd": 100,
+                       "deliveries": [delivery("ad_1", 20), delivery("ad_2", 40)],
+                       "ad_limits": [term("ad_1", 100, 9.0), term("ad_2", 40, 1.0)]}],
+           "ads": [{"ad_id": "ad_1", "ad_source": "campaign"}, {"ad_id": "ad_2", "ad_source": "campaign"}],
+           "request": {"question": "No partial blocks.", "objective": "max_confirmed_outcomes",
+                       "budget_usd": 100, "secondary_operator": "<=", "secondary_limit_pct": 10}}
+    chosen = lambda request: [s for s in recommend(dict(one, request=dict(one["request"], **request)))
+                              ["fill_order"][0]["suggested_allocations"]]
+    ok &= expect("one booking: most projected outcomes, nothing added",
+                 chosen({}) == [{"ad_variant_id": "ad_1", "allocation_usd": 100}])
+    ok &= expect("one booking: highest positive net value from the signed terms",
+                 chosen({"objective": "net_value", "incentive_cost_usd": 0.5})
+                 == [{"ad_variant_id": "ad_1", "allocation_usd": 100}])
+    ok &= expect("one booking: none when no net value is positive",
+                 chosen({"objective": "net_value", "incentive_cost_usd": 20}) == [])
+
     short = calc.test_budget(24, 2, 0, 27)
     ok &= expect("test_budget reports the shortfall",
                  short["shortfall_usd"] == 21 and short["fits_budget"] is False)
@@ -134,7 +177,7 @@ def main():
     ]
     ok &= expect("signed report outranks a later export", max(reports, key=precedence)["report_id"] == "r_1")
 
-    empty = dict(plan, constraints=[], allocations=[], unallocated_budget_usd=pack["request"]["budget_usd"])
+    empty = dict(plan, constraints=[], evidence_refs=[], comparisons=[], creative_recommendations=[], allocations=[], unallocated_budget_usd=pack["request"]["budget_usd"])
     explained = dict(empty, rationale=f"{DEPARTURE} the client asked to hold.")
     box = Toolbox(pack)
     submit = lambda p: box.run("submit_plan", {"plan_json": json.dumps(p)})

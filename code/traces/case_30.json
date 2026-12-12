@@ -120,28 +120,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "budget": 188,
-              "hist_spend": 58,
-              "hist_outcomes": 16
-            },
-            "operation": "project_outcomes"
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Cursor wants a Northeast and West Coast booking before the current review window ends.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"allocation_usd\":71.0},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"allocation_usd\":81.0}],\"unallocated_budget_usd\":36.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"primary\":{\"name\":\"cost_per_first_verified_agent_change_review\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"primary\":{\"name\":\"cost_per_first_verified_agent_change_review\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16.0,\"meets_limit\":true}}],\"creative_recommendations\":[{\"ad_variant_id\":\"ad_137\",\"element\":\"CTA\",\"proposed_change\":\"Keep CTA as Sign Up or switch based on test results\",\"reference\":null}],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"delivery_494\",\"detail\":\"ad_135 in scope_71 achieved cost_per_outcome 3.62 USD and secondary rate 5.88% passing the limit\"},{\"source_id\":\"delivery_486\",\"detail\":\"ad_137 in scope_27 achieved cost_per_outcome 3.93 USD and secondary rate 6.67% passing the limit\"}],\"rationale\":\"Funded ad_135 in scope_71 (West Coast) and ad_137 in scope_27 (Northeast) following the recommendation. Both ads meet secondary limits and provide a contrasting pair of clearing ads at market level (ad_135 has CTA 'Open the starter exercise' with copy 'Run one prompt across multiple models...', ad_137 has CTA 'Sign Up' with copy 'Run one prompt across multiple models...'). Unallocated budget is 36.0 USD as suggested.\"}"
           },
-          "result": "{\"result\": 51}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "budget": 188,
-              "hist_outcomes": 14,
-              "hist_spend": 55
-            }
-          },
-          "result": "{\"result\": 47}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -149,21 +132,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Cursor wants a Northeast and West Coast booking before the current review window ends.\"}, {\"type\": \"other\", \"text\": \"Find a contrasting pair of clearing ads at market level.\"}, {\"type\": \"audit_floor\", \"metric\": \"starter_review_test_failure_rate\", \"operator\": \"<=\", \"value\": 16.0}], \"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"allocation_usd\": 71.0}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"allocation_usd\": 81.0}], \"unallocated_budget_usd\": 36.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_135\", \"element\": \"cta\", \"proposed_change\": \"Use 'Open the starter exercise' CTA to match best-performing variant for West Coast scope.\", \"reference\": \"Open the starter exercise\"}, {\"ad_variant_id\": \"ad_137\", \"element\": \"cta\", \"proposed_change\": \"Use 'Sign Up' CTA to match best-performing variant for Northeast scope.\", \"reference\": \"Sign Up\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": null, \"arms\": [\"ad_135\", \"ad_137\"], \"varied\": [\"cta\", \"media_path\"], \"held_fixed\": [\"audience\", \"channel\", \"platform\"], \"finding\": \"Ad 135 (ad_source campaign, video media_path/cursor/review-agent-work-faster-1594766782215046.mp4, CTA Open the starter exercise) and Ad 137 (ad_source campaign, video media_path/cursor/demo-first-review-1533986461599660.mp4, CTA Sign Up) form a contrasting pair of clearing ads at market level with differing creative elements and CTAs while meeting the secondary test failure rate limit.\", \"decision_rule\": \"Switch the copy if the verification review count exceeds the baseline by 10% after passing starter tests.\"}], \"evidence_refs\": [{\"source_id\": \"delivery_494\", \"detail\": \"Ad 135 on West Coast scope achieved confirmed cost per outcome of 3.62 USD and secondary failure rate of 5.88%.\"}, {\"source_id\": \"delivery_486\", \"detail\": \"Ad 137 on Northeast scope achieved confirmed cost per outcome of 3.93 USD and secondary failure rate of 6.67%.\"}, {\"source_id\": \"secondary-report_552\", \"detail\": \"Secondary report confirming ad_135 test failure rate meets limit.\"}, {\"source_id\": \"secondary-report_543\", \"detail\": \"Secondary report confirming ad_137 test failure rate meets limit.\"}], \"rationale\": \"Allocations follow the recommendation for scope_71 (West Coast) using ad_135 (USD 71.0) and scope_27 (Northeast) using ad_137 (USD 81.0), which are clearing ads at market level. Unallocated budget USD 36.0 remains due to scope caps.\"}\n"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Cursor wants a Northeast and West Coast booking before the current review window ends.\"}, {\"type\": \"other\", \"text\": \"Find a contrasting pair of clearing ads at market level.\"}, {\"type\": \"audit_floor\", \"metric\": \"starter_review_test_failure_rate\", \"operator\": \"<=\", \"value\": 16.0}], \"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"allocation_usd\": 71.0}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"allocation_usd\": 81.0}], \"unallocated_budget_usd\": 36.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_135\", \"element\": \"cta\", \"proposed_change\": \"Use 'Open the starter exercise' CTA to match best-performing variant for West Coast scope.\", \"reference\": \"Open the starter exercise\"}, {\"ad_variant_id\": \"ad_137\", \"element\": \"cta\", \"proposed_change\": \"Use 'Sign Up' CTA to match best-performing variant for Northeast scope.\", \"reference\": \"Sign Up\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": null, \"arms\": [\"ad_135\", \"ad_137\"], \"varied\": [\"cta\", \"media_path\"], \"held_fixed\": [\"audience\", \"channel\", \"platform\"], \"finding\": \"Ad 135 (ad_source campaign, video media/cursor/review-agent-work-faster-1594766782215046.mp4, CTA Open the starter exercise) and Ad 137 (ad_source campaign, video media/cursor/demo-first-review-1533986461599660.mp4, CTA Sign Up) form a contrasting pair of clearing ads at market level with differing creative elements and CTAs while meeting the secondary test failure rate limit.\", \"decision_rule\": \"Switch the copy if the verification review count exceeds the baseline by 10% after passing starter tests.\"}], \"evidence_refs\": [{\"source_id\": \"delivery_494\", \"detail\": \"Ad 135 on West Coast scope achieved confirmed cost per outcome of 3.62 USD and secondary failure rate of 5.88%.\"}, {\"source_id\": \"delivery_486\", \"detail\": \"Ad 137 on Northeast scope achieved confirmed cost per outcome of 3.93 USD and secondary failure rate of 6.67%.\"}, {\"source_id\": \"secondary-report_552\", \"detail\": \"Secondary report confirming ad_135 test failure rate meets limit.\"}, {\"source_id\": \"secondary-report_543\", \"detail\": \"Secondary report confirming ad_137 test failure rate meets limit.\"}], \"rationale\": \"Allocations follow the recommendation for scope_71 (West Coast) using ad_135 (USD 71.0) and scope_27 (Northeast) using ad_137 (USD 81.0), which are clearing ads at market level. Unallocated budget USD 36.0 remains due to scope caps.\"}\n"
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Cursor wants a Northeast and West Coast booking before the current review window ends.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"allocation_usd\":71.0},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"allocation_usd\":81.0}],\"unallocated_budget_usd\":36.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"primary\":{\"name\":\"cost_per_first_verified_agent_change_review\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"primary\":{\"name\":\"cost_per_first_verified_agent_change_review\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16.0,\"meets_limit\":true}}],\"creative_recommendations\":[{\"ad_variant_id\":\"ad_137\",\"element\":\"CTA\",\"proposed_change\":\"Keep CTA as Sign Up or switch based on test results\",\"reference\":null}],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"delivery_494\",\"detail\":\"ad_135 in scope_71 achieved cost_per_outcome 3.62 USD and secondary rate 5.88% passing the limit\"},{\"source_id\":\"delivery_486\",\"detail\":\"ad_137 in scope_27 achieved cost_per_outcome 3.93 USD and secondary rate 6.67% passing the limit\"}],\"rationale\":\"Funded ad_135 in scope_71 (West Coast) and ad_137 in scope_27 (Northeast) following the recommendation. Both ads meet secondary limits and provide a contrasting pair of clearing ads at market level (ad_135 has CTA 'Open the starter exercise' with copy 'Run one prompt across multiple models...', ad_137 has CTA 'Sign Up' with copy 'Run one prompt across multiple models...'). Unallocated budget is 36.0 USD as suggested.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -175,16 +146,6 @@
       {
         "type": "other",
         "text": "Cursor wants a Northeast and West Coast booking before the current review window ends."
-      },
-      {
-        "type": "other",
-        "text": "Find a contrasting pair of clearing ads at market level."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "starter_review_test_failure_rate",
-        "operator": "<=",
-        "value": 16.0
       }
     ],
     "allocations": [
@@ -211,7 +172,7 @@
           "scope_id": "scope_71"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_first_verified_agent_change_review",
           "value": 3.62,
           "unit": "USD",
           "status": "confirmed"
@@ -232,7 +193,7 @@
           "scope_id": "scope_27"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_first_verified_agent_change_review",
           "value": 3.93,
           "unit": "USD",
           "status": "confirmed"
@@ -250,58 +211,24 @@
     ],
     "creative_recommendations": [
       {
-        "ad_variant_id": "ad_135",
-        "element": "cta",
-        "proposed_change": "Use 'Open the starter exercise' CTA to match best-performing variant for West Coast scope.",
-        "reference": "Open the starter exercise"
-      },
-      {
         "ad_variant_id": "ad_137",
-        "element": "cta",
-        "proposed_change": "Use 'Sign Up' CTA to match best-performing variant for Northeast scope.",
-        "reference": "Sign Up"
+        "element": "CTA",
+        "proposed_change": "Keep CTA as Sign Up or switch based on test results",
+        "reference": null
       }
     ],
-    "comparisons": [
-      {
-        "status": "analyzed",
-        "comparison_id": null,
-        "arms": [
-          "ad_135",
-          "ad_137"
-        ],
-        "varied": [
-          "cta",
-          "media_path"
-        ],
-        "held_fixed": [
-          "audience",
-          "channel",
-          "platform"
-        ],
-        "finding": "Ad 135 (ad_source campaign, video media/cursor/review-agent-work-faster-1594766782215046.mp4, CTA Open the starter exercise) and Ad 137 (ad_source campaign, video media/cursor/demo-first-review-1533986461599660.mp4, CTA Sign Up) form a contrasting pair of clearing ads at market level with differing creative elements and CTAs while meeting the secondary test failure rate limit.",
-        "decision_rule": "Switch the copy if the verification review count exceeds the baseline by 10% after passing starter tests."
-      }
-    ],
+    "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "delivery_494",
-        "detail": "Ad 135 on West Coast scope achieved confirmed cost per outcome of 3.62 USD and secondary failure rate of 5.88%."
+        "detail": "ad_135 in scope_71 achieved cost_per_outcome 3.62 USD and secondary rate 5.88% passing the limit"
       },
       {
         "source_id": "delivery_486",
-        "detail": "Ad 137 on Northeast scope achieved confirmed cost per outcome of 3.93 USD and secondary failure rate of 6.67%."
-      },
-      {
-        "source_id": "secondary-report_552",
-        "detail": "Secondary report confirming ad_135 test failure rate meets limit."
-      },
-      {
-        "source_id": "secondary-report_543",
-        "detail": "Secondary report confirming ad_137 test failure rate meets limit."
+        "detail": "ad_137 in scope_27 achieved cost_per_outcome 3.93 USD and secondary rate 6.67% passing the limit"
       }
     ],
-    "rationale": "Allocations follow the recommendation for scope_71 (West Coast) using ad_135 (USD 71.0) and scope_27 (Northeast) using ad_137 (USD 81.0), which are clearing ads at market level. Unallocated budget USD 36.0 remains due to scope caps."
+    "rationale": "Funded ad_135 in scope_71 (West Coast) and ad_137 in scope_27 (Northeast) following the recommendation. Both ads meet secondary limits and provide a contrasting pair of clearing ads at market level (ad_135 has CTA 'Open the starter exercise' with copy 'Run one prompt across multiple models...', ad_137 has CTA 'Sign Up' with copy 'Run one prompt across multiple models...'). Unallocated budget is 36.0 USD as suggested."
   },
   "check_result": {
     "ok": true,
@@ -313,27 +240,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12377,
+      "input_tokens": 12556,
+      "cached_tokens": 0,
       "output_tokens": 44,
-      "thinking_tokens": 0
+      "thinking_tokens": 0,
+      "cost_usd": 0.003877
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13963,
-      "output_tokens": 88,
-      "thinking_tokens": 0
+      "input_tokens": 14142,
+      "cached_tokens": 10183,
+      "output_tokens": 600,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002993
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14063,
-      "output_tokens": 1024,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15105,
-      "output_tokens": 1020,
-      "thinking_tokens": 0
+      "input_tokens": 14760,
+      "cached_tokens": 12215,
+      "output_tokens": 600,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00263
     }
   ]
 }

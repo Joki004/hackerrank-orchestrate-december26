@@ -1,6 +1,7 @@
 """TEST ONLY: compare code/output_sample.csv with the worked plans. The agent never imports this.
 
-Run: python code/evaluation/compare_samples.py   (no model calls)
+Run: python code/evaluation/compare_samples.py [our.csv]   (no model calls)
+With a CSV argument, only the cases in that file are scored.
 """
 import csv
 import json
@@ -95,7 +96,9 @@ def show(pair):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    ours, worked = load(OURS), load(WORKED)
+    ours, worked = load(Path(sys.argv[1]) if len(sys.argv) > 1 else OURS), load(WORKED)
+    if len(sys.argv) > 1:
+        worked = {case_id: plan for case_id, plan in worked.items() if case_id in ours}
     groups, exact, same_pairs, agreement = {}, 0, 0, {"agree": 0, "differ": 0, "missing": 0}
 
     print("| case | exact | same pairs | amount diff (ours - worked) | unalloc diff | meets_limit | empty |")

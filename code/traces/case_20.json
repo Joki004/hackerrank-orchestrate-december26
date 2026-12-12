@@ -150,17 +150,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "operation": "total",
-            "args": {
-              "values": [
-                94,
-                74
-              ]
-            }
+            "ad_id": "ad_87"
           },
-          "result": "{\"result\": 168.0}"
+          "result": "{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A full-length medium shot of a male model posing against a plain white background, wearing a black Nike polo shirt and black trousers.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A man with short dark hair, wearing a black polo shirt, posing for the camera with his head turned slightly to his left.\"}], \"product\": {\"brand\": \"Nike\", \"type\": \"polo shirt\", \"color\": \"black\", \"details\": \"short sleeves, collared neckline with button placket, white Nike logo embroidered on the left chest\"}, \"background\": \"plain white studio backdrop\", \"dominant_colours\": [\"black\", \"white\", \"grey\"], \"cta\": null}}"
         }
       ]
     },
@@ -168,37 +162,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "difference",
-            "args": {
-              "a": 191,
-              "b": 168
-            }
-          },
-          "result": "{\"result\": 23.0}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Flipkart is deciding whether to extend the payday ads after order starts came in.\"},\n    {\"type\": \"other\", \"text\": \"The same creative may win in Hyderabad and Pune.\"},\n    {\"type\": \"other\", \"text\": \"Show the share of that ad's observed order starts that reached delivery in each approved scope, and build the two bookings from the paid, delivered result.\"},\n    {\"type\": \"other\", \"text\": \"Give the ad credit only when an eligible first app order after the ad click is paid for and delivered.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_34\"}, \"allocation_usd\": 94.0},\n    {\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_09\"}, \"allocation_usd\": 74.0}\n  ],\n  \"unallocated_budget_usd\": 23.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\"scope_id\": \"scope_34\"},\n      \"primary\": {\"name\": \"cost_per_completed_first_app_order\", \"value\": 2.8, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\"scope_id\": \"scope_09\"},\n      \"primary\": {\"name\": \"cost_per_completed_first_app_order\", \"value\": 3.56, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_635\", \"detail\": \"ad_87 first_app_order_started count is 37 in scope_34\"},\n    {\"source_id\": \"outcome-report_636\", \"detail\": \"ad_87 first_paid_delivered_eligible_app_order count is 20 in scope_34\"},\n    {\"source_id\": \"secondary-report_355\", \"detail\": \"ad_87 first_delivery_failure_rate is 4.76% in scope_34\"},\n    {\"source_id\": \"outcome-report_655\", \"detail\": \"ad_87 first_app_order_started count is 52 in scope_09\"},\n    {\"source_id\": \"outcome-report_656\", \"detail\": \"ad_87 first_paid_delivered_eligible_app_order count is 18 in scope_09\"},\n    {\"source_id\": \"secondary-report_366\", \"detail\": \"ad_87 first_delivery_failure_rate is 5.26% in scope_09\"}\n  ],\n  \"rationale\": \"Following the recommendation, ad_87 (apparel-first-order creative) is funded in both approved scopes: scope_34 (Hyderabad) and scope_09 (Pune), fully utilizing their scope caps of USD 94.0 and USD 74.0 respectively. The remaining USD 23.0 of the total budget of USD 191.0 is left unallocated because no further eligible capacity or supported passing ad remains within scope caps. In scope_34, ad_87 observed 37 order starts and 20 delivered orders (54.05% of order starts reached delivery). In scope_09, ad_87 observed 52 order starts and 18 delivered orders (34.62% of order starts reached delivery). Both bookings are built from the paid, delivered result, and secondary delivery failure rates meet the <11.0% limit.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Flipkart is deciding whether to extend the payday ads after order starts came in.\"},\n    {\"type\": \"other\", \"text\": \"The same creative may win in Hyderabad and Pune.\"},\n    {\"type\": \"other\", \"text\": \"Show the share of that ad's observed order starts that reached delivery in each approved scope, and build the two bookings from the paid, delivered result.\"},\n    {\"type\": \"other\", \"text\": \"Give the ad credit only when an eligible first app order after the ad click is paid for and delivered.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_34\"}, \"allocation_usd\": 94.0},\n    {\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_09\"}, \"allocation_usd\": 74.0}\n  ],\n  \"unallocated_budget_usd\": 23.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\"scope_id\": \"scope_34\"},\n      \"primary\": {\"name\": \"cost_per_completed_first_app_order\", \"value\": 2.8, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\"scope_id\": \"scope_09\"},\n      \"primary\": {\"name\": \"cost_per_completed_first_app_order\", \"value\": 3.56, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_635\", \"detail\": \"ad_87 first_app_order_started count is 37 in scope_34\"},\n    {\"source_id\": \"outcome-report_636\", \"detail\": \"ad_87 first_paid_delivered_eligible_app_order count is 20 in scope_34\"},\n    {\"source_id\": \"secondary-report_355\", \"detail\": \"ad_87 first_delivery_failure_rate is 4.76% in scope_34\"},\n    {\"source_id\": \"outcome-report_655\", \"detail\": \"ad_87 first_app_order_started count is 52 in scope_09\"},\n    {\"source_id\": \"outcome-report_656\", \"detail\": \"ad_87 first_paid_delivered_eligible_app_order count is 18 in scope_09\"},\n    {\"source_id\": \"secondary-report_366\", \"detail\": \"ad_87 first_delivery_failure_rate is 5.26% in scope_09\"}\n  ],\n  \"rationale\": \"Following the recommendation, ad_87 (apparel-first-order creative) is funded in both approved scopes: scope_34 (Hyderabad) and scope_09 (Pune), fully utilizing their scope caps of USD 94.0 and USD 74.0 respectively. The remaining USD 23.0 of the total budget of USD 191.0 is left unallocated because no further eligible capacity or supported passing ad remains within scope caps. In scope_34, ad_87 observed 37 order starts and 20 delivered orders (54.05% of order starts reached delivery). In scope_09, ad_87 observed 52 order starts and 18 delivered orders (34.62% of order starts reached delivery). Both bookings are built from the paid, delivered result, and secondary delivery failure rates meet the <11.0% limit.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_delivery_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 11.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_34\"\n      },\n      \"allocation_usd\": 94.0\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_09\"\n      },\n      \"allocation_usd\": 74.0\n    }\n  ],\n  \"unallocated_budget_usd\": 23.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_34\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_delivery_failure_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"scope\": {\n        \"scope_id\": \"scope_09\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"element\": \"media and ad copy\",\n      \"proposed_change\": \"Keep ad_87 as the winning creative for extension across Hyderabad and Pune eligible scopes.\",\n      \"reference\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_318\",\n      \"detail\": \"ad_87 in scope_34 (Hyderabad) achieved 20 paid delivered first app orders out of 37 order starts (share reaching delivery: 54.05%), with a first delivery failure rate of 4.76% (1/21), meeting the limit <= 11.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_328\",\n      \"detail\": \"ad_87 in scope_09 (Pune) achieved 18 paid delivered first app orders out of 52 order starts (share reaching delivery: 34.62%), with a first delivery failure rate of 5.26% (1/19), meeting the limit <= 11.0%.\"\n    }\n  ],\n  \"rationale\": \"We verified that ad_87 uses the apparel-first-order image showing a male model wearing a black polo shirt against a plain white studio backdrop. In scope_34 (Hyderabad, iOS, en-IN), ad_87 generated 37 order starts and 20 paid delivered first app orders (share of order starts reaching delivery: 54.05%), with a cost per outcome of USD 2.80 and a first delivery failure rate of 4.76%, meeting the secondary limit of <= 11.0%. In scope_09 (Pune, Android, en-IN), ad_87 generated 52 order starts and 18 paid delivered first app orders (share of order starts reaching delivery: 34.62%), with a cost per outcome of USD 3.56 and a first delivery failure rate of 5.26%, meeting the secondary limit. We follow the recommendation to allocate USD 94.0 to scope_34 and USD 74.0 to scope_09 using ad_87. The remaining USD 23.0 of the budget is left unallocated as all eligible scope caps are fully utilized.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -209,19 +175,13 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Flipkart is deciding whether to extend the payday ads after order starts came in."
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
       },
       {
-        "type": "other",
-        "text": "The same creative may win in Hyderabad and Pune."
-      },
-      {
-        "type": "other",
-        "text": "Show the share of that ad's observed order starts that reached delivery in each approved scope, and build the two bookings from the paid, delivered result."
-      },
-      {
-        "type": "other",
-        "text": "Give the ad credit only when an eligible first app order after the ad click is paid for and delivered."
+        "type": "audit_floor",
+        "metric": "first_delivery_failure_rate",
+        "operator": "<=",
+        "value": 11.0
       }
     ],
     "allocations": [
@@ -248,7 +208,7 @@
           "scope_id": "scope_34"
         },
         "primary": {
-          "name": "cost_per_completed_first_app_order",
+          "name": "cost_per_outcome",
           "value": 2.8,
           "unit": "USD",
           "status": "confirmed"
@@ -269,7 +229,7 @@
           "scope_id": "scope_09"
         },
         "primary": {
-          "name": "cost_per_completed_first_app_order",
+          "name": "cost_per_outcome",
           "value": 3.56,
           "unit": "USD",
           "status": "confirmed"
@@ -285,35 +245,26 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_87",
+        "element": "media and ad copy",
+        "proposed_change": "Keep ad_87 as the winning creative for extension across Hyderabad and Pune eligible scopes.",
+        "reference": "media/flipkart/apparel-first-order-2747340085716616.jpg"
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_635",
-        "detail": "ad_87 first_app_order_started count is 37 in scope_34"
+        "source_id": "delivery_318",
+        "detail": "ad_87 in scope_34 (Hyderabad) achieved 20 paid delivered first app orders out of 37 order starts (share reaching delivery: 54.05%), with a first delivery failure rate of 4.76% (1/21), meeting the limit <= 11.0%."
       },
       {
-        "source_id": "outcome-report_636",
-        "detail": "ad_87 first_paid_delivered_eligible_app_order count is 20 in scope_34"
-      },
-      {
-        "source_id": "secondary-report_355",
-        "detail": "ad_87 first_delivery_failure_rate is 4.76% in scope_34"
-      },
-      {
-        "source_id": "outcome-report_655",
-        "detail": "ad_87 first_app_order_started count is 52 in scope_09"
-      },
-      {
-        "source_id": "outcome-report_656",
-        "detail": "ad_87 first_paid_delivered_eligible_app_order count is 18 in scope_09"
-      },
-      {
-        "source_id": "secondary-report_366",
-        "detail": "ad_87 first_delivery_failure_rate is 5.26% in scope_09"
+        "source_id": "delivery_328",
+        "detail": "ad_87 in scope_09 (Pune) achieved 18 paid delivered first app orders out of 52 order starts (share reaching delivery: 34.62%), with a first delivery failure rate of 5.26% (1/19), meeting the limit <= 11.0%."
       }
     ],
-    "rationale": "Following the recommendation, ad_87 (apparel-first-order creative) is funded in both approved scopes: scope_34 (Hyderabad) and scope_09 (Pune), fully utilizing their scope caps of USD 94.0 and USD 74.0 respectively. The remaining USD 23.0 of the total budget of USD 191.0 is left unallocated because no further eligible capacity or supported passing ad remains within scope caps. In scope_34, ad_87 observed 37 order starts and 20 delivered orders (54.05% of order starts reached delivery). In scope_09, ad_87 observed 52 order starts and 18 delivered orders (34.62% of order starts reached delivery). Both bookings are built from the paid, delivered result, and secondary delivery failure rates meet the <11.0% limit."
+    "rationale": "We verified that ad_87 uses the apparel-first-order image showing a male model wearing a black polo shirt against a plain white studio backdrop. In scope_34 (Hyderabad, iOS, en-IN), ad_87 generated 37 order starts and 20 paid delivered first app orders (share of order starts reaching delivery: 54.05%), with a cost per outcome of USD 2.80 and a first delivery failure rate of 4.76%, meeting the secondary limit of <= 11.0%. In scope_09 (Pune, Android, en-IN), ad_87 generated 52 order starts and 18 paid delivered first app orders (share of order starts reaching delivery: 34.62%), with a cost per outcome of USD 3.56 and a first delivery failure rate of 5.26%, meeting the secondary limit. We follow the recommendation to allocate USD 94.0 to scope_34 and USD 74.0 to scope_09 using ad_87. The remaining USD 23.0 of the budget is left unallocated as all eligible scope caps are fully utilized."
   },
   "check_result": {
     "ok": true,
@@ -325,27 +276,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 17234,
-      "output_tokens": 28,
-      "thinking_tokens": 0
+      "input_tokens": 17413,
+      "cached_tokens": 0,
+      "output_tokens": 21,
+      "thinking_tokens": 0,
+      "cost_usd": 0.005276
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 17270,
-      "output_tokens": 28,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 17309,
-      "output_tokens": 1040,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 18367,
-      "output_tokens": 1040,
-      "thinking_tokens": 0
+      "input_tokens": 17654,
+      "cached_tokens": 14279,
+      "output_tokens": 1169,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004363
     }
   ]
 }

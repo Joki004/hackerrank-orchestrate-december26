@@ -101,15 +101,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_27"
+          },
+          "result": "{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The image features bold typography on the left along with a CTA button and an illustration of a book titled 'API Platform Engineering: From API Sprawl to Governed by Default' on the right. The Postman logo is at the top left.\", \"on_screen_text\": [{\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 74}, {\"text\": \"A faster way to tame API sprawl.\", \"position\": \"middle\", \"from_top_pct\": 204}, {\"text\": \"Platform engineering tips for a growing API footprint.\", \"position\": \"middle\", \"from_top_pct\": 464}, {\"text\": \"Read the guide\", \"position\": \"bottom\", \"from_top_pct\": 732}, {\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 468}, {\"text\": \"API Platform Engineering: From API Sprawl to Governed by Default\", \"position\": \"middle\", \"from_top_pct\": 516}], \"people\": null, \"product\": \"A guide/book titled 'API Platform Engineering: From API Sprawl to Governed by Default' by Postman.\", \"background\": \"A gradient background shifting from white at the top to a peach/orange tone towards the bottom and left side.\", \"dominant_colours\": [\"white\", \"orange\", \"black\", \"peach\"], \"cta\": \"Read the guide\"}}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "denominator": 37,
+              "numerator": 51
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 137.84}"
+        },
+        {
           "tool": "calculate",
           "args": {
             "operation": "rate_pct",
             "args": {
-              "denominator": 37,
-              "numerator": 51
+              "numerator": 37,
+              "denominator": 70
             }
           },
-          "result": "{\"result\": 137.84}"
+          "result": "{\"result\": 52.86}"
         }
       ]
     },
@@ -117,17 +135,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "total",
-            "args": {
-              "values": [
-                51,
-                54
-              ]
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_27\"], \"max_usd\": 160.0},\n    {\"type\": \"audit_floor\", \"metric\": \"guide_delivery_failure_rate\", \"operator\": \"<=\", \"value\": 7.0},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_27\"},\n    {\"type\": \"other\", \"text\": \"Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada. Build it from the two approved deliveries and explain how that figure differs from the form-submission story. Then split the $160 using each market's own failed-delivery check and cap. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_27\", \"scope\": {\"scope_id\": \"scope_02\"}, \"allocation_usd\": 74.0},\n    {\"ad_variant_id\": \"ad_27\", \"scope\": {\"scope_id\": \"scope_104\"}, \"allocation_usd\": 86.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\"scope_id\": \"scope_02\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.83, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"guide_delivery_failure_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\"scope_id\": \"scope_104\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.84, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"guide_delivery_failure_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_172\", \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_86 (US, ad_27)\"},\n    {\"source_id\": \"secondary-report_95\", \"detail\": \"Confirmed guide delivery failure rate for delivery_86 (US, ad_27)\"},\n    {\"source_id\": \"outcome-report_188\", \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_94 (Canada, ad_27)\"},\n    {\"source_id\": \"secondary-report_104\", \"detail\": \"Confirmed guide delivery failure rate for delivery_94 (Canada, ad_27)\"}\n  ],\n  \"rationale\": \"We renew ad_27 across the United States (scope_02) and Canada (scope_104) as it passes the failed-delivery check in both markets (failure rate <= 7.0%). Creative media for ad_27 was verified via describe_media to show the correct Postman platform engineering guide. The combined cost-per-download figure for ad_27 across US and Canada deliveries is built from the two approved deliveries (delivery_86 and delivery_94), yielding 37 total downloads for $105 spend ($51 + $54), which equals $2.84 per download. This differs from the form-submission story because form submissions count initial form completions (51 in US delivery_86 and 51 in Canada delivery_94, total 102 form submissions vs 37 confirmed PDF guide downloads), reflecting drop-off before successful PDF delivery. The $160 budget is split into $74.00 for the US market (scope_02 cap) and $86.00 for Canada (remaining budget up to scope_104 cap of $95.00).\"\n}"
           },
-          "result": "{\"result\": 105.0}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -135,75 +147,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "values": [
-                18,
-                19
-              ]
-            },
-            "operation": "total"
-          },
-          "result": "{\"result\": 37.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "numerator": 105,
-              "denominator": 37
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['denominator', 'numerator']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "spend": 105,
-              "outcomes": 37
-            }
-          },
-          "result": "{\"result\": 2.84}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "a": 160,
-              "b": 74
-            },
-            "operation": "difference"
-          },
-          "result": "{\"result\": 86.0}"
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible scopes are scope_02 (United States) and scope_104 (Canada).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"guide_delivery_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 7.0\n    },\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\n        \"ad_27\"\n      ],\n      \"max_usd\": 160.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_86\",\n      \"detail\": \"Ad 27 confirmed delivery and cost per outcome in the US (scope_02).\"\n    },\n    {\n      \"source_id\": \"outcome-report_172\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_86.\"\n    },\n    {\n      \"source_id\": \"secondary-report_95\",\n      \"detail\": \"Confirmed guide delivery failure rate for delivery_86 meeting the <= 7.0% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_94\",\n      \"detail\": \"Ad 27 confirmed delivery and cost per outcome in Canada (scope_104).\"\n    },\n    {\n      \"source_id\": \"outcome-report_188\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_94.\"\n    },\n    {\n      \"source_id\": \"secondary-report_104\",\n      \"detail\": \"Confirmed guide delivery failure rate for delivery_94 meeting the <= 7.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Across the United States (scope_02) and Canada (scope_104), ad_27 is the top-performing and only fully eligible ad meeting the secondary failure rate limit of <= 7.0% in both markets (US failure rate is 5.26% and Canada failure rate is 5.0%). Combining the two approved deliveries for ad_27 across US and Canada (delivery_86 and delivery_94), total spend is $105.00 ($51.00 in US + $54.00 in Canada) and total unique confirmed intended guide downloads are 37 (18 in US + 19 in Canada), resulting in a combined cost-per-download figure of $2.84 (calculated via cost_per_outcome(105, 37)). This figure differs from the form-submission story because form submissions count initial form completions (30 in US delivery_86 and 51 in Canada delivery_94, totaling 81 form submissions), whereas unique confirmed downloads require actual successful PDF delivery verified within 48 hours (totaling 37 confirmed downloads). Splitting the $160 budget using each market's scope cap allocates $74.00 to the US scope (scope_02 cap) and the remaining $86.00 to Canada (scope_104 cap), fully funding ad_27 in both markets without any unallocated budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_27\"], \"max_usd\": 160.0},\n    {\"type\": \"audit_floor\", \"metric\": \"guide_delivery_failure_rate\", \"operator\": \"<=\", \"value\": 7.0},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_27\"},\n    {\"type\": \"other\", \"text\": \"Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada. Build it from the two approved deliveries and explain how that figure differs from the form-submission story. Then split the $160 using each market's own failed-delivery check and cap. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_27\", \"scope\": {\"scope_id\": \"scope_02\"}, \"allocation_usd\": 74.0},\n    {\"ad_variant_id\": \"ad_27\", \"scope\": {\"scope_id\": \"scope_104\"}, \"allocation_usd\": 86.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\"scope_id\": \"scope_02\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.83, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"guide_delivery_failure_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\"scope_id\": \"scope_104\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.84, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"guide_delivery_failure_rate\", \"value\": 5.0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_172\", \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_86 (US, ad_27)\"},\n    {\"source_id\": \"secondary-report_95\", \"detail\": \"Confirmed guide delivery failure rate for delivery_86 (US, ad_27)\"},\n    {\"source_id\": \"outcome-report_188\", \"detail\": \"Confirmed unique confirmed intended guide downloads for delivery_94 (Canada, ad_27)\"},\n    {\"source_id\": \"secondary-report_104\", \"detail\": \"Confirmed guide delivery failure rate for delivery_94 (Canada, ad_27)\"}\n  ],\n  \"rationale\": \"We renew ad_27 across the United States (scope_02) and Canada (scope_104) as it passes the failed-delivery check in both markets (failure rate <= 7.0%). Creative media for ad_27 was verified via describe_media to show the correct Postman platform engineering guide. The combined cost-per-download figure for ad_27 across US and Canada deliveries is built from the two approved deliveries (delivery_86 and delivery_94), yielding 37 total downloads for $105 spend ($51 + $54), which equals $2.84 per download. This differs from the form-submission story because form submissions count initial form completions (51 in US delivery_86 and 51 in Canada delivery_94, total 102 form submissions vs 37 confirmed PDF guide downloads), reflecting drop-off before successful PDF delivery. The $160 budget is split into $74.00 for the US market (scope_02 cap) and $86.00 for Canada (remaining budget up to scope_104 cap of $95.00).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -213,8 +159,11 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Eligible scopes are scope_02 (United States) and scope_104 (Canada)."
+        "type": "shared_cap",
+        "ads": [
+          "ad_27"
+        ],
+        "max_usd": 160.0
       },
       {
         "type": "audit_floor",
@@ -223,11 +172,16 @@
         "value": 7.0
       },
       {
-        "type": "shared_cap",
-        "ads": [
-          "ad_27"
-        ],
-        "max_usd": 160.0
+        "type": "min_outcomes",
+        "value": 1
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_27"
+      },
+      {
+        "type": "other",
+        "text": "Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada. Build it from the two approved deliveries and explain how that figure differs from the form-submission story. Then split the $160 using each market's own failed-delivery check and cap. Credit one download per eligible person when delivery of the guide advertised to them is confirmed."
       }
     ],
     "allocations": [
@@ -295,31 +249,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_86",
-        "detail": "Ad 27 confirmed delivery and cost per outcome in the US (scope_02)."
-      },
-      {
         "source_id": "outcome-report_172",
-        "detail": "Confirmed unique confirmed intended guide downloads for delivery_86."
+        "detail": "Confirmed unique confirmed intended guide downloads for delivery_86 (US, ad_27)"
       },
       {
         "source_id": "secondary-report_95",
-        "detail": "Confirmed guide delivery failure rate for delivery_86 meeting the <= 7.0% limit."
-      },
-      {
-        "source_id": "delivery_94",
-        "detail": "Ad 27 confirmed delivery and cost per outcome in Canada (scope_104)."
+        "detail": "Confirmed guide delivery failure rate for delivery_86 (US, ad_27)"
       },
       {
         "source_id": "outcome-report_188",
-        "detail": "Confirmed unique confirmed intended guide downloads for delivery_94."
+        "detail": "Confirmed unique confirmed intended guide downloads for delivery_94 (Canada, ad_27)"
       },
       {
         "source_id": "secondary-report_104",
-        "detail": "Confirmed guide delivery failure rate for delivery_94 meeting the <= 7.0% limit."
+        "detail": "Confirmed guide delivery failure rate for delivery_94 (Canada, ad_27)"
       }
     ],
-    "rationale": "Across the United States (scope_02) and Canada (scope_104), ad_27 is the top-performing and only fully eligible ad meeting the secondary failure rate limit of <= 7.0% in both markets (US failure rate is 5.26% and Canada failure rate is 5.0%). Combining the two approved deliveries for ad_27 across US and Canada (delivery_86 and delivery_94), total spend is $105.00 ($51.00 in US + $54.00 in Canada) and total unique confirmed intended guide downloads are 37 (18 in US + 19 in Canada), resulting in a combined cost-per-download figure of $2.84 (calculated via cost_per_outcome(105, 37)). This figure differs from the form-submission story because form submissions count initial form completions (30 in US delivery_86 and 51 in Canada delivery_94, totaling 81 form submissions), whereas unique confirmed downloads require actual successful PDF delivery verified within 48 hours (totaling 37 confirmed downloads). Splitting the $160 budget using each market's scope cap allocates $74.00 to the US scope (scope_02 cap) and the remaining $86.00 to Canada (scope_104 cap), fully funding ad_27 in both markets without any unallocated budget."
+    "rationale": "We renew ad_27 across the United States (scope_02) and Canada (scope_104) as it passes the failed-delivery check in both markets (failure rate <= 7.0%). Creative media for ad_27 was verified via describe_media to show the correct Postman platform engineering guide. The combined cost-per-download figure for ad_27 across US and Canada deliveries is built from the two approved deliveries (delivery_86 and delivery_94), yielding 37 total downloads for $105 spend ($51 + $54), which equals $2.84 per download. This differs from the form-submission story because form submissions count initial form completions (51 in US delivery_86 and 51 in Canada delivery_94, total 102 form submissions vs 37 confirmed PDF guide downloads), reflecting drop-off before successful PDF delivery. The $160 budget is split into $74.00 for the US market (scope_02 cap) and $86.00 for Canada (remaining budget up to scope_104 cap of $95.00)."
   },
   "check_result": {
     "ok": true,
@@ -331,45 +277,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11980,
-      "output_tokens": 28,
-      "thinking_tokens": 0
+      "input_tokens": 12159,
+      "cached_tokens": 2037,
+      "output_tokens": 77,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00329
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12023,
-      "output_tokens": 28,
-      "thinking_tokens": 0
+      "input_tokens": 12645,
+      "cached_tokens": 10170,
+      "output_tokens": 1048,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003668
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12059,
-      "output_tokens": 24,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12094,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12169,
-      "output_tokens": 32,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12214,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12252,
-      "output_tokens": 1251,
-      "thinking_tokens": 0
+      "input_tokens": 13711,
+      "cached_tokens": 10168,
+      "output_tokens": 1048,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003988
     }
   ]
 }

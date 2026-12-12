@@ -39,12 +39,15 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate the agent's scored run.")
     parser.add_argument("--cases", help="comma-separated case IDs; prints instead of writing evaluation.md")
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="CSV to review (with --cases)")
     options = parser.parse_args()
+    if options.output != OUTPUT and not options.cases:
+        parser.error("--output needs --cases: evaluation.md is always about output.csv")
     sys.stdout.reconfigure(encoding="utf-8")
 
     with open(DATASET / "marketing_requests.csv", encoding="utf-8-sig", newline="") as handle:
         scored = [row["case_id"] for row in csv.DictReader(handle)]
-    with open(OUTPUT, encoding="utf-8-sig", newline="") as handle:
+    with open(options.output, encoding="utf-8-sig", newline="") as handle:
         rows = {row["case_id"]: row for row in csv.DictReader(handle)}
     cases = options.cases.split(",") if options.cases else scored
 

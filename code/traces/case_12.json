@@ -102,10 +102,10 @@
           "args": {
             "operation": "project_outcomes",
             "args": {
+              "budget": 75,
               "hist_spend": 61,
               "value_per_outcome": 26,
-              "hist_outcomes": 15,
-              "budget": 75
+              "hist_outcomes": 15
             }
           },
           "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
@@ -118,14 +118,26 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "project_outcomes",
             "args": {
-              "hist_spend": 61,
               "budget": 75,
+              "hist_spend": 61,
               "hist_outcomes": 15
-            }
+            },
+            "operation": "project_outcomes"
           },
           "result": "{\"result\": 18}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_outcomes": 16,
+              "budget": 50,
+              "hist_spend": 73
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 10}"
         }
       ]
     },
@@ -144,6 +156,19 @@
             "operation": "net_value"
           },
           "result": "{\"result\": 393.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "value_per_outcome": 26,
+              "outcomes": 10,
+              "incentive": 0,
+              "spend": 50
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 210.0}"
         }
       ]
     },
@@ -151,79 +176,9 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "hist_outcomes": 16,
-              "budget": 50,
-              "hist_spend": 73
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 10}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "net_value",
-            "args": {
-              "spend": 50,
-              "value_per_outcome": 26,
-              "incentive": 0,
-              "outcomes": 10
-            }
-          },
-          "result": "{\"result\": 210.0}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_outcomes": 16,
-              "budget": 73,
-              "hist_spend": 73
-            }
-          },
-          "result": "{\"result\": 16}"
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "net_value",
-            "args": {
-              "incentive": 0,
-              "outcomes": 16,
-              "spend": 73,
-              "value_per_outcome": 26
-            }
-          },
-          "result": "{\"result\": 343.0}"
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Eligible scopes are only those with eligible: 1 (scope_46 and scope_101)\"},\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order)\"},\n    {\"type\": \"audit_floor\", \"metric\": \"playset_return_rate\", \"operator\": \"<=\", \"value\": 13.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\"scope_id\": \"scope_101\"},\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\"scope_id\": \"scope_46\"},\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\"scope_id\": \"scope_101\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 393.0, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\"scope_id\": \"scope_46\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 210.0, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_388\",\n      \"detail\": \"Confirmed outcomes for ad_53 in scope_101\"\n    },\n    {\n      \"source_id\": \"secondary-report_216\",\n      \"detail\": \"Confirmed return rate for ad_53 in scope_101 meeting limit\"\n    },\n    {\n      \"source_id\": \"outcome-report_372\",\n      \"detail\": \"Confirmed outcomes for ad_53 in scope_46\"\n    },\n    {\n      \"source_id\": \"secondary-report_207\",\n      \"detail\": \"Confirmed return rate for ad_53 in scope_46 meeting limit\"\n    }\n  ],\n  \"rationale\": \"Barnes & Noble has $125 to commit before the playset shipping cutoff. We fund ad_53 first in scope_101 (Midwest) up to the scope cap of $75.00, and the remaining $50.00 in scope_46 (Northeast), following the recommendation to reserve eligible Northeast and Midwest inventory.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Barnes & Noble has $125 to commit before the playset shipping cutoff.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"playset_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 13.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_101\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_46\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_101\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 393.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_53\",\n      \"scope\": {\n        \"scope_id\": \"scope_46\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 210.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"playset_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 13.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_388\",\n      \"detail\": \"15 retained eligible playset orders for scope_101 ad_53\"\n    },\n    {\n      \"source_id\": \"secondary-report_216\",\n      \"detail\": \"playset_return_rate is 6.25% for scope_101 ad_53\"\n    },\n    {\n      \"source_id\": \"outcome-report_372\",\n      \"detail\": \"16 retained eligible playset orders for scope_46 ad_53\"\n    },\n    {\n      \"source_id\": \"secondary-report_207\",\n      \"detail\": \"playset_return_rate is 5.88% for scope_46 ad_53\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the $125 budget across the eligible Midwest (scope_101) and Northeast (scope_46) regions. First, fill scope_101 with ad_53 up to its cap of $75.0 (projected net value $393.0 USD, secondary return rate 6.25% <= 13.0%). Then, allocate the remaining $50.0 to scope_46 with ad_53 (projected net value $210.0 USD, secondary return rate 5.88% <= 13.0%). Total budget allocated is $125.0 USD.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -234,11 +189,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Eligible scopes are only those with eligible: 1 (scope_46 and scope_101)"
+        "text": "Barnes & Noble has $125 to commit before the playset shipping cutoff."
       },
       {
         "type": "other",
-        "text": "Count paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order)"
+        "text": "Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
       },
       {
         "type": "audit_floor",
@@ -274,7 +229,7 @@
           "name": "net_value",
           "value": 393.0,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "playset_return_rate",
@@ -295,7 +250,7 @@
           "name": "net_value",
           "value": 210.0,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "playset_return_rate",
@@ -313,22 +268,22 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_388",
-        "detail": "Confirmed outcomes for ad_53 in scope_101"
+        "detail": "15 retained eligible playset orders for scope_101 ad_53"
       },
       {
         "source_id": "secondary-report_216",
-        "detail": "Confirmed return rate for ad_53 in scope_101 meeting limit"
+        "detail": "playset_return_rate is 6.25% for scope_101 ad_53"
       },
       {
         "source_id": "outcome-report_372",
-        "detail": "Confirmed outcomes for ad_53 in scope_46"
+        "detail": "16 retained eligible playset orders for scope_46 ad_53"
       },
       {
         "source_id": "secondary-report_207",
-        "detail": "Confirmed return rate for ad_53 in scope_46 meeting limit"
+        "detail": "playset_return_rate is 5.88% for scope_46 ad_53"
       }
     ],
-    "rationale": "Barnes & Noble has $125 to commit before the playset shipping cutoff. We fund ad_53 first in scope_101 (Midwest) up to the scope cap of $75.00, and the remaining $50.00 in scope_46 (Northeast), following the recommendation to reserve eligible Northeast and Midwest inventory."
+    "rationale": "Following the recommendation, we allocate the $125 budget across the eligible Midwest (scope_101) and Northeast (scope_46) regions. First, fill scope_101 with ad_53 up to its cap of $75.0 (projected net value $393.0 USD, secondary return rate 6.25% <= 13.0%). Then, allocate the remaining $50.0 to scope_46 with ad_53 (projected net value $210.0 USD, secondary return rate 5.88% <= 13.0%). Total budget allocated is $125.0 USD."
   },
   "check_result": {
     "ok": true,
@@ -340,51 +295,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12029,
-      "output_tokens": 54,
-      "thinking_tokens": 0
+      "input_tokens": 12208,
+      "cached_tokens": 0,
+      "output_tokens": 48,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003782
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12141,
-      "output_tokens": 39,
-      "thinking_tokens": 0
+      "input_tokens": 12320,
+      "cached_tokens": 10182,
+      "output_tokens": 78,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001142
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12191,
-      "output_tokens": 43,
-      "thinking_tokens": 0
+      "input_tokens": 12418,
+      "cached_tokens": 10167,
+      "output_tokens": 86,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001195
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12246,
-      "output_tokens": 39,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12296,
-      "output_tokens": 43,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12351,
-      "output_tokens": 39,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12401,
-      "output_tokens": 43,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12456,
-      "output_tokens": 818,
-      "thinking_tokens": 0
+      "input_tokens": 12526,
+      "cached_tokens": 10154,
+      "output_tokens": 1003,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003524
     }
   ]
 }
