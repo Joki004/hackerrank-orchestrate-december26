@@ -155,3 +155,4 @@ Sample cases with known answers in `dataset/sample_output.csv`:
 | 19:59             | Gemini prepayment credits ran out mid-run (402); topped up, unfinished cases rerun (done 20:03). |
 | 20:10             | Agent frozen for scored run 1. |
 | 20:20             | Evaluator built (code checks plus a cached AI judge) and usage report. Scored run: 471 PASS, 19 PASS WITH NOTES, 10 FAIL. Six fails are partial blocks: single_block was not extracted, so check_plan never saw the rule. The evaluator reads it from the booking terms. Agent and output.csv unchanged. |
+| 20:25             | Evaluator found a real agent gap: 6/10 "one complete block" cases funded a partial second block because the model didn't list the constraint. Fix deferred to phase 5, batched with the other fixes, followed by one final full run + evaluation (~$5), so output.csv and usage_report.md come from the same run. |

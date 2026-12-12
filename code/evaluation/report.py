@@ -66,6 +66,8 @@ def _table(title, key, results):
 
 
 def sample_accuracy():
+    if not OURS.is_file():
+        return "Not computed: run `python code/main.py --cases sample` first."
     ours, worked = load(OURS), load(WORKED)
     results = {c: compare(ours[c], worked[c]) for c in worked if c in ours}
     exact = sum(r["exact"] for r in results.values())
