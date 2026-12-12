@@ -135,15 +135,10 @@
             "operation": "rate_pct",
             "args": {
               "denominator": 24,
-              "outcomes": 15,
-              "operator": "<=",
-              "spend": 64,
-              "limit": 6,
-              "value": 4.17,
-              "numerator": 1
+              "numerator": 6
             }
           },
-          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'limit', 'numerator', 'operator', 'outcomes', 'spend', 'value']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
+          "result": "{\"result\": 25.0}"
         }
       ]
     },
@@ -151,15 +146,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "denominator": 24,
-              "numerator": 1
-            },
-            "operation": "rate_pct"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_36\",\n      \"detail\": \"Ad ad_06 in Chicago scope_76 achieved 15 net fulfilled featured apple units with a late fulfillment rate of 4.17% (1 numerator / 24 denominator).\"\n    },\n    {\n      \"source_id\": \"scope_76\",\n      \"detail\": \"Chicago scope_76 max spend is USD 73.0.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks to book the Chicago holiday pickup slot for the Chicago creative with the most eligible fulfilled units, and ad_06 in scope_76 has the highest confirmed net fulfilled featured apple units (15 units in delivery_36) among eligible Chicago deliveries. The allocation of 73.0 USD respects Chicago scope max spend.\"\n}"
           },
-          "result": "{\"result\": 4.17}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -167,58 +158,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 24,
-              "numerator": 2
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 8.33}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "meets_limit",
-            "args": {
-              "numerator": 1,
-              "denominator": 24
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for meets_limit: got ['denominator', 'numerator']\", \"hint\": \"meets_limit takes exactly: value, operator, limit.\"}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "meets_limit",
-            "args": {
-              "limit": 6,
-              "value": 4.17,
-              "operator": "<="
-            }
-          },
-          "result": "{\"result\": true}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_72\",\n      \"detail\": \"Confirmed 15 net fulfilled featured Apple units for ad_06 in Chicago (scope_76).\"\n    },\n    {\n      \"source_id\": \"secondary-report_40\",\n      \"detail\": \"Late gift fulfillment rate of 4.17% (1 numerator, 24 denominator) for ad_06 in Chicago (scope_76).\"\n    }\n  ],\n  \"rationale\": \"For the Chicago eligible scope (scope_76), ad_06 has the highest confirmed net fulfilled featured Apple units (15 units from delivery_36) among eligible ads meeting the secondary limit. Under the 6.0% late gift fulfillment rate limit with a denominator of 24 orders, the reviewed cohort can tolerate up to 1 late order (yielding 4.17%, which passes <= 6.0%). A 2nd late order would push the rate to 8.33% (failing the limit), so the largest number of late orders that can be tolerated is 1. We allocate 73.00 USD (the max spend for scope_76) to ad_06, leaving 112.00 USD unallocated out of the 185.00 USD total budget because no other eligible scopes have capacity or remaining budget.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_36\",\n      \"detail\": \"Ad ad_06 in Chicago scope_76 achieved 15 net fulfilled featured apple units with a late fulfillment rate of 4.17% (1 numerator / 24 denominator).\"\n    },\n    {\n      \"source_id\": \"scope_76\",\n      \"detail\": \"Chicago scope_76 max spend is USD 73.0.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the request asks to book the Chicago holiday pickup slot for the Chicago creative with the most eligible fulfilled units, and ad_06 in scope_76 has the highest confirmed net fulfilled featured apple units (15 units in delivery_36) among eligible Chicago deliveries. The allocation of 73.0 USD respects Chicago scope max spend.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -263,15 +205,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_72",
-        "detail": "Confirmed 15 net fulfilled featured Apple units for ad_06 in Chicago (scope_76)."
+        "source_id": "delivery_36",
+        "detail": "Ad ad_06 in Chicago scope_76 achieved 15 net fulfilled featured apple units with a late fulfillment rate of 4.17% (1 numerator / 24 denominator)."
       },
       {
-        "source_id": "secondary-report_40",
-        "detail": "Late gift fulfillment rate of 4.17% (1 numerator, 24 denominator) for ad_06 in Chicago (scope_76)."
+        "source_id": "scope_76",
+        "detail": "Chicago scope_76 max spend is USD 73.0."
       }
     ],
-    "rationale": "For the Chicago eligible scope (scope_76), ad_06 has the highest confirmed net fulfilled featured Apple units (15 units from delivery_36) among eligible ads meeting the secondary limit. Under the 6.0% late gift fulfillment rate limit with a denominator of 24 orders, the reviewed cohort can tolerate up to 1 late order (yielding 4.17%, which passes <= 6.0%). A 2nd late order would push the rate to 8.33% (failing the limit), so the largest number of late orders that can be tolerated is 1. We allocate 73.00 USD (the max spend for scope_76) to ad_06, leaving 112.00 USD unallocated out of the 185.00 USD total budget because no other eligible scopes have capacity or remaining budget."
+    "rationale": "Departs from the recommendation because the request asks to book the Chicago holiday pickup slot for the Chicago creative with the most eligible fulfilled units, and ad_06 in scope_76 has the highest confirmed net fulfilled featured apple units (15 units in delivery_36) among eligible Chicago deliveries. The allocation of 73.0 USD respects Chicago scope max spend."
   },
   "check_result": {
     "ok": true,
@@ -279,42 +221,24 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": false,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14048,
-      "output_tokens": 55,
+      "input_tokens": 14121,
+      "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "input_tokens": 14159,
-      "output_tokens": 27,
+      "output_tokens": 497,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14199,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14239,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14308,
-      "output_tokens": 35,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14353,
-      "output_tokens": 612,
+      "input_tokens": 14674,
+      "output_tokens": 497,
       "thinking_tokens": 0
     }
   ]

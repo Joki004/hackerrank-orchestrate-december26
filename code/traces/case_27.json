@@ -98,9 +98,92 @@
       "round": 1,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "spend": 52,
+              "outcomes": 16,
+              "value_per_outcome": 42
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "spend": 52,
+              "outcomes": 14,
+              "value_per_outcome": 42
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"error\": \"wrong arguments for net_value: got ['outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "a": 536,
+              "b": 494
+            },
+            "operation": "difference"
+          },
+          "result": "{\"result\": 42.0}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "spend": 52,
+              "value_per_outcome": 42,
+              "incentive": 0,
+              "outcomes": 16
+            }
+          },
+          "result": "{\"result\": 620.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "spend": 52,
+              "value_per_outcome": 42,
+              "incentive": 0,
+              "outcomes": 14
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 536.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"allocation_usd\": 84.0\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 620.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 536.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_876\",\n      \"detail\": \"16 retained eligible coastal collection orders for ad_124 in New York (delivery_438)\"\n    },\n    {\n      \"source_id\": \"secondary-report_489\",\n      \"detail\": \"5.88% return rate for ad_124 in New York (delivery_438)\"\n    },\n    {\n      \"source_id\": \"outcome-report_892\",\n      \"detail\": \"14 retained eligible coastal collection orders for ad_123 in Massachusetts (delivery_446)\"\n    },\n    {\n      \"source_id\": \"secondary-report_498\",\n      \"detail\": \"6.67% return rate for ad_123 in Massachusetts (delivery_446)\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_124 in New York (scope_26) up to the scope cap of USD 84.0 and ad_123 in Massachusetts (scope_07) up to the scope cap of USD 86.0. Both variants met the return rate limit of <=7.0% and generated positive net contribution. The remaining USD 27.0 of the budget is left unallocated because all eligible scope budget caps are fully utilized and no further supported ad capacity remains. Reversing one credited order reduces net contribution by USD 42.0 in each selected historical cohort.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"allocation_usd\": 84.0\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 966.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 880.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_876\",\n      \"detail\": \"Retained eligible Coastal Collection orders for ad_124 in New York (scope_26)\"\n    },\n    {\n      \"source_id\": \"secondary-report_489\",\n      \"detail\": \"Return rate for ad_124 in New York (scope_26) meets limit <= 7.0%\"\n    },\n    {\n      \"source_id\": \"outcome-report_892\",\n      \"detail\": \"Retained eligible Coastal Collection orders for ad_123 in Massachusetts (scope_07)\"\n    },\n    {\n      \"source_id\": \"secondary-report_498\",\n      \"detail\": \"Return rate for ad_123 in Massachusetts (scope_07) meets limit <= 7.0%\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, we fund the best eligible variants that meet the return rate limit (<= 7.0%) in New York (scope_26: ad_124, spend USD 84.00, return rate 5.88%, observed net contribution USD 966.00) and Massachusetts (scope_07: ad_123, spend USD 86.00, return rate 6.67%, observed net contribution USD 880.00). Remaining budget of USD 27.00 is left unallocated due to scope cap limits and lack of further eligible passing ads within the requested total budget of USD 197.00.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"allocation_usd\": 84.0\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 620.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 536.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_876\",\n      \"detail\": \"16 retained eligible coastal collection orders for ad_124 in New York (delivery_438)\"\n    },\n    {\n      \"source_id\": \"secondary-report_489\",\n      \"detail\": \"5.88% return rate for ad_124 in New York (delivery_438)\"\n    },\n    {\n      \"source_id\": \"outcome-report_892\",\n      \"detail\": \"14 retained eligible coastal collection orders for ad_123 in Massachusetts (delivery_446)\"\n    },\n    {\n      \"source_id\": \"secondary-report_498\",\n      \"detail\": \"6.67% return rate for ad_123 in Massachusetts (delivery_446)\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_124 in New York (scope_26) up to the scope cap of USD 84.0 and ad_123 in Massachusetts (scope_07) up to the scope cap of USD 86.0. Both variants met the return rate limit of <=7.0% and generated positive net contribution. The remaining USD 27.0 of the budget is left unallocated because all eligible scope budget caps are fully utilized and no further supported ad capacity remains. Reversing one credited order reduces net contribution by USD 42.0 in each selected historical cohort.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -133,7 +216,7 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 966.0,
+          "value": 620.0,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -154,7 +237,7 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 880.0,
+          "value": 536.0,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -174,22 +257,22 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_876",
-        "detail": "Retained eligible Coastal Collection orders for ad_124 in New York (scope_26)"
+        "detail": "16 retained eligible coastal collection orders for ad_124 in New York (delivery_438)"
       },
       {
         "source_id": "secondary-report_489",
-        "detail": "Return rate for ad_124 in New York (scope_26) meets limit <= 7.0%"
+        "detail": "5.88% return rate for ad_124 in New York (delivery_438)"
       },
       {
         "source_id": "outcome-report_892",
-        "detail": "Retained eligible Coastal Collection orders for ad_123 in Massachusetts (scope_07)"
+        "detail": "14 retained eligible coastal collection orders for ad_123 in Massachusetts (delivery_446)"
       },
       {
         "source_id": "secondary-report_498",
-        "detail": "Return rate for ad_123 in Massachusetts (scope_07) meets limit <= 7.0%"
+        "detail": "6.67% return rate for ad_123 in Massachusetts (delivery_446)"
       }
     ],
-    "rationale": "Following the campaign recommendation, we fund the best eligible variants that meet the return rate limit (<= 7.0%) in New York (scope_26: ad_124, spend USD 84.00, return rate 5.88%, observed net contribution USD 966.00) and Massachusetts (scope_07: ad_123, spend USD 86.00, return rate 6.67%, observed net contribution USD 880.00). Remaining budget of USD 27.00 is left unallocated due to scope cap limits and lack of further eligible passing ads within the requested total budget of USD 197.00."
+    "rationale": "Following the recommendation, we fund ad_124 in New York (scope_26) up to the scope cap of USD 84.0 and ad_123 in Massachusetts (scope_07) up to the scope cap of USD 86.0. Both variants met the return rate limit of <=7.0% and generated positive net contribution. The remaining USD 27.0 of the budget is left unallocated because all eligible scope budget caps are fully utilized and no further supported ad capacity remains. Reversing one credited order reduces net contribution by USD 42.0 in each selected historical cohort."
   },
   "check_result": {
     "ok": true,
@@ -197,12 +280,30 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": false,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11111,
-      "output_tokens": 891,
+      "input_tokens": 11184,
+      "output_tokens": 116,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11407,
+      "output_tokens": 86,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11515,
+      "output_tokens": 870,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12403,
+      "output_tokens": 870,
       "thinking_tokens": 0
     }
   ]

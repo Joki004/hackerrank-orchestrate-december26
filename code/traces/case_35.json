@@ -50,9 +50,21 @@
       "round": 1,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad 75 max spend is 0.0 USD because the dealer has no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad 76 max spend is 50.0 USD because the dealer can support $50 of additional spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1041\",\n      \"detail\": \"Ad 75 test drive booked count is 20.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1042\",\n      \"detail\": \"Ad 75 attended eligible test drive count is 15.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1043\",\n      \"detail\": \"Ad 76 test drive booked count is 20.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1044\",\n      \"detail\": \"Ad 76 attended eligible test drive count is 12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_582\",\n      \"detail\": \"Ad 75 dealer no-show rate is 10.0 percent.\"\n    },\n    {\n      \"source_id\": \"secondary-report_583\",\n      \"detail\": \"Ad 76 dealer no-show rate is 10.0 percent.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_75 has an ad limit of 0.0 USD due to having no remaining eligible appointments, leaving $20.0 unallocated out of the $70 budget. The cheaper West Midlands dealer (ad_75) had a historical cost per attended drive of $3.00 (spend $45.00 for 15 outcomes), whereas the more expensive dealer (ad_76) had a historical cost per attended drive of $5.00 (spend $60.00 for 12 outcomes). Therefore, we ask the cheaper West Midlands dealer (ad_75) to reopen appointments to absorb the unused money.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad 75 has a max spend limit of 0.0 USD because the dealer on this route has no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad 76 has a max spend limit of 50.0 USD because the dealer can support $50 of additional spend in this window.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1042\",\n      \"detail\": \"Ad 75 achieved 15 attended eligible test drives at a cost of $3.0 per outcome ($45.0 total spend).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1044\",\n      \"detail\": \"Ad 76 achieved 12 attended eligible test drives at a cost of $5.0 per outcome ($60.0 total spend).\"\n    },\n    {\n      \"source_id\": \"secondary-report_582\",\n      \"detail\": \"Ad 75 dealer no-show rate is 10.0% (meets the <=18.0% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_583\",\n      \"detail\": \"Ad 76 dealer no-show rate is 10.0% (meets the <=18.0% limit).\"\n    }\n  ],\n  \"rationale\": \"The cheaper West Midlands Renault dealer (associated with ad_75) has stopped taking appointments and has a signed ad limit of $0.0 max spend. Ad_76 has a signed ad limit of $50.0 max spend, which we allocate. With total budget of $70.0, this leaves $20.0 unallocated due to the ad limit capacity constraint on ad_76. We would ask the dealer on ad_75's route (the cheaper route) to reopen to absorb the unused money, as ad_75 has a lower historical cost per attended drive ($3.00) compared to ad_76 ($5.00).\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad 75 max spend is 0.0 USD because the dealer has no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad 76 max spend is 50.0 USD because the dealer can support $50 of additional spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1041\",\n      \"detail\": \"Ad 75 test drive booked count is 20.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1042\",\n      \"detail\": \"Ad 75 attended eligible test drive count is 15.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1043\",\n      \"detail\": \"Ad 76 test drive booked count is 20.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1044\",\n      \"detail\": \"Ad 76 attended eligible test drive count is 12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_582\",\n      \"detail\": \"Ad 75 dealer no-show rate is 10.0 percent.\"\n    },\n    {\n      \"source_id\": \"secondary-report_583\",\n      \"detail\": \"Ad 76 dealer no-show rate is 10.0 percent.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_75 has an ad limit of 0.0 USD due to having no remaining eligible appointments, leaving $20.0 unallocated out of the $70 budget. The cheaper West Midlands dealer (ad_75) had a historical cost per attended drive of $3.00 (spend $45.00 for 15 outcomes), whereas the more expensive dealer (ad_76) had a historical cost per attended drive of $5.00 (spend $60.00 for 12 outcomes). Therefore, we ask the cheaper West Midlands dealer (ad_75) to reopen appointments to absorb the unused money.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -98,30 +110,38 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_07",
-        "detail": "Ad 75 has a max spend limit of 0.0 USD because the dealer on this route has no remaining eligible appointments."
+        "detail": "Ad 75 max spend is 0.0 USD because the dealer has no remaining eligible appointments."
       },
       {
         "source_id": "ad-limit_08",
-        "detail": "Ad 76 has a max spend limit of 50.0 USD because the dealer can support $50 of additional spend in this window."
+        "detail": "Ad 76 max spend is 50.0 USD because the dealer can support $50 of additional spend."
+      },
+      {
+        "source_id": "outcome-report_1041",
+        "detail": "Ad 75 test drive booked count is 20."
       },
       {
         "source_id": "outcome-report_1042",
-        "detail": "Ad 75 achieved 15 attended eligible test drives at a cost of $3.0 per outcome ($45.0 total spend)."
+        "detail": "Ad 75 attended eligible test drive count is 15."
+      },
+      {
+        "source_id": "outcome-report_1043",
+        "detail": "Ad 76 test drive booked count is 20."
       },
       {
         "source_id": "outcome-report_1044",
-        "detail": "Ad 76 achieved 12 attended eligible test drives at a cost of $5.0 per outcome ($60.0 total spend)."
+        "detail": "Ad 76 attended eligible test drive count is 12."
       },
       {
         "source_id": "secondary-report_582",
-        "detail": "Ad 75 dealer no-show rate is 10.0% (meets the <=18.0% limit)."
+        "detail": "Ad 75 dealer no-show rate is 10.0 percent."
       },
       {
         "source_id": "secondary-report_583",
-        "detail": "Ad 76 dealer no-show rate is 10.0% (meets the <=18.0% limit)."
+        "detail": "Ad 76 dealer no-show rate is 10.0 percent."
       }
     ],
-    "rationale": "The cheaper West Midlands Renault dealer (associated with ad_75) has stopped taking appointments and has a signed ad limit of $0.0 max spend. Ad_76 has a signed ad limit of $50.0 max spend, which we allocate. With total budget of $70.0, this leaves $20.0 unallocated due to the ad limit capacity constraint on ad_76. We would ask the dealer on ad_75's route (the cheaper route) to reopen to absorb the unused money, as ad_75 has a lower historical cost per attended drive ($3.00) compared to ad_76 ($5.00)."
+    "rationale": "Departs from the recommendation because ad_75 has an ad limit of 0.0 USD due to having no remaining eligible appointments, leaving $20.0 unallocated out of the $70 budget. The cheaper West Midlands dealer (ad_75) had a historical cost per attended drive of $3.00 (spend $45.00 for 15 outcomes), whereas the more expensive dealer (ad_76) had a historical cost per attended drive of $5.00 (spend $60.00 for 12 outcomes). Therefore, we ask the cheaper West Midlands dealer (ad_75) to reopen appointments to absorb the unused money."
   },
   "check_result": {
     "ok": true,
@@ -129,12 +149,18 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": false,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5677,
-      "output_tokens": 797,
+      "input_tokens": 5750,
+      "output_tokens": 818,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6586,
+      "output_tokens": 818,
       "thinking_tokens": 0
     }
   ]

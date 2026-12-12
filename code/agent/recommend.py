@@ -44,6 +44,23 @@ def recommend(pack):
     }
 
 
+def departures(plan, pack):
+    """How the plan's allocations differ from the recommendation, one line per (ad, scope)."""
+    suggested, planned = {}, {}
+    for scope in pack["recommendation"]["fill_order"]:
+        for item in scope["suggested_allocations"]:
+            suggested[(item["ad_variant_id"], scope["scope_id"])] = item["allocation_usd"]
+    for item in plan["allocations"]:
+        pair = (item["ad_variant_id"], item["scope"]["scope_id"])
+        planned[pair] = planned.get(pair, 0.0) + item["allocation_usd"]
+    return [
+        f"{ad_id} in {scope_id}: recommended USD {suggested.get((ad_id, scope_id), 0):g}, "
+        f"your plan USD {planned.get((ad_id, scope_id), 0):g}"
+        for ad_id, scope_id in sorted(set(suggested) | set(planned))
+        if abs(suggested.get((ad_id, scope_id), 0) - planned.get((ad_id, scope_id), 0)) > MIN_USD
+    ]
+
+
 def _fill(ranked, budget):
     """Give money to the best (ad, scope) pairs first, across scopes, within caps and ad limits."""
     pairs = sorted(

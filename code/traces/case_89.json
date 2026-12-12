@@ -1,0 +1,180 @@
+{
+  "case_id": "case_89",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_89",
+    "campaign_id": "campaign_07",
+    "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-16",
+    "decision_deadline": "2026-05-18",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "pack_source_ids": [
+    "ad_153",
+    "ad_32",
+    "ad_33",
+    "ad_34",
+    "ad_35",
+    "ad_36",
+    "campaign_07",
+    "case_89",
+    "delivery_564",
+    "delivery_565",
+    "delivery_566",
+    "outcome-report_1183",
+    "outcome-report_1184",
+    "outcome-report_1185",
+    "outcome-report_1186",
+    "outcome-report_1187",
+    "outcome-report_1188",
+    "scope_154",
+    "scope_155",
+    "secondary-report_654",
+    "secondary-report_655",
+    "secondary-report_657"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "get_ab_test",
+          "args": {
+            "comparison_id": "ab-test_89"
+          },
+          "result": "{\"comparison_id\": \"ab-test_89\", \"reported_on\": \"2026-05-14\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_564\", \"ad_id\": \"ad_33\", \"scope_id\": \"scope_154\", \"spend_usd\": 686.16, \"assignment_method\": \"Arm A drew its control group at random from “iPhone owners browsing Stack Leatherette colors”. DailyObjects ran this ad in Mumbai on 2026-05-04.\", \"changed_element\": \"This is the DailyObjects control in Mumbai. The caption opens with “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects control ran on Instagram feed in Mumbai on 2026-05-04.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1183\", \"delivery_id\": \"delivery_564\", \"event\": \"case_order_placed\", \"stage\": \"funnel\", \"count\": 839, \"reported_on\": \"2026-05-06\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1184\", \"delivery_id\": \"delivery_564\", \"event\": \"retained_eligible_stack_case_order\", \"stage\": \"outcome\", \"count\": 84, \"reported_on\": \"2026-05-12\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_654\", \"delivery_id\": \"delivery_564\", \"metric\": \"eligible_case_return_rate\", \"numerator\": 54, \"denominator\": 618, \"window_days\": 7, \"reported_on\": \"2026-05-15\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 84, \"cost_per_outcome\": 8.17, \"secondary_rate_pct\": 8.74, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_565\", \"ad_id\": \"ad_153\", \"scope_id\": \"scope_154\", \"spend_usd\": 686.16, \"assignment_method\": \"Arm B received a randomized share of “iPhone owners browsing Stack Leatherette colors”. DailyObjects ran this ad in Mumbai on 2026-05-04.\", \"changed_element\": \"This"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_retained_eligible_case_order\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 8.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Do not apply the proposed creative edit in Mumbai before the next flight because the return rate result for arm B (ad_153) is pending until 2026-05-19, which is past the decision deadline of 2026-05-18.\",\n      \"reference\": \"Check your iPhone model before choosing a Stack Leatherette color.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_89\",\n      \"arms\": [\n        \"arm_01 (ad_33)\",\n        \"arm_02 (ad_153)\"\n      ],\n      \"varied\": [\n        \"Added opening line to the existing ad copy (\\\"Check your iPhone model before choosing a Stack Leatherette color.\\\")\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_153) achieved 138 retained eligible orders at $4.97 per outcome compared to 84 retained eligible orders at $8.17 per outcome for Arm A (ad_33). However, Arm B's secondary return rate result is pending until 2026-05-19, meaning the team cannot confirm whether it meets the <=10.0% limit before the decision deadline of 2026-05-18.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1184\",\n      \"detail\": \"Ad 33 delivered 84 retained eligible stack case orders in Mumbai.\"\n    },\n    {\n      \"source_id\": \"secondary-report_654\",\n      \"detail\": \"Ad 33 return rate is 8.74% (numerator 54, denominator 618), meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1186\",\n      \"detail\": \"Ad 153 delivered 138 retained eligible stack case orders in Mumbai.\"\n    },\n    {\n      \"source_id\": \"secondary-report_655\",\n      \"detail\": \"Ad 153 return rate is pending with settlement date 2026-05-19.\"\n    },\n    {\n      \"source_id\": \"ab-test_89\",\n      \"detail\": \"A/B test comparing ad_33 and ad_153 in Mumbai.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the proposed creative edit (ad_153) has a pending return rate report settling on 2026-05-19, which falls after the decision deadline of 2026-05-18. Therefore, funding is allocated to ad_33 (84 retained eligible stack case orders recorded and confirmed, with a confirmed return rate of 8.74% meeting the limit).\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "primary": {
+          "name": "cost_per_retained_eligible_case_order",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad_copy",
+        "proposed_change": "Do not apply the proposed creative edit in Mumbai before the next flight because the return rate result for arm B (ad_153) is pending until 2026-05-19, which is past the decision deadline of 2026-05-18.",
+        "reference": "Check your iPhone model before choosing a Stack Leatherette color."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01 (ad_33)",
+          "arm_02 (ad_153)"
+        ],
+        "varied": [
+          "Added opening line to the existing ad copy (\"Check your iPhone model before choosing a Stack Leatherette color.\")"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_153) achieved 138 retained eligible orders at $4.97 per outcome compared to 84 retained eligible orders at $8.17 per outcome for Arm A (ad_33). However, Arm B's secondary return rate result is pending until 2026-05-19, meaning the team cannot confirm whether it meets the <=10.0% limit before the decision deadline of 2026-05-18."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1184",
+        "detail": "Ad 33 delivered 84 retained eligible stack case orders in Mumbai."
+      },
+      {
+        "source_id": "secondary-report_654",
+        "detail": "Ad 33 return rate is 8.74% (numerator 54, denominator 618), meeting the <=10.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1186",
+        "detail": "Ad 153 delivered 138 retained eligible stack case orders in Mumbai."
+      },
+      {
+        "source_id": "secondary-report_655",
+        "detail": "Ad 153 return rate is pending with settlement date 2026-05-19."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "A/B test comparing ad_33 and ad_153 in Mumbai."
+      }
+    ],
+    "rationale": "Departs from the recommendation because the proposed creative edit (ad_153) has a pending return rate report settling on 2026-05-19, which falls after the decision deadline of 2026-05-18. Therefore, funding is allocated to ad_33 (84 retained eligible stack case orders recorded and confirmed, with a confirmed return rate of 8.74% meeting the limit)."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "sent_back_for_departure": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6090,
+      "output_tokens": 25,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7115,
+      "output_tokens": 1072,
+      "thinking_tokens": 0
+    }
+  ]
+}

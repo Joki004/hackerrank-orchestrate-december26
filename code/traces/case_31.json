@@ -100,9 +100,39 @@
       "round": 1,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "values": [
+                52,
+                27
+              ]
+            },
+            "operation": "total"
+          },
+          "result": "{\"result\": 79.0}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_82\"\n      },\n      \"allocation_usd\": 79.0\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_61\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_82\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.06,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_61\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.75,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1004\",\n      \"detail\": \"Confirmed outcomes for ad_139 in scope_82\"\n    },\n    {\n      \"source_id\": \"secondary-report_561\",\n      \"detail\": \"Confirmed secondary metric for ad_139 in scope_82\"\n    },\n    {\n      \"source_id\": \"outcome-report_1020\",\n      \"detail\": \"Confirmed outcomes for ad_139 in scope_61\"\n    },\n    {\n      \"source_id\": \"secondary-report_570\",\n      \"detail\": \"Confirmed secondary metric for ad_139 in scope_61\"\n    }\n  ],\n  \"rationale\": \"Following recommendation to fund ad_139 in scope_82 (Northeast) with USD 79.0 and scope_61 (West Coast) with USD 72.0, fully allocating the 151.0 USD budget.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_82\"\n      },\n      \"allocation_usd\": 79.0\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_61\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_82\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.06,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_61\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.75,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep current ad copy focusing on the release-notes workflow.\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1004\",\n      \"detail\": \"Confirmed first verified completed workflow outcomes for ad_139 in scope_82 (delivery_502).\"\n    },\n    {\n      \"source_id\": \"secondary-report_561\",\n      \"detail\": \"Confirmed workflow verification failure rate for ad_139 in scope_82 (delivery_502) meeting the <= 6% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1020\",\n      \"detail\": \"Confirmed first verified completed workflow outcomes for ad_139 in scope_61 (delivery_510).\"\n    },\n    {\n      \"source_id\": \"secondary-report_570\",\n      \"detail\": \"Confirmed workflow verification failure rate for ad_139 in scope_61 (delivery_510) meeting the <= 6% limit.\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, we allocate the 151.0 USD budget across the two eligible funded scopes (scope_82 N.E. and scope_61 West Coast). Ad ad_139 is funded in scope_82 (Northeast) with 79.0 USD (fully capping the scope max spend) achieving a cost per first verified workflow of 3.06 USD with a 5.56% failure rate (meeting the <=6% limit), and in scope_61 (West Coast) with 72.0 USD achieving a cost per first verified workflow of 3.75 USD with a 5.88% failure rate (meeting the <=6% limit). Scope_82 (Northeast booking) can still expand if additional budget becomes available up to its cap, and unallocated budget is 0.0 USD.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_82\"\n      },\n      \"allocation_usd\": 79.0\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_61\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_82\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.06,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_61\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.75,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1004\",\n      \"detail\": \"Confirmed outcomes for ad_139 in scope_82\"\n    },\n    {\n      \"source_id\": \"secondary-report_561\",\n      \"detail\": \"Confirmed secondary metric for ad_139 in scope_82\"\n    },\n    {\n      \"source_id\": \"outcome-report_1020\",\n      \"detail\": \"Confirmed outcomes for ad_139 in scope_61\"\n    },\n    {\n      \"source_id\": \"secondary-report_570\",\n      \"detail\": \"Confirmed secondary metric for ad_139 in scope_61\"\n    }\n  ],\n  \"rationale\": \"Following recommendation to fund ad_139 in scope_82 (Northeast) with USD 79.0 and scope_61 (West Coast) with USD 72.0, fully allocating the 151.0 USD budget.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -171,34 +201,27 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_139",
-        "element": "ad_copy",
-        "proposed_change": "Keep current ad copy focusing on the release-notes workflow.",
-        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization."
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_1004",
-        "detail": "Confirmed first verified completed workflow outcomes for ad_139 in scope_82 (delivery_502)."
+        "detail": "Confirmed outcomes for ad_139 in scope_82"
       },
       {
         "source_id": "secondary-report_561",
-        "detail": "Confirmed workflow verification failure rate for ad_139 in scope_82 (delivery_502) meeting the <= 6% limit."
+        "detail": "Confirmed secondary metric for ad_139 in scope_82"
       },
       {
         "source_id": "outcome-report_1020",
-        "detail": "Confirmed first verified completed workflow outcomes for ad_139 in scope_61 (delivery_510)."
+        "detail": "Confirmed outcomes for ad_139 in scope_61"
       },
       {
         "source_id": "secondary-report_570",
-        "detail": "Confirmed workflow verification failure rate for ad_139 in scope_61 (delivery_510) meeting the <= 6% limit."
+        "detail": "Confirmed secondary metric for ad_139 in scope_61"
       }
     ],
-    "rationale": "Following the campaign recommendation, we allocate the 151.0 USD budget across the two eligible funded scopes (scope_82 N.E. and scope_61 West Coast). Ad ad_139 is funded in scope_82 (Northeast) with 79.0 USD (fully capping the scope max spend) achieving a cost per first verified workflow of 3.06 USD with a 5.56% failure rate (meeting the <=6% limit), and in scope_61 (West Coast) with 72.0 USD achieving a cost per first verified workflow of 3.75 USD with a 5.88% failure rate (meeting the <=6% limit). Scope_82 (Northeast booking) can still expand if additional budget becomes available up to its cap, and unallocated budget is 0.0 USD."
+    "rationale": "Following recommendation to fund ad_139 in scope_82 (Northeast) with USD 79.0 and scope_61 (West Coast) with USD 72.0, fully allocating the 151.0 USD budget."
   },
   "check_result": {
     "ok": true,
@@ -206,12 +229,24 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": false,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11431,
-      "output_tokens": 1032,
+      "input_tokens": 11504,
+      "output_tokens": 28,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11539,
+      "output_tokens": 762,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12319,
+      "output_tokens": 762,
       "thinking_tokens": 0
     }
   ]

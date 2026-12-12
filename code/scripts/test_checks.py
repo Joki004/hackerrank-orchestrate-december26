@@ -12,7 +12,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agent.checks import check_plan, headroom  # noqa: E402
+from agent.checks import check_plan  # noqa: E402
+from agent.config import DEPARTURE  # noqa: E402
+from agent.recommend import departures  # noqa: E402
 from agent.evidence import build_pack  # noqa: E402
 from agent.tools import calculate as calc  # noqa: E402
 from agent.tools.db import DATASET  # noqa: E402
@@ -103,16 +105,19 @@ def main():
     r = check_plan(broken, pack)
     ok &= expect("misreported secondary value is caught", any("don't match" in e for e in r["errors"]))
 
-    ok &= expect("worked plan leaves no headroom", headroom(plan, pack) == [])
+    ok &= expect("worked plan doesn't depart from the ranking", departures(plan, pack) == [])
     empty = dict(plan, allocations=[], unallocated_budget_usd=pack["request"]["budget_usd"])
-    ok &= expect("empty plan shows headroom", bool(headroom(empty, pack)))
+    explained = dict(empty, rationale=f"{DEPARTURE} the client asked to hold.")
     box = Toolbox(pack)
-    first = box.run("submit_plan", {"plan_json": json.dumps(empty)})
-    same_turn = box.run("submit_plan", {"plan_json": json.dumps(empty)})
+    submit = lambda p: box.run("submit_plan", {"plan_json": json.dumps(p)})
+    first = submit(explained)
+    same_turn = submit(explained)
     box.round = 2
-    second = box.run("submit_plan", {"plan_json": json.dumps(empty)})
-    ok &= expect("unused capacity is sent back once, then accepted",
-                 "error" in first and "error" in same_turn and second.get("ok") is True)
+    unexplained = submit(empty)
+    accepted = submit(explained)
+    ok &= expect("departure is sent back, then accepted only with a stated reason",
+                 "error" in first and "error" in same_turn and "error" in unexplained
+                 and accepted.get("ok") is True)
 
     print("\nALL PASS" if ok else "\nSOME TESTS FAILED")
     sys.exit(0 if ok else 1)

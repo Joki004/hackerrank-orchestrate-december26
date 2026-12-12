@@ -177,39 +177,6 @@ def _matches(value, verdict, rates, request):
     )
 
 
-def headroom(plan, pack):
-    """Eligible scopes where a passing campaign ad could still take money: (scope_id, usd, ads)."""
-    budget = pack["request"]["budget_usd"] or 0.0
-    allocations = plan.get("allocations") or []
-    remaining = budget - sum(a["allocation_usd"] for a in allocations)
-    campaign_ads = {a["ad_id"] for a in pack["ads"] if a["ad_source"] == "campaign"}
-    found = []
-    for scope in pack["scopes"]:
-        if not scope.get("eligible"):
-            continue
-        in_scope = [a for a in allocations if a["scope"]["scope_id"] == scope["scope_id"]]
-        room, ads = 0.0, []
-        passing = dict.fromkeys(
-            d["ad_id"] for d in scope["deliveries"]
-            if d["ad_id"] in campaign_ads and d["computed"]["secondary"]["meets_limit"]
-        )
-        for ad_id in passing:
-            limit = _latest_ad_limit(scope, ad_id)
-            ceiling = limit["max_spend_usd"] if limit else None
-            given = sum(a["allocation_usd"] for a in in_scope if a["ad_variant_id"] == ad_id)
-            left = remaining if ceiling is None else ceiling - given
-            if left > TOLERANCE:
-                room += left
-                ads.append(ad_id)
-        cap = scope.get("max_spend_usd")
-        if cap is not None:
-            room = min(room, cap - sum(a["allocation_usd"] for a in in_scope))
-        room = round(min(room, remaining), 2)
-        if room > TOLERANCE:
-            found.append((scope["scope_id"], room, ads))
-    return found
-
-
 def known_ids(pack):
     ids = {pack["request"]["case_id"], pack["request"]["campaign_id"]}
     ids.update(a["ad_id"] for a in pack["ads"])

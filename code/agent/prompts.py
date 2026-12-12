@@ -2,6 +2,7 @@
 import json
 import re
 
+from agent.config import DEPARTURE
 from agent.tools.db import DATASET
 
 _RULES = """You are a marketing budget advisor. For one client request, decide which ads to fund,
@@ -16,7 +17,11 @@ Rules
 - The pack's "recommendation" ranks each scope's passing ads for the client's objective and
   suggests amounts, best scope first. Follow its suggested_allocations unless the question or
   the evidence gives a reason not to (for example a stock limit, an approval condition or a
-  creative that names another place); then say why in the rationale.
+  creative that names another place). Then add a rationale sentence starting
+  "{departure}" that cites that reason.
+  A reason is a constraint or instruction that rules out the recommended amounts. Past spend is
+  never one (an allocation can be larger than what was spent before), and neither is a wish to
+  compare or reuse a message unless the question requires the same ad to be funded.
 - Don't split a scope across ads unless a limit forces it. When the budget is short, fill the
   best (ad, scope) pairs first, as the suggested amounts do.
 - Leave money unallocated only when no supported ad or capacity remains, and say why in the
@@ -83,7 +88,7 @@ def _field_guide():
 
 
 def system_prompt(max_rounds, submit_from):
-    return _RULES.format(max_rounds=max_rounds, submit_from=submit_from) + _field_guide()
+    return _RULES.format(max_rounds=max_rounds, submit_from=submit_from, departure=DEPARTURE) + _field_guide()
 
 
 def first_message(pack):

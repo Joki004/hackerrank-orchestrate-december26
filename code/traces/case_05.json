@@ -137,13 +137,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "cost_per_outcome",
             "args": {
-              "b": 55,
-              "a": 31
-            }
+              "denominator": 36,
+              "numerator": 36
+            },
+            "operation": "rate_pct"
           },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
+          "result": "{\"result\": 100.0}"
         }
       ]
     },
@@ -151,74 +151,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "outcomes": 22,
-              "spend": 53
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"result\": 2.41}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "outcomes": 22,
-              "spend": 77
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"result\": 3.5}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "budget": 182,
-              "hist_spend": 0,
-              "hist_outcomes": 0
-            }
-          },
-          "result": "{\"error\": \"no result: missing value or zero denominator\", \"hint\": \"Report the value as null.\"}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "spend": 53,
-              "numerator": 1
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for rate_pct: got ['numerator', 'spend']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 87.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 74.0\n    }\n  ],\n  \"unallocated_budget_usd\": 21.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_152\",\n      \"detail\": \"Confirmed eligible gift claims count of 22 for delivery_76 in scope_117 with ad_21.\"\n    },\n    {\n      \"source_id\": \"secondary-report_84\",\n      \"detail\": \"Gift claim rejection rate of 4.35% for delivery_76 in scope_117 with ad_21.\"\n    },\n    {\n      \"source_id\": \"outcome-report_132\",\n      \"detail\": \"Confirmed eligible gift claims count of 22 for delivery_66 in scope_88 with ad_23.\"\n    },\n    {\n      \"source_id\": \"secondary-report_73\",\n      \"detail\": \"Gift claim rejection rate of 4.35% for delivery_66 in scope_88 with ad_23.\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, we fund scope_117 (West Midlands) with ad_21 up to its cap of $87.0 USD and scope_88 (Greater London) with ad_23 up to its cap of $74.0 USD. Both selected placements meet the secondary limit for gift claim rejection rate (4.35% vs 11.0% limit). The remaining $21.0 USD of the $182.0 USD total budget is left unallocated because all eligible scopes and booking caps are fully funded.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 87.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 74.0\n    }\n  ],\n  \"unallocated_budget_usd\": 21.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_152\",\n      \"detail\": \"Confirmed eligible gift claims and cost per outcome for ad_21 in scope_117\"\n    },\n    {\n      \"source_id\": \"secondary-report_84\",\n      \"detail\": \"Gift claim rejection rate for ad_21 in scope_117\"\n    },\n    {\n      \"source_id\": \"outcome-report_132\",\n      \"detail\": \"Confirmed eligible gift claims and cost per outcome for ad_23 in scope_88\"\n    },\n    {\n      \"source_id\": \"secondary-report_73\",\n      \"detail\": \"Gift claim rejection rate for ad_23 in scope_88\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund scope_117 (West Midlands) with ad_21 up to its booking cap of USD 87.0 and scope_88 (Greater London) with ad_23 up to its booking cap of USD 74.0, meeting all secondary limit criteria for gift claim rejection rates. The remaining USD 21.0 is left unallocated because all eligible scopes have reached their respective maximum spend caps.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -292,22 +227,22 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_152",
-        "detail": "Confirmed eligible gift claims count of 22 for delivery_76 in scope_117 with ad_21."
+        "detail": "Confirmed eligible gift claims and cost per outcome for ad_21 in scope_117"
       },
       {
         "source_id": "secondary-report_84",
-        "detail": "Gift claim rejection rate of 4.35% for delivery_76 in scope_117 with ad_21."
+        "detail": "Gift claim rejection rate for ad_21 in scope_117"
       },
       {
         "source_id": "outcome-report_132",
-        "detail": "Confirmed eligible gift claims count of 22 for delivery_66 in scope_88 with ad_23."
+        "detail": "Confirmed eligible gift claims and cost per outcome for ad_23 in scope_88"
       },
       {
         "source_id": "secondary-report_73",
-        "detail": "Gift claim rejection rate of 4.35% for delivery_66 in scope_88 with ad_23."
+        "detail": "Gift claim rejection rate for ad_23 in scope_88"
       }
     ],
-    "rationale": "Following the campaign recommendation, we fund scope_117 (West Midlands) with ad_21 up to its cap of $87.0 USD and scope_88 (Greater London) with ad_23 up to its cap of $74.0 USD. Both selected placements meet the secondary limit for gift claim rejection rate (4.35% vs 11.0% limit). The remaining $21.0 USD of the $182.0 USD total budget is left unallocated because all eligible scopes and booking caps are fully funded."
+    "rationale": "Following the recommendation, we fund scope_117 (West Midlands) with ad_21 up to its booking cap of USD 87.0 and scope_88 (Greater London) with ad_23 up to its booking cap of USD 74.0, meeting all secondary limit criteria for gift claim rejection rates. The remaining USD 21.0 is left unallocated because all eligible scopes have reached their respective maximum spend caps."
   },
   "check_result": {
     "ok": true,
@@ -315,42 +250,18 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": false,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15022,
-      "output_tokens": 34,
+      "input_tokens": 15095,
+      "output_tokens": 28,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15096,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15140,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15183,
-      "output_tokens": 38,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15251,
-      "output_tokens": 29,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15318,
-      "output_tokens": 873,
+      "input_tokens": 15135,
+      "output_tokens": 812,
       "thinking_tokens": 0
     }
   ]

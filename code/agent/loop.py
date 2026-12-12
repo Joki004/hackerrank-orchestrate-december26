@@ -65,7 +65,7 @@ def run_case(case_id):
         "final_plan": plan,
         "check_result": check,
         "fallback": fallback,
-        "sent_back_for_unused_capacity": toolbox.held_back is not None,
+        "sent_back_for_departure": toolbox.held_back is not None,
         "usage": llm.thread_usage(),
     }
     return plan, trace

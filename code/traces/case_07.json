@@ -103,15 +103,15 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "total",
             "args": {
               "values": [
                 13,
-                25
+                13
               ]
-            },
-            "operation": "total"
+            }
           },
-          "result": "{\"result\": 38.0}"
+          "result": "{\"result\": 26.0}"
         }
       ]
     },
@@ -122,13 +122,14 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "operator": "<=",
-              "value": 7.14,
-              "numerator": 4
+              "values": [
+                1,
+                1
+              ]
             },
-            "operation": "meets_limit"
+            "operation": "total"
           },
-          "result": "{\"error\": \"wrong arguments for meets_limit: got ['numerator', 'operator', 'value']\", \"hint\": \"meets_limit takes exactly: value, operator, limit.\"}"
+          "result": "{\"result\": 2.0}"
         }
       ]
     },
@@ -138,14 +139,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "meets_limit",
+            "operation": "rate_pct",
             "args": {
-              "value": 7.14,
-              "operator": "<=",
-              "limit": 14
+              "denominator": 31,
+              "numerator": 2
             }
           },
-          "result": "{\"result\": true}"
+          "result": "{\"result\": 6.45}"
         }
       ]
     },
@@ -153,41 +153,9 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "spend": 66,
-              "numerator": 1
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['numerator', 'spend']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 1,
-              "denominator": 14
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 7.14}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 57.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_204\",\n      \"detail\": \"13 qualifying households for ad_31 in scope_92 (Dallas–Fort Worth)\"\n    },\n    {\n      \"source_id\": \"secondary-report_113\",\n      \"detail\": \"7.14% port completion failure rate for ad_31 in scope_92 (Dallas–Fort Worth)\"\n    },\n    {\n      \"source_id\": \"outcome-report_220\",\n      \"detail\": \"13 qualifying households for ad_28 in scope_48 (Houston)\"\n    },\n    {\n      \"source_id\": \"secondary-report_122\",\n      \"detail\": \"7.14% port completion failure rate for ad_28 in scope_48 (Houston)\"\n    }\n  ],\n  \"rationale\": \"We approved the bookings for the eligible Dallas–Fort Worth (scope_92) and Houston (scope_48) scopes up to their respective scope maximums and the available budget ($200.00 total). For scope_92, ad_31 is funded with $65.00 (reaching its max spend), achieving 13 historical qualifying households and a 7.14% transfer failure rate. For scope_48, ad_28 is funded with $78.00 (reaching its max spend), achieving 13 historical qualifying households and a 7.14% transfer failure rate. The combined historical household count for the booked ads across these reviews is 26 households. The transfer failure rate across their reviewed cohorts is 7.14%. The remaining $57.00 is left unallocated because no further eligible capacity or supported ads remain within the budget constraints.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 57.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_31\",\n      \"scope\": {\n        \"scope_id\": \"scope_92\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_48\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"port_completion_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_102\",\n      \"detail\": \"Ad ad_31 in scope_92 (Dallas–Fort Worth) achieved confirmed cost per outcome of 5.08 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"delivery_110\",\n      \"detail\": \"Ad ad_28 in scope_48 (Houston) achieved confirmed cost per outcome of 5.62 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_92\",\n      \"detail\": \"Scope scope_92 (Dallas–Fort Worth) has max_spend_usd of 65.0.\"\n    },\n    {\n      \"source_id\": \"scope_48\",\n      \"detail\": \"Scope scope_48 (Houston) has max_spend_usd of 78.0.\"\n    }\n  ],\n  \"rationale\": \"Approved bookings for Dallas–Fort Worth (scope_92) using ad_31 ($65.00 allocation up to cap) and Houston (scope_48) using ad_28 ($78.00 allocation up to cap) following the recommendation. The combined historical household count for the booked ads is 26 households (13 from delivery_102 and 13 from delivery_110), and the combined transfer failure rate across their reviewed cohorts is 6.45% (2 failures out of 31 total denominator across deliveries delivery_102 and delivery_110). Remaining budget of $57.00 is left unallocated because scope max spend caps prevent further spending within the available $200 budget and eligible scopes. Additional eligible scopes or raised spending caps would change the plan.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -260,23 +228,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_204",
-        "detail": "13 qualifying households for ad_31 in scope_92 (Dallas–Fort Worth)"
+        "source_id": "delivery_102",
+        "detail": "Ad ad_31 in scope_92 (Dallas–Fort Worth) achieved confirmed cost per outcome of 5.08 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit."
       },
       {
-        "source_id": "secondary-report_113",
-        "detail": "7.14% port completion failure rate for ad_31 in scope_92 (Dallas–Fort Worth)"
+        "source_id": "delivery_110",
+        "detail": "Ad ad_28 in scope_48 (Houston) achieved confirmed cost per outcome of 5.62 USD and port completion failure rate of 7.14% (numerator 1, denominator 14), meeting the secondary limit."
       },
       {
-        "source_id": "outcome-report_220",
-        "detail": "13 qualifying households for ad_28 in scope_48 (Houston)"
+        "source_id": "scope_92",
+        "detail": "Scope scope_92 (Dallas–Fort Worth) has max_spend_usd of 65.0."
       },
       {
-        "source_id": "secondary-report_122",
-        "detail": "7.14% port completion failure rate for ad_28 in scope_48 (Houston)"
+        "source_id": "scope_48",
+        "detail": "Scope scope_48 (Houston) has max_spend_usd of 78.0."
       }
     ],
-    "rationale": "We approved the bookings for the eligible Dallas–Fort Worth (scope_92) and Houston (scope_48) scopes up to their respective scope maximums and the available budget ($200.00 total). For scope_92, ad_31 is funded with $65.00 (reaching its max spend), achieving 13 historical qualifying households and a 7.14% transfer failure rate. For scope_48, ad_28 is funded with $78.00 (reaching its max spend), achieving 13 historical qualifying households and a 7.14% transfer failure rate. The combined historical household count for the booked ads across these reviews is 26 households. The transfer failure rate across their reviewed cohorts is 7.14%. The remaining $57.00 is left unallocated because no further eligible capacity or supported ads remain within the budget constraints."
+    "rationale": "Approved bookings for Dallas–Fort Worth (scope_92) using ad_31 ($65.00 allocation up to cap) and Houston (scope_48) using ad_28 ($78.00 allocation up to cap) following the recommendation. The combined historical household count for the booked ads is 26 households (13 from delivery_102 and 13 from delivery_110), and the combined transfer failure rate across their reviewed cohorts is 6.45% (2 failures out of 31 total denominator across deliveries delivery_102 and delivery_110). Remaining budget of $57.00 is left unallocated because scope max spend caps prevent further spending within the available $200 budget and eligible scopes. Additional eligible scopes or raised spending caps would change the plan."
   },
   "check_result": {
     "ok": true,
@@ -284,42 +252,30 @@
     "warnings": []
   },
   "fallback": false,
-  "sent_back_for_unused_capacity": false,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11545,
+      "input_tokens": 11618,
       "output_tokens": 24,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11580,
-      "output_tokens": 35,
+      "input_tokens": 11653,
+      "output_tokens": 22,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11660,
-      "output_tokens": 36,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11706,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11779,
+      "input_tokens": 11685,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11819,
-      "output_tokens": 924,
+      "input_tokens": 11725,
+      "output_tokens": 966,
       "thinking_tokens": 0
     }
   ]
