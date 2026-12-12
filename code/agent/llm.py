@@ -1,0 +1,48 @@
+"""Thin wrapper around google-genai that records token usage for every call."""
+import time
+
+from dotenv import load_dotenv
+from google import genai
+from google.genai import errors
+
+from agent.config import ENV_FILE, MODEL_ID
+
+MAX_RETRIES = 3
+
+load_dotenv(ENV_FILE)
+# One client for the whole run: a temporary client is closed before the request is sent.
+_client = genai.Client()
+_usage = []
+
+
+def generate(contents, config=None):
+    """Call the model, retrying on 429/5xx, and return the raw response."""
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            response = _client.models.generate_content(
+                model=MODEL_ID, contents=contents, config=config
+            )
+        except errors.APIError as error:
+            retryable = error.code == 429 or 500 <= error.code < 600
+            if not retryable or attempt == MAX_RETRIES:
+                raise
+            time.sleep(2 ** attempt)  # 1s, 2s, 4s
+        else:
+            _record(response.usage_metadata)
+            return response
+
+
+def usage_summary():
+    """One dict per successful call. Thinking tokens are billed as output."""
+    return [dict(entry) for entry in _usage]
+
+
+def _record(metadata):
+    _usage.append(
+        {
+            "model": MODEL_ID,
+            "input_tokens": getattr(metadata, "prompt_token_count", None) or 0,
+            "output_tokens": getattr(metadata, "candidates_token_count", None) or 0,
+            "thinking_tokens": getattr(metadata, "thoughts_token_count", None) or 0,
+        }
+    )
