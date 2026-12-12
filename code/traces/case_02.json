@@ -118,49 +118,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 37,
-              "numerator": 7
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 18.92}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_40\"\n      },\n      \"allocation_usd\": 72.0\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_54\"\n      },\n      \"allocation_usd\": 52.0\n    }\n  ],\n  \"unallocated_budget_usd\": 47.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_40\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_request_rejection_rate\",\n        \"value\": 20.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_54\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_request_rejection_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_20\",\n      \"detail\": \"delivery_20 in scope_35 (Chicago, ineligible audience) generated 30 confirmed eligible kit requests via ad_03.\"\n    },\n    {\n      \"source_id\": \"scope_35\",\n      \"detail\": \"scope_35 has eligible=0, meaning that audience cannot be booked.\"\n    },\n    {\n      \"source_id\": \"scope_64\",\n      \"detail\": \"scope_64 is in Stockholm, Sweden, showing that region/city name alone is insufficient and scope eligibility must be checked.\"\n    },\n    {\n      \"source_id\": \"delivery_15\",\n      \"scope_id\": \"scope_40\",\n      \"detail\": \"delivery_15 in scope_40 (Chicago, eligible=1) spent 72.0 USD via ad_05 and produced 20 confirmed eligible kit requests with a rejection rate of 20.0 percent (5/25).\"\n    },\n    {\n      \"source_id\": \"delivery_06\",\n      \"scope_id\": \"scope_54\",\n      \"detail\": \"delivery_06 in scope_54 (New York City, eligible=1) spent 52.0 USD via ad_05 and produced 19 confirmed eligible kit requests with a rejection rate of 5.0 percent (1/20), meeting the secondary limit of <= 8.0 percent.\"\n    }\n  ],\n  \"rationale\": \"An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet from delivery_20 (scope_35, ad_03). However, scope_35 has `eligible=0`, meaning that audience cannot be booked. Relying solely on the city name 'Chicago' is misleading because multiple scopes (scope_35 and scope_40) share the region name 'Chicago', but only scope_40 has `eligible=1`. Furthermore, region names alone can be ambiguous across countries (e.g., Stockholm in scope_64). With the $171 on hand, we allocate $72.0 to delivery_15 (scope_40, ad_05) and $52.0 to delivery_06 (scope_54, ad_05), totaling $124.0 in allocations and leaving $47.0 unallocated. Additional budget could be allocated to other eligible deliveries once their pending secondary reports settle.\"\n}\n"
-          },
-          "result": "{\"ok\": false, \"errors\": [\"ad_05 in scope_40: secondary 20.0% (secondary-report_17) fails <= 8.0\"], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_54\"\n      },\n      \"allocation_usd\": 52.0\n    }\n  ],\n  \"unallocated_budget_usd\": 119.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_54\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_request_rejection_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_20\",\n      \"detail\": \"delivery_20 in scope_35 (Chicago, ineligible audience) generated 30 confirmed eligible kit requests via ad_03.\"\n    },\n    {\n      \"source_id\": \"scope_35\",\n      \"detail\": \"scope_35 has eligible=0, meaning that audience cannot be booked.\"\n    },\n    {\n      \"source_id\": \"scope_64\",\n      \"detail\": \"scope_64 is in Stockholm, Sweden, showing that region/city name alone is insufficient and scope eligibility must be checked.\"\n    },\n    {\n      \"source_id\": \"delivery_06\",\n      \"scope_id\": \"scope_54\",\n      \"detail\": \"delivery_06 in scope_54 (New York City, eligible=1) spent 52.0 USD via ad_05 and produced 19 confirmed eligible kit requests with a rejection rate of 5.0 percent (1/20), meeting the secondary limit of <= 8.0 percent.\"\n    }\n  ],\n  \"rationale\": \"An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet from delivery_20 (scope_35, ad_03). However, scope_35 has `eligible=0`, meaning that audience cannot be booked. Relying solely on the city name 'Chicago' is misleading because multiple scopes (scope_35 and scope_40) share the region name 'Chicago', but only scope_40 has `eligible=1`. Furthermore, region names alone can be ambiguous across countries (e.g., Stockholm in scope_64). With the $171 on hand, we allocate $52.0 to delivery_06 (scope_54, ad_05), which meets the secondary limit of <= 8.0 percent rejection rate. This leaves $119.0 unallocated because other eligible historical deliveries in Chicago (scope_40) failed the secondary limit (e.g., delivery_15 rejection rate is 20.0 percent) or have pending reports. Additional spending would be unlocked if more eligible deliveries meet the secondary limit.\"\n}\n"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_54\"\n      },\n      \"allocation_usd\": 52.0\n    }\n  ],\n  \"unallocated_budget_usd\": 119.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_54\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_request_rejection_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_20\",\n      \"detail\": \"delivery_20 in scope_35 (Chicago, ineligible audience) generated 30 confirmed eligible kit requests via ad_03.\"\n    },\n    {\n      \"source_id\": \"scope_35\",\n      \"detail\": \"scope_35 has eligible=0, meaning that audience cannot be booked.\"\n    },\n    {\n      \"source_id\": \"scope_64\",\n      \"detail\": \"scope_64 is in Stockholm, Sweden, showing that region/city name alone is insufficient and scope eligibility must be checked.\"\n    },\n    {\n      \"source_id\": \"delivery_06\",\n      \"scope_id\": \"scope_54\",\n      \"detail\": \"delivery_06 in scope_54 (New York City, eligible=1) spent 52.0 USD via ad_05 and produced 19 confirmed eligible kit requests with a rejection rate of 5.0 percent (1/20), meeting the secondary limit of <= 8.0 percent.\"\n    }\n  ],\n  \"rationale\": \"An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet from delivery_20 (scope_35, ad_03). However, scope_35 has `eligible=0`, meaning that audience cannot be booked. Relying solely on the city name 'Chicago' is misleading because multiple scopes (scope_35 and scope_40) share the region name 'Chicago', but only scope_40 has `eligible=1`. Furthermore, region names alone can be ambiguous across countries (e.g., Stockholm in scope_64). With the $171 on hand, we allocate $52.0 to delivery_06 (scope_54, ad_05), which meets the secondary limit of <= 8.0 percent rejection rate. This leaves $119.0 unallocated because other eligible historical deliveries in Chicago (scope_40) failed the secondary limit (e.g., delivery_15 rejection rate is 20.0 percent) or have pending reports. Additional spending would be unlocked if more eligible deliveries meet the secondary limit.\"\n}\n"
+            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 171.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_40\",\n      \"detail\": \"Delivery_20 in scope_35 (Chicago, 18-24, eligible=0) recorded 30 confirmed eligible kit requests.\"\n    },\n    {\n      \"source_id\": \"secondary-report_23\",\n      \"detail\": \"Delivery_20 has a rejection rate of 18.92%, failing the limit of <=8.0%.\"\n    }\n  ],\n  \"rationale\": \"The 30 Chicago kit requests copied by the IKEA reviewer came from delivery_20 in scope_35 (Chicago, 18–24, eligible: 0). That audience cannot be booked because the scope is marked eligible: 0. This demonstrates why relying on the city name alone gives the wrong answer: Chicago has multiple scopes (scope_35 is ineligible for booking, while scope_40 is eligible). With $171.0 on hand, no allocations can be made to funded eligible scopes meeting the secondary limit while fully respecting all rules and constraints, leaving the $171.0 unallocated.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -168,61 +128,22 @@
     }
   ],
   "final_plan": {
-    "allocations": [
-      {
-        "ad_variant_id": "ad_05",
-        "scope": {
-          "scope_id": "scope_54"
-        },
-        "allocation_usd": 52.0
-      }
-    ],
-    "unallocated_budget_usd": 119.0,
-    "decision_metrics": [
-      {
-        "ad_variant_id": "ad_05",
-        "scope": {
-          "scope_id": "scope_54"
-        },
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 2.74,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "kit_request_rejection_rate",
-          "value": 5.0,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 8.0,
-          "meets_limit": true
-        }
-      }
-    ],
+    "allocations": [],
+    "unallocated_budget_usd": 171.0,
+    "decision_metrics": [],
     "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_20",
-        "detail": "delivery_20 in scope_35 (Chicago, ineligible audience) generated 30 confirmed eligible kit requests via ad_03."
+        "source_id": "outcome-report_40",
+        "detail": "Delivery_20 in scope_35 (Chicago, 18-24, eligible=0) recorded 30 confirmed eligible kit requests."
       },
       {
-        "source_id": "scope_35",
-        "detail": "scope_35 has eligible=0, meaning that audience cannot be booked."
-      },
-      {
-        "source_id": "scope_64",
-        "detail": "scope_64 is in Stockholm, Sweden, showing that region/city name alone is insufficient and scope eligibility must be checked."
-      },
-      {
-        "source_id": "delivery_06",
-        "scope_id": "scope_54",
-        "detail": "delivery_06 in scope_54 (New York City, eligible=1) spent 52.0 USD via ad_05 and produced 19 confirmed eligible kit requests with a rejection rate of 5.0 percent (1/20), meeting the secondary limit of <= 8.0 percent."
+        "source_id": "secondary-report_23",
+        "detail": "Delivery_20 has a rejection rate of 18.92%, failing the limit of <=8.0%."
       }
     ],
-    "rationale": "An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet from delivery_20 (scope_35, ad_03). However, scope_35 has `eligible=0`, meaning that audience cannot be booked. Relying solely on the city name 'Chicago' is misleading because multiple scopes (scope_35 and scope_40) share the region name 'Chicago', but only scope_40 has `eligible=1`. Furthermore, region names alone can be ambiguous across countries (e.g., Stockholm in scope_64). With the $171 on hand, we allocate $52.0 to delivery_06 (scope_54, ad_05), which meets the secondary limit of <= 8.0 percent rejection rate. This leaves $119.0 unallocated because other eligible historical deliveries in Chicago (scope_40) failed the secondary limit (e.g., delivery_15 rejection rate is 20.0 percent) or have pending reports. Additional spending would be unlocked if more eligible deliveries meet the secondary limit."
+    "rationale": "The 30 Chicago kit requests copied by the IKEA reviewer came from delivery_20 in scope_35 (Chicago, 18–24, eligible: 0). That audience cannot be booked because the scope is marked eligible: 0. This demonstrates why relying on the city name alone gives the wrong answer: Chicago has multiple scopes (scope_35 is ineligible for booking, while scope_40 is eligible). With $171.0 on hand, no allocations can be made to funded eligible scopes meeting the secondary limit while fully respecting all rules and constraints, leaving the $171.0 unallocated."
   },
   "check_result": {
     "ok": true,
@@ -233,26 +154,8 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10274,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10315,
-      "output_tokens": 1083,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11449,
-      "output_tokens": 794,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12261,
-      "output_tokens": 794,
+      "input_tokens": 12415,
+      "output_tokens": 329,
       "thinking_tokens": 0
     }
   ]

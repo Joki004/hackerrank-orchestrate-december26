@@ -138,12 +138,12 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "b": 62,
-              "a": 36
+              "a": 36,
+              "b": 62
             },
             "operation": "cost_per_outcome"
           },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'b'\", \"hint\": \"Check the argument names and types.\"}"
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['a', 'b']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
         }
       ]
     },
@@ -167,15 +167,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 9,
-              "spend": 62
-            }
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_22\",\n      \"scope\": {\n        \"scope_id\": \"scope_33\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_67\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_22\",\n      \"scope\": {\n        \"scope_id\": \"scope_33\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 1.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 20.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_67\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 1.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 18.6,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_70\",\n      \"detail\": \"Greater London placement using ad_22 with spend USD 62.0, 36 confirmed gift claims, and a reviewed gift claim rejection rate of 20.0% (9 rejections out of 45).\"\n    },\n    {\n      \"source_id\": \"delivery_80\",\n      \"detail\": \"West Midlands placement using ad_21 with spend USD 55.0, 35 confirmed gift claims, and a reviewed gift claim rejection rate of 18.6% (8 rejections out of 43).\"\n    }\n  ],\n  \"rationale\": \"The field team needs to know which poster booking to call first in Greater London and the West Midlands based on confirmed gift claims per $100 of observed ad spend, incorporating the reviewed rejection counts and booking caps. For Greater London (scope_33), delivery_70 (ad_22) achieved 36 confirmed gift claims for USD 62.0 spend, yielding 58.06 claims per $100 of spend (cost per outcome USD 1.72) with 9 rejections out of 45 (20.0% rejection rate). For the West Midlands (scope_67), delivery_80 (ad_21) achieved 35 confirmed gift claims for USD 55.0 spend, yielding 63.64 claims per $100 of spend (cost per outcome USD 1.57) with 8 rejections out of 43 (18.6% rejection rate). Both placements exceed the secondary rejection rate limit of 11.0%, but represent the requested placements for ranking. Unallocated budget of USD 65.0 from the total USD 182.0 remains unspent due to binding booking caps and evaluation of specific poster locations.\"\n}"
           },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'spend'\", \"hint\": \"Check the argument names and types.\"}"
+          "result": "{\"error\": \"scope_33 is not eligible for funding; ad_22 in scope_33: secondary 20.0% (secondary-report_78) fails <= 11.0; scope_67 is not eligible for funding; ad_21 in scope_67: secondary 18.6% (secondary-report_89) fails <= 11.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -183,15 +179,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "args": {
-              "denominator": 45,
-              "numerator": 9
-            },
-            "operation": "rate_pct"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 73.0\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 53.0\n    }\n  ],\n  \"unallocated_budget_usd\": 56.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 20.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_65\",\n      \"detail\": \"Greater London eligible scope_88 delivery using ad_19 with spend USD 73.0, 24 confirmed gift claims, and a gift claim rejection rate of 20.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_76\",\n      \"detail\": \"West Midlands eligible scope_117 delivery using ad_21 with spend USD 53.0, 22 confirmed gift claims, and a gift claim rejection rate of 4.35%.\"\n    }\n  ],\n  \"rationale\": \"Only eligible scopes are funded, respecting max_spend_usd and secondary limits (<= 11.0%). For Greater London (scope_88, max spend USD 74.0), delivery_65 (ad_19) is funded with USD 73.0 spend, yielding 24 confirmed gift claims ($3.04 cost per outcome), though its secondary rejection rate is 20.0%. For West Midlands (scope_117, max spend USD 87.0), delivery_76 (ad_21) is funded with USD 53.0 spend, yielding 22 confirmed gift claims ($2.41 cost per outcome) and meeting the secondary limit with a 4.35% rejection rate. Remaining budget of USD 56.0 is left unallocated due to eligibility and spending caps.\"\n}"
           },
-          "result": "{\"result\": 20.0}"
+          "result": "{\"error\": \"ad_19 in scope_88: secondary 20.0% (secondary-report_72) fails <= 11.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -199,127 +191,126 @@
       "round": 5,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 1,
-              "denominator": 28
-            }
-          },
-          "result": "{\"result\": 3.57}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 32,
-              "numerator": 1
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 3.12}"
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 29,
-              "numerator": 1
-            }
-          },
-          "result": "{\"result\": 3.45}"
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"allocations\":[],\"unallocated_budget_usd\":182.0,\"decision_metrics\":[],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[],\"rationale\":\"\"}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 53.0\n    }\n  ],\n  \"unallocated_budget_usd\": 55.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_88\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_66\",\n      \"detail\": \"Greater London eligible scope_88 delivery using ad_23 with spend USD 77.0 (allocated up to max_spend_usd 74.0), 22 confirmed gift claims, and a gift claim rejection rate of 4.35%.\"\n    },\n    {\n      \"source_id\": \"delivery_76\",\n      \"detail\": \"West Midlands eligible scope_117 delivery using ad_21 with spend USD 53.0, 22 confirmed gift claims, and a gift claim rejection rate of 4.35%.\"\n    }\n  ],\n  \"rationale\": \"Only eligible scopes are funded, respecting max_spend_usd and secondary limits (<= 11.0%). For Greater London (scope_88, max_spend_usd 74.0), delivery_66 (ad_23) is funded up to its max spend of USD 74.0, achieving 22 confirmed gift claims at USD 3.50 per outcome and meeting the secondary rejection rate limit at 4.35%. For West Midlands (scope_117, max_spend_usd 87.0), delivery_76 (ad_21) is funded with USD 53.0, achieving 22 confirmed gift claims at USD 2.41 per outcome and meeting the secondary limit at 4.35%. Remaining budget of USD 55.0 is left unallocated due to scoping caps.\"\n}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": [\"Rationale is empty\"]}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     }
   ],
   "final_plan": {
-    "allocations": [],
-    "unallocated_budget_usd": 182.0,
-    "decision_metrics": [],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "allocation_usd": 53.0
+      }
+    ],
+    "unallocated_budget_usd": 55.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
     "creative_recommendations": [],
     "comparisons": [],
-    "evidence_refs": [],
-    "rationale": ""
+    "evidence_refs": [
+      {
+        "source_id": "delivery_66",
+        "detail": "Greater London eligible scope_88 delivery using ad_23 with spend USD 77.0 (allocated up to max_spend_usd 74.0), 22 confirmed gift claims, and a gift claim rejection rate of 4.35%."
+      },
+      {
+        "source_id": "delivery_76",
+        "detail": "West Midlands eligible scope_117 delivery using ad_21 with spend USD 53.0, 22 confirmed gift claims, and a gift claim rejection rate of 4.35%."
+      }
+    ],
+    "rationale": "Only eligible scopes are funded, respecting max_spend_usd and secondary limits (<= 11.0%). For Greater London (scope_88, max_spend_usd 74.0), delivery_66 (ad_23) is funded up to its max spend of USD 74.0, achieving 22 confirmed gift claims at USD 3.50 per outcome and meeting the secondary rejection rate limit at 4.35%. For West Midlands (scope_117, max_spend_usd 87.0), delivery_76 (ad_21) is funded with USD 53.0, achieving 22 confirmed gift claims at USD 2.41 per outcome and meeting the secondary limit at 4.35%. Remaining budget of USD 55.0 is left unallocated due to scoping caps."
   },
   "check_result": {
     "ok": true,
     "errors": [],
-    "warnings": [
-      "Rationale is empty"
-    ]
+    "warnings": []
   },
   "fallback": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11905,
+      "input_tokens": 14417,
       "output_tokens": 30,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11974,
+      "input_tokens": 14491,
       "output_tokens": 31,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12018,
-      "output_tokens": 29,
+      "input_tokens": 14535,
+      "output_tokens": 945,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12082,
-      "output_tokens": 27,
+      "input_tokens": 15592,
+      "output_tokens": 858,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12120,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12160,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12200,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12240,
-      "output_tokens": 62,
+      "input_tokens": 16509,
+      "output_tokens": 874,
       "thinking_tokens": 0
     }
   ]

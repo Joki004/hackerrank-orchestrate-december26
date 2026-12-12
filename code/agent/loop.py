@@ -3,7 +3,7 @@ from google.genai import types
 
 from agent import llm
 from agent.checks import check_plan, known_ids
-from agent.config import MAX_ROUNDS, MODEL_ID
+from agent.config import MAX_ROUNDS, MODEL_ID, SUBMIT_FROM
 from agent.evidence import build_pack
 from agent.prompts import first_message, system_prompt
 from agent.toolbox import TOOLS, Toolbox
@@ -20,7 +20,7 @@ def run_case(case_id):
     rounds = []
 
     for number in range(1, MAX_ROUNDS + 1):
-        response = llm.generate(contents, config=_config(last=number == MAX_ROUNDS))
+        response = llm.generate(contents, config=_config(submit_only=number >= SUBMIT_FROM))
         candidate = response.candidates[0] if response.candidates else None
         content = candidate.content if candidate else None
         parts = (content.parts if content else None) or []
@@ -84,14 +84,14 @@ def fallback_plan(request, last_check=None, reason=None):
     }
 
 
-def _config(last):
+def _config(submit_only):
     return types.GenerateContentConfig(
-        system_instruction=system_prompt(MAX_ROUNDS),
+        system_instruction=system_prompt(MAX_ROUNDS, SUBMIT_FROM),
         temperature=0,
         tools=[TOOLS],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         tool_config=types.ToolConfig(function_calling_config=types.FunctionCallingConfig(
-            mode="ANY", allowed_function_names=["submit_plan"] if last else None)),
+            mode="ANY", allowed_function_names=["submit_plan"] if submit_only else None)),
     )
 
 

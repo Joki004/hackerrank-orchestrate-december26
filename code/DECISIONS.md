@@ -148,4 +148,4 @@ Sample cases with known answers in `dataset/sample_output.csv`:
 | 19:25 | Agent loop working (prompts, toolbox, loop, output, trace, main). case_01 matches the worked allocation ($110 / $55 / $15 unallocated); check_plan rejected 2 bad drafts before acceptance. Peer deliveries added to the pack (17 questions name one). Worked examples stripped from the output guide to avoid leaking answers. ~$0.036/case. |
 | 19:30 | Agent loop built. Tool declarations and dispatch live in agent/toolbox.py to keep loop.py small; calculate gained total and difference; the field guide is loaded from output_json.md without its worked examples (they are one case's answer). |
 | 19:30 | Evidence pack adds peer_deliveries (peer ads' deliveries and any delivery named in the question, same as_of rules): benchmarks only, never funded. |
-
+| 19:50 | First full sample run: 5 of 37 fell back because rounds ran out. Code now computes each delivery's cost per outcome and secondary rate (with meets_limit) in the pack, so calculate is only for totals, differences and projections; from round 6 only submit_plan is allowed; calculate errors name the expected arguments. |

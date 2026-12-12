@@ -118,12 +118,12 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "b": 131,
-              "a": 460
+              "b": 0,
+              "a": 131
             },
             "operation": "difference"
           },
-          "result": "{\"result\": 329.0}"
+          "result": "{\"result\": 131.0}"
         }
       ]
     },
@@ -133,13 +133,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "cost_per_outcome",
+            "operation": "rate_pct",
             "args": {
-              "spend": 64,
-              "numerator": 1
+              "denominator": 26,
+              "numerator": 2
             }
           },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'numerator'\", \"hint\": \"Check the argument names and types.\"}"
+          "result": "{\"result\": 7.69}"
         }
       ]
     },
@@ -147,93 +147,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 25,
-              "numerator": 5
-            }
-          },
-          "result": "{\"result\": 20.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 25,
-              "numerator": 6
-            }
-          },
-          "result": "{\"result\": 24.0}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 25,
-              "numerator": 5
-            }
-          },
-          "result": "{\"result\": 20.0}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "value": 20,
-              "limit": 9,
-              "operator": "<="
-            },
-            "operation": "meets_limit"
-          },
-          "result": "{\"result\": false}"
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "meets_limit",
-            "args": {
-              "operator": "<=",
-              "limit": 9,
-              "value": 24
-            }
-          },
-          "result": "{\"result\": false}"
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_35\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"allocation_usd\": 82.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_35\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_retained_eligible_stack_case_order\",\n        \"value\": 3.2,\n        \"unit\": \"usd\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 20.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_35\",\n      \"element\": \"offer_and_visual\",\n      \"proposed_change\": \"Keep Rich textures, deeper hues ad_35 for Mumbai Instagram Reels / Facebook Feed.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_117\",\n      \"detail\": \"ad_35 delivered in scope_119 with spend 64.0 USD, 20 retained orders, and 5 returns out of 25 denominator (20% return rate).\"\n    },\n    {\n      \"source_id\": \"secondary-report_130\",\n      \"detail\": \"ad_35 compatible case return rate numerator 5, denominator 25, return rate 20% confirmed.\"\n    },\n    {\n      \"source_id\": \"outcome-report_234\",\n      \"detail\": \"ad_35 retained eligible stack case order count 20 confirmed.\"\n    }\n  ],\n  \"rationale\": \"For Mumbai (eligible scope_119), ad_35 achieved 20 retained eligible orders with 64.0 USD spend (cost per retained order = 3.20 USD). Its reviewed return rate is 5/25 = 20.0%, which exceeds the secondary limit of <= 9.0%. Stress-testing by counting one additional return makes it 6/25 = 24.0%, keeping it well above the maximum allowed limit of 9.0%. Thus, release approval is not met due to high return rates failing the secondary limit. Unallocated budget sits at 49.0 USD (131.0 total request budget minus 82.0 max spend allocation for scope_119), while the remaining 329.0 USD of the overall USD 460 campaign budget remains unallocated across inactive/ineligible scopes. What would change the plan is a lower return rate or a revised secondary limit.\"\n}"
+            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 131.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_05\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_05\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_35\",\n      \"scope\": {\n        \"scope_id\": \"scope_05\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_05\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.64,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 3.85,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_137\",\n      \"detail\": \"Return rate for delivery_123 (ad_33 in Mumbai scope_05) is 3.85% (numerator 1, denominator 26).\"\n    }\n  ],\n  \"rationale\": \"Mumbai has eligible=0 for scope_05 (max_spend_usd is null/unspecified or restricted by eligible flag) and scope_119 has max_spend_usd of 82.0 USD but no remaining eligible buys before the stock refresh, or no variant is selected for funding due to scope eligibility rules. Therefore, USD 131.0 remains unallocated. For ad_33 in delivery_123 (Mumbai, scope_05), counting one additional return makes 2 returns out of 26 orders, resulting in a reviewed return rate of 7.69%, which still meets the secondary limit of <=9.0%.\"\n}"
           },
-          "result": "{\"error\": \"ad_35 in scope_119: secondary 20.0% (secondary-report_130) fails <= 9.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     }
@@ -241,70 +159,125 @@
   "final_plan": {
     "allocations": [],
     "unallocated_budget_usd": 131.0,
-    "decision_metrics": [],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_05"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_05"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_35",
+        "scope": {
+          "scope_id": "scope_05"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_05"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      }
+    ],
     "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "case_08",
-        "detail": "Request budget and limits"
+        "source_id": "secondary-report_137",
+        "detail": "Return rate for delivery_123 (ad_33 in Mumbai scope_05) is 3.85% (numerator 1, denominator 26)."
       }
     ],
-    "rationale": "No plan passed the rule check within 8 rounds. Last errors: ad_35 in scope_119: secondary 20.0% (secondary-report_130) fails <= 9.0 The full budget is left unallocated until a plan can be verified."
+    "rationale": "Mumbai has eligible=0 for scope_05 (max_spend_usd is null/unspecified or restricted by eligible flag) and scope_119 has max_spend_usd of 82.0 USD but no remaining eligible buys before the stock refresh, or no variant is selected for funding due to scope eligibility rules. Therefore, USD 131.0 remains unallocated. For ad_33 in delivery_123 (Mumbai, scope_05), counting one additional return makes 2 returns out of 26 orders, resulting in a reviewed return rate of 7.69%, which still meets the secondary limit of <=9.0%."
   },
   "check_result": {
     "ok": true,
     "errors": [],
     "warnings": []
   },
-  "fallback": true,
+  "fallback": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11004,
-      "output_tokens": 28,
+      "input_tokens": 13165,
+      "output_tokens": 26,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11044,
-      "output_tokens": 31,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11112,
+      "input_tokens": 13203,
       "output_tokens": 27,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11150,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11188,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11226,
-      "output_tokens": 33,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11269,
-      "output_tokens": 33,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11312,
-      "output_tokens": 761,
+      "input_tokens": 13243,
+      "output_tokens": 959,
       "thinking_tokens": 0
     }
   ]

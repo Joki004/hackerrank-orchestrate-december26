@@ -28,16 +28,19 @@ Rules
   video segment or the creative description, with its timestamp (video) or position (image).
 - For timestamps, cite video segment report windows (get_video_segments). Media descriptions
   only explain what is shown.
-- Use the calculate tool for every derived number: cost per outcome, rates, totals, differences
-  and projections. Never do arithmetic yourself, and don't copy a figure you have not calculated
-  or read from a tool result.
+- Each delivery's "computed" block already gives its cost per outcome and secondary rate with
+  meets_limit and the report IDs: use them as they are. Use the calculate tool only for other
+  derived numbers (totals, pooled results, differences, projections, net value). Never do
+  arithmetic yourself.
 - evidence_refs must cite the specific record behind each number: the outcome report, secondary
   report and ad limit IDs (also delivery, scope, A/B test or video segment IDs where used), not
   only the delivery. Use only IDs from the pack or tool results.
-- The unit of a rate is "percent".
+- The unit of a rate is "percent" and the unit of money is "USD".
 
 How to work
-- You have at most {max_rounds} turns. Request all independent tool calls together in one turn.
+- You have at most {max_rounds} turns. Make all independent tool calls in the same turn, many at
+  once, never one per turn.
+- From turn {submit_from} only submit_plan is available.
 - Submit the final answer directly with submit_plan: it runs the same check. If it returns errors,
   fix them and submit again. Use check_plan only when you are unsure whether a draft is allowed.
 
@@ -69,8 +72,8 @@ def _field_guide():
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-def system_prompt(max_rounds):
-    return _RULES.format(max_rounds=max_rounds) + _field_guide()
+def system_prompt(max_rounds, submit_from):
+    return _RULES.format(max_rounds=max_rounds, submit_from=submit_from) + _field_guide()
 
 
 def first_message(pack):

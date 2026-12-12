@@ -3,6 +3,7 @@ import csv
 import re
 
 from agent.tools.ab_tests import list_ab_tests
+from agent.tools.calculate import cost_per_outcome, meets_limit, rate_pct
 from agent.tools.db import DATASET, query, query_in
 from agent.tools.video import list_video_deliveries
 
@@ -48,6 +49,9 @@ def build_pack(case_id):
     peers = _peer_deliveries(request, ads, set(delivery_ids), as_of)
     peer_ids = [row["delivery_id"] for row in peers]
 
+    for delivery in deliveries + peers:
+        delivery["computed"] = _computed(delivery, request)
+
     return {
         "request": request,
         "campaign_brief": _load_brief(campaign_id),
@@ -59,6 +63,36 @@ def build_pack(case_id):
         "ab_tests_available": list_ab_tests(delivery_ids, as_of),
         "video_segments_available": list_video_deliveries(delivery_ids + peer_ids, as_of),
     }
+
+
+def _computed(delivery, request):
+    """Standard figures for one delivery, so the model doesn't have to calculate them."""
+    outcome = _latest(delivery["outcome_reports"], "event", request["success_event"])
+    secondary = _latest(delivery["secondary_reports"], "metric", request["secondary_metric"])
+    count = outcome.get("count")
+    rate = rate_pct(secondary.get("numerator"), secondary.get("denominator"))
+    return {
+        "cost_per_outcome": {
+            "value_usd": cost_per_outcome(delivery["spend_usd"], count),
+            "spend_usd": delivery["spend_usd"],
+            "outcomes": count,
+            "status": outcome.get("status", "unavailable"),
+            "outcome_report_id": outcome.get("report_id"),
+        },
+        "secondary": {
+            "metric": request["secondary_metric"],
+            "rate_percent": rate,
+            "numerator": secondary.get("numerator"),
+            "denominator": secondary.get("denominator"),
+            "status": secondary.get("status", "unavailable"),
+            "meets_limit": meets_limit(rate, request["secondary_operator"], request["secondary_limit_pct"]),
+            "secondary_report_id": secondary.get("report_id"),
+        },
+    }
+
+
+def _latest(reports, key, value):
+    return next((r for r in reports if r["latest"] and r[key] == value), {})
 
 
 def _peer_deliveries(request, ads, in_scopes, as_of):

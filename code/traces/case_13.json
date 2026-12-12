@@ -100,55 +100,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 1,
-              "denominator": 9,
-              "operator": "<=",
-              "value": 15
-            }
-          },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'operator'. Did you mean 'numerator'?\", \"hint\": \"Check the argument names and types.\"}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 9,
-              "numerator": 1
-            }
-          },
-          "result": "{\"result\": 11.11}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_56\",\n      \"scope\": {\n        \"scope_id\": \"scope_105\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.125,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 11.11,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 15.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_105\",\n      \"detail\": \"Eligible Northeast scope with max spend 69.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_25\",\n      \"detail\": \"West Coast scope has max spend 85.0 USD but all deliveries have pending secondary reports.\"\n    },\n    {\n      \"source_id\": \"scope_60\",\n      \"detail\": \"Northeast scope_60 is not eligible (eligible: 0).\"\n    },\n    {\n      \"source_id\": \"scope_112\",\n      \"detail\": \"West Coast scope_112 is not eligible (eligible: 0).\"\n    },\n    {\n      \"source_id\": \"delivery_203\",\n      \"detail\": \"Pending candidate ad_56 in Northeast scope_105 with pending secondary report settling on 2026-01-20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_226\",\n      \"detail\": \"Secondary report for delivery_203 settling on 2026-01-20, currently pending with denominator 9.\"\n    },\n    {\n      \"source_id\": \"outcome-report_406\",\n      \"detail\": \"Outcome report for delivery_203 with 8 attended qualified demos, spend 65.0 USD.\"\n    }\n  ],\n  \"rationale\": \"The media plan cannot commit the full budget today because the eligible West Coast scope (scope_25) and eligible Northeast scope (scope_105) have pending secondary reports (qualified_demo_no_show_rate) that have not settled as of the cutoff date (2026-01-19). Specifically, West Coast is blocked because all its deliveries have pending secondary reports expected to settle on 2026-01-23, which is past the demo-buy deadline of 2026-01-22. Northeast scope_60 and West Coast scope_112 are blocked from funding because they are marked as ineligible (eligible: 0). One pending candidate in the Northeast (delivery_203, ad_56 in scope_105) can be revisited before the deadline because its secondary report is expected to settle on 2026-01-20, which is before the 2026-01-22 demo-buy deadline. It needs its secondary report to settle and confirm that its qualified demo no-show rate meets the <= 15.0% limit. Because no secondary reports are confirmed as passing as of today (2026-01-19), the amount that can be committed today is 0.0 USD. Once delivery_203 settles on 2026-01-20 and passes, up to 69.0 USD can be committed for scope_105.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_56\",\n      \"scope\": {\n        \"scope_id\": \"scope_105\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.125,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 11.11,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 15.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_105\",\n      \"detail\": \"Eligible Northeast scope with max spend 69.0 USD.\"\n    },\n    {\n      \"source_id\": \"scope_25\",\n      \"detail\": \"West Coast scope has max spend 85.0 USD but all deliveries have pending secondary reports.\"\n    },\n    {\n      \"source_id\": \"scope_60\",\n      \"detail\": \"Northeast scope_60 is not eligible (eligible: 0).\"\n    },\n    {\n      \"source_id\": \"scope_112\",\n      \"detail\": \"West Coast scope_112 is not eligible (eligible: 0).\"\n    },\n    {\n      \"source_id\": \"delivery_203\",\n      \"detail\": \"Pending candidate ad_56 in Northeast scope_105 with pending secondary report settling on 2026-01-20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_226\",\n      \"detail\": \"Secondary report for delivery_203 settling on 2026-01-20, currently pending with denominator 9.\"\n    },\n    {\n      \"source_id\": \"outcome-report_406\",\n      \"detail\": \"Outcome report for delivery_203 with 8 attended qualified demos, spend 65.0 USD.\"\n    }\n  ],\n  \"rationale\": \"The media plan cannot commit the full budget today because the eligible West Coast scope (scope_25) and eligible Northeast scope (scope_105) have pending secondary reports (qualified_demo_no_show_rate) that have not settled as of the cutoff date (2026-01-19). Specifically, West Coast is blocked because all its deliveries have pending secondary reports expected to settle on 2026-01-23, which is past the demo-buy deadline of 2026-01-22. Northeast scope_60 and West Coast scope_112 are blocked from funding because they are marked as ineligible (eligible: 0). One pending candidate in the Northeast (delivery_203, ad_56 in scope_105) can be revisited before the deadline because its secondary report is expected to settle on 2026-01-20, which is before the 2026-01-22 demo-buy deadline. It needs its secondary report to settle and confirm that its qualified demo no-show rate meets the <= 15.0% limit. Because no secondary reports are confirmed as passing as of today (2026-01-19), the amount that can be committed today is 0.0 USD. Once delivery_203 settles on 2026-01-20 and passes, up to 69.0 USD can be committed for scope_105.\"\n}"
+            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [],\n  \"rationale\": \"Ramp needs a signed media plan before the demo-buy deadline (2026-01-22). \\n\\n1. What blocks the Northeast and West Coast:\\n- The West Coast (scope_25) is blocked because all of its deliveries (delivery_209, delivery_211, delivery_212, delivery_210) have pending secondary metrics (qualified_demo_no_show_rate status is 'pending', expected to settle on 2026-01-23, which is after the decision deadline of 2026-01-22). Therefore, meets_limit cannot be confirmed before the deadline.\\n- The Northeast has two eligible scopes: scope_60 (Instagram Reels, eligible=0, max_spend_usd=null) and scope_105 (Facebook feed, eligible=1, max_spend_usd=69.0). Scope_60 is blocked because it is marked eligible=0. Scope_105 is blocked because multiple deliveries failed the secondary limit (delivery_201 at 25.0%, delivery_202 at 28.57%, and delivery_204 at 25.0%, exceeding the 15.0% limit), and delivery_203 has a pending secondary report expected to settle on 2026-01-20.\\n\\n2. Pending Northeast candidate the buyer could revisit before the deadline and what it would need to clear:\\n- Delivery_203 in scope_105 (ad_56) is a pending Northeast candidate whose secondary report (secondary-report_226) is expected to settle on 2026-01-20 (before the 2026-01-22 deadline). To clear, its settled qualified demo no-show rate must be <= 15.0%.\\n\\n3. Amount that can be committed today:\\n- USD 0.0 can be committed today because all eligible scopes have either pending secondary metrics settling after the deadline (West Coast scope_25) or failed secondary metrics / pending metrics that do not currently satisfy the secondary limit (Northeast scope_105). Unsupported spending is left unallocated.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -158,62 +112,11 @@
   "final_plan": {
     "allocations": [],
     "unallocated_budget_usd": 200.0,
-    "decision_metrics": [
-      {
-        "ad_variant_id": "ad_56",
-        "scope": {
-          "scope_id": "scope_105"
-        },
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 8.125,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "qualified_demo_no_show_rate",
-          "value": 11.11,
-          "unit": "percent",
-          "status": "pending",
-          "operator": "<=",
-          "limit": 15.0,
-          "meets_limit": null
-        }
-      }
-    ],
+    "decision_metrics": [],
     "creative_recommendations": [],
     "comparisons": [],
-    "evidence_refs": [
-      {
-        "source_id": "scope_105",
-        "detail": "Eligible Northeast scope with max spend 69.0 USD."
-      },
-      {
-        "source_id": "scope_25",
-        "detail": "West Coast scope has max spend 85.0 USD but all deliveries have pending secondary reports."
-      },
-      {
-        "source_id": "scope_60",
-        "detail": "Northeast scope_60 is not eligible (eligible: 0)."
-      },
-      {
-        "source_id": "scope_112",
-        "detail": "West Coast scope_112 is not eligible (eligible: 0)."
-      },
-      {
-        "source_id": "delivery_203",
-        "detail": "Pending candidate ad_56 in Northeast scope_105 with pending secondary report settling on 2026-01-20."
-      },
-      {
-        "source_id": "secondary-report_226",
-        "detail": "Secondary report for delivery_203 settling on 2026-01-20, currently pending with denominator 9."
-      },
-      {
-        "source_id": "outcome-report_406",
-        "detail": "Outcome report for delivery_203 with 8 attended qualified demos, spend 65.0 USD."
-      }
-    ],
-    "rationale": "The media plan cannot commit the full budget today because the eligible West Coast scope (scope_25) and eligible Northeast scope (scope_105) have pending secondary reports (qualified_demo_no_show_rate) that have not settled as of the cutoff date (2026-01-19). Specifically, West Coast is blocked because all its deliveries have pending secondary reports expected to settle on 2026-01-23, which is past the demo-buy deadline of 2026-01-22. Northeast scope_60 and West Coast scope_112 are blocked from funding because they are marked as ineligible (eligible: 0). One pending candidate in the Northeast (delivery_203, ad_56 in scope_105) can be revisited before the deadline because its secondary report is expected to settle on 2026-01-20, which is before the 2026-01-22 demo-buy deadline. It needs its secondary report to settle and confirm that its qualified demo no-show rate meets the <= 15.0% limit. Because no secondary reports are confirmed as passing as of today (2026-01-19), the amount that can be committed today is 0.0 USD. Once delivery_203 settles on 2026-01-20 and passes, up to 69.0 USD can be committed for scope_105."
+    "evidence_refs": [],
+    "rationale": "Ramp needs a signed media plan before the demo-buy deadline (2026-01-22). \n\n1. What blocks the Northeast and West Coast:\n- The West Coast (scope_25) is blocked because all of its deliveries (delivery_209, delivery_211, delivery_212, delivery_210) have pending secondary metrics (qualified_demo_no_show_rate status is 'pending', expected to settle on 2026-01-23, which is after the decision deadline of 2026-01-22). Therefore, meets_limit cannot be confirmed before the deadline.\n- The Northeast has two eligible scopes: scope_60 (Instagram Reels, eligible=0, max_spend_usd=null) and scope_105 (Facebook feed, eligible=1, max_spend_usd=69.0). Scope_60 is blocked because it is marked eligible=0. Scope_105 is blocked because multiple deliveries failed the secondary limit (delivery_201 at 25.0%, delivery_202 at 28.57%, and delivery_204 at 25.0%, exceeding the 15.0% limit), and delivery_203 has a pending secondary report expected to settle on 2026-01-20.\n\n2. Pending Northeast candidate the buyer could revisit before the deadline and what it would need to clear:\n- Delivery_203 in scope_105 (ad_56) is a pending Northeast candidate whose secondary report (secondary-report_226) is expected to settle on 2026-01-20 (before the 2026-01-22 deadline). To clear, its settled qualified demo no-show rate must be <= 15.0%.\n\n3. Amount that can be committed today:\n- USD 0.0 can be committed today because all eligible scopes have either pending secondary metrics settling after the deadline (West Coast scope_25) or failed secondary metrics / pending metrics that do not currently satisfy the secondary limit (Northeast scope_105). Unsupported spending is left unallocated."
   },
   "check_result": {
     "ok": true,
@@ -224,26 +127,8 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9032,
-      "output_tokens": 37,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9112,
-      "output_tokens": 26,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9152,
-      "output_tokens": 917,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10087,
-      "output_tokens": 917,
+      "input_tokens": 10793,
+      "output_tokens": 576,
       "thinking_tokens": 0
     }
   ]

@@ -100,82 +100,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "args": {
-              "value": 14.285714285714285,
-              "operator": "<=",
-              "denominator": 14,
-              "numerator": 2
-            },
-            "operation": "rate_pct"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"allocation_usd\": 82.0\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"allocation_usd\": 54.0\n    }\n  ],\n  \"unallocated_budget_usd\": 41.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_462\",\n      \"detail\": \"ad_128 in scope_22 meets primary cost per outcome ($4.10) and secondary substitution rate (4.76% <= 9.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_454\",\n      \"detail\": \"ad_127 in scope_81 meets primary cost per outcome ($2.70) and secondary substitution rate (4.76% <= 9.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_463\",\n      \"detail\": \"ad_130 substitution rate report is pending as of 2026-05-18.\"\n    },\n    {\n      \"source_id\": \"delivery_455\",\n      \"detail\": \"ad_130 substitution rate report is pending as of 2026-05-18.\"\n    }\n  ],\n  \"rationale\": \"We fund only eligible scopes (scope_22 in Midwest and scope_81 in Northeast). In scope_22, ad_128 (delivery_462) meets the secondary limit of <=9.0% (substitution rate 4.76%, spend $82.0). In scope_81, ad_127 (delivery_454) meets the secondary limit of <=9.0% (substitution rate 4.76%, spend $54.0). Deliveries for ad_129 and ad_130 in these scopes either fail the secondary limit or have pending substitution rate reports as of 2026-05-18. Total allocated spend is $136.0 out of the $177.0 budget, leaving $41.0 unallocated because additional eligible deliveries do not meet limits or have pending data.\"\n}"
           },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'value'\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 10,
-              "operator": "<=",
-              "value": 35.714285714285715,
-              "denominator": 28
-            }
-          },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'operator'. Did you mean 'numerator'?\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 2,
-              "operator": "<=",
-              "value": 9.523809523809524,
-              "denominator": 21
-            }
-          },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'operator'. Did you mean 'numerator'?\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "operator": "<=",
-              "numerator": 2,
-              "denominator": 21,
-              "value": 9.523809523809524
-            }
-          },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'operator'. Did you mean 'numerator'?\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 10,
-              "value": 37.03703703703704,
-              "denominator": 27,
-              "operator": "<="
-            }
-          },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'value'\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "operator": "<=",
-              "numerator": 2,
-              "value": 13.333333333333334,
-              "denominator": 15
-            }
-          },
-          "result": "{\"error\": \"TypeError: rate_pct() got an unexpected keyword argument 'operator'. Did you mean 'numerator'?\", \"hint\": \"Check the argument names and types.\"}"
+          "result": "{\"error\": \"scope_22: total 82.00 exceeds scope cap 78.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -183,317 +112,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 14,
-              "numerator": 2
-            }
-          },
-          "result": "{\"result\": 14.29}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 10,
-              "denominator": 28
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 35.71}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 2,
-              "denominator": 21
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 9.52}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 10,
-              "denominator": 27
-            }
-          },
-          "result": "{\"result\": 37.04}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 15,
-              "numerator": 2
-            }
-          },
-          "result": "{\"result\": 13.33}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 2,
-              "denominator": 16
-            }
-          },
-          "result": "{\"result\": 12.5}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 2,
-              "denominator": 25
-            }
-          },
-          "result": "{\"result\": 8.0}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 2,
-              "denominator": 31
-            }
-          },
-          "result": "{\"result\": 6.45}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 16,
-              "denominator": 40
-            }
-          },
-          "result": "{\"result\": 40.0}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 27,
-              "numerator": 2
-            }
-          },
-          "result": "{\"result\": 7.41}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 29,
-              "numerator": 2
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 6.9}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 24,
-              "numerator": 2
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 8.33}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "numerator": 62,
-              "denominator": 13
-            }
-          },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'numerator'\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 23,
-              "numerator": 64
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'denominator'\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "denominator": 20,
-              "numerator": 82
-            }
-          },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'denominator'\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 54,
-              "denominator": 20
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'numerator'\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "numerator": 82,
-              "denominator": 22
-            }
-          },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'numerator'\", \"hint\": \"Check the argument names and types.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "numerator": 69,
-              "denominator": 14
-            }
-          },
-          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'numerator'\", \"hint\": \"Check the argument names and types.\"}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "outcomes": 13,
-              "spend": 62
-            }
-          },
-          "result": "{\"result\": 4.77}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "outcomes": 23,
-              "spend": 64
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"result\": 2.78}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "spend": 82,
-              "outcomes": 20
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"result\": 4.1}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "spend": 54,
-              "outcomes": 20
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"result\": 2.7}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "outcomes": 22,
-              "spend": 82
-            },
-            "operation": "cost_per_outcome"
-          },
-          "result": "{\"result\": 3.73}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "cost_per_outcome",
-            "args": {
-              "spend": 69,
-              "outcomes": 14
-            }
-          },
-          "result": "{\"result\": 4.93}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"allocation_usd\": 64.0\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"allocation_usd\": 14.0\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"allocation_usd\": 54.0\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"allocation_usd\": 22.0\n    }\n  ],\n  \"unallocated_budget_usd\": 23.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 35.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.10,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.70,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 37.04,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_461\",\n      \"detail\": \"Delivery 461 spend is 64.0 USD and retained orders count is 23.\"\n    },\n    {\n      \"source_id\": \"secondary-report_515\",\n      \"detail\": \"Secondary report 515 substitution rate numerator 5, denominator 28 (10 substitutions simulated out of 28 equals 35.71 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_462\",\n      \"detail\": \"Delivery 462 spend is 82.0 USD and retained orders count is 20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_516\",\n      \"detail\": \"Secondary report 516 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_454\",\n      \"detail\": \"Delivery 454 spend is 54.0 USD and retained orders count is 20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_507\",\n      \"detail\": \"Secondary report 507 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_453\",\n      \"detail\": \"Delivery 453 spend is 82.0 USD and retained orders count is 22.\"\n    },\n    {\n      \"source_id\": \"secondary-report_506\",\n      \"detail\": \"Secondary report 506 substitution rate numerator 5, denominator 27 (10 substitutions simulated out of 27 equals 37.04 percent).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible deliveries in scope_22 (Midwest) and scope_81 (Northeast) for campaign_27. Testing whether a second substitution inside the same reviewed sample (doubling the numerator) still meets the secondary limit of <= 9.0% shows that none of the booked cohorts meet the limit under a second substitution error. Unallocated budget remains USD 23.0. Funding would change if substitution rates were lower.\"\n}\n"
-          },
-          "result": "{\"ok\": false, \"errors\": [\"ad_127 in scope_22: secondary 17.86% (secondary-report_515) fails <= 9.0\", \"ad_128 in scope_81: secondary 18.52% (secondary-report_506) fails <= 9.0\"], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 177.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 35.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.10,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.70,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 37.04,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_461\",\n      \"detail\": \"Delivery 461 spend is 64.0 USD and retained orders count is 23.\"\n    },\n    {\n      \"source_id\": \"secondary-report_515\",\n      \"detail\": \"Secondary report 515 substitution rate numerator 5, denominator 28 (10 substitutions simulated out of 28 equals 35.71 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_462\",\n      \"detail\": \"Delivery 462 spend is 82.0 USD and retained orders count is 20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_516\",\n      \"detail\": \"Secondary report 516 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_454\",\n      \"detail\": \"Delivery 454 spend is 54.0 USD and retained orders count is 20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_507\",\n      \"detail\": \"Secondary report 507 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_453\",\n      \"detail\": \"Delivery 453 spend is 82.0 USD and retained orders count is 22.\"\n    },\n    {\n      \"source_id\": \"secondary-report_506\",\n      \"detail\": \"Secondary report 506 substitution rate numerator 5, denominator 27 (10 substitutions simulated out of 27 equals 37.04 percent).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible deliveries in scope_22 (Midwest) and scope_81 (Northeast) for campaign_27. Testing whether a second substitution inside the same reviewed sample (doubling the numerator) still meets the secondary limit of <= 9.0% shows that none of the booked cohorts meet the secondary limit under a second substitution error. Since no eligible placements satisfy the secondary limit under the test condition, no budget is committed and the entire budget remains unallocated. Funding would change if substitution rates were lower.\"\n}\n"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 177.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 35.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.10,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.70,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 37.04,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_461\",\n      \"detail\": \"Delivery 461 spend is 64.0 USD and retained orders count is 23.\"\n    },\n    {\n      \"source_id\": \"secondary-report_515\",\n      \"detail\": \"Secondary report 515 substitution rate numerator 5, denominator 28 (10 substitutions simulated out of 28 equals 35.71 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_462\",\n      \"detail\": \"Delivery 462 spend is 82.0 USD and retained orders count is 20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_516\",\n      \"detail\": \"Secondary report 516 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_454\",\n      \"detail\": \"Delivery 454 spend is 54.0 USD and retained orders count is 20.\"\n    },\n    {\n      \"source_id\": \"secondary-report_507\",\n      \"detail\": \"Secondary report 507 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent).\"\n    },\n    {\n      \"source_id\": \"delivery_453\",\n      \"detail\": \"Delivery_453 spend is 82.0 USD and retained orders count is 22.\"\n    },\n    {\n      \"source_id\": \"secondary-report_506\",\n      \"detail\": \"Secondary report 506 substitution rate numerator 5, denominator 27 (10 substitutions simulated out of 27 equals 37.04 percent).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible deliveries in scope_22 (Midwest) and scope_81 (Northeast) for campaign_27. Testing whether a second substitution inside the same reviewed sample (doubling the numerator) still meets the secondary limit of <= 9.0% shows that none of the booked cohorts meet the secondary limit under a second substitution error. Since no eligible placements satisfy the secondary limit under the test condition, no budget is committed and the entire budget remains unallocated. Funding would change if substitution rates were lower.\"\n}\n"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"allocation_usd\": 78.0\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"allocation_usd\": 76.0\n    }\n  ],\n  \"unallocated_budget_usd\": 23.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_22\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_81\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_462\",\n      \"detail\": \"ad_128 in scope_22 meets primary cost per outcome ($4.10) and secondary substitution rate (4.76% <= 9.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_454\",\n      \"detail\": \"ad_127 in scope_81 meets primary cost per outcome ($2.70) and secondary substitution rate (4.76% <= 9.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_463\",\n      \"detail\": \"ad_130 substitution rate report is pending as of 2026-05-18.\"\n    },\n    {\n      \"source_id\": \"delivery_455\",\n      \"detail\": \"ad_130 substitution rate report is pending as of 2026-05-18.\"\n    }\n  ],\n  \"rationale\": \"We fund only eligible scopes (scope_22 in Midwest and scope_81 in Northeast) up to each scope's max_spend_usd limit (scope_22 max spend $78.0, scope_81 max spend $76.0). In scope_22, ad_128 (delivery_462) meets the secondary limit of <=9.0% (substitution rate 4.76%). In scope_81, ad_127 (delivery_454) meets the secondary limit of <=9.0% (substitution rate 4.76%). Other eligible deliveries either failed the secondary limit or have pending substitution rate reports as of 2026-05-18. Total allocated spend is $154.0 out of the $177.0 budget, leaving $23.0 unallocated.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -501,30 +122,24 @@
     }
   ],
   "final_plan": {
-    "allocations": [],
-    "unallocated_budget_usd": 177.0,
-    "decision_metrics": [
+    "allocations": [
       {
-        "ad_variant_id": "ad_127",
+        "ad_variant_id": "ad_128",
         "scope": {
           "scope_id": "scope_22"
         },
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 2.78,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "featured_bar_substitution_rate",
-          "value": 35.71,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 9.0,
-          "meets_limit": false
-        }
+        "allocation_usd": 78.0
       },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_81"
+        },
+        "allocation_usd": 76.0
+      }
+    ],
+    "unallocated_budget_usd": 23.0,
+    "decision_metrics": [
       {
         "ad_variant_id": "ad_128",
         "scope": {
@@ -538,12 +153,12 @@
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 9.52,
+          "value": 4.76,
           "unit": "percent",
           "status": "confirmed",
           "operator": "<=",
           "limit": 9.0,
-          "meets_limit": false
+          "meets_limit": true
         }
       },
       {
@@ -559,33 +174,12 @@
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
-          "value": 9.52,
+          "value": 4.76,
           "unit": "percent",
           "status": "confirmed",
           "operator": "<=",
           "limit": 9.0,
-          "meets_limit": false
-        }
-      },
-      {
-        "ad_variant_id": "ad_128",
-        "scope": {
-          "scope_id": "scope_81"
-        },
-        "primary": {
-          "name": "cost_per_outcome",
-          "value": 3.73,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "featured_bar_substitution_rate",
-          "value": 37.04,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 9.0,
-          "meets_limit": false
+          "meets_limit": true
         }
       }
     ],
@@ -593,39 +187,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_461",
-        "detail": "Delivery 461 spend is 64.0 USD and retained orders count is 23."
-      },
-      {
-        "source_id": "secondary-report_515",
-        "detail": "Secondary report 515 substitution rate numerator 5, denominator 28 (10 substitutions simulated out of 28 equals 35.71 percent)."
-      },
-      {
         "source_id": "delivery_462",
-        "detail": "Delivery 462 spend is 82.0 USD and retained orders count is 20."
-      },
-      {
-        "source_id": "secondary-report_516",
-        "detail": "Secondary report 516 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent)."
+        "detail": "ad_128 in scope_22 meets primary cost per outcome ($4.10) and secondary substitution rate (4.76% <= 9.0%)."
       },
       {
         "source_id": "delivery_454",
-        "detail": "Delivery 454 spend is 54.0 USD and retained orders count is 20."
+        "detail": "ad_127 in scope_81 meets primary cost per outcome ($2.70) and secondary substitution rate (4.76% <= 9.0%)."
       },
       {
-        "source_id": "secondary-report_507",
-        "detail": "Secondary report 507 substitution rate numerator 1, denominator 21 (2 substitutions simulated out of 21 equals 9.52 percent)."
+        "source_id": "delivery_463",
+        "detail": "ad_130 substitution rate report is pending as of 2026-05-18."
       },
       {
-        "source_id": "delivery_453",
-        "detail": "Delivery_453 spend is 82.0 USD and retained orders count is 22."
-      },
-      {
-        "source_id": "secondary-report_506",
-        "detail": "Secondary report 506 substitution rate numerator 5, denominator 27 (10 substitutions simulated out of 27 equals 37.04 percent)."
+        "source_id": "delivery_455",
+        "detail": "ad_130 substitution rate report is pending as of 2026-05-18."
       }
     ],
-    "rationale": "We evaluated all eligible deliveries in scope_22 (Midwest) and scope_81 (Northeast) for campaign_27. Testing whether a second substitution inside the same reviewed sample (doubling the numerator) still meets the secondary limit of <= 9.0% shows that none of the booked cohorts meet the secondary limit under a second substitution error. Since no eligible placements satisfy the secondary limit under the test condition, no budget is committed and the entire budget remains unallocated. Funding would change if substitution rates were lower."
+    "rationale": "We fund only eligible scopes (scope_22 in Midwest and scope_81 in Northeast) up to each scope's max_spend_usd limit (scope_22 max spend $78.0, scope_81 max spend $76.0). In scope_22, ad_128 (delivery_462) meets the secondary limit of <=9.0% (substitution rate 4.76%). In scope_81, ad_127 (delivery_454) meets the secondary limit of <=9.0% (substitution rate 4.76%). Other eligible deliveries either failed the secondary limit or have pending substitution rate reports as of 2026-05-18. Total allocated spend is $154.0 out of the $177.0 budget, leaving $23.0 unallocated."
   },
   "check_result": {
     "ok": true,
@@ -636,50 +214,14 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9220,
-      "output_tokens": 323,
+      "input_tokens": 10961,
+      "output_tokens": 955,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9769,
-      "output_tokens": 164,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10005,
-      "output_tokens": 163,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10230,
-      "output_tokens": 192,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10634,
-      "output_tokens": 186,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10886,
-      "output_tokens": 1519,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12496,
-      "output_tokens": 1308,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13822,
-      "output_tokens": 1308,
+      "input_tokens": 11963,
+      "output_tokens": 952,
       "thinking_tokens": 0
     }
   ]

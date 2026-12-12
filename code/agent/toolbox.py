@@ -10,7 +10,16 @@ from agent.tools.media import describe_media
 from agent.tools.video import get_video_segments
 
 LIST_KEYS = ("allocations", "decision_metrics", "creative_recommendations", "comparisons", "evidence_refs")
-OPERATIONS = ("cost_per_outcome", "rate_pct", "meets_limit", "project_outcomes", "net_value", "total", "difference")
+SIGNATURES = {
+    "cost_per_outcome": ("spend", "outcomes"),
+    "rate_pct": ("numerator", "denominator"),
+    "meets_limit": ("value", "operator", "limit"),
+    "project_outcomes": ("budget", "hist_spend", "hist_outcomes"),
+    "net_value": ("outcomes", "value_per_outcome", "incentive", "spend"),
+    "total": ("values",),
+    "difference": ("a", "b"),
+}
+OPERATIONS = tuple(SIGNATURES)
 NUMBERS = ("spend", "outcomes", "numerator", "denominator", "value", "limit", "budget",
            "hist_spend", "hist_outcomes", "value_per_outcome", "incentive", "a", "b")
 
@@ -123,6 +132,10 @@ class Toolbox:
     def _tool_calculate(self, operation, args):
         if operation not in OPERATIONS:
             return _error(f"unknown operation {operation!r}", f"Use one of {', '.join(OPERATIONS)}.")
+        names = SIGNATURES[operation]
+        if set(args) != set(names):
+            return _error(f"wrong arguments for {operation}: got {sorted(args)}",
+                          f"{operation} takes exactly: {', '.join(names)}.")
         result = getattr(calc, operation)(**args)
         if result is None:
             return _error("no result: missing value or zero denominator", "Report the value as null.")

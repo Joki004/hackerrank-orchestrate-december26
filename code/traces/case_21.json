@@ -119,15 +119,11 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "submit_plan",
           "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 1,
-              "denominator": 17
-            }
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 63.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 80.0\n    }\n  ],\n  \"unallocated_budget_usd\": 11.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_676\",\n      \"detail\": \"Ad 92 outcomes in California (scope_68)\"\n    },\n    {\n      \"source_id\": \"secondary-report_377\",\n      \"detail\": \"Ad 92 secondary report in California (scope_68)\"\n    },\n    {\n      \"source_id\": \"outcome-report_692\",\n      \"detail\": \"Ad 94 outcomes in New York (scope_08)\"\n    },\n    {\n      \"source_id\": \"secondary-report_386\",\n      \"detail\": \"Ad 94 secondary report in New York (scope_08)\"\n    }\n  ],\n  \"rationale\": \"In California (scope_68), ad_92 achieved a confirmed return rate of 5.88% against a 10.0% ceiling, leaving a percentage-point cushion of 4.12 percentage points. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56% against a 10.0% ceiling, leaving a percentage-point cushion of 4.44 percentage points. These two ads are funded in their respective scopes with allocations matching their historical delivery spend (USD 63.0 for ad_92 in California and USD 80.0 for ad_94 in New York, totaling USD 143.0 out of the USD 154.0 budget, leaving USD 11.0 unallocated due to max spend limits and available delivery amounts).\"\n}"
           },
-          "result": "{\"result\": 5.88}"
+          "result": "{\"error\": \"scope_08: total 80.00 exceeds scope cap 71.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
         }
       ]
     },
@@ -135,178 +131,116 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 22,
-              "numerator": 4
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 18.18}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 1,
-              "denominator": 12
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 8.33}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 4,
-              "denominator": 23
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 17.39}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 1,
-              "denominator": 10
-            }
-          },
-          "result": "{\"result\": 10.0}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 1,
-              "denominator": 18
-            }
-          },
-          "result": "{\"result\": 5.56}"
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "b": 5.88,
-              "a": 10
-            },
-            "operation": "difference"
-          },
-          "result": "{\"result\": 4.12}"
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 63.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 80.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 80.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.9375,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.70588,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ad copy for California recommending ad_92 based on confirmed outcome and return rate.\",\n      \"reference\": null\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain ad copy for New York recommending ad_94 based on confirmed outcome and return rate.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"California delivery of ad_92 with spend_usd 63.0, 16 retained eligible Air Monarch IV orders, and return rate numerator 1, denominator 17 (5.88%).\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"New York delivery of ad_94 with spend_usd 80.0, 17 retained eligible Air Monarch IV orders, and return rate numerator 1, denominator 18 (5.56%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_377\",\n      \"detail\": \"Confirmed secondary report for delivery_338 showing 5.88% return rate against the 10.0% ceiling.\"\n    },\n    {\n      \"source_id\": \"secondary-report_386\",\n      \"detail\": \"Confirmed secondary report for delivery_346 showing 5.56% return rate against the 10.0% ceiling.\"\n    }\n  ],\n  \"rationale\": \"For California (scope_68), ad_92 achieved 16 retained orders with a confirmed return rate of 5.88% (numerator 1, denominator 17), providing a percentage-point cushion of 4.12% below the 10.0% return ceiling. For New York (scope_08), ad_94 achieved 17 retained orders with a confirmed return rate of 5.56% (numerator 1, denominator 18), providing a percentage-point cushion of 4.44% below the 10.0% return ceiling.\"\n}"
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 63.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 71.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_676\",\n      \"detail\": \"Ad 92 outcomes in California (scope_68)\"\n    },\n    {\n      \"source_id\": \"secondary-report_377\",\n      \"detail\": \"Ad 92 secondary report in California (scope_68)\"\n    },\n    {\n      \"source_id\": \"outcome-report_692\",\n      \"detail\": \"Ad 94 outcomes in New York (scope_08)\"\n    },\n    {\n      \"source_id\": \"secondary-report_386\",\n      \"detail\": \"Ad 94 secondary report in New York (scope_08)\"\n    }\n  ],\n  \"rationale\": \"In California (scope_68), ad_92 achieved a confirmed return rate of 5.88% against a 10.0% ceiling, leaving a percentage-point cushion of 4.12 percentage points. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56% against a 10.0% ceiling, leaving a percentage-point cushion of 4.44 percentage points. These two ads are funded in their respective scopes. Allocation for scope_08 is set to its maximum spend limit of USD 71.0, and scope_68 is funded at USD 63.0, totaling USD 134.0 and leaving USD 20.0 unallocated.\"\n}"
           },
-          "result": "{\"error\": \"Budget does not reconcile: allocations 223.00 + unallocated 0.00 != budget 154.00; scope_68: total 143.00 exceeds scope cap 99.0; scope_08: total 80.00 exceeds scope cap 71.0\", \"hint\": \"Fix these and call submit_plan again.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     }
   ],
   "final_plan": {
-    "allocations": [],
-    "unallocated_budget_usd": 154.0,
-    "decision_metrics": [],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_68"
+        },
+        "allocation_usd": 63.0
+      },
+      {
+        "ad_variant_id": "ad_94",
+        "scope": {
+          "scope_id": "scope_08"
+        },
+        "allocation_usd": 71.0
+      }
+    ],
+    "unallocated_budget_usd": 20.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_68"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "air_monarch_return_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_94",
+        "scope": {
+          "scope_id": "scope_08"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "air_monarch_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
     "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "case_21",
-        "detail": "Request budget and limits"
+        "source_id": "outcome-report_676",
+        "detail": "Ad 92 outcomes in California (scope_68)"
+      },
+      {
+        "source_id": "secondary-report_377",
+        "detail": "Ad 92 secondary report in California (scope_68)"
+      },
+      {
+        "source_id": "outcome-report_692",
+        "detail": "Ad 94 outcomes in New York (scope_08)"
+      },
+      {
+        "source_id": "secondary-report_386",
+        "detail": "Ad 94 secondary report in New York (scope_08)"
       }
     ],
-    "rationale": "No plan passed the rule check within 8 rounds. Last errors: Budget does not reconcile: allocations 223.00 + unallocated 0.00 != budget 154.00; scope_68: total 143.00 exceeds scope cap 99.0; scope_08: total 80.00 exceeds scope cap 71.0 The full budget is left unallocated until a plan can be verified."
+    "rationale": "In California (scope_68), ad_92 achieved a confirmed return rate of 5.88% against a 10.0% ceiling, leaving a percentage-point cushion of 4.12 percentage points. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56% against a 10.0% ceiling, leaving a percentage-point cushion of 4.44 percentage points. These two ads are funded in their respective scopes. Allocation for scope_08 is set to its maximum spend limit of USD 71.0, and scope_68 is funded at USD 63.0, totaling USD 134.0 and leaving USD 20.0 unallocated."
   },
   "check_result": {
     "ok": true,
     "errors": [],
     "warnings": []
   },
-  "fallback": true,
+  "fallback": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10517,
-      "output_tokens": 27,
+      "input_tokens": 12627,
+      "output_tokens": 889,
       "thinking_tokens": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10557,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10598,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10638,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10679,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10717,
-      "output_tokens": 27,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10757,
-      "output_tokens": 28,
-      "thinking_tokens": 0
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10798,
-      "output_tokens": 1112,
+      "input_tokens": 13563,
+      "output_tokens": 869,
       "thinking_tokens": 0
     }
   ]
