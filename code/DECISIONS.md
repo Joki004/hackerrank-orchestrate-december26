@@ -145,3 +145,7 @@ Sample cases with known answers in `dataset/sample_output.csv`:
 | 18:50 | Gemini API verified (paid tier, gemini-3.5-flash-lite). llm.py: one shared client, retries on 429/5xx, input/output/thinking tokens logged for the usage report. |
 | 19:10 | describe_media prompt enriched (framing, verbatim text with positions, audio separate, sound-off readability, 2-second opening steps) because several question types depend on them. Timestamps in answers come from video segment reports; descriptions explain what is shown. |
 | 19:15 | Phase 3 done: all 88 media described and cached (~$0.17). requirements.txt added. |
+| 19:25 | Agent loop working (prompts, toolbox, loop, output, trace, main). case_01 matches the worked allocation ($110 / $55 / $15 unallocated); check_plan rejected 2 bad drafts before acceptance. Peer deliveries added to the pack (17 questions name one). Worked examples stripped from the output guide to avoid leaking answers. ~$0.036/case. |
+| 19:30 | Agent loop built. Tool declarations and dispatch live in agent/toolbox.py to keep loop.py small; calculate gained total and difference; the field guide is loaded from output_json.md without its worked examples (they are one case's answer). |
+| 19:30 | Evidence pack adds peer_deliveries (peer ads' deliveries and any delivery named in the question, same as_of rules): benchmarks only, never funded. |
+

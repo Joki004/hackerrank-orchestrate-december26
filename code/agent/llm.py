@@ -1,4 +1,5 @@
 """Thin wrapper around google-genai that records token usage for every call."""
+import threading
 import time
 
 from dotenv import load_dotenv
@@ -13,6 +14,7 @@ load_dotenv(ENV_FILE)
 # One client for the whole run: a temporary client is closed before the request is sent.
 _client = genai.Client()
 _usage = []
+_thread = threading.local()  # one case runs per thread
 
 
 def generate(contents, config=None):
@@ -37,8 +39,17 @@ def usage_summary():
     return [dict(entry) for entry in _usage]
 
 
+def start_thread_usage():
+    """Start collecting this thread's calls (used for per-case token counts)."""
+    _thread.usage = []
+
+
+def thread_usage():
+    return [dict(entry) for entry in getattr(_thread, "usage", [])]
+
+
 def _record(metadata):
-    _usage.append(
+    entry = (
         {
             "model": MODEL_ID,
             "input_tokens": getattr(metadata, "prompt_token_count", None) or 0,
@@ -46,3 +57,6 @@ def _record(metadata):
             "thinking_tokens": getattr(metadata, "thoughts_token_count", None) or 0,
         }
     )
+    _usage.append(entry)
+    if hasattr(_thread, "usage"):
+        _thread.usage.append(entry)

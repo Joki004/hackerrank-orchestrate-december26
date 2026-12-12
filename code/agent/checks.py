@@ -73,10 +73,10 @@ def check_plan(plan, pack):
             errors.append(f"{scope_id}: total {spent:.2f} exceeds scope cap {cap}")
 
     # 3. Citations and rationale.
-    known_ids = _known_ids(pack)
+    known = known_ids(pack)
     for ref in plan.get("evidence_refs") or []:
         source_id = ref.get("source_id")
-        if source_id not in known_ids and not str(source_id).startswith(EXTERNAL_PREFIXES):
+        if source_id not in known and not str(source_id).startswith(EXTERNAL_PREFIXES):
             warnings.append(f"Cited source {source_id!r} is not in the evidence pack")
     if not (plan.get("rationale") or "").strip():
         warnings.append("Rationale is empty")
@@ -119,7 +119,7 @@ def _check_secondary(scope, ad_id, request, errors, warnings):
         warnings.append(f"{where}: no secondary result available at as_of")
 
 
-def _known_ids(pack):
+def known_ids(pack):
     ids = {pack["request"]["case_id"], pack["request"]["campaign_id"]}
     ids.update(a["ad_id"] for a in pack["ads"])
     for scope in pack["scopes"]:
@@ -129,4 +129,8 @@ def _known_ids(pack):
             ids.add(delivery["delivery_id"])
             ids.update(r["report_id"] for r in delivery.get("outcome_reports", []))
             ids.update(r["report_id"] for r in delivery.get("secondary_reports", []))
+    for delivery in pack.get("peer_deliveries", []):
+        ids.update((delivery["delivery_id"], delivery["scope_id"]))
+        ids.update(r["report_id"] for r in delivery["outcome_reports"])
+        ids.update(r["report_id"] for r in delivery["secondary_reports"])
     return ids

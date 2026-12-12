@@ -1,0 +1,301 @@
+{
+  "case_id": "case_35",
+  "model": "gemini-3.5-flash-lite",
+  "request": {
+    "case_id": "case_35",
+    "campaign_id": "campaign_17",
+    "question": "The cheaper West Midlands Renault dealer has stopped taking appointments. Use the two signed ad limits to place today's $70. Then tell the dealer which route you would ask to reopen to absorb the unused money and support that request with the historical cost per attended drive for both ads. Treat an attended drive in the featured trim as one result per eligible business.",
+    "as_of": "2026-04-15",
+    "decision_deadline": "2026-04-19",
+    "budget_usd": 70.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "pack_source_ids": [
+    "ad-limit_07",
+    "ad-limit_08",
+    "ad_168",
+    "ad_169",
+    "ad_75",
+    "ad_76",
+    "ad_77",
+    "ad_78",
+    "ad_79",
+    "ad_80",
+    "campaign_17",
+    "case_35",
+    "delivery_2211",
+    "delivery_521",
+    "delivery_522",
+    "delivery_731",
+    "delivery_732",
+    "outcome-report_1041",
+    "outcome-report_1042",
+    "outcome-report_1043",
+    "outcome-report_1044",
+    "scope_126",
+    "scope_1260",
+    "scope_268",
+    "scope_269",
+    "secondary-report_582",
+    "secondary-report_583"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "cost_per_outcome",
+            "args": {
+              "denominator": 15,
+              "numerator": 45
+            }
+          },
+          "result": "{\"error\": \"TypeError: cost_per_outcome() got an unexpected keyword argument 'denominator'\", \"hint\": \"Check the argument names and types.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "cost_per_outcome",
+            "args": {
+              "spend": 45,
+              "outcomes": 15
+            }
+          },
+          "result": "{\"result\": 3.0}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "cost_per_outcome",
+            "args": {
+              "outcomes": 12,
+              "spend": 60
+            }
+          },
+          "result": "{\"result\": 5.0}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "numerator": 2,
+              "denominator": 20
+            },
+            "operation": "rate_pct"
+          },
+          "result": "{\"result\": 10.0}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "operator": "<=",
+              "value": 10,
+              "limit": 18
+            },
+            "operation": "meets_limit"
+          },
+          "result": "{\"result\": true}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "b": 50,
+              "a": 70
+            },
+            "operation": "difference"
+          },
+          "result": "{\"result\": 20.0}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 3.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_126\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"dealer appointment capacity\",\n      \"proposed_change\": \"Ask the dealer on the route for ad_75 to reopen appointments to absorb the remaining unallocated budget.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_521\",\n      \"detail\": \"Historical spend of $45.0 and 15 attended drives for ad_75, giving a cost per attended drive of $3.0.\"\n    },\n    {\n      \"source_id\": \"delivery_522\",\n      \"detail\": \"Historical spend of $60.0 and 12 attended drives for ad_76, giving a cost per attended drive of $5.0.\"\n    },\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad limit for ad_75 with max spend $0.0 because the dealer has no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad limit for ad_76 with max spend $50.0 based on dealer capacity.\"\n    },\n    {\n      \"source_id\": \"secondary-report_582\",\n      \"detail\": \"Dealer no-show rate of 10.0% for ad_75, meeting the <= 18.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_583\",\n      \"detail\": \"Dealer no-show rate of 10.0% for ad_76, meeting the <= 18.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad_75 (historical cost per attended drive of $3.0) is cheaper than ad_76 ($5.0 per attended drive). However, the dealer associated with ad_75 has stopped taking appointments and has a signed ad limit of $0.0 spend. Ad_76 can take a maximum of $50.0 today according to its ad limit. Placing the $70 budget using the two signed ad limits results in $50.0 allocated to ad_76 and leaves $20.0 unallocated. To absorb the unused money, we should ask the cheaper West Midlands dealer (ad_75) to reopen appointments, as ad_75 historically achieved a lower cost per attended drive ($3.0 vs $5.0) while keeping the dealer no-show rate well below the limit at 10.0%.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 20.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "primary": {
+          "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "primary": {
+          "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "dealer appointment capacity",
+        "proposed_change": "Ask the dealer on the route for ad_75 to reopen appointments to absorb the remaining unallocated budget.",
+        "reference": null
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_521",
+        "detail": "Historical spend of $45.0 and 15 attended drives for ad_75, giving a cost per attended drive of $3.0."
+      },
+      {
+        "source_id": "delivery_522",
+        "detail": "Historical spend of $60.0 and 12 attended drives for ad_76, giving a cost per attended drive of $5.0."
+      },
+      {
+        "source_id": "ad-limit_07",
+        "detail": "Ad limit for ad_75 with max spend $0.0 because the dealer has no remaining eligible appointments."
+      },
+      {
+        "source_id": "ad-limit_08",
+        "detail": "Ad limit for ad_76 with max spend $50.0 based on dealer capacity."
+      },
+      {
+        "source_id": "secondary-report_582",
+        "detail": "Dealer no-show rate of 10.0% for ad_75, meeting the <= 18.0% limit."
+      },
+      {
+        "source_id": "secondary-report_583",
+        "detail": "Dealer no-show rate of 10.0% for ad_76, meeting the <= 18.0% limit."
+      }
+    ],
+    "rationale": "Ad_75 (historical cost per attended drive of $3.0) is cheaper than ad_76 ($5.0 per attended drive). However, the dealer associated with ad_75 has stopped taking appointments and has a signed ad limit of $0.0 spend. Ad_76 can take a maximum of $50.0 today according to its ad limit. Placing the $70 budget using the two signed ad limits results in $50.0 allocated to ad_76 and leaves $20.0 unallocated. To absorb the unused money, we should ask the cheaper West Midlands dealer (ad_75) to reopen appointments, as ad_75 historically achieved a lower cost per attended drive ($3.0 vs $5.0) while keeping the dealer no-show rate well below the limit at 10.0%."
+  },
+  "check_result": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "fallback": false,
+  "usage": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4831,
+      "output_tokens": 30,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4900,
+      "output_tokens": 31,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4941,
+      "output_tokens": 31,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4982,
+      "output_tokens": 27,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5020,
+      "output_tokens": 34,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5064,
+      "output_tokens": 26,
+      "thinking_tokens": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5101,
+      "output_tokens": 1086,
+      "thinking_tokens": 0
+    }
+  ]
+}

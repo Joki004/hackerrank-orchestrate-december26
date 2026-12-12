@@ -45,15 +45,52 @@ def build_pack(case_id):
     ads = query("ads", "SELECT * FROM ads WHERE campaign_id = ?", (campaign_id,))
     ads.sort(key=lambda row: _natural(row["ad_id"]))
 
+    peers = _peer_deliveries(request, ads, set(delivery_ids), as_of)
+    peer_ids = [row["delivery_id"] for row in peers]
+
     return {
         "request": request,
         "campaign_brief": _load_brief(campaign_id),
         "scopes": scopes,
         "ads": ads,
+        # Benchmarks and ideas only: never fundable.
+        "peer_deliveries": peers,
         # Pointers for the agent's tools: what extra evidence exists for this case.
         "ab_tests_available": list_ab_tests(delivery_ids, as_of),
-        "video_segments_available": list_video_deliveries(delivery_ids, as_of),
+        "video_segments_available": list_video_deliveries(delivery_ids + peer_ids, as_of),
     }
+
+
+def _peer_deliveries(request, ads, in_scopes, as_of):
+    """Deliveries of the campaign's peer ads, plus any delivery the question names."""
+    peer_ads = [a["ad_id"] for a in ads if a["ad_source"] != "campaign"]
+    named = re.findall(r"delivery_\d+", request["question"])
+    rows = query_in("delivery_report", "delivery_report", "ad_id", peer_ads)
+    rows += query_in("delivery_report", "delivery_report", "delivery_id", named)
+    found = {
+        row["delivery_id"]: row
+        for row in rows
+        if row["delivery_date"] <= as_of and row["delivery_id"] not in in_scopes
+    }
+    deliveries = list(found.values())
+    _sort(deliveries, "delivery_date", "delivery_id")
+
+    delivery_ids = [row["delivery_id"] for row in deliveries]
+    outcomes = _reports("outcome_reports", delivery_ids, "count", "event", as_of)
+    secondary = _reports("secondary_reports", delivery_ids, "numerator", "metric", as_of)
+    scope_ids = [row["scope_id"] for row in deliveries]
+    scopes = {s["scope_id"]: s for s in query_in("case_scopes", "case_scopes", "scope_id", scope_ids)}
+    sources = {a["ad_id"]: a["ad_source"] for a in ads}
+
+    for delivery in deliveries:
+        scope = scopes.get(delivery["scope_id"], {})
+        delivery["ad_source"] = sources.get(delivery["ad_id"])
+        for field in ("region", "audience", "platform"):
+            delivery[field] = scope.get(field)
+        delivery_id = delivery["delivery_id"]
+        delivery["outcome_reports"] = [r for r in outcomes if r["delivery_id"] == delivery_id]
+        delivery["secondary_reports"] = [r for r in secondary if r["delivery_id"] == delivery_id]
+    return deliveries
 
 
 def _load_request(case_id):

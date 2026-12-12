@@ -54,3 +54,18 @@ def net_value(outcomes, value_per_outcome, incentive, spend):
     if outcomes is None or value_per_outcome is None:
         return None
     return round(outcomes * (value_per_outcome - incentive) - spend, 2)
+
+
+def total(values):
+    """Sum of a list of numbers (2 decimals). None if empty or any value is missing."""
+    if not values or any(v is None for v in values):
+        return None
+    return round(sum(float(v) for v in values), 2)
+
+
+def difference(a, b):
+    """a - b (2 decimals): leftover budget, or a gap in percentage points."""
+    a, b = _num(a), _num(b)
+    if a is None or b is None:
+        return None
+    return round(a - b, 2)
