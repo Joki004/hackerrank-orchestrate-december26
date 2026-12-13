@@ -122,6 +122,8 @@ if (-not $CodeOnly) {
         Copy-Item -LiteralPath $file.FullName -Destination $destination
     }
 
+    $ccExports = Join-Path $root 'agent-trace\claude-code'; if (Test-Path -LiteralPath $ccExports) { Copy-Tree $ccExports $claudeCode $null }
+
     $exports = Join-Path $root 'agent-trace\claude-ai'
     if (Test-Path -LiteralPath $exports) { Copy-Tree $exports $claudeAi $null }
     if (-not (Get-ChildItem -LiteralPath $claudeAi -Recurse -File)) {
