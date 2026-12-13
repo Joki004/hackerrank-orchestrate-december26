@@ -61,7 +61,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count the first completed trade-in estimate for a supported device and condition.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_estimate_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_484\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_484\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2177\",\n      \"detail\": \"Confirmed first completed eligible trade-in estimate count for ad_38 in scope_484.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1121\",\n      \"detail\": \"Confirmed invalid estimate rate of 6.0% for ad_38 in scope_484, meeting the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad_38 is funded for the full $155 budget in scope_484 because it meets the secondary limit for invalid estimate rate (6.0% <= 8.0%) and is recommended by the ranking. Ad_37 failed the secondary limit with 9.0% invalid estimate rate.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_estimate_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_484\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_484\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1052\",\n      \"detail\": \"Ad ad_38 in scope_484 achieves confirmed cost per outcome of USD 7.40 and invalid estimate rate of 6.0% which meets the limit of <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2177\",\n      \"detail\": \"Confirmed outcome count for ad_38 in scope_484.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1121\",\n      \"detail\": \"Confirmed secondary report for ad_38 showing 6.0% invalid estimate rate.\"\n    }\n  ],\n  \"rationale\": \"Ad ad_38 is funded in scope_484 with USD 155.0 as recommended. It satisfies the invalid estimate rate limit of <= 8.0% with a rate of 6.0% (verified via media description of ad_38 showing two white smartphones side-by-side against a plain white background). Other candidate ad_37 fails the secondary limit (invalid estimate rate of 9.0%).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -70,10 +70,6 @@
   ],
   "final_plan": {
     "constraints": [
-      {
-        "type": "other",
-        "text": "Count the first completed trade-in estimate for a supported device and condition."
-      },
       {
         "type": "audit_floor",
         "metric": "invalid_estimate_rate",
@@ -118,15 +114,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_1052",
+        "detail": "Ad ad_38 in scope_484 achieves confirmed cost per outcome of USD 7.40 and invalid estimate rate of 6.0% which meets the limit of <= 8.0%."
+      },
+      {
         "source_id": "outcome-report_2177",
-        "detail": "Confirmed first completed eligible trade-in estimate count for ad_38 in scope_484."
+        "detail": "Confirmed outcome count for ad_38 in scope_484."
       },
       {
         "source_id": "secondary-report_1121",
-        "detail": "Confirmed invalid estimate rate of 6.0% for ad_38 in scope_484, meeting the <= 8.0% limit."
+        "detail": "Confirmed secondary report for ad_38 showing 6.0% invalid estimate rate."
       }
     ],
-    "rationale": "Ad_38 is funded for the full $155 budget in scope_484 because it meets the secondary limit for invalid estimate rate (6.0% <= 8.0%) and is recommended by the ranking. Ad_37 failed the secondary limit with 9.0% invalid estimate rate."
+    "rationale": "Ad ad_38 is funded in scope_484 with USD 155.0 as recommended. It satisfies the invalid estimate rate limit of <= 8.0% with a rate of 6.0% (verified via media description of ad_38 showing two white smartphones side-by-side against a plain white background). Other candidate ad_37 fails the secondary limit (invalid estimate rate of 9.0%)."
   },
   "check_result": {
     "ok": true,
@@ -139,19 +139,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6296,
+      "input_tokens": 6419,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001941
+      "cost_usd": 0.001978
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6487,
-      "cached_tokens": 4052,
-      "output_tokens": 575,
+      "input_tokens": 6610,
+      "cached_tokens": 4053,
+      "output_tokens": 619,
       "thinking_tokens": 0,
-      "cost_usd": 0.00229
+      "cost_usd": 0.002436
     }
   ]
 }

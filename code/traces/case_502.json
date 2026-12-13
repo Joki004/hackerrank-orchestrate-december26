@@ -67,7 +67,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.34,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4812\",\n      \"detail\": \"Confirmed eligible kit requests for delivery_2291 in scope_1321.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2311\",\n      \"detail\": \"Kit eligibility rejection rate for delivery_2291 in scope_1321.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2294 (scope_1320) is from a past campaign date (2025-12-30) in an ineligible scope and lacks settled outcome data (computed cost_per_outcome and secondary rate are unavailable), so it does not provide a usable benchmark for this client's active campaign decisions. For verified eligible kit requests, we fund scope_1321 following the recommendation. Ad_01 is verified via describe_media showing the IKEA wall anchoring safety lifestyle image. Ad_01 achieved a confirmed cost per outcome of USD 5.34 and a rejection rate of 9.09% (meeting the <= 12.0% limit), outperforming ad_05 (USD 7.12 cost per outcome, 9.23% rejection rate). Therefore, allocate the full scope_1321 budget of USD 120.0 to ad_01, leaving USD 0.0 unallocated.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.34,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2294\",\n      \"detail\": \"Delivery 2294 has unavailable outcomes and is from an ineligible scope with partial export/incomplete reporting window, so it does not give a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4812\",\n      \"detail\": \"Confirmed outcomes (64 eligible kit requests) for ad_01 in scope_1321.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2311\",\n      \"detail\": \"Confirmed kit eligibility rejection rate of 9.09% for ad_01 in scope_1321, meeting the <= 12% limit.\"\n    }\n  ],\n  \"rationale\": \"Delivery 2294 uses an incomplete reporting window and has unavailable outcome metrics, meaning it does not give a usable benchmark for this client. Spending should be directed to the eligible scope scope_1321 (New York City). Following the recommendation, ad_01 is funded up to the scope cap of 120.00 USD with a confirmed cost per outcome of 5.34 USD and a kit eligibility rejection rate of 9.09%, which meets the secondary limit. Verified via describe_media that ad_01 depicts a family safety lifestyle context with an older woman and child.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -118,15 +118,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_2294",
+        "detail": "Delivery 2294 has unavailable outcomes and is from an ineligible scope with partial export/incomplete reporting window, so it does not give a usable benchmark."
+      },
+      {
         "source_id": "outcome-report_4812",
-        "detail": "Confirmed eligible kit requests for delivery_2291 in scope_1321."
+        "detail": "Confirmed outcomes (64 eligible kit requests) for ad_01 in scope_1321."
       },
       {
         "source_id": "secondary-report_2311",
-        "detail": "Kit eligibility rejection rate for delivery_2291 in scope_1321."
+        "detail": "Confirmed kit eligibility rejection rate of 9.09% for ad_01 in scope_1321, meeting the <= 12% limit."
       }
     ],
-    "rationale": "Delivery_2294 (scope_1320) is from a past campaign date (2025-12-30) in an ineligible scope and lacks settled outcome data (computed cost_per_outcome and secondary rate are unavailable), so it does not provide a usable benchmark for this client's active campaign decisions. For verified eligible kit requests, we fund scope_1321 following the recommendation. Ad_01 is verified via describe_media showing the IKEA wall anchoring safety lifestyle image. Ad_01 achieved a confirmed cost per outcome of USD 5.34 and a rejection rate of 9.09% (meeting the <= 12.0% limit), outperforming ad_05 (USD 7.12 cost per outcome, 9.23% rejection rate). Therefore, allocate the full scope_1321 budget of USD 120.0 to ad_01, leaving USD 0.0 unallocated."
+    "rationale": "Delivery 2294 uses an incomplete reporting window and has unavailable outcome metrics, meaning it does not give a usable benchmark for this client. Spending should be directed to the eligible scope scope_1321 (New York City). Following the recommendation, ad_01 is funded up to the scope cap of 120.00 USD with a confirmed cost per outcome of 5.34 USD and a kit eligibility rejection rate of 9.09%, which meets the secondary limit. Verified via describe_media that ad_01 depicts a family safety lifestyle context with an older woman and child."
   },
   "check_result": {
     "ok": true,
@@ -139,19 +143,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7118,
-      "cached_tokens": 0,
+      "input_tokens": 7241,
+      "cached_tokens": 2031,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002188
+      "cost_usd": 0.001676
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7408,
-      "cached_tokens": 4057,
-      "output_tokens": 669,
+      "input_tokens": 7531,
+      "cached_tokens": 4058,
+      "output_tokens": 664,
       "thinking_tokens": 0,
-      "cost_usd": 0.0028
+      "cost_usd": 0.002824
     }
   ]
 }

@@ -68,11 +68,15 @@
       "round": 1,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "calculate",
           "args": {
-            "ad_id": "ad_23"
+            "args": {
+              "spend": 444.6,
+              "numerator": 0
+            },
+            "operation": "cost_per_outcome"
           },
-          "result": "{\"media_path\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:09\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"vertical medium shot\", \"on_screen\": \"purple background with white dots, white text saying 'Send a free gift secretly to someone special' and 'Cadbury Secret Santa' and small print at the bottom\", \"on_screen_text\": [\"Send a free gift secretly to someone special.\", \"Cadbury Secret Santa\", \"Search Cadbury Secret Santa\", \"UK, 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit • www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"music playing\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"vertical medium shot\", \"on_screen\": \"Santa Claus is coming from the right side of the screen\", \"on_screen_text\": [\"Send a free gift secretly to someone special.\", \"Cadbury Secret Santa\", \"Search Cadbury Secret Santa\", \"UK, 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit • www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"music playing\"}}, {\"start\": \"00:04\", \"end\": \"00:09\", \"framing\": \"vertical medium shot\", \"on_screen\": \"Santa Claus is in the middle of the screen, with his finger in front of his mouth telling to be quiet\", \"on_screen_text\": [\"Send a free gift secretly to someone special.\", \"Cadbury Secret Santa\", \"Search Cadbury Secret Santa\", \"UK, 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit • www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"music playing\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"the ad conveys its complete message through text and imagery.\"}, \"product_first_appears\": {\"ti"
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['numerator', 'spend']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
         }
       ]
     },
@@ -80,11 +84,15 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "calculate",
           "args": {
-            "ad_id": "ad_21"
+            "args": {
+              "outcomes": 0,
+              "spend": 444.6
+            },
+            "operation": "cost_per_outcome"
           },
-          "result": "{\"media_path\": \"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:06\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"a postal service counter opens up with a roller shutter\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"mechanical sound of a rolling shutter\"}}, {\"start\": \"00:01\", \"end\": \"00:04\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"a postal worker smiling and holding a purple sign with text\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"Send a free gift secretly\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": \"Send a free gift secretly to someone special.\", \"other\": null}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"the purple shutter rolls back down covering the counter\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"Cadbury\", \"Secret\", \"Santa\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"mechanical sound of a rolling shutter\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"the text on screen clearly communicates the campaign name and offer to send a free gift\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"Cadbury Secret Santa Postal Service branding\"}, \"offer_first_appears\": {\"time\": \"00:01\", \"what\": \"Send a free gift secretly\"}, \"cta_first"
+          "result": "{\"error\": \"no result: missing value or zero denominator\", \"hint\": \"Report the value as null.\"}"
         }
       ]
     },
@@ -94,9 +102,9 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"shared_cap\", \"ads\": [\"ad_23\"], \"max_usd\": 67.0}, {\"type\": \"min_outcomes\", \"value\": 1}, {\"type\": \"approved_creative\", \"ad_id\": \"ad_23\"}, {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"}, {\"type\": \"other\", \"text\": \"A gift claim counts once an eligible participant receives confirmation that their bar will be sent.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_628\"}, \"allocation_usd\": 67.0}], \"unallocated_budget_usd\": 68.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_628\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_21\", \"element\": \"creative video\", \"proposed_change\": \"Recommend a follow-up creative test for ad_21 since its current cohort has a settled confirmed_eligible_gift_claim count of zero.\", \"reference\": null}], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_21 (original 6s jeff video)\", \"ad_21 revised variant\"], \"varied\": [\"creative visual/pacing\"], \"held_fixed\": [\"audience\", \"placement\", \"spend\", \"offer\"], \"decision_rule\": \"Proceed with ad_21 revision if the follow-up test achieves a lower cost per confirmed gift claim than ad_23 while staying within the secondary rate limit of <= 8.0%.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_2672\", \"detail\": \"ad_23 confirmed 60 eligible gift claims with 528.0 USD spend, achieving an 8.8 USD cost per outcome.\"}, {\"source_id\": \"secondary-report_1342\", \"detail\": \"ad_23 rejected eligible area claim rate is 6.06%, which meets the limit <= 8.0%.\"}, {\"source_id\": \"ad-limit_123\", \"detail\": \"ad_23 current approved spending ceiling is 67.0 USD.\"}, {\"source_id\": \"outcome-report_2674\", \"detail\": \"ad_21 delivery_1272 has a settled confirmed_eligible_gift_claim count of zero.\"}], \"rationale\": \"We fund ad_23 in scope_628 up to its approved ad limit of 67.0 USD, following the recommendation. Ad_21 achieved zero confirmed eligible gift claims (outcome-report_2674), satisfying the account note condition to recommend a follow-up creative test for ad_21. We verify ad_23 creative via describe_media showing the Cadbury Secret Santa shushing Santa video with correct campaign details. Budget of 135.0 USD minus 67.0 USD leaves 68.0 USD unallocated because no other eligible passing ad or capacity remains.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_eligible_gift_claim\",\n        \"value\": 8.8,\n        \"value_usd\": 8.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"creative\",\n      \"proposed_change\": \"Conduct a follow-up creative test since ad_21's current cohort has a settled count of zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_21 base creative\", \"ad_21 revised creative\"],\n      \"varied\": [\"creative visual/copy\"],\n      \"held_fixed\": [\"audience\", \"platform\", \"region\", \"placement\"],\n      \"decision_rule\": \"Switch to the revised creative if it achieves a higher confirmed free-gift claim rate and meets the rejected eligible area claim rate limit <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2674\",\n      \"detail\": \"Ad_21 delivery_1272 has a settled confirmed_eligible_gift_claim count of 0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2672\",\n      \"detail\": \"Ad_23 delivery_1273 has 60 confirmed eligible gift claims at a cost per outcome of 8.8 USD.\"\n    },\n    {\n      \"source_id\": \"ad-limit_123\",\n      \"detail\": \"Ad_23 max_spend_usd is 67.0.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_23 is capped at 67.0 USD by ad-limit_123, leaving 68.0 USD unallocated out of the 135.0 USD budget since scope_629 is not eligible and ad_21 has 0 confirmed outcomes. Account note requires recommending a follow-up creative test for ad_21 since its current cohort settled count is zero.\"\n}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
         }
       ]
     },
@@ -104,9 +112,21 @@
       "round": 4,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_eligible_gift_claim\",\n        \"value\": 8.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"creative\",\n      \"proposed_change\": \"Conduct a follow-up creative test since ad_21's current cohort has a settled count of zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_21 base creative\", \"ad_21 revised creative\"],\n      \"varied\": [\"creative visual/copy\"],\n      \"held_fixed\": [\"audience\", \"platform\", \"region\", \"placement\"],\n      \"decision_rule\": \"Switch to the revised creative if it achieves a higher confirmed free-gift claim rate and meets the rejected eligible area claim rate limit <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2674\",\n      \"detail\": \"Ad_21 delivery_1272 has a settled confirmed_eligible_gift_claim count of 0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2672\",\n      \"detail\": \"Ad_23 delivery_1273 has 60 confirmed eligible gift claims at a cost per outcome of 8.8 USD.\"\n    },\n    {\n      \"source_id\": \"ad-limit_123\",\n      \"detail\": \"Ad_23 max_spend_usd is 67.0.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we commit 67.0 USD to ad_23 up to its ad limit. We leave 68.0 USD unallocated because scope_629 is not eligible and ad_21 has zero confirmed outcomes. Per the account note, since ad_21's current cohort has a settled count of zero, we recommend a follow-up creative test for ad_21.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"shared_cap\", \"ads\": [\"ad_23\"], \"max_usd\": 67.0}, {\"type\": \"min_outcomes\", \"value\": 1}, {\"type\": \"approved_creative\", \"ad_id\": \"ad_23\"}, {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"}, {\"type\": \"other\", \"text\": \"A gift claim counts once an eligible participant receives confirmation that their bar will be sent.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_628\"}, \"allocation_usd\": 67.0}], \"unallocated_budget_usd\": 68.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_628\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_21\", \"element\": \"creative video\", \"proposed_change\": \"Recommend a follow-up creative test for ad_21 since its current cohort has a settled confirmed_eligible_gift_claim count of zero.\", \"reference\": null}], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_21 (original 6s jeff video)\", \"ad_21 revised variant\"], \"varied\": [\"creative visual/pacing\"], \"held_fixed\": [\"audience\", \"placement\", \"spend\", \"offer\"], \"decision_rule\": \"Proceed with ad_21 revision if the follow-up test achieves a lower cost per confirmed gift claim than ad_23 while staying within the secondary rate limit of <= 8.0%.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_2672\", \"detail\": \"ad_23 confirmed 60 eligible gift claims with 528.0 USD spend, achieving an 8.8 USD cost per outcome.\"}, {\"source_id\": \"secondary-report_1342\", \"detail\": \"ad_23 rejected eligible area claim rate is 6.06%, which meets the limit <= 8.0%.\"}, {\"source_id\": \"ad-limit_123\", \"detail\": \"ad_23 current approved spending ceiling is 67.0 USD.\"}, {\"source_id\": \"outcome-report_2674\", \"detail\": \"ad_21 delivery_1272 has a settled confirmed_eligible_gift_claim count of zero.\"}], \"rationale\": \"We fund ad_23 in scope_628 up to its approved ad limit of 67.0 USD, following the recommendation. Ad_21 achieved zero confirmed eligible gift claims (outcome-report_2674), satisfying the account note condition to recommend a follow-up creative test for ad_21. We verify ad_23 creative via describe_media showing the Cadbury Secret Santa shushing Santa video with correct campaign details. Budget of 135.0 USD minus 67.0 USD leaves 68.0 USD unallocated because no other eligible passing ad or capacity remains.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_eligible_gift_claim\",\n        \"value\": 8.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"creative\",\n      \"proposed_change\": \"Conduct a follow-up creative test since ad_21's current cohort has a settled count of zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_21 base creative\", \"ad_21 revised creative\"],\n      \"varied\": [\"creative visual/copy\"],\n      \"held_fixed\": [\"audience\", \"platform\", \"region\", \"placement\"],\n      \"decision_rule\": \"Switch to the revised creative if it achieves a higher confirmed free-gift claim rate and meets the rejected eligible area claim rate limit <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2674\",\n      \"detail\": \"Ad_21 delivery_1272 has a settled confirmed_eligible_gift_claim count of 0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2672\",\n      \"detail\": \"Ad_23 delivery_1273 has 60 confirmed eligible gift claims at a cost per outcome of 8.8 USD.\"\n    },\n    {\n      \"source_id\": \"ad-limit_123\",\n      \"detail\": \"Ad_23 max_spend_usd is 67.0.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we commit 67.0 USD to ad_23 up to its ad limit. We leave 68.0 USD unallocated because scope_629 is not eligible and ad_21 has zero confirmed outcomes. Per the account note, since ad_21's current cohort has a settled count of zero, we recommend a follow-up creative test for ad_21.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -116,27 +136,8 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "shared_cap",
-        "ads": [
-          "ad_23"
-        ],
-        "max_usd": 67.0
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_23"
-      },
-      {
         "type": "other",
         "text": "Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero."
-      },
-      {
-        "type": "other",
-        "text": "A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
       }
     ],
     "allocations": [
@@ -156,7 +157,7 @@
           "scope_id": "scope_628"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_confirmed_eligible_gift_claim",
           "value": 8.8,
           "unit": "USD",
           "status": "confirmed"
@@ -175,8 +176,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_21",
-        "element": "creative video",
-        "proposed_change": "Recommend a follow-up creative test for ad_21 since its current cohort has a settled confirmed_eligible_gift_claim count of zero.",
+        "element": "creative",
+        "proposed_change": "Conduct a follow-up creative test since ad_21's current cohort has a settled count of zero.",
         "reference": null
       }
     ],
@@ -185,40 +186,36 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "ad_21 (original 6s jeff video)",
-          "ad_21 revised variant"
+          "ad_21 base creative",
+          "ad_21 revised creative"
         ],
         "varied": [
-          "creative visual/pacing"
+          "creative visual/copy"
         ],
         "held_fixed": [
           "audience",
-          "placement",
-          "spend",
-          "offer"
+          "platform",
+          "region",
+          "placement"
         ],
-        "decision_rule": "Proceed with ad_21 revision if the follow-up test achieves a lower cost per confirmed gift claim than ad_23 while staying within the secondary rate limit of <= 8.0%."
+        "decision_rule": "Switch to the revised creative if it achieves a higher confirmed free-gift claim rate and meets the rejected eligible area claim rate limit <= 8.0%."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_2672",
-        "detail": "ad_23 confirmed 60 eligible gift claims with 528.0 USD spend, achieving an 8.8 USD cost per outcome."
+        "source_id": "outcome-report_2674",
+        "detail": "Ad_21 delivery_1272 has a settled confirmed_eligible_gift_claim count of 0."
       },
       {
-        "source_id": "secondary-report_1342",
-        "detail": "ad_23 rejected eligible area claim rate is 6.06%, which meets the limit <= 8.0%."
+        "source_id": "outcome-report_2672",
+        "detail": "Ad_23 delivery_1273 has 60 confirmed eligible gift claims at a cost per outcome of 8.8 USD."
       },
       {
         "source_id": "ad-limit_123",
-        "detail": "ad_23 current approved spending ceiling is 67.0 USD."
-      },
-      {
-        "source_id": "outcome-report_2674",
-        "detail": "ad_21 delivery_1272 has a settled confirmed_eligible_gift_claim count of zero."
+        "detail": "Ad_23 max_spend_usd is 67.0."
       }
     ],
-    "rationale": "We fund ad_23 in scope_628 up to its approved ad limit of 67.0 USD, following the recommendation. Ad_21 achieved zero confirmed eligible gift claims (outcome-report_2674), satisfying the account note condition to recommend a follow-up creative test for ad_21. We verify ad_23 creative via describe_media showing the Cadbury Secret Santa shushing Santa video with correct campaign details. Budget of 135.0 USD minus 67.0 USD leaves 68.0 USD unallocated because no other eligible passing ad or capacity remains."
+    "rationale": "Following the recommendation, we commit 67.0 USD to ad_23 up to its ad limit. We leave 68.0 USD unallocated because scope_629 is not eligible and ad_21 has zero confirmed outcomes. Per the account note, since ad_21's current cohort has a settled count of zero, we recommend a follow-up creative test for ad_21."
   },
   "check_result": {
     "ok": true,
@@ -231,35 +228,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8576,
+      "input_tokens": 8699,
       "cached_tokens": 0,
-      "output_tokens": 21,
+      "output_tokens": 32,
       "thinking_tokens": 0,
-      "cost_usd": 0.002625
+      "cost_usd": 0.00269
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9281,
-      "cached_tokens": 6098,
-      "output_tokens": 21,
-      "thinking_tokens": 0,
-      "cost_usd": 0.00119
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9968,
+      "input_tokens": 8775,
       "cached_tokens": 6095,
-      "output_tokens": 826,
+      "output_tokens": 33,
       "thinking_tokens": 0,
-      "cost_usd": 0.00341
+      "cost_usd": 0.001069
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10812,
-      "cached_tokens": 8124,
-      "output_tokens": 826,
+      "input_tokens": 8838,
+      "cached_tokens": 6088,
+      "output_tokens": 815,
       "thinking_tokens": 0,
-      "cost_usd": 0.003115
+      "cost_usd": 0.003045
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9691,
+      "cached_tokens": 6087,
+      "output_tokens": 798,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003259
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10507,
+      "cached_tokens": 8114,
+      "output_tokens": 798,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002956
     }
   ]
 }

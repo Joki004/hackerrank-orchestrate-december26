@@ -55,7 +55,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 8 confirmed outcomes before funding an unproven option.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1857\",\n      \"detail\": \"Confirmed 19 outcomes for ad_131 in scope_393.\"\n    },\n    {\n      \"source_id\": \"secondary-report_981\",\n      \"detail\": \"First sandbox publish failure rate for ad_131 is 7.28 percent, meeting the limit <= 10.0.\"\n    }\n  ],\n  \"rationale\": \"Ad 131 has 19 confirmed outcomes (exceeding the requirement of at least 8 confirmed outcomes) and meets the secondary failure rate limit of 7.28 percent <= 10.0. The recommended $120.0 allocation for scope_393 matches the available scope cap and full budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 8\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1857\",\n      \"detail\": \"Confirmed 19 verified first sandbox campaign published outcomes for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_981\",\n      \"detail\": \"Confirmed first_sandbox_publish_failure_rate of 7.28% for ad_131, meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"We can commit the last $120 today because ad_131 meets all requirements: it has 19 confirmed outcomes (exceeding the minimum requirement of 8 confirmed outcomes) and a confirmed secondary failure rate of 7.28%, which meets the limit of <= 10.0%. We follow the recommendation to allocate the entire $120 scope budget to ad_131.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -65,8 +65,8 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Require at least 8 confirmed outcomes before funding an unproven option."
+        "type": "min_outcomes",
+        "value": 8
       }
     ],
     "allocations": [
@@ -107,14 +107,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1857",
-        "detail": "Confirmed 19 outcomes for ad_131 in scope_393."
+        "detail": "Confirmed 19 verified first sandbox campaign published outcomes for ad_131."
       },
       {
         "source_id": "secondary-report_981",
-        "detail": "First sandbox publish failure rate for ad_131 is 7.28 percent, meeting the limit <= 10.0."
+        "detail": "Confirmed first_sandbox_publish_failure_rate of 7.28% for ad_131, meeting the <= 10.0% limit."
       }
     ],
-    "rationale": "Ad 131 has 19 confirmed outcomes (exceeding the requirement of at least 8 confirmed outcomes) and meets the secondary failure rate limit of 7.28 percent <= 10.0. The recommended $120.0 allocation for scope_393 matches the available scope cap and full budget."
+    "rationale": "We can commit the last $120 today because ad_131 meets all requirements: it has 19 confirmed outcomes (exceeding the minimum requirement of 8 confirmed outcomes) and a confirmed secondary failure rate of 7.28%, which meets the limit of <= 10.0%. We follow the recommendation to allocate the entire $120 scope budget to ad_131."
   },
   "check_result": {
     "ok": true,
@@ -127,19 +127,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5709,
-      "cached_tokens": 0,
+      "input_tokens": 5832,
+      "cached_tokens": 2027,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.001768
+      "cost_usd": 0.001257
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5995,
-      "cached_tokens": 2024,
-      "output_tokens": 536,
+      "input_tokens": 6118,
+      "cached_tokens": 4049,
+      "output_tokens": 547,
       "thinking_tokens": 0,
-      "cost_usd": 0.002592
+      "cost_usd": 0.00211
     }
   ]
 }

@@ -77,7 +77,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2151 as the reference extract for this review.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_verified_in_store_purchase\",\n        \"value\": 5.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2151\",\n      \"detail\": \"Reference extract used for review, showing incomplete/unavailable outcomes and unavailable computed metrics.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4511\",\n      \"detail\": \"Confirmed verified eligible in store purchases count of 60 for scope_1216 (delivery_2148).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2191\",\n      \"detail\": \"Confirmed invalid campaign code rate of 7.5% for scope_1216 (delivery_2148).\"\n    }\n  ],\n  \"rationale\": \"Reviewing delivery_2151 as the reference extract: it has incomplete/unavailable outcomes and unavailable computed metrics, so it does not provide a usable benchmark for cost per outcome. For spending, scope_1216 (Parbhani) is eligible with max_spend_usd 150.0 and meets secondary limits (invalid_campaign_code_rate of 7.5% <= 10.0% from secondary-report_2191, with confirmed cost per outcome of $5.52 from outcome-report_4511 via delivery_2148). Ad ad_72 features the correct Parbhani parlour location ('VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'). Scope_1217 is not funded because the total budget is $150.0 and scope_1216 fills the entire budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2151 as the reference extract for this review.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd limit (USD 150.0 for scope_1216 and scope_1217).\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2151\",\n      \"detail\": \"Reference extract delivery_2151 shows incomplete/unavailable outcomes for scope_1215.\"\n    },\n    {\n      \"source_id\": \"delivery_2148\",\n      \"detail\": \"Delivery_2148 in scope_1216 achieved a confirmed cost per outcome of USD 5.52 and invalid campaign code rate of 7.5%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4511\",\n      \"detail\": \"Confirmed 60 verified eligible in-store purchases for scope_1216.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2191\",\n      \"detail\": \"Confirmed invalid campaign code rate of 7.5% for scope_1216.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2151 (the reference extract for scope_1215) has unavailable outcomes and is ineligible (eligible: 0), so it does not provide a usable benchmark or active spending location. Scope_1216 (Parbhani) is eligible and supported by delivery_2148, achieving a confirmed cost per outcome of USD 5.52 and an invalid campaign code rate of 7.5%, which meets the limit of <= 10.0%. Scope_1217 (Nashik) is recommended with no allocation because the total campaign budget is USD 150.0 and has been fully allocated to the best-performing scope (scope_1216). We follow the recommendation for scope_1216 with an allocation of USD 150.0.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -89,7 +89,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2151 as the reference extract for this review.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_verified_in_store_purchase\",\n        \"value\": 5.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2151\",\n      \"detail\": \"Reference extract used for review, showing incomplete/unavailable outcomes and unavailable computed metrics.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4511\",\n      \"detail\": \"Confirmed verified eligible in store purchases count of 60 for scope_1216 (delivery_2148).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2191\",\n      \"detail\": \"Confirmed invalid campaign code rate of 7.5% for scope_1216 (delivery_2148).\"\n    }\n  ],\n  \"rationale\": \"Reviewing delivery_2151 as the reference extract: it has incomplete/unavailable outcomes and unavailable computed metrics, so it does not provide a usable benchmark for cost per outcome. For spending, scope_1216 (Parbhani) is eligible with max_spend_usd 150.0 and meets secondary limits (invalid_campaign_code_rate of 7.5% <= 10.0% from secondary-report_2191, with confirmed cost per outcome of $5.52 from outcome-report_4511 via delivery_2148). Ad ad_72 features the correct Parbhani parlour location ('VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'). Scope_1217 is not funded because the total budget is $150.0 and scope_1216 fills the entire budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2151 as the reference extract for this review.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd limit (USD 150.0 for scope_1216 and scope_1217).\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1216\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2151\",\n      \"detail\": \"Reference extract delivery_2151 shows unavailable outcomes for scope_1215.\"\n    },\n    {\n      \"source_id\": \"delivery_2148\",\n      \"detail\": \"Delivery_2148 in scope_1216 achieved a confirmed cost per outcome of USD 5.52 and invalid campaign code rate of 7.5%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4511\",\n      \"detail\": \"Confirmed 60 verified eligible in-store purchases for scope_1216.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2191\",\n      \"detail\": \"Confirmed invalid campaign code rate of 7.5% for scope_1216.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2151 (reference extract for scope_1215) reports unavailable outcomes and is ineligible, so it does not provide a usable benchmark for this client. Scope_1216 (Parbhani) is eligible and supported by delivery_2148, achieving a confirmed cost per outcome of USD 5.52 and an invalid campaign code rate of 7.5%, meeting the secondary limit of <= 10.0%. Media description for ad_72 correctly shows the Parbhani parlour location ('VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA'). Scope_1217 (Nashik) receives no allocation as the USD 150.0 total budget is fully allocated to the top-ranking scope_1216. We follow the recommendation exactly.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -105,6 +105,10 @@
       {
         "type": "other",
         "text": "Use delivery_2151 as the reference extract for this review."
+      },
+      {
+        "type": "other",
+        "text": "Respect each scope's max_spend_usd limit (USD 150.0 for scope_1216 and scope_1217)."
       }
     ],
     "allocations": [
@@ -124,7 +128,7 @@
           "scope_id": "scope_1216"
         },
         "primary": {
-          "name": "cost_per_verified_in_store_purchase",
+          "name": "cost_per_outcome",
           "value": 5.52,
           "unit": "USD",
           "status": "confirmed"
@@ -145,18 +149,22 @@
     "evidence_refs": [
       {
         "source_id": "delivery_2151",
-        "detail": "Reference extract used for review, showing incomplete/unavailable outcomes and unavailable computed metrics."
+        "detail": "Reference extract delivery_2151 shows unavailable outcomes for scope_1215."
+      },
+      {
+        "source_id": "delivery_2148",
+        "detail": "Delivery_2148 in scope_1216 achieved a confirmed cost per outcome of USD 5.52 and invalid campaign code rate of 7.5%."
       },
       {
         "source_id": "outcome-report_4511",
-        "detail": "Confirmed verified eligible in store purchases count of 60 for scope_1216 (delivery_2148)."
+        "detail": "Confirmed 60 verified eligible in-store purchases for scope_1216."
       },
       {
         "source_id": "secondary-report_2191",
-        "detail": "Confirmed invalid campaign code rate of 7.5% for scope_1216 (delivery_2148)."
+        "detail": "Confirmed invalid campaign code rate of 7.5% for scope_1216."
       }
     ],
-    "rationale": "Reviewing delivery_2151 as the reference extract: it has incomplete/unavailable outcomes and unavailable computed metrics, so it does not provide a usable benchmark for cost per outcome. For spending, scope_1216 (Parbhani) is eligible with max_spend_usd 150.0 and meets secondary limits (invalid_campaign_code_rate of 7.5% <= 10.0% from secondary-report_2191, with confirmed cost per outcome of $5.52 from outcome-report_4511 via delivery_2148). Ad ad_72 features the correct Parbhani parlour location ('VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'). Scope_1217 is not funded because the total budget is $150.0 and scope_1216 fills the entire budget."
+    "rationale": "Delivery_2151 (reference extract for scope_1215) reports unavailable outcomes and is ineligible, so it does not provide a usable benchmark for this client. Scope_1216 (Parbhani) is eligible and supported by delivery_2148, achieving a confirmed cost per outcome of USD 5.52 and an invalid campaign code rate of 7.5%, meeting the secondary limit of <= 10.0%. Media description for ad_72 correctly shows the Parbhani parlour location ('VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA'). Scope_1217 (Nashik) receives no allocation as the USD 150.0 total budget is fully allocated to the top-ranking scope_1216. We follow the recommendation exactly."
   },
   "check_result": {
     "ok": true,
@@ -169,35 +177,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6990,
+      "input_tokens": 7113,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002149
+      "cost_usd": 0.002186
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7423,
-      "cached_tokens": 4057,
+      "input_tokens": 7546,
+      "cached_tokens": 4058,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001184
+      "cost_usd": 0.001221
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7892,
-      "cached_tokens": 4054,
-      "output_tokens": 741,
+      "input_tokens": 8015,
+      "cached_tokens": 4055,
+      "output_tokens": 808,
       "thinking_tokens": 0,
-      "cost_usd": 0.003126
+      "cost_usd": 0.00333
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8651,
-      "cached_tokens": 6080,
-      "output_tokens": 756,
+      "input_tokens": 8841,
+      "cached_tokens": 6082,
+      "output_tokens": 810,
       "thinking_tokens": 0,
-      "cost_usd": 0.002844
+      "cost_usd": 0.003035
     }
   ]
 }

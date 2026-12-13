@@ -56,13 +56,6 @@
             "ad_id": "ad_127"
           },
           "result": "{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium closeup\", \"on_screen\": \"a blonde woman holding a Hershey's chocolate bar on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music, muffled voices\"}}, {\"start\": \"00:01\", \"end\": \"00:02\", \"framing\": \"closeup\", \"on_screen\": \"the blonde woman eating the chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:02\", \"end\": \"00:03\", \"framing\": \"extreme closeup\", \"on_screen\": \"chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:03\", \"end\": \"00:04\", \"framing\": \"high-angle shot\", \"on_screen\": \"blonde woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:05\", \"framing\": \"medium closeup\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:05\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"dark-haired woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"medium shot\", \"on_screen\": \"a woman and a man sitting on the subway, the man holding a Hershey's chocolate bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"high-angle shot\", \"on_screen\": \"woman dancing on the subway\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:09\", \"end\": \"00:11\", \"framing\": \"medium shot\", \"on_screen\": \"woman with long black hair standing on a subway platform\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:11\", \"end\": \"00:14\", \"framing\": \"medium shot\","
-        },
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_128"
-          },
-          "result": "{\"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:06\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium closeup\", \"on_screen\": \"a hand holding a Hershey's Salted Caramel Creme bar, then a Hershey's Affogato bar\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"new Hershey's salted caramel and affogato creme bars\", \"other\": null}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot\", \"on_screen\": \"several women dancing in a subway car\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"I love you, you love me\", \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"four women dancing in a subway car\", \"on_screen_text\": [\"NEW HERSHEY'S Creme Bars\"], \"audio\": {\"voiceover\": \"it's Hershey's we we\", \"other\": \"music\"}}], \"understandable_without_sound\": {\"answer\": false, \"reason\": \"the products and the brand are shown visually, but the flavor details and the upbeat mood are primarily communicated through voiceover and music\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"HERSHEY'S Salted Caramel Creme\"}, \"offer_first_appears\": {\"time\": null, \"what\": null}, \"cta_first_appears\": {\"time\": null, \"what\": null}}}"
         }
       ]
     },
@@ -70,9 +63,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2244 as the reference extract for reviewing past campaign reports.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"featured_bar_substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2244\",\n      \"detail\": \"Past campaign report reference extract with unavailable outcomes/substitutions, showing it is not a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"delivery_2241\",\n      \"detail\": \"Ad 127 delivery in scope_1284 with confirmed cost per outcome of 4.66 USD and substitution rate of 8.11 percent meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4709\",\n      \"detail\": \"Confirmed retained orders with featured creme bar for delivery_2241.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2269\",\n      \"detail\": \"Confirmed featured bar substitution rate for delivery_2241.\"\n    }\n  ],\n  \"rationale\": \"Regarding the past campaign report (delivery_2244), it does not provide a usable benchmark for this client because its primary outcome and substitution rate are unavailable (status: unavailable). For spending, eligible scope_1284 should receive the full budget of 160.0 USD allocated to ad_127, which is the top-ranked ad in the recommendation with a confirmed cost per outcome of 4.66 USD and a substitution rate of 8.11 percent (meeting the <= 10.0% limit). Ad 127's creative was verified via describe_media as showing Hershey's Creme Bars. Follows the recommendation without departure.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"featured_bar_substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_127\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2244\",\n      \"detail\": \"Delivery 2244 has incomplete/unavailable outcome reports (landing_engaged_session and landing_page_session only, no outcome counts or secondary metrics) and thus does not give a usable benchmark for cost per retained order.\"\n    },\n    {\n      \"source_id\": \"delivery_2241\",\n      \"detail\": \"Delivery 2241 in scope_1284 achieved cost_per_outcome of 4.66 USD and a substitution rate of 8.11 percent, meeting the limit <= 10.0 percent.\"\n    },\n    {\n      \"source_id\": \"scope_1284\",\n      \"detail\": \"Scope 1284 is the only eligible scope with max_spend_usd 160.0.\"\n    }\n  ],\n  \"rationale\": \"Regarding the past campaign report (delivery_2244): it does not give a usable benchmark because its outcome reports only show sessions (landing_engaged_session and landing_page_session) and lack confirmed counts of retained orders with a featured Creme Bar or substitution rates (computed cost_per_outcome and secondary rate are unavailable). For spending, we allocate the full budget of 160.0 USD to scope_1284 using ad_127, which is the recommended ad with a confirmed cost per outcome of 4.66 USD and a secondary substitution rate of 8.11 percent (meeting the <= 10.0% limit). Media description for ad_127 confirms it shows Hershey's chocolate bars and the text 'NEW HERSHEY'S Creme Bars'.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2244 as the reference extract for reviewing past campaign reports.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"featured_bar_substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2244\",\n      \"detail\": \"Past campaign report reference extract with unavailable outcomes/substitutions, showing it is not a usable benchmark.\"\n    },\n    {\n      \"source_id\": \"delivery_2241\",\n      \"detail\": \"Ad 127 delivery in scope_1284 with confirmed cost per outcome of 4.66 USD and substitution rate of 8.11 percent meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4709\",\n      \"detail\": \"Confirmed retained orders with featured creme bar for delivery_2241.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2269\",\n      \"detail\": \"Confirmed featured bar substitution rate for delivery_2241.\"\n    }\n  ],\n  \"rationale\": \"Regarding the past campaign report (delivery_2244), it does not provide a usable benchmark for this client because its primary outcome and substitution rate are unavailable (status: unavailable). For spending, eligible scope_1284 should receive the full budget of 160.0 USD allocated to ad_127, which is the top-ranked ad in the recommendation with a confirmed cost per outcome of 4.66 USD and a substitution rate of 8.11 percent (meeting the <= 10.0% limit). Ad 127's creative was verified via describe_media as showing Hershey's Creme Bars. Follows the recommendation without departure.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -86,18 +91,14 @@
         "text": "Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
       },
       {
+        "type": "other",
+        "text": "Use delivery_2244 as the reference extract for reviewing past campaign reports."
+      },
+      {
         "type": "audit_floor",
         "metric": "featured_bar_substitution_rate",
         "operator": "<=",
         "value": 10.0
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_127"
       }
     ],
     "allocations": [
@@ -138,18 +139,22 @@
     "evidence_refs": [
       {
         "source_id": "delivery_2244",
-        "detail": "Delivery 2244 has incomplete/unavailable outcome reports (landing_engaged_session and landing_page_session only, no outcome counts or secondary metrics) and thus does not give a usable benchmark for cost per retained order."
+        "detail": "Past campaign report reference extract with unavailable outcomes/substitutions, showing it is not a usable benchmark."
       },
       {
         "source_id": "delivery_2241",
-        "detail": "Delivery 2241 in scope_1284 achieved cost_per_outcome of 4.66 USD and a substitution rate of 8.11 percent, meeting the limit <= 10.0 percent."
+        "detail": "Ad 127 delivery in scope_1284 with confirmed cost per outcome of 4.66 USD and substitution rate of 8.11 percent meeting the limit."
       },
       {
-        "source_id": "scope_1284",
-        "detail": "Scope 1284 is the only eligible scope with max_spend_usd 160.0."
+        "source_id": "outcome-report_4709",
+        "detail": "Confirmed retained orders with featured creme bar for delivery_2241."
+      },
+      {
+        "source_id": "secondary-report_2269",
+        "detail": "Confirmed featured bar substitution rate for delivery_2241."
       }
     ],
-    "rationale": "Regarding the past campaign report (delivery_2244): it does not give a usable benchmark because its outcome reports only show sessions (landing_engaged_session and landing_page_session) and lack confirmed counts of retained orders with a featured Creme Bar or substitution rates (computed cost_per_outcome and secondary rate are unavailable). For spending, we allocate the full budget of 160.0 USD to scope_1284 using ad_127, which is the recommended ad with a confirmed cost per outcome of 4.66 USD and a secondary substitution rate of 8.11 percent (meeting the <= 10.0% limit). Media description for ad_127 confirms it shows Hershey's chocolate bars and the text 'NEW HERSHEY'S Creme Bars'."
+    "rationale": "Regarding the past campaign report (delivery_2244), it does not provide a usable benchmark for this client because its primary outcome and substitution rate are unavailable (status: unavailable). For spending, eligible scope_1284 should receive the full budget of 160.0 USD allocated to ad_127, which is the top-ranked ad in the recommendation with a confirmed cost per outcome of 4.66 USD and a substitution rate of 8.11 percent (meeting the <= 10.0% limit). Ad 127's creative was verified via describe_media as showing Hershey's Creme Bars. Follows the recommendation without departure."
   },
   "check_result": {
     "ok": true,
@@ -162,19 +167,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7019,
-      "cached_tokens": 0,
-      "output_tokens": 44,
+      "input_tokens": 7142,
+      "cached_tokens": 2030,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002216
+      "cost_usd": 0.001649
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8236,
-      "cached_tokens": 6086,
-      "output_tokens": 838,
+      "input_tokens": 7935,
+      "cached_tokens": 4060,
+      "output_tokens": 794,
       "thinking_tokens": 0,
-      "cost_usd": 0.002923
+      "cost_usd": 0.003269
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8747,
+      "cached_tokens": 6088,
+      "output_tokens": 794,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002965
     }
   ]
 }

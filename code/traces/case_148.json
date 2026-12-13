@@ -56,9 +56,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"scope_721 ad_46 limit is 0 due to updated operations approval for verified response capacity for the assigned guide (ad-limit_181)\"},\n    {\"type\": \"other\", \"text\": \"scope_722 ad_47 has an approved local backup capacity limit of 60.0 USD (ad-limit_183)\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_181\",\n      \"detail\": \"ad_46 max_spend_usd is 0.0 due to updated operations approval.\"\n    },\n    {\n      \"source_id\": \"ad-limit_183\",\n      \"detail\": \"ad_47 max_spend_usd limit is 60.0 USD for approved local backup capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2975\",\n      \"detail\": \"Confirmed outcomes for ad_47 in scope_722.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1482\",\n      \"detail\": \"Confirmed secondary metric failed_guide_delivery_rate for ad_47 in scope_722.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_47 media (media/nvidia/ai-factory-roi-1124811817134233.jpg) via describe_media: shows a modern data center aisle with raised floor grates, overhead lighting, and server racks lining both sides. Following the recommendation, scope_721 is excluded because ad_46 has an ad limit of 0.0 USD due to local verified response capacity updates (ad-limit_181). For scope_722, ad_47 is funded up to its approved limit of 60.0 USD (ad-limit_183), meeting the secondary limit with a failed guide delivery rate of 5.73% (<= 8.0%). The remaining 60.0 USD of the 120.0 USD total budget is left unallocated because no further supported ad capacity remains.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"ad_46 has an ad limit of 0.0 USD due to updated operations approval for verified response capacity. Availability is local and cannot be transferred.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"ad_47 has an ad limit of 60.0 USD approved for local backup capacity in scope_722.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1413\",\n      \"detail\": \"ad_47 delivered in scope_722 with cost per outcome 8.28 USD and failed guide delivery rate 5.73% meeting the limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_183\",\n      \"detail\": \"ad_47 in scope_722 has max spend USD 60.0 based on approved local backup capacity.\"\n    },\n    {\n      \"source_id\": \"ad-limit_181\",\n      \"detail\": \"ad_46 in scope_721 has max spend USD 0.0 due to updated operations approval.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_47 in scope_722 (West Coast) for 60.00 USD, up to its ad limit of 60.00 USD, as it meets the secondary limit (failed guide delivery rate of 5.73% <= 8.0%) with a confirmed cost per outcome of 8.28 USD. Media description for ad_47 confirms a modern data center aisle with server racks. ad_46 in scope_721 has an ad limit of 0.0 USD due to updated operations approval and cannot be funded. The remaining 60.00 USD of the 120.00 USD total budget is left unallocated because no additional supported ad capacity or eligible scope remains.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"scope_721 ad_46 limit is 0 due to updated operations approval for verified response capacity for the assigned guide (ad-limit_181)\"},\n    {\"type\": \"other\", \"text\": \"scope_722 ad_47 has an approved local backup capacity limit of 60.0 USD (ad-limit_183)\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_181\",\n      \"detail\": \"ad_46 max_spend_usd is 0.0 due to updated operations approval.\"\n    },\n    {\n      \"source_id\": \"ad-limit_183\",\n      \"detail\": \"ad_47 max_spend_usd limit is 60.0 USD for approved local backup capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2975\",\n      \"detail\": \"Confirmed outcomes for ad_47 in scope_722.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1482\",\n      \"detail\": \"Confirmed secondary metric failed_guide_delivery_rate for ad_47 in scope_722.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_47 media (media/nvidia/ai-factory-roi-1124811817134233.jpg) via describe_media: shows a modern data center aisle with raised floor grates, overhead lighting, and server racks lining both sides. Following the recommendation, scope_721 is excluded because ad_46 has an ad limit of 0.0 USD due to local verified response capacity updates (ad-limit_181). For scope_722, ad_47 is funded up to its approved limit of 60.0 USD (ad-limit_183), meeting the secondary limit with a failed guide delivery rate of 5.73% (<= 8.0%). The remaining 60.0 USD of the 120.0 USD total budget is left unallocated because no further supported ad capacity remains.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -69,15 +81,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+        "text": "scope_721 ad_46 limit is 0 due to updated operations approval for verified response capacity for the assigned guide (ad-limit_181)"
       },
       {
         "type": "other",
-        "text": "ad_46 has an ad limit of 0.0 USD due to updated operations approval for verified response capacity. Availability is local and cannot be transferred."
-      },
-      {
-        "type": "other",
-        "text": "ad_47 has an ad limit of 60.0 USD approved for local backup capacity in scope_722."
+        "text": "scope_722 ad_47 has an approved local backup capacity limit of 60.0 USD (ad-limit_183)"
       }
     ],
     "allocations": [
@@ -117,19 +125,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1413",
-        "detail": "ad_47 delivered in scope_722 with cost per outcome 8.28 USD and failed guide delivery rate 5.73% meeting the limit."
+        "source_id": "ad-limit_181",
+        "detail": "ad_46 max_spend_usd is 0.0 due to updated operations approval."
       },
       {
         "source_id": "ad-limit_183",
-        "detail": "ad_47 in scope_722 has max spend USD 60.0 based on approved local backup capacity."
+        "detail": "ad_47 max_spend_usd limit is 60.0 USD for approved local backup capacity."
       },
       {
-        "source_id": "ad-limit_181",
-        "detail": "ad_46 in scope_721 has max spend USD 0.0 due to updated operations approval."
+        "source_id": "outcome-report_2975",
+        "detail": "Confirmed outcomes for ad_47 in scope_722."
+      },
+      {
+        "source_id": "secondary-report_1482",
+        "detail": "Confirmed secondary metric failed_guide_delivery_rate for ad_47 in scope_722."
       }
     ],
-    "rationale": "We fund ad_47 in scope_722 (West Coast) for 60.00 USD, up to its ad limit of 60.00 USD, as it meets the secondary limit (failed guide delivery rate of 5.73% <= 8.0%) with a confirmed cost per outcome of 8.28 USD. Media description for ad_47 confirms a modern data center aisle with server racks. ad_46 in scope_721 has an ad limit of 0.0 USD due to updated operations approval and cannot be funded. The remaining 60.00 USD of the 120.00 USD total budget is left unallocated because no additional supported ad capacity or eligible scope remains."
+    "rationale": "Verified ad_47 media (media/nvidia/ai-factory-roi-1124811817134233.jpg) via describe_media: shows a modern data center aisle with raised floor grates, overhead lighting, and server racks lining both sides. Following the recommendation, scope_721 is excluded because ad_46 has an ad limit of 0.0 USD due to local verified response capacity updates (ad-limit_181). For scope_722, ad_47 is funded up to its approved limit of 60.0 USD (ad-limit_183), meeting the secondary limit with a failed guide delivery rate of 5.73% (<= 8.0%). The remaining 60.0 USD of the 120.0 USD total budget is left unallocated because no further supported ad capacity remains."
   },
   "check_result": {
     "ok": true,
@@ -142,19 +154,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5968,
+      "input_tokens": 6091,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001843
+      "cost_usd": 0.00188
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6151,
-      "cached_tokens": 4049,
-      "output_tokens": 788,
+      "input_tokens": 6274,
+      "cached_tokens": 4050,
+      "output_tokens": 803,
       "thinking_tokens": 0,
-      "cost_usd": 0.002722
+      "cost_usd": 0.002796
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7095,
+      "cached_tokens": 4050,
+      "output_tokens": 803,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003043
     }
   ]
 }

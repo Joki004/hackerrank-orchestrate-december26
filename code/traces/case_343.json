@@ -60,6 +60,30 @@
             "ad_id": "ad_82"
           },
           "result": "{\"media_path\": \"media/amazon/grocery-fiber-staples-1651592216504856.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:15\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, woman walking outside a house\", \"on_screen\": \"woman walking towards the camera from a doorway where three amazon grocery paper bags are placed\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"With Amazon Grocery you can finally spend less\", \"other\": \"music plays throughout\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium close-up, a hand holding a phone\", \"on_screen\": \"a hand holding a smartphone showing the amazon grocery app\", \"on_screen_text\": [\"amazon\", \"Low prices, every day.\", \"amazon grocery\"], \"audio\": {\"voiceover\": \"on all the people you love,\", \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:07\", \"framing\": \"medium shot, woman leaning on a kitchen table\", \"on_screen\": \"a woman holding a white mug in a kitchen\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"like your husband and his latest health kick.\", \"other\": \"music\"}}, {\"start\": \"00:07\", \"end\": \"00:11\", \"framing\": \"medium shot, man in kitchen\", \"on_screen\": \"a man drinking a green smoothie from a glass\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"Hey babe. This colon's not gonna cleanse itself.\", \"other\": \"music and sound effect\"}}, {\"start\": \"00:11\", \"end\": \"00:15\", \"framing\": \"medium shot, grocery bag on table\", \"on_screen\": \"an amazon grocery paper bag filled with fresh produce on a wooden table\", \"on_screen_text\": [\"amazon grocery\", \"Spend less. Smile more.\"], \"audio\": {\"voiceover\": \"So spend less on your groceries with Amazon.\", \"other\": \"music\"}}], \"understandable_without_sound\": {\"answer\": false, \"reason\": \"the audio is necessary to understand the joke about the husband's health kick and the product's value proposition of spending less.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"amazon grocery paper bags\"}, \"offer_first_appears\": {\"ti"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 176,
+              "budget": 160,
+              "hist_spend": 683.04
+            }
+          },
+          "result": "{\"result\": 41}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 128,
+              "budget": 160,
+              "hist_spend": 683.04
+            }
+          },
+          "result": "{\"result\": 29}"
         }
       ]
     },
@@ -70,41 +94,12 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "hist_spend": 683.04,
-              "budget": 160,
-              "hist_outcomes": 176
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 41}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "budget": 160,
-              "hist_outcomes": 128,
-              "hist_spend": 683.04
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 29}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "net_value",
-            "args": {
               "spend": 160,
-              "outcomes": 41,
               "incentive": 0.8,
+              "outcomes": 41,
               "value_per_outcome": 6.1
-            }
+            },
+            "operation": "net_value"
           },
           "result": "{\"result\": 57.3}"
         },
@@ -112,8 +107,8 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "value_per_outcome": 9.4,
               "spend": 160,
+              "value_per_outcome": 9.4,
               "incentive": 0.8,
               "outcomes": 29
             },
@@ -124,12 +119,24 @@
       ]
     },
     {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"other\", \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"},\n    {\"type\": \"other\", \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"substitution_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_500\"}, \"allocation_usd\": 160.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\"scope_id\": \"scope_500\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 89.4, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.23, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_757\", \"detail\": \"Signed account finance terms for ad_82: contribution is $9.40 per qualifying order before incentive.\"},\n    {\"source_id\": \"outcome-report_2232\", \"detail\": \"Historical outcomes for ad_82 in scope_500: 128 outcomes for $683.04 spend.\"},\n    {\"source_id\": \"secondary-report_1145\", \"detail\": \"Historical substitution rate for ad_82: 7.23% (confirmed, meets limit).\"}\n  ],\n  \"rationale\": \"We evaluate the two full-budget alternatives for scope_500 (Atlanta). For ad_81, projected outcomes = floor(160 * (176 / 683.04)) = 41. Total contribution before incentives = 41 * 6.10 = $250.10. Total incentives = 41 * 0.80 = $32.80. Total contribution after incentives = $217.30. Net value = $217.30 - $160 = $57.30. For ad_82, projected outcomes = floor(160 * (128 / 683.04)) = 29. Total contribution before incentives = 29 * 9.40 = $272.60. Total incentives = 29 * 0.80 = $23.20. Total contribution after incentives = $249.40. Net value = $249.40 - $160 = $89.40. Both ads meet the substitution rate limit (8.0% <= 10% and 7.23% <= 10%). Ad 82 offers the higher net value ($89.40 vs $57.30), following the recommendation. Media for ad_82 was verified via describe_media: features a woman with Amazon grocery paper bags and a man holding a green smoothie.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
       "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_82\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 89.4,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.23,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_757\",\n      \"detail\": \"Contribution is $9.40 per qualifying order for ad_82 in scope_500.\"\n    },\n    {\n      \"source_id\": \"delivery_1076\",\n      \"detail\": \"Historical outcomes (128) and spend ($683.04) for ad_82 in scope_500.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1145\",\n      \"detail\": \"Settled historical substitution rate of 7.23% for ad_82 in scope_500.\"\n    }\n  ],\n  \"rationale\": \"We verified ad_82 media shows Amazon grocery bags and app. Both ad_81 and ad_82 meet the secondary substitution rate limit (< 10.0%). For ad_81, projected outcomes are 41, net value is USD 57.30. For ad_82, projected outcomes are 29, net value is USD 89.40. Ad_82 offers the higher net value and is selected per the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"other\", \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"},\n    {\"type\": \"other\", \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"substitution_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_500\"}, \"allocation_usd\": 160.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\"scope_id\": \"scope_500\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 89.4, \"unit\": \"USD\", \"status\": \"projected\"},\n      \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.23, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_757\", \"detail\": \"Signed account finance terms for ad_82: contribution is $9.40 per qualifying order before incentive.\"},\n    {\"source_id\": \"outcome-report_2232\", \"detail\": \"Historical outcomes for ad_82 in scope_500: 128 outcomes for $683.04 spend.\"},\n    {\"source_id\": \"secondary-report_1145\", \"detail\": \"Historical substitution rate for ad_82: 7.23% (confirmed, meets limit).\"}\n  ],\n  \"rationale\": \"We evaluate the two full-budget alternatives for scope_500 (Atlanta). For ad_81, projected outcomes = floor(160 * (176 / 683.04)) = 41. Total contribution before incentives = 41 * 6.10 = $250.10. Total incentives = 41 * 0.80 = $32.80. Total contribution after incentives = $217.30. Net value = $217.30 - $160 = $57.30. For ad_82, projected outcomes = floor(160 * (128 / 683.04)) = 29. Total contribution before incentives = 29 * 9.40 = $272.60. Total incentives = 29 * 0.80 = $23.20. Total contribution after incentives = $249.40. Net value = $249.40 - $160 = $89.40. Both ads meet the substitution rate limit (8.0% <= 10% and 7.23% <= 10%). Ad 82 offers the higher net value ($89.40 vs $57.30), following the recommendation. Media for ad_82 was verified via describe_media: features a woman with Amazon grocery paper bags and a man holding a green smoothie.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -138,6 +145,9 @@
   ],
   "final_plan": {
     "constraints": [
+      {
+        "type": "single_block"
+      },
       {
         "type": "other",
         "text": "Count one paid and fulfilled first grocery order per eligible customer."
@@ -151,10 +161,6 @@
         "metric": "substitution_rate",
         "operator": "<=",
         "value": 10.0
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_82"
       }
     ],
     "allocations": [
@@ -195,18 +201,18 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_757",
-        "detail": "Contribution is $9.40 per qualifying order for ad_82 in scope_500."
+        "detail": "Signed account finance terms for ad_82: contribution is $9.40 per qualifying order before incentive."
       },
       {
-        "source_id": "delivery_1076",
-        "detail": "Historical outcomes (128) and spend ($683.04) for ad_82 in scope_500."
+        "source_id": "outcome-report_2232",
+        "detail": "Historical outcomes for ad_82 in scope_500: 128 outcomes for $683.04 spend."
       },
       {
         "source_id": "secondary-report_1145",
-        "detail": "Settled historical substitution rate of 7.23% for ad_82 in scope_500."
+        "detail": "Historical substitution rate for ad_82: 7.23% (confirmed, meets limit)."
       }
     ],
-    "rationale": "We verified ad_82 media shows Amazon grocery bags and app. Both ad_81 and ad_82 meet the secondary substitution rate limit (< 10.0%). For ad_81, projected outcomes are 41, net value is USD 57.30. For ad_82, projected outcomes are 29, net value is USD 89.40. Ad_82 offers the higher net value and is selected per the recommendation."
+    "rationale": "We evaluate the two full-budget alternatives for scope_500 (Atlanta). For ad_81, projected outcomes = floor(160 * (176 / 683.04)) = 41. Total contribution before incentives = 41 * 6.10 = $250.10. Total incentives = 41 * 0.80 = $32.80. Total contribution after incentives = $217.30. Net value = $217.30 - $160 = $57.30. For ad_82, projected outcomes = floor(160 * (128 / 683.04)) = 29. Total contribution before incentives = 29 * 9.40 = $272.60. Total incentives = 29 * 0.80 = $23.20. Total contribution after incentives = $249.40. Net value = $249.40 - $160 = $89.40. Both ads meet the substitution rate limit (8.0% <= 10% and 7.23% <= 10%). Ad 82 offers the higher net value ($89.40 vs $57.30), following the recommendation. Media for ad_82 was verified via describe_media: features a woman with Amazon grocery paper bags and a man holding a green smoothie."
   },
   "check_result": {
     "ok": true,
@@ -219,35 +225,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6714,
+      "input_tokens": 6837,
       "cached_tokens": 0,
-      "output_tokens": 42,
+      "output_tokens": 132,
       "thinking_tokens": 0,
-      "cost_usd": 0.002119
+      "cost_usd": 0.002381
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7912,
-      "cached_tokens": 4056,
-      "output_tokens": 90,
-      "thinking_tokens": 0,
-      "cost_usd": 0.001503
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8022,
-      "cached_tokens": 4047,
+      "input_tokens": 8143,
+      "cached_tokens": 6073,
       "output_tokens": 94,
       "thinking_tokens": 0,
-      "cost_usd": 0.001549
+      "cost_usd": 0.001038
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8140,
-      "cached_tokens": 6059,
-      "output_tokens": 728,
+      "input_tokens": 8261,
+      "cached_tokens": 6061,
+      "output_tokens": 834,
       "thinking_tokens": 0,
-      "cost_usd": 0.002626
+      "cost_usd": 0.002927
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9113,
+      "cached_tokens": 6062,
+      "output_tokens": 834,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003182
     }
   ]
 }

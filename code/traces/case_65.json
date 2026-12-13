@@ -46,21 +46,9 @@
       "round": 1,
       "calls": [
         {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_58"
-          },
-          "result": "{\"error\": \"ad_58 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_347\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_347\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_840\",\n      \"detail\": \"Ad ad_58 in scope scope_347 achieved cost per outcome of $4.36 and two-channel publication failure rate of 9.38% (meets limit <=12%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_1685\",\n      \"detail\": \"288 announcements scheduled\"\n    },\n    {\n      \"source_id\": \"outcome-report_1686\",\n      \"detail\": \"69 first confirmed two-channel cross-posts\"\n    },\n    {\n      \"source_id\": \"secondary-report_909\",\n      \"detail\": \"two-channel publication failure rate numerator 27, denominator 288 (9.38%)\"\n    }\n  ],\n  \"rationale\": \"The client asks why announcements scheduled and the final result disagree. Announcements scheduled (e.g. 288 in delivery_840) represent the initial funnel step where users schedule a test post, whereas the final result (69 confirmed cross-posts) reflects workspaces where the announcement successfully reached confirmed publication on both assigned channels. The next $135 should go to scope_347 for ad_58, which is the top-ranked eligible ad with a confirmed cost per outcome of $4.36 and a publication failure rate of 9.38% (meeting the <=12% limit).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect each scope's max_spend_usd.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_347\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_347\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1685\",\n      \"detail\": \"Announcement scheduled count (288)\"\n    },\n    {\n      \"source_id\": \"outcome-report_1686\",\n      \"detail\": \"First confirmed two-channel cross-post count (69)\"\n    },\n    {\n      \"source_id\": \"secondary-report_909\",\n      \"detail\": \"Two-channel publication failure rate (9.38%)\"\n    },\n    {\n      \"source_id\": \"delivery_840\",\n      \"detail\": \"Delivery details for ad_58 in scope_347\"\n    }\n  ],\n  \"rationale\": \"The client asks why announcements scheduled and the final result disagree (288 announcements scheduled vs 69 confirmed cross-posts in delivery_840). This difference is due to the funnel drop-off and publication failures (27 publication failures reported in secondary-report_909). Following the recommendation, the next $135 should go to scope_347 with ad_58, which achieved the lower cost per outcome ($4.36) while meeting the secondary failure rate limit (9.38% <= 12.0%).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -71,7 +59,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "A workspace counts once its first announcement is confirmed live on both assigned channels."
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+      },
+      {
+        "type": "other",
+        "text": "Respect each scope's max_spend_usd."
       }
     ],
     "allocations": [
@@ -111,23 +103,23 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_840",
-        "detail": "Ad ad_58 in scope scope_347 achieved cost per outcome of $4.36 and two-channel publication failure rate of 9.38% (meets limit <=12%)"
-      },
-      {
         "source_id": "outcome-report_1685",
-        "detail": "288 announcements scheduled"
+        "detail": "Announcement scheduled count (288)"
       },
       {
         "source_id": "outcome-report_1686",
-        "detail": "69 first confirmed two-channel cross-posts"
+        "detail": "First confirmed two-channel cross-post count (69)"
       },
       {
         "source_id": "secondary-report_909",
-        "detail": "two-channel publication failure rate numerator 27, denominator 288 (9.38%)"
+        "detail": "Two-channel publication failure rate (9.38%)"
+      },
+      {
+        "source_id": "delivery_840",
+        "detail": "Delivery details for ad_58 in scope_347"
       }
     ],
-    "rationale": "The client asks why announcements scheduled and the final result disagree. Announcements scheduled (e.g. 288 in delivery_840) represent the initial funnel step where users schedule a test post, whereas the final result (69 confirmed cross-posts) reflects workspaces where the announcement successfully reached confirmed publication on both assigned channels. The next $135 should go to scope_347 for ad_58, which is the top-ranked eligible ad with a confirmed cost per outcome of $4.36 and a publication failure rate of 9.38% (meeting the <=12% limit)."
+    "rationale": "The client asks why announcements scheduled and the final result disagree (288 announcements scheduled vs 69 confirmed cross-posts in delivery_840). This difference is due to the funnel drop-off and publication failures (27 publication failures reported in secondary-report_909). Following the recommendation, the next $135 should go to scope_347 with ad_58, which achieved the lower cost per outcome ($4.36) while meeting the secondary failure rate limit (9.38% <= 12.0%)."
   },
   "check_result": {
     "ok": true,
@@ -140,19 +132,11 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5972,
+      "input_tokens": 6095,
       "cached_tokens": 0,
-      "output_tokens": 21,
+      "output_tokens": 670,
       "thinking_tokens": 0,
-      "cost_usd": 0.001844
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6036,
-      "cached_tokens": 2024,
-      "output_tokens": 686,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002979
+      "cost_usd": 0.003504
     }
   ]
 }

@@ -53,12 +53,7 @@
             "ad_id": "ad_97"
           },
           "result": "{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"The image features two models in a vintage-themed room. On the left, a woman stands near a wooden table holding a boombox. On the right, a man wearing Puma gear sits on a speaker. A Puma logo is in the top-left corner, and a cart is in the background on the right.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a dark top, a red plaid skirt, and red shoes, standing near the back wall.\"}, {\"description\": \"A man wearing a dark patterned jacket and trousers with orange stripes, an orange shirt, a dark baseball cap, and red-and-yellow sneakers, sitting on a red speaker.\"}], \"product\": \"Puma clothing and footwear\", \"background\": \"A vintage room with beige walls, a wooden table, a boombox, framed posters, and a metal cart with a fan on top.\", \"dominant_colours\": [\"brown\", \"red\", \"beige\", \"blue\"], \"cta\": null}}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
+        },
         {
           "tool": "describe_media",
           "args": {
@@ -69,12 +64,24 @@
       ]
     },
     {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Turn interest in early access and app exclusives into first PUMA app orders targeting mobile shoppers in Colorado and Texas who have yet to place an order through the app.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2255 as the reference extract for this review (past campaign report from Colorado, delivery_date 2026-09-16, ad_97, 777.2 USD spend, outbound clicks 2980, cost per outcome unavailable).\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2255\",\n      \"detail\": \"Reference extract delivery_2255 shows outbound clicks but no fulfilled first app orders or outcome data, making it an incomplete benchmark for the current objective.\"\n    },\n    {\n      \"source_id\": \"delivery_2252\",\n      \"detail\": \"Delivery for ad_97 in scope_1292 showing cost per outcome of 5.88 USD and seven_day_uninstall_rate of 8.51 percent, meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4733\",\n      \"detail\": \"Confirmed outcome report for fulfilled_first_app_order_from_new_install in scope_1292 for ad_97.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2278\",\n      \"detail\": \"Confirmed secondary report for seven_day_uninstall_rate for ad_97 in scope_1292.\"\n    }\n  ],\n  \"rationale\": \"delivery_2255 is a past campaign delivery (dated 2026-09-16 for ad_97 in scope_1291) which tracked outbound clicks (2,980 clicks for $777.2 USD) but lacks outcome data (cost per outcome is unavailable). Therefore, it does not provide a usable benchmark for fulfilled first app orders. For current spending, scope_1292 is the only eligible scope and has max_spend_usd of 130.0 USD. Following the recommendation, ad_97 is funded with 130.0 USD, achieving a cost per outcome of $5.88 and a 7-day uninstall rate of 8.51%, which successfully meets the secondary limit of <= 10.0%. Media description verified for ad_97: shows models in a vintage room with a boombox and Puma gear.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
       "round": 3,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2255 as the reference extract for this review.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 5.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2255\",\n      \"detail\": \"delivery_2255 reports outbound clicks but has no outcome report or computed cost per fulfilled first app order (unavailable status), so it does not give a usable benchmark for fulfilled first app orders.\"\n    },\n    {\n      \"source_id\": \"delivery_2252\",\n      \"detail\": \"delivery_2252 for ad_97 in scope_1292 achieved a confirmed cost per fulfilled first app order of $5.88 and a 7-day uninstall rate of 8.51%, meeting the secondary limit of <=10.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4733\",\n      \"detail\": \"Confirmed 140 fulfilled first app orders from new installs for ad_97 in scope_1292.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2278\",\n      \"detail\": \"Confirmed 7-day uninstall rate of 8.51% (40 uninstalls out of 470 installs) for ad_97 in scope_1292.\"\n    }\n  ],\n  \"rationale\": \"Reviewing delivery_2255 as requested, it shows 79,390 impressions and 2,980 outbound clicks, but outcome reports only track outbound clicks (`outcome-report_4739`) and have no outcome data or computed cost per fulfilled first app order (status unavailable). Therefore, delivery_2255 does not give a usable benchmark for fulfilled first app orders. For current spending, scope_1292 is the only eligible scope with a max spend of $130.0 USD. Ad_97 is verified via describe_media to show two models in a vintage-themed room with a Puma logo and clothing, matching PUMA brand guidelines. Ad_97 achieved a confirmed cost per fulfilled first app order of $5.88 and a 7-day uninstall rate of 8.51% (passing the <=10.0% limit). We allocate the full $130.0 USD budget to ad_97 in scope_1292 following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Turn interest in early access and app exclusives into first PUMA app orders targeting mobile shoppers in Colorado and Texas who have yet to place an order through the app.\"},\n    {\"type\": \"other\", \"text\": \"Use delivery_2255 as the reference extract for this review.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1292\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2255\",\n      \"detail\": \"Reference extract delivery_2255 shows outbound clicks but no fulfilled first app orders or outcome data, making it an incomplete benchmark for the current objective.\"\n    },\n    {\n      \"source_id\": \"delivery_2252\",\n      \"detail\": \"Delivery for ad_97 in scope_1292 showing cost per outcome of 5.88 USD and seven_day_uninstall_rate of 8.51 percent, meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4733\",\n      \"detail\": \"Confirmed outcome report for fulfilled_first_app_order_from_new_install in scope_1292 for ad_97.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2278\",\n      \"detail\": \"Confirmed secondary report for seven_day_uninstall_rate for ad_97 in scope_1292.\"\n    }\n  ],\n  \"rationale\": \"delivery_2255 is a past campaign delivery (dated 2026-09-16 for ad_97 in scope_1291) which tracked outbound clicks (2,980 clicks for $777.2 USD) but lacks outcome data (cost per outcome is unavailable). Therefore, it does not provide a usable benchmark for fulfilled first app orders. For current spending, scope_1292 is the only eligible scope and has max_spend_usd of 130.0 USD. Following the recommendation, ad_97 is funded with 130.0 USD, achieving a cost per outcome of $5.88 and a 7-day uninstall rate of 8.51%, which successfully meets the secondary limit of <= 10.0%. Media description verified for ad_97: shows models in a vintage room with a boombox and Puma gear.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -85,11 +92,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Use delivery_2255 as the reference extract for this review."
+        "text": "Turn interest in early access and app exclusives into first PUMA app orders targeting mobile shoppers in Colorado and Texas who have yet to place an order through the app."
       },
       {
         "type": "other",
-        "text": "Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+        "text": "Use delivery_2255 as the reference extract for this review."
       }
     ],
     "allocations": [
@@ -109,7 +116,7 @@
           "scope_id": "scope_1292"
         },
         "primary": {
-          "name": "cost_per_fulfilled_first_app_order",
+          "name": "cost_per_outcome",
           "value": 5.88,
           "unit": "USD",
           "status": "confirmed"
@@ -130,22 +137,22 @@
     "evidence_refs": [
       {
         "source_id": "delivery_2255",
-        "detail": "delivery_2255 reports outbound clicks but has no outcome report or computed cost per fulfilled first app order (unavailable status), so it does not give a usable benchmark for fulfilled first app orders."
+        "detail": "Reference extract delivery_2255 shows outbound clicks but no fulfilled first app orders or outcome data, making it an incomplete benchmark for the current objective."
       },
       {
         "source_id": "delivery_2252",
-        "detail": "delivery_2252 for ad_97 in scope_1292 achieved a confirmed cost per fulfilled first app order of $5.88 and a 7-day uninstall rate of 8.51%, meeting the secondary limit of <=10.0%."
+        "detail": "Delivery for ad_97 in scope_1292 showing cost per outcome of 5.88 USD and seven_day_uninstall_rate of 8.51 percent, meeting the secondary limit."
       },
       {
         "source_id": "outcome-report_4733",
-        "detail": "Confirmed 140 fulfilled first app orders from new installs for ad_97 in scope_1292."
+        "detail": "Confirmed outcome report for fulfilled_first_app_order_from_new_install in scope_1292 for ad_97."
       },
       {
         "source_id": "secondary-report_2278",
-        "detail": "Confirmed 7-day uninstall rate of 8.51% (40 uninstalls out of 470 installs) for ad_97 in scope_1292."
+        "detail": "Confirmed secondary report for seven_day_uninstall_rate for ad_97 in scope_1292."
       }
     ],
-    "rationale": "Reviewing delivery_2255 as requested, it shows 79,390 impressions and 2,980 outbound clicks, but outcome reports only track outbound clicks (`outcome-report_4739`) and have no outcome data or computed cost per fulfilled first app order (status unavailable). Therefore, delivery_2255 does not give a usable benchmark for fulfilled first app orders. For current spending, scope_1292 is the only eligible scope with a max spend of $130.0 USD. Ad_97 is verified via describe_media to show two models in a vintage-themed room with a Puma logo and clothing, matching PUMA brand guidelines. Ad_97 achieved a confirmed cost per fulfilled first app order of $5.88 and a 7-day uninstall rate of 8.51% (passing the <=10.0% limit). We allocate the full $130.0 USD budget to ad_97 in scope_1292 following the recommendation."
+    "rationale": "delivery_2255 is a past campaign delivery (dated 2026-09-16 for ad_97 in scope_1291) which tracked outbound clicks (2,980 clicks for $777.2 USD) but lacks outcome data (cost per outcome is unavailable). Therefore, it does not provide a usable benchmark for fulfilled first app orders. For current spending, scope_1292 is the only eligible scope and has max_spend_usd of 130.0 USD. Following the recommendation, ad_97 is funded with 130.0 USD, achieving a cost per outcome of $5.88 and a 7-day uninstall rate of 8.51%, which successfully meets the secondary limit of <= 10.0%. Media description verified for ad_97: shows models in a vintage room with a boombox and Puma gear."
   },
   "check_result": {
     "ok": true,
@@ -158,27 +165,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6623,
+      "input_tokens": 6746,
       "cached_tokens": 0,
-      "output_tokens": 21,
+      "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002039
+      "cost_usd": 0.002129
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6929,
-      "cached_tokens": 4055,
-      "output_tokens": 21,
+      "input_tokens": 7268,
+      "cached_tokens": 4052,
+      "output_tokens": 884,
       "thinking_tokens": 0,
-      "cost_usd": 0.001036
+      "cost_usd": 0.003296
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7147,
-      "cached_tokens": 4050,
-      "output_tokens": 904,
+      "input_tokens": 8170,
+      "cached_tokens": 6078,
+      "output_tokens": 836,
       "thinking_tokens": 0,
-      "cost_usd": 0.003311
+      "cost_usd": 0.0029
     }
   ]
 }

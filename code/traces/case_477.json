@@ -69,6 +69,52 @@
       "round": 1,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "numerator": 116,
+              "outcomes": 187,
+              "denominator": 1183.49
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'numerator', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 116,
+              "hist_outcomes": 187,
+              "hist_spend": 1183.49
+            }
+          },
+          "result": "{\"result\": 18}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 1183.49,
+              "hist_outcomes": 253,
+              "budget": 57
+            }
+          },
+          "result": "{\"result\": 12}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "describe_media",
           "args": {
             "ad_id": "ad_12"
@@ -85,53 +131,24 @@
       ]
     },
     {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "hist_outcomes": 187,
-              "hist_spend": 1183.49,
-              "budget": 116
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 18}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "hist_spend": 1183.49,
-              "hist_outcomes": 253,
-              "budget": 57
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 12}"
-        }
-      ]
-    },
-    {
-      "round": 3,
+      "round": 4,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"audit_floor\", \"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"allocation_usd\": 116.0\n    }\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"primary\": {\n        \"name\": \"first_fulfilled_attributed_app_order\",\n        \"value\": 18,\n        \"unit\": \"outcomes\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_719\",\n      \"detail\": \"Signed indivisible booking quote of $116 for ad_12 in Seattle.\"\n    },\n    {\n      \"source_id\": \"delivery_1179\",\n      \"detail\": \"Historical spend and qualifying outcomes for ad_12 in Seattle.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1248\",\n      \"detail\": \"Settled seven-day uninstall rate of 7.14% for ad_12 meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Seattle has two fixed Starbucks pickup bookings (ad_12 for $116 and ad_13 for $57). Projecting outcomes by dividing each block's quoted budget by historical spend ($1183.49) and multiplying by historical outcomes yields 18 projected outcomes for ad_12 ($116 / $1183.49 * 187 = 18.33 rounded down to 18) and 12 projected outcomes for ad_13 ($57 / $1183.49 * 253 = 12.18 rounded down to 12). Both ads meet the seven_day_uninstall_rate limit of <=10.0% (ad_12 at 7.14% and ad_13 at 7.89%). Following the recommendation, ad_12 supports the most fulfilled first app orders (18 vs 12). Booked the complete block for ad_12 at its signed amount of $116.00, leaving $14.00 unallocated.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Seattle has two fixed Starbucks pickup bookings and can reserve only one.\"}, {\"type\": \"min_outcomes\", \"value\": 1}, {\"type\": \"audit_floor\", \"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"value\": 10.0}], \"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"allocation_usd\": 116.0}], \"unallocated_budget_usd\": 14.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 18, \"unit\": \"count\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_1179\", \"detail\": \"Historical spend and qualifying outcomes for ad_12 in Seattle\"}, {\"source_id\": \"secondary-report_1248\", \"detail\": \"Seven day uninstall rate for ad_12 in Seattle\"}, {\"source_id\": \"ad-limit_719\", \"detail\": \"Signed indivisible booking for ad_12 ($116)\"}], \"rationale\": \"Seattle has two fixed Starbucks pickup bookings and can reserve only one. Ad_12 (scope_568) projects 18 fulfilled first app orders ($116 quoted budget / $1183.49 historical spend * 187 outcomes, rounded down) with a confirmed seven-day uninstall rate of 7.14%, which meets the <= 10.0% limit. Ad_13 projects 12 fulfilled first app orders ($57 quoted budget / $1183.49 historical spend * 253 outcomes, rounded down) with a confirmed seven-day uninstall rate of 7.89%, which meets the limit. Following the recommendation, ad_12 is funded at its signed amount of $116.00 as it delivers more projected outcomes (18 vs 12). Ad_12 is a text-only ad with ad_copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' and CTA 'Install Now'. Remaining budget of $14.00 is left unallocated because only one complete block can be booked and no further eligible blocks remain.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 4,
+      "round": 5,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"audit_floor\", \"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"allocation_usd\": 116.0\n    }\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"primary\": {\n        \"name\": \"first_fulfilled_attributed_app_order\",\n        \"value\": 18,\n        \"unit\": \"outcomes\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_719\",\n      \"detail\": \"Signed indivisible booking quote of $116 for ad_12 in Seattle.\"\n    },\n    {\n      \"source_id\": \"delivery_1179\",\n      \"detail\": \"Historical spend and qualifying outcomes for ad_12 in Seattle.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1248\",\n      \"detail\": \"Settled seven-day uninstall rate of 7.14% for ad_12 meeting the <=10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Seattle has two fixed Starbucks pickup bookings (ad_12 for $116 and ad_13 for $57). Projecting outcomes by dividing each block's quoted budget by historical spend ($1183.49) and multiplying by historical outcomes yields 18 projected outcomes for ad_12 ($116 / $1183.49 * 187 = 18.33 rounded down to 18) and 12 projected outcomes for ad_13 ($57 / $1183.49 * 253 = 12.18 rounded down to 12). Both ads meet the seven_day_uninstall_rate limit of <=10.0% (ad_12 at 7.14% and ad_13 at 7.89%). Following the recommendation, ad_12 supports the most fulfilled first app orders (18 vs 12). Booked the complete block for ad_12 at its signed amount of $116.00, leaving $14.00 unallocated.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Seattle has two fixed Starbucks pickup bookings and can reserve only one.\"}, {\"type\": \"min_outcomes\", \"value\": 1}, {\"type\": \"audit_floor\", \"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"value\": 10.0}], \"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"allocation_usd\": 116.0}], \"unallocated_budget_usd\": 14.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"primary\": {\"name\": \"first_fulfilled_attributed_app_order\", \"value\": 18, \"unit\": \"count\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_1179\", \"detail\": \"Historical spend and qualifying outcomes for ad_12 in Seattle\"}, {\"source_id\": \"secondary-report_1248\", \"detail\": \"Seven day uninstall rate for ad_12 in Seattle\"}, {\"source_id\": \"ad-limit_719\", \"detail\": \"Signed indivisible booking for ad_12 ($116)\"}], \"rationale\": \"Seattle has two fixed Starbucks pickup bookings and can reserve only one. Ad_12 (scope_568) projects 18 fulfilled first app orders ($116 quoted budget / $1183.49 historical spend * 187 outcomes, rounded down) with a confirmed seven-day uninstall rate of 7.14%, which meets the <= 10.0% limit. Ad_13 projects 12 fulfilled first app orders ($57 quoted budget / $1183.49 historical spend * 253 outcomes, rounded down) with a confirmed seven-day uninstall rate of 7.89%, which meets the limit. Following the recommendation, ad_12 is funded at its signed amount of $116.00 as it delivers more projected outcomes (18 vs 12). Ad_12 is a text-only ad with ad_copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' and CTA 'Install Now'. Remaining budget of $14.00 is left unallocated because only one complete block can be booked and no further eligible blocks remain.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -141,7 +158,12 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "single_block"
+        "type": "other",
+        "text": "Seattle has two fixed Starbucks pickup bookings and can reserve only one."
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
       },
       {
         "type": "audit_floor",
@@ -169,7 +191,7 @@
         "primary": {
           "name": "first_fulfilled_attributed_app_order",
           "value": 18,
-          "unit": "outcomes",
+          "unit": "count",
           "status": "projected"
         },
         "secondary": {
@@ -187,19 +209,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_719",
-        "detail": "Signed indivisible booking quote of $116 for ad_12 in Seattle."
-      },
-      {
         "source_id": "delivery_1179",
-        "detail": "Historical spend and qualifying outcomes for ad_12 in Seattle."
+        "detail": "Historical spend and qualifying outcomes for ad_12 in Seattle"
       },
       {
         "source_id": "secondary-report_1248",
-        "detail": "Settled seven-day uninstall rate of 7.14% for ad_12 meeting the <=10.0% limit."
+        "detail": "Seven day uninstall rate for ad_12 in Seattle"
+      },
+      {
+        "source_id": "ad-limit_719",
+        "detail": "Signed indivisible booking for ad_12 ($116)"
       }
     ],
-    "rationale": "Seattle has two fixed Starbucks pickup bookings (ad_12 for $116 and ad_13 for $57). Projecting outcomes by dividing each block's quoted budget by historical spend ($1183.49) and multiplying by historical outcomes yields 18 projected outcomes for ad_12 ($116 / $1183.49 * 187 = 18.33 rounded down to 18) and 12 projected outcomes for ad_13 ($57 / $1183.49 * 253 = 12.18 rounded down to 12). Both ads meet the seven_day_uninstall_rate limit of <=10.0% (ad_12 at 7.14% and ad_13 at 7.89%). Following the recommendation, ad_12 supports the most fulfilled first app orders (18 vs 12). Booked the complete block for ad_12 at its signed amount of $116.00, leaving $14.00 unallocated."
+    "rationale": "Seattle has two fixed Starbucks pickup bookings and can reserve only one. Ad_12 (scope_568) projects 18 fulfilled first app orders ($116 quoted budget / $1183.49 historical spend * 187 outcomes, rounded down) with a confirmed seven-day uninstall rate of 7.14%, which meets the <= 10.0% limit. Ad_13 projects 12 fulfilled first app orders ($57 quoted budget / $1183.49 historical spend * 253 outcomes, rounded down) with a confirmed seven-day uninstall rate of 7.89%, which meets the limit. Following the recommendation, ad_12 is funded at its signed amount of $116.00 as it delivers more projected outcomes (18 vs 12). Ad_12 is a text-only ad with ad_copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' and CTA 'Install Now'. Remaining budget of $14.00 is left unallocated because only one complete block can be booked and no further eligible blocks remain."
   },
   "check_result": {
     "ok": true,
@@ -212,35 +234,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8844,
+      "input_tokens": 8967,
       "cached_tokens": 2034,
+      "output_tokens": 44,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002251
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9062,
+      "cached_tokens": 6096,
+      "output_tokens": 91,
+      "thinking_tokens": 0,
+      "cost_usd": 0.0013
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9173,
+      "cached_tokens": 6085,
       "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002209
+      "cost_usd": 0.001214
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9613,
-      "cached_tokens": 6094,
-      "output_tokens": 95,
+      "input_tokens": 9942,
+      "cached_tokens": 6079,
+      "output_tokens": 644,
       "thinking_tokens": 0,
-      "cost_usd": 0.001476
+      "cost_usd": 0.002951
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9724,
-      "cached_tokens": 6083,
-      "output_tokens": 758,
+      "input_tokens": 10604,
+      "cached_tokens": 8103,
+      "output_tokens": 644,
       "thinking_tokens": 0,
-      "cost_usd": 0.00317
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10500,
-      "cached_tokens": 8110,
-      "output_tokens": 758,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002855
+      "cost_usd": 0.002603
     }
   ]
 }

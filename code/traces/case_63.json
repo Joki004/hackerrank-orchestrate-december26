@@ -63,30 +63,6 @@
             "ad_id": "ad_29"
           },
           "result": "{\"media_path\": \"media/att/bring-your-phone-video-1001434886017838.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:11\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium, centered\", \"on_screen\": \"white AT&T globe logo on blue background\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"electronic upbeat music\"}}, {\"start\": \"00:01\", \"end\": \"00:03\", \"framing\": \"medium, centered\", \"on_screen\": \"white text on blue background\", \"on_screen_text\": [\"Same phones. New plan.\"], \"audio\": {\"voiceover\": \"Same phones. New plan.\", \"other\": \"electronic upbeat music\"}}, {\"start\": \"00:03\", \"end\": \"00:06\", \"framing\": \"medium, centered\", \"on_screen\": \"hand holding four smartphones with colorful cases\", \"on_screen_text\": [], \"audio\": {\"voiceover\": null, \"other\": \"electronic upbeat music\"}}, {\"start\": \"00:06\", \"end\": \"00:11\", \"framing\": \"medium, centered\", \"on_screen\": \"AT&T logo and text, four hands holding phones up towards the center\", \"on_screen_text\": [\"AT&T\", \"Learn how to get AT&T unlimited starting at\", \"$25\", \"mo\", \"per line\", \"for 4 lines\", \"AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.\", \"Terms & rest's apply\"], \"audio\": {\"voiceover\": \"Learn how to get AT&T unlimited starting at $25 a month per line for four lines.\", \"other\": \"electronic upbeat music\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"The text on the screen clearly conveys the offer and details, while the visuals support the concept of phones and AT&T.\"}, \"product_first_appears\": {\"time\": \"00:04\", \"what\": \"Smartphones with colorful cases\"}, \"offer_first_appears\": {\"time\": \"00:06\", \"what\": \"AT&T unlimited starting at $25 mo per line for 4 lines\"}, \"cta_first_appears\": {\"time\": \"00:06\", \"what\": \"Learn how to get\"}}}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "outcomes": 48,
-              "denominator": 414.16,
-              "numerator": 131
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'numerator', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "denominator": 414.16,
-              "outcomes": 64,
-              "numerator": 62
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'numerator', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
         }
       ]
     },
@@ -94,28 +70,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "budget": 131,
-              "hist_outcomes": 48,
-              "hist_spend": 414.16
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"AT&T can book just one activation block in Dallas-Fort Worth.\"},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"audit_floor\", \"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"other\", \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"},\n    {\"type\": \"other\", \"text\": \"For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome.\"},\n    {\"type\": \"other\", \"text\": \"Use the settled historical secondary rate to check eligibility.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_345\"}, \"allocation_usd\": 131.0}\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 48, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 64, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_837\", \"detail\": \"Delivery for ad_28 in scope_345\"},\n    {\"source_id\": \"outcome-report_1682\", \"detail\": \"Confirmed qualifying outcomes for ad_28 in scope_345\"},\n    {\"source_id\": \"secondary-report_906\", \"detail\": \"Confirmed transfer failure rate for ad_28 in scope_345\"},\n    {\"source_id\": \"ad-limit_707\", \"detail\": \"Signed indivisible booking quote of $131 for ad_28 in scope_345\"},\n    {\"source_id\": \"delivery_838\", \"detail\": \"Delivery for ad_29 in scope_345\"},\n    {\"source_id\": \"outcome-report_1681\", \"detail\": \"Confirmed qualifying outcomes for ad_29 in scope_345\"},\n    {\"source_id\": \"secondary-report_907\", \"detail\": \"Confirmed transfer failure rate for ad_29 in scope_345\"},\n    {\"source_id\": \"ad-limit_709\", \"detail\": \"Signed indivisible booking quote of $62 for ad_29 in scope_345\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_28 is recommended by the pack's recommendation ranking to maximize confirmed outcomes (projected 15 outcomes vs 9 outcomes for ad_29), adhering to the objective max_confirmed_outcomes. Verified ad_28 media (bring-your-phone-still-1448495016928983.jpg) and ad_29 media (bring-your-phone-video-1001434886017838.mp4). Both ads meet the transfer failure rate ceiling of 10.0% (ad_28 at 7.69%, ad_29 at 7.46%).\"\n}"
           },
-          "result": "{\"result\": 15}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "budget": 62,
-              "hist_spend": 414.16,
-              "hist_outcomes": 64
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 9}"
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
         }
       ]
     },
@@ -125,7 +84,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"AT&T can book just one activation block in Dallas–Fort Worth.\"},\n    {\"type\": \"other\", \"text\": \"Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click.\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_28\", \"ad_29\"], \"max_usd\": 145.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_28\"},\n    {\"type\": \"audit_floor\", \"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_345\"}, \"allocation_usd\": 131.0}\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"four_distinct_lines_active_and_ports_complete\", \"value\": 15, \"unit\": \"households\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_707\", \"detail\": \"Signed indivisible booking for ad_28: $131 total.\"},\n    {\"source_id\": \"ad-limit_709\", \"detail\": \"Signed indivisible booking for ad_29: $62 total.\"},\n    {\"source_id\": \"outcome-report_1682\", \"detail\": \"Historical outcomes for ad_28 in scope_345: 48 households.\"},\n    {\"source_id\": \"outcome-report_1681\", \"detail\": \"Historical outcomes for ad_29 in scope_345: 64 households.\"},\n    {\"source_id\": \"secondary-report_906\", \"detail\": \"Historical secondary rate for ad_28: 7.69% transfer failure rate.\"},\n    {\"source_id\": \"secondary-report_907\", \"detail\": \"Historical secondary rate for ad_29: 7.46% transfer failure rate.\"}\n  ],\n  \"rationale\": \"Following the recommendation and block projection formula (budget / historical spend * historical outcomes, rounded down), ad_28 projects 15 completed four-line households ($131 / $414.16 * 48 = 15.18 -> 15) with a 7.69% transfer failure rate, meeting the <= 10.0% limit. Ad_29 projects 9 completed households ($62 / $414.16 * 64 = 9.58 -> 9) with a 7.46% transfer failure rate. Ad_28 produces more completed four-line households (15 vs 9) and is funded at its signed block quote of $131.00. Media for ad_28 verified via describe_media showing four hands holding different colored smartphones against a solid blue background.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"AT&T can book just one activation block in Dallas-Fort Worth.\"},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"audit_floor\", \"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"other\", \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"},\n    {\"type\": \"other\", \"text\": \"For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome.\"},\n    {\"type\": \"other\", \"text\": \"Use the settled historical secondary rate to check eligibility.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_345\"}, \"allocation_usd\": 131.0}\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 48, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 64, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_837\", \"detail\": \"Delivery for ad_28 in scope_345\"},\n    {\"source_id\": \"outcome-report_1682\", \"detail\": \"Confirmed qualifying outcomes for ad_28 in scope_345\"},\n    {\"source_id\": \"secondary-report_906\", \"detail\": \"Confirmed transfer failure rate for ad_28 in scope_345\"},\n    {\"source_id\": \"ad-limit_707\", \"detail\": \"Signed indivisible booking quote of $131 for ad_28 in scope_345\"},\n    {\"source_id\": \"delivery_838\", \"detail\": \"Delivery for ad_29 in scope_345\"},\n    {\"source_id\": \"outcome-report_1681\", \"detail\": \"Confirmed qualifying outcomes for ad_29 in scope_345\"},\n    {\"source_id\": \"secondary-report_907\", \"detail\": \"Confirmed transfer failure rate for ad_29 in scope_345\"},\n    {\"source_id\": \"ad-limit_709\", \"detail\": \"Signed indivisible booking quote of $62 for ad_29 in scope_345\"}\n  ],\n  \"rationale\": \"Following the recommendation, ad_28 in Dallas-Fort Worth (scope_345) is funded at its signed full block quote of $131.00. Both candidate ads (ad_28 and ad_29) meet the household transfer-failure ceiling of <= 10.0% (ad_28 at 7.69% and ad_29 at 7.46%). Projecting outcomes using the requested formula (quoted budget / historical spend * qualifying outcomes, rounded down): ad_28 projects 15 outcomes ($131 / $414.16 * 48 = 15.18 -> 15), while ad_29 projects 9 outcomes ($62 / $414.16 * 64 = 9.58 -> 9). Therefore, ad_28 produces more completed four-line households before the cutoff.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -137,7 +96,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"AT&T can book just one activation block in Dallas–Fort Worth.\"},\n    {\"type\": \"other\", \"text\": \"Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click.\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_28\", \"ad_29\"], \"max_usd\": 145.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_28\"},\n    {\"type\": \"audit_floor\", \"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_345\"}, \"allocation_usd\": 131.0}\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"four_distinct_lines_active_and_ports_complete\", \"value\": 15, \"unit\": \"households\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_707\", \"detail\": \"Signed indivisible booking for ad_28: $131 total.\"},\n    {\"source_id\": \"ad-limit_709\", \"detail\": \"Signed indivisible booking for ad_29: $62 total.\"},\n    {\"source_id\": \"outcome-report_1682\", \"detail\": \"Historical outcomes for ad_28 in scope_345: 48 households.\"},\n    {\"source_id\": \"outcome-report_1681\", \"detail\": \"Historical outcomes for ad_29 in scope_345: 64 households.\"},\n    {\"source_id\": \"secondary-report_906\", \"detail\": \"Historical secondary rate for ad_28: 7.69% transfer failure rate.\"},\n    {\"source_id\": \"secondary-report_907\", \"detail\": \"Historical secondary rate for ad_29: 7.46% transfer failure rate.\"}\n  ],\n  \"rationale\": \"Following the recommendation and block projection formula (budget / historical spend * historical outcomes, rounded down), ad_28 projects 15 completed four-line households ($131 / $414.16 * 48 = 15.18 -> 15) with a 7.69% transfer failure rate, meeting the <= 10.0% limit. Ad_29 projects 9 completed households ($62 / $414.16 * 64 = 9.58 -> 9) with a 7.46% transfer failure rate. Ad_28 produces more completed four-line households (15 vs 9) and is funded at its signed block quote of $131.00. Media for ad_28 verified via describe_media showing four hands holding different colored smartphones against a solid blue background.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"AT&T can book just one activation block in Dallas-Fort Worth.\"},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"audit_floor\", \"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"other\", \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"},\n    {\"type\": \"other\", \"text\": \"For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome.\"},\n    {\"type\": \"other\", \"text\": \"Use the settled historical secondary rate to check eligibility.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_345\"}, \"allocation_usd\": 131.0}\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 48, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\"scope_id\": \"scope_345\"},\n      \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 64, \"unit\": \"outcomes\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_837\", \"detail\": \"Delivery for ad_28 in scope_345\"},\n    {\"source_id\": \"outcome-report_1682\", \"detail\": \"Confirmed qualifying outcomes for ad_28 in scope_345\"},\n    {\"source_id\": \"secondary-report_906\", \"detail\": \"Confirmed transfer failure rate for ad_28 in scope_345\"},\n    {\"source_id\": \"ad-limit_707\", \"detail\": \"Signed indivisible booking quote of $131 for ad_28 in scope_345\"},\n    {\"source_id\": \"delivery_838\", \"detail\": \"Delivery for ad_29 in scope_345\"},\n    {\"source_id\": \"outcome-report_1681\", \"detail\": \"Confirmed qualifying outcomes for ad_29 in scope_345\"},\n    {\"source_id\": \"secondary-report_907\", \"detail\": \"Confirmed transfer failure rate for ad_29 in scope_345\"},\n    {\"source_id\": \"ad-limit_709\", \"detail\": \"Signed indivisible booking quote of $62 for ad_29 in scope_345\"}\n  ],\n  \"rationale\": \"Following the recommendation, ad_28 in Dallas-Fort Worth (scope_345) is funded at its signed full block quote of $131.00. Both candidate ads (ad_28 and ad_29) meet the household transfer-failure ceiling of <= 10.0% (ad_28 at 7.69% and ad_29 at 7.46%). Projecting outcomes using the requested formula (quoted budget / historical spend * qualifying outcomes, rounded down): ad_28 projects 15 outcomes ($131 / $414.16 * 48 = 15.18 -> 15), while ad_29 projects 9 outcomes ($62 / $414.16 * 64 = 9.58 -> 9). Therefore, ad_28 produces more completed four-line households before the cutoff.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -148,29 +107,29 @@
     "constraints": [
       {
         "type": "other",
-        "text": "AT&T can book just one activation block in Dallas–Fort Worth."
+        "text": "AT&T can book just one activation block in Dallas-Fort Worth."
       },
       {
-        "type": "other",
-        "text": "Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click."
-      },
-      {
-        "type": "shared_cap",
-        "ads": [
-          "ad_28",
-          "ad_29"
-        ],
-        "max_usd": 145.0
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_28"
+        "type": "min_outcomes",
+        "value": 1
       },
       {
         "type": "audit_floor",
         "metric": "number_transfer_failure_rate",
         "operator": "<=",
         "value": 10.0
+      },
+      {
+        "type": "other",
+        "text": "Book at most one complete block at its signed amount. No partial blocks."
+      },
+      {
+        "type": "other",
+        "text": "For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome."
+      },
+      {
+        "type": "other",
+        "text": "Use the settled historical secondary rate to check eligibility."
       }
     ],
     "allocations": [
@@ -190,14 +149,35 @@
           "scope_id": "scope_345"
         },
         "primary": {
-          "name": "four_distinct_lines_active_and_ports_complete",
-          "value": 15,
-          "unit": "households",
+          "name": "max_confirmed_outcomes",
+          "value": 48,
+          "unit": "outcomes",
           "status": "confirmed"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
           "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64,
+          "unit": "outcomes",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
           "unit": "percent",
           "status": "confirmed",
           "operator": "<=",
@@ -210,31 +190,39 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_707",
-        "detail": "Signed indivisible booking for ad_28: $131 total."
-      },
-      {
-        "source_id": "ad-limit_709",
-        "detail": "Signed indivisible booking for ad_29: $62 total."
+        "source_id": "delivery_837",
+        "detail": "Delivery for ad_28 in scope_345"
       },
       {
         "source_id": "outcome-report_1682",
-        "detail": "Historical outcomes for ad_28 in scope_345: 48 households."
-      },
-      {
-        "source_id": "outcome-report_1681",
-        "detail": "Historical outcomes for ad_29 in scope_345: 64 households."
+        "detail": "Confirmed qualifying outcomes for ad_28 in scope_345"
       },
       {
         "source_id": "secondary-report_906",
-        "detail": "Historical secondary rate for ad_28: 7.69% transfer failure rate."
+        "detail": "Confirmed transfer failure rate for ad_28 in scope_345"
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "Signed indivisible booking quote of $131 for ad_28 in scope_345"
+      },
+      {
+        "source_id": "delivery_838",
+        "detail": "Delivery for ad_29 in scope_345"
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "Confirmed qualifying outcomes for ad_29 in scope_345"
       },
       {
         "source_id": "secondary-report_907",
-        "detail": "Historical secondary rate for ad_29: 7.46% transfer failure rate."
+        "detail": "Confirmed transfer failure rate for ad_29 in scope_345"
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "Signed indivisible booking quote of $62 for ad_29 in scope_345"
       }
     ],
-    "rationale": "Following the recommendation and block projection formula (budget / historical spend * historical outcomes, rounded down), ad_28 projects 15 completed four-line households ($131 / $414.16 * 48 = 15.18 -> 15) with a 7.69% transfer failure rate, meeting the <= 10.0% limit. Ad_29 projects 9 completed households ($62 / $414.16 * 64 = 9.58 -> 9) with a 7.46% transfer failure rate. Ad_28 produces more completed four-line households (15 vs 9) and is funded at its signed block quote of $131.00. Media for ad_28 verified via describe_media showing four hands holding different colored smartphones against a solid blue background."
+    "rationale": "Following the recommendation, ad_28 in Dallas-Fort Worth (scope_345) is funded at its signed full block quote of $131.00. Both candidate ads (ad_28 and ad_29) meet the household transfer-failure ceiling of <= 10.0% (ad_28 at 7.69% and ad_29 at 7.46%). Projecting outcomes using the requested formula (quoted budget / historical spend * qualifying outcomes, rounded down): ad_28 projects 15 outcomes ($131 / $414.16 * 48 = 15.18 -> 15), while ad_29 projects 9 outcomes ($62 / $414.16 * 64 = 9.58 -> 9). Therefore, ad_28 produces more completed four-line households before the cutoff."
   },
   "check_result": {
     "ok": true,
@@ -247,35 +235,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7108,
-      "cached_tokens": 0,
-      "output_tokens": 121,
+      "input_tokens": 7231,
+      "cached_tokens": 2031,
+      "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002435
+      "cost_usd": 0.001726
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8268,
-      "cached_tokens": 6074,
-      "output_tokens": 87,
+      "input_tokens": 8210,
+      "cached_tokens": 6086,
+      "output_tokens": 1034,
       "thinking_tokens": 0,
-      "cost_usd": 0.001058
+      "cost_usd": 0.003405
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8374,
-      "cached_tokens": 6062,
-      "output_tokens": 855,
+      "input_tokens": 9282,
+      "cached_tokens": 6086,
+      "output_tokens": 1073,
       "thinking_tokens": 0,
-      "cost_usd": 0.003013
+      "cost_usd": 0.003824
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9247,
-      "cached_tokens": 6063,
-      "output_tokens": 855,
+      "input_tokens": 10373,
+      "cached_tokens": 8115,
+      "output_tokens": 1073,
       "thinking_tokens": 0,
-      "cost_usd": 0.003275
+      "cost_usd": 0.003603
     }
   ]
 }

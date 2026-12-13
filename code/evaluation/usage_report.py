@@ -80,8 +80,8 @@ def main():
         row("Agent", agent), row("Media descriptions", media), row("Judge", judge), row("**All**", overall), "",
         f"Overall average per request: ${overall['cost_usd'] / n:.6f}.", "",
         "## Not included", "",
-        "Development and tuning runs: the worked samples, smoke-test cases, single-case tests, an earlier "
-        "full scored run and its evaluation (replaced by this one), and the two earlier prompt tests of the Starbucks video description (about 2 calls).", "",
+        "Development and tuning runs: the worked samples, smoke-test cases, single-case tests, two earlier "
+        "full scored runs and their evaluations (replaced by this one), and the two earlier prompt tests of the Starbucks video description (about 2 calls).", "",
     ]
     (HERE / "usage_report.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(row("agent", agent), row("media", media), row("judge", judge), row("all", overall), sep="\n")

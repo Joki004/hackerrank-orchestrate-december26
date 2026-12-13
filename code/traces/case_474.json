@@ -49,14 +49,12 @@
             "comparison_id": "ab-test_474"
           },
           "result": "{\"comparison_id\": \"ab-test_474\", \"reported_on\": \"2026-06-13\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_681\", \"ad_id\": \"ad_123\", \"scope_id\": \"scope_231\", \"spend_usd\": 642.32, \"assignment_method\": \"Arm A drew its control group at random from “Shoppers looking for Bose Coastal Collection stock”. Bose ran this ad in New York on 2026-06-03.\", \"changed_element\": \"This is the Bose control in New York. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-03.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1417\", \"delivery_id\": \"delivery_681\", \"event\": \"coastal_order_placed\", \"stage\": \"funnel\", \"count\": 697, \"reported_on\": \"2026-06-04\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1418\", \"delivery_id\": \"delivery_681\", \"event\": \"retained_eligible_coastal_collection_order\", \"stage\": \"outcome\", \"count\": 104, \"reported_on\": \"2026-06-11\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_777\", \"delivery_id\": \"delivery_681\", \"metric\": \"coastal_collection_return_rate\", \"numerator\": 40, \"denominator\": 605, \"window_days\": 7, \"reported_on\": \"2026-06-14\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 104, \"cost_per_outcome\": 6.18, \"secondary_rate_pct\": 6.61, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_682\", \"ad_id\": \"ad_182\", \"scope_id\": \"scope_231\", \"spend_usd\": 642.32, \"assignment_method\": \"Arm B received a randomized share of “Shoppers looking for Bose Coastal Collection stock”. Bose ran this ad in New York on 2026-06-03.\", \"changed_el"
-        },
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_123"
-          },
-          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
-        },
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
           "tool": "describe_media",
           "args": {
@@ -67,24 +65,24 @@
       ]
     },
     {
-      "round": 2,
+      "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_182\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 7.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Apply the proposed creative edit adding 'Check availability for the Coastal Collection open earbuds first.' to the beginning of the ad copy.\",\n      \"reference\": \"Check availability for the Coastal Collection open earbuds first.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_474\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy ('Check availability for the Coastal Collection open earbuds first.')\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_182) achieved a lower cost per qualifying outcome (USD 3.65 vs USD 6.18) and generated more retained Coastal Collection orders (176 vs 104) while keeping the coastal collection return rate at 7.53%, which meets the <= 8.0% limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1420\",\n      \"detail\": \"Confirmed 176 retained eligible coastal collection orders for delivery_682 (ad_182)\"\n    },\n    {\n      \"source_id\": \"secondary-report_778\",\n      \"detail\": \"Confirmed coastal collection return rate of 7.53% for delivery_682 (ad_182)\"\n    },\n    {\n      \"source_id\": \"ab-test_474\",\n      \"detail\": \"A/B test comparing ad_123 and ad_182 in New York\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can apply the proposed creative edit in New York before the next flight. Verified via describe_media that ad_182 uses the approved media asset (media/bose/coastal-sport-open-earbuds-2400310990780695.jpg showing Bose Sport Open Earbuds). In the analyzed A/B test ab-test_474, the treatment ad (ad_182) outperformed the control (ad_123) with a cost per outcome of USD 3.65 and 176 retained orders, while maintaining a coastal collection return rate of 7.53%, which satisfies the secondary limit of <= 8.0%. Therefore, fund ad_182 with the full New York scope budget of USD 155.0.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"min_outcomes\", \"value\": 0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1609.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 7.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"Ad copy opening line\",\n      \"proposed_change\": \"Apply the proposed creative edit opening with 'Check availability for the Coastal Collection open earbuds first.'\",\n      \"reference\": \"Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_474\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Ad copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_182) outperformed Arm A (ad_123) by generating 176 retained eligible coastal collection orders versus 104, with a cost per outcome of 3.65 USD vs 6.18 USD. Both arms met the secondary return rate limit of <= 8.0% (Arm B return rate was 7.53% with 56 returns out of 744 orders; Arm A return rate was 6.61% with 40 returns out of 605 orders).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_474\",\n      \"detail\": \"A/B test comparing ad_123 and ad_182 in New York.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1420\",\n      \"delivery_id\": \"delivery_682\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_182.\"\n    },\n    {\n      \"source_id\": \"secondary-report_778\",\n      \"delivery_id\": \"delivery_682\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_182.\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can apply the proposed creative edit in New York before the next flight. The A/B report for test ab-test_474 shows that ad_182 (Arm B), which featured the updated opening line 'Check availability for the Coastal Collection open earbuds first.', successfully cleared the secondary return rate limit with 7.53% (<= 8.0%) and achieved a superior cost per outcome of 3.65 USD and 176 retained eligible orders. Media description for ad_182 was verified via describe_media showing the Bose Sport Open Earbuds image. Allocations follow the recommendation to fund ad_182 in scope_231 with USD 155.0.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 3,
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_182\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 7.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Apply the proposed creative edit adding 'Check availability for the Coastal Collection open earbuds first.' to the beginning of the ad copy.\",\n      \"reference\": \"Check availability for the Coastal Collection open earbuds first.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_474\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy ('Check availability for the Coastal Collection open earbuds first.')\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_182) achieved a lower cost per qualifying outcome (USD 3.65 vs USD 6.18) and generated more retained Coastal Collection orders (176 vs 104) while keeping the coastal collection return rate at 7.53%, which meets the <= 8.0% limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1420\",\n      \"detail\": \"Confirmed 176 retained eligible coastal collection orders for delivery_682 (ad_182)\"\n    },\n    {\n      \"source_id\": \"secondary-report_778\",\n      \"detail\": \"Confirmed coastal collection return rate of 7.53% for delivery_682 (ad_182)\"\n    },\n    {\n      \"source_id\": \"ab-test_474\",\n      \"detail\": \"A/B test comparing ad_123 and ad_182 in New York\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can apply the proposed creative edit in New York before the next flight. Verified via describe_media that ad_182 uses the approved media asset (media/bose/coastal-sport-open-earbuds-2400310990780695.jpg showing Bose Sport Open Earbuds). In the analyzed A/B test ab-test_474, the treatment ad (ad_182) outperformed the control (ad_123) with a cost per outcome of USD 3.65 and 176 retained orders, while maintaining a coastal collection return rate of 7.53%, which satisfies the secondary limit of <= 8.0%. Therefore, fund ad_182 with the full New York scope budget of USD 155.0.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"min_outcomes\", \"value\": 0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1609.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 7.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"Ad copy opening line\",\n      \"proposed_change\": \"Apply the proposed creative edit opening with 'Check availability for the Coastal Collection open earbuds first.'\",\n      \"reference\": \"Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_474\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Ad copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_182) outperformed Arm A (ad_123) by generating 176 retained eligible coastal collection orders versus 104, with a cost per outcome of 3.65 USD vs 6.18 USD. Both arms met the secondary return rate limit of <= 8.0% (Arm B return rate was 7.53% with 56 returns out of 744 orders; Arm A return rate was 6.61% with 40 returns out of 605 orders).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_474\",\n      \"detail\": \"A/B test comparing ad_123 and ad_182 in New York.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1420\",\n      \"delivery_id\": \"delivery_682\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_182.\"\n    },\n    {\n      \"source_id\": \"secondary-report_778\",\n      \"delivery_id\": \"delivery_682\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_182.\"\n    }\n  ],\n  \"rationale\": \"Yes, the team can apply the proposed creative edit in New York before the next flight. The A/B report for test ab-test_474 shows that ad_182 (Arm B), which featured the updated opening line 'Check availability for the Coastal Collection open earbuds first.', successfully cleared the secondary return rate limit with 7.53% (<= 8.0%) and achieved a superior cost per outcome of 3.65 USD and 176 retained eligible orders. Media description for ad_182 was verified via describe_media showing the Bose Sport Open Earbuds image. Allocations follow the recommendation to fund ad_182 in scope_231 with USD 155.0.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -94,22 +92,12 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "min_outcomes",
-        "value": 1
-      },
-      {
-        "type": "audit_floor",
-        "metric": "coastal_collection_return_rate",
-        "operator": "<=",
-        "value": 8.0
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_182"
-      },
-      {
         "type": "other",
-        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+      },
+      {
+        "type": "min_outcomes",
+        "value": 0
       }
     ],
     "allocations": [
@@ -130,9 +118,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": null,
+          "value": 1609.0,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -148,9 +136,9 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_182",
-        "element": "ad copy",
-        "proposed_change": "Apply the proposed creative edit adding 'Check availability for the Coastal Collection open earbuds first.' to the beginning of the ad copy.",
-        "reference": "Check availability for the Coastal Collection open earbuds first."
+        "element": "Ad copy opening line",
+        "proposed_change": "Apply the proposed creative edit opening with 'Check availability for the Coastal Collection open earbuds first.'",
+        "reference": "Check availability for the Coastal Collection open earbuds first.\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection."
       }
     ],
     "comparisons": [
@@ -162,7 +150,7 @@
           "arm_02"
         ],
         "varied": [
-          "opening line of ad copy ('Check availability for the Coastal Collection open earbuds first.')"
+          "Ad copy opening line"
         ],
         "held_fixed": [
           "audience eligibility",
@@ -174,24 +162,26 @@
           "CTA label",
           "total arm spend"
         ],
-        "finding": "Arm B (ad_182) achieved a lower cost per qualifying outcome (USD 3.65 vs USD 6.18) and generated more retained Coastal Collection orders (176 vs 104) while keeping the coastal collection return rate at 7.53%, which meets the <= 8.0% limit."
+        "finding": "Arm B (ad_182) outperformed Arm A (ad_123) by generating 176 retained eligible coastal collection orders versus 104, with a cost per outcome of 3.65 USD vs 6.18 USD. Both arms met the secondary return rate limit of <= 8.0% (Arm B return rate was 7.53% with 56 returns out of 744 orders; Arm A return rate was 6.61% with 40 returns out of 605 orders)."
       }
     ],
     "evidence_refs": [
       {
+        "source_id": "ab-test_474",
+        "detail": "A/B test comparing ad_123 and ad_182 in New York."
+      },
+      {
         "source_id": "outcome-report_1420",
-        "detail": "Confirmed 176 retained eligible coastal collection orders for delivery_682 (ad_182)"
+        "delivery_id": "delivery_682",
+        "detail": "Confirmed retained eligible coastal collection orders for ad_182."
       },
       {
         "source_id": "secondary-report_778",
-        "detail": "Confirmed coastal collection return rate of 7.53% for delivery_682 (ad_182)"
-      },
-      {
-        "source_id": "ab-test_474",
-        "detail": "A/B test comparing ad_123 and ad_182 in New York"
+        "delivery_id": "delivery_682",
+        "detail": "Confirmed coastal collection return rate for ad_182."
       }
     ],
-    "rationale": "Yes, the team can apply the proposed creative edit in New York before the next flight. Verified via describe_media that ad_182 uses the approved media asset (media/bose/coastal-sport-open-earbuds-2400310990780695.jpg showing Bose Sport Open Earbuds). In the analyzed A/B test ab-test_474, the treatment ad (ad_182) outperformed the control (ad_123) with a cost per outcome of USD 3.65 and 176 retained orders, while maintaining a coastal collection return rate of 7.53%, which satisfies the secondary limit of <= 8.0%. Therefore, fund ad_182 with the full New York scope budget of USD 155.0."
+    "rationale": "Yes, the team can apply the proposed creative edit in New York before the next flight. The A/B report for test ab-test_474 shows that ad_182 (Arm B), which featured the updated opening line 'Check availability for the Coastal Collection open earbuds first.', successfully cleared the secondary return rate limit with 7.53% (<= 8.0%) and achieved a superior cost per outcome of 3.65 USD and 176 retained eligible orders. Media description for ad_182 was verified via describe_media showing the Bose Sport Open Earbuds image. Allocations follow the recommendation to fund ad_182 in scope_231 with USD 155.0."
   },
   "check_result": {
     "ok": true,
@@ -204,27 +194,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6110,
-      "cached_tokens": 0,
-      "output_tokens": 70,
+      "input_tokens": 6233,
+      "cached_tokens": 2028,
+      "output_tokens": 26,
       "thinking_tokens": 0,
-      "cost_usd": 0.002008
+      "cost_usd": 0.001387
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7812,
-      "cached_tokens": 4051,
-      "output_tokens": 1102,
+      "input_tokens": 7269,
+      "cached_tokens": 4056,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.004005
+      "cost_usd": 0.001141
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8932,
-      "cached_tokens": 6078,
-      "output_tokens": 1102,
+      "input_tokens": 7604,
+      "cached_tokens": 4053,
+      "output_tokens": 1049,
       "thinking_tokens": 0,
-      "cost_usd": 0.003794
+      "cost_usd": 0.003809
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8671,
+      "cached_tokens": 6080,
+      "output_tokens": 1049,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003582
     }
   ]
 }

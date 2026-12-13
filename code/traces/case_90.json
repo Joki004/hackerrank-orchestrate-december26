@@ -89,9 +89,45 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_11"
+          },
+          "result": "{\"media_path\": \"media/target/airpods-max-sound-waves-3648227128660176.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Centered shot of nested AirPods Max 2 headphones in various colors arranged concentrically from largest to smallest, with the product name and Apple logo above.\", \"on_screen_text\": [{\"text\": \"AirPods Max 2\", \"position\": \"top\", \"from_top_pct\": 17}], \"people\": null, \"product\": \"AirPods Max 2\", \"background\": \"Solid white background\", \"dominant_colours\": [\"white\", \"beige\", \"orange\", \"purple\", \"blue\", \"grey\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and campaign ads\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect scope max_spend_usd of 125.0\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 38,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1358\",\n      \"detail\": \"Ad ad_09 in scope_683 achieved 38 net fulfilled featured Apple units at a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2861\",\n      \"detail\": \"Confirmed outcome count of 38 net fulfilled featured Apple units for delivery_1358.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1427\",\n      \"detail\": \"Confirmed late gift fulfillment rate of 3.28% for delivery_1358.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_09 in scope_683 (Twin Cities, mobile, iOS, 25-34) with the full available budget of USD 125.0, as recommended. Ad_09 verified via describe_media showing Apple Watch Series 12. It achieved the most efficient qualified delivery with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28% (meeting the 6.0% limit). The breakdown by scope and device/OS platform matters because fulfillment efficiency and audience conversion vary significantly across regions and operating systems.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"late_gift_fulfillment_rate\",\n      \"operator\": \"<=\",\n      \"value\": 6.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 38,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1358\",\n      \"detail\": \"Delivery 1358 for ad_09 in scope_683 achieved 38 net fulfilled featured Apple units with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2861\",\n      \"detail\": \"Confirmed outcome report for delivery_1358 showing 38 net fulfilled featured Apple units.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1427\",\n      \"detail\": \"Confirmed secondary report for delivery_1358 showing a late gift fulfillment rate of 3.28%.\"\n    }\n  ],\n  \"rationale\": \"Scope scope_683 is the only eligible scope for this campaign case with max spend USD 125.0. Within scope_683, ad_09 generated the most efficient qualified delivery for net fulfilled featured Apple units with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28% (meeting the limit of <= 6.0%). Ad_09 creative media was verified via describe_media to show Apple Watch Series 12 units. Following the recommendation, the entire budget of USD 125.0 is allocated to ad_09 in scope_683. The breakdown by audience/region/device/channel/os matters because eligibility and delivery efficiency differ across scopes.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and campaign ads\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect scope max_spend_usd of 125.0\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 38,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1358\",\n      \"detail\": \"Ad ad_09 in scope_683 achieved 38 net fulfilled featured Apple units at a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2861\",\n      \"detail\": \"Confirmed outcome count of 38 net fulfilled featured Apple units for delivery_1358.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1427\",\n      \"detail\": \"Confirmed late gift fulfillment rate of 3.28% for delivery_1358.\"\nprovenance: null\n    }\n  ],\n  \"rationale\": \"We fund ad_09 in scope_683 (Twin Cities, mobile, iOS, 25-34) with the full available budget of USD 125.0, as recommended. Ad_09 verified via describe_media showing Apple Watch Series 12. It achieved the most efficient qualified delivery with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28% (meeting the 6.0% limit). The breakdown by scope and device/OS platform matters because fulfillment efficiency and audience conversion vary significantly across regions and operating systems.\"\n}"
+          },
+          "result": "{\"error\": \"plan_json is not valid JSON: Expecting ',' delimiter: line 59 column 1 (char 1500)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and campaign ads\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect scope max_spend_usd of 125.0\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_683\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 38,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1358\",\n      \"detail\": \"Ad ad_09 in scope_683 achieved 38 net fulfilled featured Apple units at a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2861\",\n      \"detail\": \"Confirmed outcome count of 38 net fulfilled featured Apple units for delivery_1358.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1427\",\n      \"detail\": \"Confirmed late gift fulfillment rate of 3.28% for delivery_1358.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_09 in scope_683 (Twin Cities, mobile, iOS, 25-34) with the full available budget of USD 125.0, as recommended. Ad_09 verified via describe_media showing Apple Watch Series 12. It achieved the most efficient qualified delivery with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28% (meeting the 6.0% limit). The breakdown by scope and device/OS platform matters because fulfillment efficiency and audience conversion vary significantly across regions and operating systems.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -102,13 +138,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+        "text": "Fund only eligible scopes and campaign ads"
       },
       {
-        "type": "audit_floor",
-        "metric": "late_gift_fulfillment_rate",
-        "operator": "<=",
-        "value": 6.0
+        "type": "other",
+        "text": "Respect scope max_spend_usd of 125.0"
       }
     ],
     "allocations": [
@@ -130,7 +164,7 @@
         "primary": {
           "name": "net_fulfilled_featured_apple_unit",
           "value": 38,
-          "unit": "units",
+          "unit": "outcomes",
           "status": "confirmed"
         },
         "secondary": {
@@ -149,18 +183,18 @@
     "evidence_refs": [
       {
         "source_id": "delivery_1358",
-        "detail": "Delivery 1358 for ad_09 in scope_683 achieved 38 net fulfilled featured Apple units with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28%."
+        "detail": "Ad ad_09 in scope_683 achieved 38 net fulfilled featured Apple units at a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28%."
       },
       {
         "source_id": "outcome-report_2861",
-        "detail": "Confirmed outcome report for delivery_1358 showing 38 net fulfilled featured Apple units."
+        "detail": "Confirmed outcome count of 38 net fulfilled featured Apple units for delivery_1358."
       },
       {
         "source_id": "secondary-report_1427",
-        "detail": "Confirmed secondary report for delivery_1358 showing a late gift fulfillment rate of 3.28%."
+        "detail": "Confirmed late gift fulfillment rate of 3.28% for delivery_1358."
       }
     ],
-    "rationale": "Scope scope_683 is the only eligible scope for this campaign case with max spend USD 125.0. Within scope_683, ad_09 generated the most efficient qualified delivery for net fulfilled featured Apple units with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28% (meeting the limit of <= 6.0%). Ad_09 creative media was verified via describe_media to show Apple Watch Series 12 units. Following the recommendation, the entire budget of USD 125.0 is allocated to ad_09 in scope_683. The breakdown by audience/region/device/channel/os matters because eligibility and delivery efficiency differ across scopes."
+    "rationale": "We fund ad_09 in scope_683 (Twin Cities, mobile, iOS, 25-34) with the full available budget of USD 125.0, as recommended. Ad_09 verified via describe_media showing Apple Watch Series 12. It achieved the most efficient qualified delivery with a cost per outcome of USD 4.96 and a late gift fulfillment rate of 3.28% (meeting the 6.0% limit). The breakdown by scope and device/OS platform matters because fulfillment efficiency and audience conversion vary significantly across regions and operating systems."
   },
   "check_result": {
     "ok": true,
@@ -173,19 +207,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9518,
+      "input_tokens": 9641,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002908
+      "cost_usd": 0.002945
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9883,
-      "cached_tokens": 6100,
-      "output_tokens": 745,
+      "input_tokens": 10006,
+      "cached_tokens": 6101,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.00318
+      "cost_usd": 0.001407
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10219,
+      "cached_tokens": 8128,
+      "output_tokens": 687,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002589
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10924,
+      "cached_tokens": 8125,
+      "output_tokens": 692,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002813
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11678,
+      "cached_tokens": 8122,
+      "output_tokens": 687,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003028
     }
   ]
 }

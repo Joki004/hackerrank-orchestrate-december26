@@ -63,9 +63,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2891\",\n      \"detail\": \"Confirmed outcome count 70 for verified_eligible_in_store_purchase in scope_692.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1442\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate of 7.84% (60/765) in scope_692.\"\n    }\n  ],\n  \"rationale\": \"The next spend is backed by scope_692 in Nashik (desktop device, eligible=1, max_spend_usd=150.0) running ad_71. Described media for ad_71 shows the Amul parlour storefront with blue branding and promotional text. The breakdown that matters is by scope (region, device, and eligibility), showing Nashik desktop (scope_692) as the most efficient qualified delivery with a cost per verified in-store purchase of USD 7.04 and an invalid campaign code rate of 7.84%, meeting the <= 10.0% secondary limit. Following the recommendation, the full remaining budget of USD 150.0 is allocated to ad_71 in scope_692.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes: scope_690 and scope_692 have eligible=1; scope_689 and scope_691 have eligible=0.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_campaign_code_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"image text\",\n      \"proposed_change\": \"Keep the Nashik scooping parlour creative showing correct store front and address details.\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2891\",\n      \"detail\": \"Confirmed 70 verified eligible in-store purchases for delivery_1373 in scope_692.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1442\",\n      \"detail\": \"Confirmed invalid campaign code rate of 7.84% for delivery_1373 in scope_692, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"scope_692\",\n      \"detail\": \"Scope_692 is eligible with max_spend_usd of 150.0 USD.\"\n    }\n  ],\n  \"rationale\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases, and which breakdown matters. Scope_692 (Nashik, desktop, web, OS web) achieved the lowest confirmed cost per verified in-store purchase at $7.04 (spend $492.75 with 70 outcomes) and a secondary invalid campaign code rate of 7.84%, which meets the <=10.0% limit. The breakdown by device/OS and region matters because performance and eligibility vary across scopes (only scopes with eligible=1 can be funded). Following the recommendation, the budget of $150.0 is allocated fully to ad_71 in scope_692.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2891\",\n      \"detail\": \"Confirmed outcome count 70 for verified_eligible_in_store_purchase in scope_692.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1442\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate of 7.84% (60/765) in scope_692.\"\n    }\n  ],\n  \"rationale\": \"The next spend is backed by scope_692 in Nashik (desktop device, eligible=1, max_spend_usd=150.0) running ad_71. Described media for ad_71 shows the Amul parlour storefront with blue branding and promotional text. The breakdown that matters is by scope (region, device, and eligibility), showing Nashik desktop (scope_692) as the most efficient qualified delivery with a cost per verified in-store purchase of USD 7.04 and an invalid campaign code rate of 7.84%, meeting the <= 10.0% secondary limit. Following the recommendation, the full remaining budget of USD 150.0 is allocated to ad_71 in scope_692.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -76,13 +88,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes: scope_690 and scope_692 have eligible=1; scope_689 and scope_691 have eligible=0."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "invalid_campaign_code_rate",
-        "operator": "<=",
-        "value": 10.0
+        "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
       }
     ],
     "allocations": [
@@ -118,30 +124,19 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_71",
-        "element": "image text",
-        "proposed_change": "Keep the Nashik scooping parlour creative showing correct store front and address details.",
-        "reference": "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136"
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_2891",
-        "detail": "Confirmed 70 verified eligible in-store purchases for delivery_1373 in scope_692."
+        "detail": "Confirmed outcome count 70 for verified_eligible_in_store_purchase in scope_692."
       },
       {
         "source_id": "secondary-report_1442",
-        "detail": "Confirmed invalid campaign code rate of 7.84% for delivery_1373 in scope_692, meeting the <=10% limit."
-      },
-      {
-        "source_id": "scope_692",
-        "detail": "Scope_692 is eligible with max_spend_usd of 150.0 USD."
+        "detail": "Confirmed invalid_campaign_code_rate of 7.84% (60/765) in scope_692."
       }
     ],
-    "rationale": "The question asks where the next spend should be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases, and which breakdown matters. Scope_692 (Nashik, desktop, web, OS web) achieved the lowest confirmed cost per verified in-store purchase at $7.04 (spend $492.75 with 70 outcomes) and a secondary invalid campaign code rate of 7.84%, which meets the <=10.0% limit. The breakdown by device/OS and region matters because performance and eligibility vary across scopes (only scopes with eligible=1 can be funded). Following the recommendation, the budget of $150.0 is allocated fully to ad_71 in scope_692."
+    "rationale": "The next spend is backed by scope_692 in Nashik (desktop device, eligible=1, max_spend_usd=150.0) running ad_71. Described media for ad_71 shows the Amul parlour storefront with blue branding and promotional text. The breakdown that matters is by scope (region, device, and eligibility), showing Nashik desktop (scope_692) as the most efficient qualified delivery with a cost per verified in-store purchase of USD 7.04 and an invalid campaign code rate of 7.84%, meeting the <= 10.0% secondary limit. Following the recommendation, the full remaining budget of USD 150.0 is allocated to ad_71 in scope_692."
   },
   "check_result": {
     "ok": true,
@@ -154,19 +149,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6909,
+      "input_tokens": 7032,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002125
+      "cost_usd": 0.002162
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7378,
-      "cached_tokens": 4057,
-      "output_tokens": 865,
+      "input_tokens": 7501,
+      "cached_tokens": 4058,
+      "output_tokens": 635,
       "thinking_tokens": 0,
-      "cost_usd": 0.003281
+      "cost_usd": 0.002742
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8154,
+      "cached_tokens": 6084,
+      "output_tokens": 635,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002391
     }
   ]
 }

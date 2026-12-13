@@ -85,11 +85,15 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect max_spend_usd of scope_1159 (135.0 USD).\"},\n    {\"type\": \"min_outcomes\", \"value\": 1}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_tiramisu_drink_order\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"visual arrangement\",\n      \"proposed_change\": \"Incorporate festive seasonal elements and tabletop accessories like fresh mint leaves and holiday ornaments as seen in peer creative ad_105 to enhance visual appeal.\",\n      \"reference\": \"fresh mint leaves and holiday ornaments\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2068\",\n      \"detail\": \"Ad ad_102 in scope_1159 achieved a cost per fulfilled featured tiramisu drink order of 4.33 USD with a paid pickup cancellation rate of 4.35%, meeting the secondary limit of <=8.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4346\",\n      \"detail\": \"Confirmed 152 fulfilled paid featured tiramisu drink orders for delivery_2068.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2122\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 4.35% for delivery_2068.\"\n    },\n    {\n      \"source_id\": \"ad_105\",\n      \"detail\": \"Peer creative ad_105 from Gong cha Vietnam features tabletop accessories like fresh mint leaves and holiday ornaments on a light blue tabletop.\"\n    },\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"Ad ad_102 features polaroid-style photos with textured light grey background and handwritten descriptive notes.\"\n    }\n  ],\n  \"rationale\": \"We cannot use Gong cha Vietnam deliveries (such as delivery_740 or delivery_741) to set an engagement target for our next creative test because peer deliveries are benchmarks or idea sources from different campaigns and regions (Ho Chi Minh City and Hanoi, Vietnam) and do not have confirmed cost per outcome or comparable measurement windows for our primary objective. For fulfilled paid featured-drink orders, client spend makes sense at a cost per outcome of 4.33 USD (seen in delivery_2068 for ad_102 in scope_1159), which meets our secondary limit with a paid pickup cancellation rate of 4.35% (<=8.0%). We allocate the full budget of 135.0 USD to ad_102 in scope_1159 as suggested by the recommendation. Inspired by peer creative ad_105 (Gong cha Vietnam), which incorporates tabletop props and fresh mint leaves on a light blue background, we recommend incorporating seasonal tabletop elements.\"\n}"
+            "args": {
+              "denominator": 35968,
+              "numerator": 912
+            },
+            "operation": "rate_pct"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"result\": 2.54}"
         }
       ]
     },
@@ -97,9 +101,21 @@
       "round": 4,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"Product staging and thematic props\",\n      \"proposed_change\": \"Incorporate seasonal thematic props and surrounding elements like fresh leaves and holiday ornaments, inspired by peer ad_105.\",\n      \"reference\": \"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4346\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_102 in scope_1159.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2122\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 4.35% for ad_102 in scope_1159.\"\n    }\n  ],\n  \"rationale\": \"We cannot use Gong cha Vietnam (peer ad_105) to set a direct numerical engagement target for the next creative test because peer deliveries (delivery_740, delivery_741) measure different markets (Ho Chi Minh City and Hanoi vs. Los Angeles), platforms (Instagram vs. Facebook), and distinct success events (fulfilled mint drink pickup orders vs. fulfilled paid featured tiramisu drink orders). However, peer ad_105 provides creative inspiration. Client spend that makes sense is supported by scope_1159 where ad_102 achieved a confirmed cost per outcome of $4.33 USD with a paid pickup cancellation rate of 4.35%, well below the 8.0% limit. We verify ad_102 media: textured light grey paper background with polaroid-style photos showing product features. We suggest incorporating thematic props and surrounding elements inspired by peer ad_105. All budget of USD 135.0 is allocated to ad_102 in scope_1159 following the recommendation.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect max_spend_usd of scope_1159 (135.0 USD).\"},\n    {\"type\": \"min_outcomes\", \"value\": 1}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_tiramisu_drink_order\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"visual arrangement\",\n      \"proposed_change\": \"Incorporate festive seasonal elements and tabletop accessories like fresh mint leaves and holiday ornaments as seen in peer creative ad_105 to enhance visual appeal.\",\n      \"reference\": \"fresh mint leaves and holiday ornaments\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2068\",\n      \"detail\": \"Ad ad_102 in scope_1159 achieved a cost per fulfilled featured tiramisu drink order of 4.33 USD with a paid pickup cancellation rate of 4.35%, meeting the secondary limit of <=8.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4346\",\n      \"detail\": \"Confirmed 152 fulfilled paid featured tiramisu drink orders for delivery_2068.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2122\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 4.35% for delivery_2068.\"\n    },\n    {\n      \"source_id\": \"ad_105\",\n      \"detail\": \"Peer creative ad_105 from Gong cha Vietnam features tabletop accessories like fresh mint leaves and holiday ornaments on a light blue tabletop.\"\n    },\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"Ad ad_102 features polaroid-style photos with textured light grey background and handwritten descriptive notes.\"\n    }\n  ],\n  \"rationale\": \"We cannot use Gong cha Vietnam deliveries (such as delivery_740 or delivery_741) to set an engagement target for our next creative test because peer deliveries are benchmarks or idea sources from different campaigns and regions (Ho Chi Minh City and Hanoi, Vietnam) and do not have confirmed cost per outcome or comparable measurement windows for our primary objective. For fulfilled paid featured-drink orders, client spend makes sense at a cost per outcome of 4.33 USD (seen in delivery_2068 for ad_102 in scope_1159), which meets our secondary limit with a paid pickup cancellation rate of 4.35% (<=8.0%). We allocate the full budget of 135.0 USD to ad_102 in scope_1159 as suggested by the recommendation. Inspired by peer creative ad_105 (Gong cha Vietnam), which incorporates tabletop props and fresh mint leaves on a light blue background, we recommend incorporating seasonal tabletop elements.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1159\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"Product staging and thematic props\",\n      \"proposed_change\": \"Incorporate seasonal thematic props and surrounding elements like fresh leaves and holiday ornaments, inspired by peer ad_105.\",\n      \"reference\": \"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4346\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_102 in scope_1159.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2122\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 4.35% for ad_102 in scope_1159.\"\n    }\n  ],\n  \"rationale\": \"We cannot use Gong cha Vietnam (peer ad_105) to set a direct numerical engagement target for the next creative test because peer deliveries (delivery_740, delivery_741) measure different markets (Ho Chi Minh City and Hanoi vs. Los Angeles), platforms (Instagram vs. Facebook), and distinct success events (fulfilled mint drink pickup orders vs. fulfilled paid featured tiramisu drink orders). However, peer ad_105 provides creative inspiration. Client spend that makes sense is supported by scope_1159 where ad_102 achieved a confirmed cost per outcome of $4.33 USD with a paid pickup cancellation rate of 4.35%, well below the 8.0% limit. We verify ad_102 media: textured light grey paper background with polaroid-style photos showing product features. We suggest incorporating thematic props and surrounding elements inspired by peer ad_105. All budget of USD 135.0 is allocated to ad_102 in scope_1159 following the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -110,15 +126,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes and ads with ad_source campaign."
-      },
-      {
-        "type": "other",
-        "text": "Respect max_spend_usd of scope_1159 (135.0 USD)."
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
+        "text": "Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
       }
     ],
     "allocations": [
@@ -138,7 +146,7 @@
           "scope_id": "scope_1159"
         },
         "primary": {
-          "name": "cost_per_fulfilled_featured_tiramisu_drink_order",
+          "name": "cost_per_outcome",
           "value": 4.33,
           "unit": "USD",
           "status": "confirmed"
@@ -157,35 +165,23 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_102",
-        "element": "visual arrangement",
-        "proposed_change": "Incorporate festive seasonal elements and tabletop accessories like fresh mint leaves and holiday ornaments as seen in peer creative ad_105 to enhance visual appeal.",
-        "reference": "fresh mint leaves and holiday ornaments"
+        "element": "Product staging and thematic props",
+        "proposed_change": "Incorporate seasonal thematic props and surrounding elements like fresh leaves and holiday ornaments, inspired by peer ad_105.",
+        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2068",
-        "detail": "Ad ad_102 in scope_1159 achieved a cost per fulfilled featured tiramisu drink order of 4.33 USD with a paid pickup cancellation rate of 4.35%, meeting the secondary limit of <=8.0%."
-      },
-      {
         "source_id": "outcome-report_4346",
-        "detail": "Confirmed 152 fulfilled paid featured tiramisu drink orders for delivery_2068."
+        "detail": "Confirmed fulfilled paid featured tiramisu drink orders for ad_102 in scope_1159."
       },
       {
         "source_id": "secondary-report_2122",
-        "detail": "Confirmed paid pickup cancellation rate of 4.35% for delivery_2068."
-      },
-      {
-        "source_id": "ad_105",
-        "detail": "Peer creative ad_105 from Gong cha Vietnam features tabletop accessories like fresh mint leaves and holiday ornaments on a light blue tabletop."
-      },
-      {
-        "source_id": "ad_102",
-        "detail": "Ad ad_102 features polaroid-style photos with textured light grey background and handwritten descriptive notes."
+        "detail": "Confirmed paid pickup cancellation rate of 4.35% for ad_102 in scope_1159."
       }
     ],
-    "rationale": "We cannot use Gong cha Vietnam deliveries (such as delivery_740 or delivery_741) to set an engagement target for our next creative test because peer deliveries are benchmarks or idea sources from different campaigns and regions (Ho Chi Minh City and Hanoi, Vietnam) and do not have confirmed cost per outcome or comparable measurement windows for our primary objective. For fulfilled paid featured-drink orders, client spend makes sense at a cost per outcome of 4.33 USD (seen in delivery_2068 for ad_102 in scope_1159), which meets our secondary limit with a paid pickup cancellation rate of 4.35% (<=8.0%). We allocate the full budget of 135.0 USD to ad_102 in scope_1159 as suggested by the recommendation. Inspired by peer creative ad_105 (Gong cha Vietnam), which incorporates tabletop props and fresh mint leaves on a light blue background, we recommend incorporating seasonal tabletop elements."
+    "rationale": "We cannot use Gong cha Vietnam (peer ad_105) to set a direct numerical engagement target for the next creative test because peer deliveries (delivery_740, delivery_741) measure different markets (Ho Chi Minh City and Hanoi vs. Los Angeles), platforms (Instagram vs. Facebook), and distinct success events (fulfilled mint drink pickup orders vs. fulfilled paid featured tiramisu drink orders). However, peer ad_105 provides creative inspiration. Client spend that makes sense is supported by scope_1159 where ad_102 achieved a confirmed cost per outcome of $4.33 USD with a paid pickup cancellation rate of 4.35%, well below the 8.0% limit. We verify ad_102 media: textured light grey paper background with polaroid-style photos showing product features. We suggest incorporating thematic props and surrounding elements inspired by peer ad_105. All budget of USD 135.0 is allocated to ad_102 in scope_1159 following the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -198,35 +194,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8277,
+      "input_tokens": 8400,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002538
+      "cost_usd": 0.002575
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8654,
-      "cached_tokens": 6094,
+      "input_tokens": 8777,
+      "cached_tokens": 6095,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.001006
+      "cost_usd": 0.001042
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8923,
-      "cached_tokens": 6089,
-      "output_tokens": 991,
+      "input_tokens": 9046,
+      "cached_tokens": 6090,
+      "output_tokens": 32,
       "thinking_tokens": 0,
-      "cost_usd": 0.00351
+      "cost_usd": 0.001149
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9932,
-      "cached_tokens": 6088,
-      "output_tokens": 991,
+      "input_tokens": 9091,
+      "cached_tokens": 6083,
+      "output_tokens": 812,
       "thinking_tokens": 0,
-      "cost_usd": 0.003813
+      "cost_usd": 0.003115
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9921,
+      "cached_tokens": 6082,
+      "output_tokens": 812,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003364
     }
   ]
 }

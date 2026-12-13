@@ -52,11 +52,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "check_plan",
           "args": {
-            "ad_id": "ad_123"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1999\",\n      \"detail\": \"Ad 124 has 12 confirmed outcomes (retained eligible coastal collection orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1045\",\n      \"detail\": \"Ad 124 has a confirmed return rate of 5.83%, which meets the limit of <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_92\",\n      \"detail\": \"Ad 124 has a maximum spend limit (ad limit) of USD 77.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2000\",\n      \"detail\": \"Ad 123 has pending outcomes, failing the requirement of at least 10 confirmed outcomes.\"\n    }\n  ],\n  \"rationale\": \"We can commit up to $77 today for ad_124, which meets the requirement of having at least 10 confirmed outcomes (12 confirmed outcomes in outcome-report_1999) and meets the secondary return rate limit of 5.83% <= 8.0% (secondary-report_1045). Ad 123 has pending outcomes (outcome-report_2000) and thus does not meet the requirement of at least 10 confirmed outcomes. Ad 124 is capped at $77 by ad-limit_92. Departs from the full $155 budget allocation because ad_124 is constrained by its ad limit of $77 and ad_123 has no confirmed outcomes. $78 remains unallocated. Media description for ad_124 verified as Bose QuietComfort Headphones (2nd Gen) limited-edition Coastal Collection video.\"\n}"
           },
-          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -64,79 +64,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_125"
-          },
-          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_126"
-          },
-          "result": "{\"media_path\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:12\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, centered composition\", \"on_screen\": \"Bose headphones and earbuds arranged in a stack against a blue background\", \"on_screen_text\": [\"BOSE\", \"COASTAL\", \"LIMITED-EDITION COLLECTION\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot\", \"on_screen\": \"A young woman wearing light blue headphones and a denim jacket, posing against a blue background\", \"on_screen_text\": [\"BOSE\", \"Soak up\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot\", \"on_screen\": \"The same woman dancing with her arms raised in the air\", \"on_screen_text\": [\"BOSE\", \"Soak up epic sound\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"close-up\", \"on_screen\": \"Close-up of the woman looking at the camera wearing the headphones\", \"on_screen_text\": [\"BOSE\", \"QUIETCOMFORT\", \"Headphones (2nd Gen)\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"medium shot\", \"on_screen\": \"Light blue headphones placed over a rolled-up denim jacket\", \"on_screen_text\": [\"BOSE\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}, {\"start\": \"00:09\", \"end\": \"00:12\", \"framing\": \"close-up\", \"on_screen\": \"Profile shot of the woman enjoying the music with her hair blowing in the wind\", \"on_screen_text\": [\"BOSE\"], \"audio\": {\"voiceover\": null, \"other\": \"upbeat electronic pop music\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"The visual elements clearly display the Bose coastal collection products, brand logo, model name, and the aesthetic context of the li"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_182"
-          },
-          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_spend": 94.21,
-              "spend": 77,
-              "hist_outcomes": 12
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'spend']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_outcomes": 12,
-              "hist_spend": 94.21,
-              "budget": 77
-            }
-          },
-          "result": "{\"result\": 9}"
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Current approved ceiling for this delivery line (ad_124 in scope_435) is max_spend_usd 77.0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1999\",\n      \"detail\": \"Ad ad_124 in scope_435 has 12 confirmed outcomes (retained eligible coastal collection orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1045\",\n      \"detail\": \"Ad ad_124 in scope_435 has a confirmed secondary return rate of 5.83%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_92\",\n      \"detail\": \"Ad ad_124 has a maximum spend limit (approved ceiling) of 77.0 USD in scope_435.\"\n    }\n  ],\n  \"rationale\": \"We commit $77.00 to ad_124 in scope_435 because it has 12 confirmed outcomes (meeting the requirement of at least 10 confirmed outcomes for a proven option) and satisfies the secondary return rate limit of 5.83% <= 8.0%. The remaining $78.00 of the total $155.00 budget is left unallocated because ad_123 has a pending outcome report (failing the 10 confirmed outcomes requirement) and ad_124's ad limit restricts its spend to $77.00 in this scope with no other eligible ads available to fund.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_435\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1999\",\n      \"detail\": \"Ad 124 has 12 confirmed outcomes (retained eligible coastal collection orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1045\",\n      \"detail\": \"Ad 124 has a confirmed return rate of 5.83%, which meets the limit of <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_92\",\n      \"detail\": \"Ad 124 has a maximum spend limit (ad limit) of USD 77.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2000\",\n      \"detail\": \"Ad 123 has pending outcomes, failing the requirement of at least 10 confirmed outcomes.\"\n    }\n  ],\n  \"rationale\": \"We can commit up to $77 today for ad_124, which meets the requirement of having at least 10 confirmed outcomes (12 confirmed outcomes in outcome-report_1999) and meets the secondary return rate limit of 5.83% <= 8.0% (secondary-report_1045). Ad 123 has pending outcomes (outcome-report_2000) and thus does not meet the requirement of at least 10 confirmed outcomes. Ad 124 is capped at $77 by ad-limit_92. Departs from the full $155 budget allocation because ad_124 is constrained by its ad limit of $77 and ad_123 has no confirmed outcomes. $78 remains unallocated. Media description for ad_124 verified as Bose QuietComfort Headphones (2nd Gen) limited-edition Coastal Collection video.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -151,7 +81,7 @@
       },
       {
         "type": "other",
-        "text": "Current approved ceiling for this delivery line (ad_124 in scope_435) is max_spend_usd 77.0."
+        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
       }
     ],
     "allocations": [
@@ -192,18 +122,22 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1999",
-        "detail": "Ad ad_124 in scope_435 has 12 confirmed outcomes (retained eligible coastal collection orders)."
+        "detail": "Ad 124 has 12 confirmed outcomes (retained eligible coastal collection orders)."
       },
       {
         "source_id": "secondary-report_1045",
-        "detail": "Ad ad_124 in scope_435 has a confirmed secondary return rate of 5.83%."
+        "detail": "Ad 124 has a confirmed return rate of 5.83%, which meets the limit of <= 8.0%."
       },
       {
         "source_id": "ad-limit_92",
-        "detail": "Ad ad_124 has a maximum spend limit (approved ceiling) of 77.0 USD in scope_435."
+        "detail": "Ad 124 has a maximum spend limit (ad limit) of USD 77.0."
+      },
+      {
+        "source_id": "outcome-report_2000",
+        "detail": "Ad 123 has pending outcomes, failing the requirement of at least 10 confirmed outcomes."
       }
     ],
-    "rationale": "We commit $77.00 to ad_124 in scope_435 because it has 12 confirmed outcomes (meeting the requirement of at least 10 confirmed outcomes for a proven option) and satisfies the secondary return rate limit of 5.83% <= 8.0%. The remaining $78.00 of the total $155.00 budget is left unallocated because ad_123 has a pending outcome report (failing the 10 confirmed outcomes requirement) and ad_124's ad limit restricts its spend to $77.00 in this scope with no other eligible ads available to fund."
+    "rationale": "We can commit up to $77 today for ad_124, which meets the requirement of having at least 10 confirmed outcomes (12 confirmed outcomes in outcome-report_1999) and meets the secondary return rate limit of 5.83% <= 8.0% (secondary-report_1045). Ad 123 has pending outcomes (outcome-report_2000) and thus does not meet the requirement of at least 10 confirmed outcomes. Ad 124 is capped at $77 by ad-limit_92. Departs from the full $155 budget allocation because ad_124 is constrained by its ad limit of $77 and ad_123 has no confirmed outcomes. $78 remains unallocated. Media description for ad_124 verified as Bose QuietComfort Headphones (2nd Gen) limited-edition Coastal Collection video."
   },
   "check_result": {
     "ok": true,
@@ -216,67 +150,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5623,
+      "input_tokens": 5746,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.001742
+      "cost_usd": 0.001779
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6287,
-      "cached_tokens": 4050,
-      "output_tokens": 22,
+      "input_tokens": 6410,
+      "cached_tokens": 4051,
+      "output_tokens": 779,
       "thinking_tokens": 0,
-      "cost_usd": 0.000848
+      "cost_usd": 0.002777
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6622,
-      "cached_tokens": 4047,
-      "output_tokens": 22,
+      "input_tokens": 7207,
+      "cached_tokens": 4051,
+      "output_tokens": 794,
       "thinking_tokens": 0,
-      "cost_usd": 0.000949
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6957,
-      "cached_tokens": 4043,
-      "output_tokens": 22,
-      "thinking_tokens": 0,
-      "cost_usd": 0.00105
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7621,
-      "cached_tokens": 4042,
-      "output_tokens": 22,
-      "thinking_tokens": 0,
-      "cost_usd": 0.00125
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7956,
-      "cached_tokens": 2076,
-      "output_tokens": 44,
-      "thinking_tokens": 0,
-      "cost_usd": 0.001936
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8055,
-      "cached_tokens": 4147,
-      "output_tokens": 42,
-      "thinking_tokens": 0,
-      "cost_usd": 0.001402
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8107,
-      "cached_tokens": 0,
-      "output_tokens": 715,
-      "thinking_tokens": 0,
-      "cost_usd": 0.00422
+      "cost_usd": 0.003053
     }
   ]
 }

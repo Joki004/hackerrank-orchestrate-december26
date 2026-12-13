@@ -49,24 +49,14 @@
             "comparison_id": "ab-test_399"
           },
           "result": "{\"comparison_id\": \"ab-test_399\", \"reported_on\": \"2026-06-18\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_684\", \"ad_id\": \"ad_123\", \"scope_id\": \"scope_233\", \"spend_usd\": 373.4, \"assignment_method\": \"Arm A drew its control group at random from “Shoppers looking for Bose Coastal Collection stock”. Bose ran this ad in New York on 2026-06-05.\", \"changed_element\": \"This is the Bose control in New York. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-05.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1423\", \"delivery_id\": \"delivery_684\", \"event\": \"coastal_order_placed\", \"stage\": \"funnel\", \"count\": 292, \"reported_on\": \"2026-06-09\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1424\", \"delivery_id\": \"delivery_684\", \"event\": \"retained_eligible_coastal_collection_order\", \"stage\": \"outcome\", \"count\": 65, \"reported_on\": \"2026-06-16\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_780\", \"delivery_id\": \"delivery_684\", \"metric\": \"coastal_collection_return_rate\", \"numerator\": 16, \"denominator\": 242, \"window_days\": 7, \"reported_on\": \"2026-06-19\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 65, \"cost_per_outcome\": 5.74, \"secondary_rate_pct\": 6.61, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_685\", \"ad_id\": \"ad_182\", \"scope_id\": \"scope_233\", \"spend_usd\": 373.4, \"assignment_method\": \"Arm B received a randomized share of “Shoppers looking for Bose Coastal Collection stock”. Bose ran this ad in New York on 2026-06-05.\", \"changed_elemen"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
+        },
         {
           "tool": "describe_media",
           "args": {
             "ad_id": "ad_123"
           },
           "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
+        },
         {
           "tool": "describe_media",
           "args": {
@@ -77,38 +67,41 @@
       ]
     },
     {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"primary\": {\"name\": \"net_value\", \"value\": 937.0, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_399\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"], \"finding\": \"Arm B (ad_182) produced 110 retained outcomes compared to 65 for Arm A (ad_123), with a cost per outcome of USD 3.39 versus USD 5.74. However, Arm B's secondary return rate report is pending and expected to settle on 2026-06-24, which is after the decision deadline of 2026-06-23.\", \"decision_rule\": null}], \"evidence_refs\": [{\"source_id\": \"delivery_684\", \"detail\": \"Delivery details for control ad_123 in New York\"}, {\"source_id\": \"delivery_685\", \"detail\": \"Delivery details for treatment ad_182 in New York\"}, {\"source_id\": \"ab-test_399\", \"detail\": \"A/B test details comparing ad_123 and ad_182\"}], \"rationale\": \"Departs from the recommendation because the treatment ad (ad_182) has a pending secondary return rate report that settles on 2026-06-23 after the decision deadline of 2026-06-23 (expected date: 2026-06-24), meaning the team cannot confirm whether it meets the return rate limit before the next flight. Therefore, ad_123 remains funded for the New York scope.\"}}"
+          },
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"primary\": {\"name\": \"net_value\", \"value\": 937.0, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_399\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"], \"finding\": \"Arm B (ad_182) produced 110 retained outcomes compared to 65 for Arm A (ad_123), with a cost per outcome of USD 3.39 versus USD 5.74. However, Arm B's secondary return rate report is pending and expected to settle on 2026-06-24, which is after the decision deadline of 2026-06-23.\", \"decision_rule\": null}], \"evidence_refs\": [{\"source_id\": \"delivery_684\", \"detail\": \"Delivery details for control ad_123 in New York\"}, {\"source_id\": \"delivery_685\", \"detail\": \"Delivery details for treatment ad_182 in New York\"}, {\"source_id\": \"ab-test_399\", \"detail\": \"A/B test details comparing ad_123 and ad_182\"}], \"rationale\": \"Following the recommendation, ad_123 is funded in New York. Although the treatment ad (ad_182) achieved a lower cost per outcome (USD 3.39 vs USD 5.74) and more outcomes (110 vs 65), its secondary return rate report is pending and scheduled to settle on 2026-06-24, past the decision deadline of 2026-06-23. Therefore, the team cannot verify whether the proposed creative edit meets the return rate limit before the next flight.\"}}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
+        }
+      ]
+    },
+    {
       "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_182\", \"element\": \"ad copy\", \"proposed_change\": \"Do not apply the proposed creative edit in New York before the next flight because the secondary return rate metric for Arm B (ad_182) is pending (settles on 2026-06-24), past the decision deadline of 2026-06-23.\", \"reference\": \"Check availability for the Coastal Collection open earbuds first.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_399\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"], \"finding\": \"Arm A (ad_123) has a confirmed secondary return rate of 6.61%, meeting the limit of <= 8.0%. Arm B (ad_182) has a pending secondary return rate (settling on 2026-06-24), which is after the decision deadline of 2026-06-23.\"}], \"evidence_refs\": [{\"source_id\": \"secondary-report_780\", \"detail\": \"Arm A (ad_123) has a confirmed secondary return rate of 6.61%.\"}, {\"source_id\": \"secondary-report_781\", \"detail\": \"Arm B (ad_182) has a pending secondary return rate with settlement date 2026-06-24.\"}, {\"source_id\": \"outcome-report_1424\", \"detail\": \"Arm A (ad_123) has 65 retained eligible coastal collection orders.\"}, {\"source_id\": \"outcome-report_1426\", \"detail\": \"Arm B (ad_182) has 110 retained eligible coastal collection orders.\"}], \"rationale\": \"Departs from the recommendation because Arm B's return rate metric is pending until 2026-06-24, which exceeds the decision deadline of 2026-06-23. Therefore, the team cannot apply the proposed creative edit in New York before the next flight. Ad 123 is funded instead for the New York scope.\"}"
-          },
-          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_182\", \"element\": \"ad copy\", \"proposed_change\": \"Do not apply the proposed creative edit in New York before the next flight because the secondary return rate metric for Arm B (ad_182) is pending (settles on 2026-06-24), past the decision deadline of 2026-06-23.\", \"reference\": \"Check availability for the Coastal Collection open earbuds first.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_399\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"], \"finding\": \"Arm A (ad_123) has a confirmed secondary return rate of 6.61%, meeting the limit of <= 8.0%. Arm B (ad_182) has a pending secondary return rate (settling on 2026-06-24), which is after the decision deadline of 2026-06-23.\"}], \"evidence_refs\": [{\"source_id\": \"secondary-report_780\", \"detail\": \"Arm A (ad_123) has a confirmed secondary return rate of 6.61%.\"}, {\"source_id\": \"secondary-report_781\", \"detail\": \"Arm B (ad_182) has a pending secondary return rate with settlement date 2026-06-24.\"}, {\"source_id\": \"outcome-report_1424\", \"detail\": \"Arm A (ad_123) has 65 retained eligible coastal collection orders.\"}, {\"source_id\": \"outcome-report_1426\", \"detail\": \"Arm B (ad_182) has 110 retained eligible coastal collection orders.\"}], \"rationale\": \"The team cannot apply the proposed creative edit in New York before the next flight because the secondary return rate metric for Arm B (ad_182) is pending and settles on 2026-06-24, which is after the decision deadline of 2026-06-23. Ad 123 is funded for the New York scope.\"}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 6,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_182\", \"element\": \"ad copy\", \"proposed_change\": \"Do not apply the proposed creative edit in New York before the next flight because the secondary return rate metric for Arm B (ad_182) is pending (settles on 2026-06-24), past the decision deadline of 2026-06-23.\", \"reference\": \"Check availability for the Coastal Collection open earbuds first.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_399\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"], \"finding\": \"Arm A (ad_123) has a confirmed secondary return rate of 6.61%, meeting the limit of <= 8.0%. Arm B (ad_182) has a pending secondary return rate (settling on 2026-06-24), which is after the decision deadline of 2026-06-23.\"}], \"evidence_refs\": [{\"source_id\": \"secondary-report_780\", \"detail\": \"Arm A (ad_123) has a confirmed secondary return rate of 6.61%.\"}, {\"source_id\": \"secondary-report_781\", \"detail\": \"Arm B (ad_182) has a pending secondary return rate with settlement date 2026-06-24.\"}, {\"source_id\": \"outcome-report_1424\", \"detail\": \"Arm A (ad_123) has 65 retained eligible coastal collection orders.\"}, {\"source_id\": \"outcome-report_1426\", \"detail\": \"Arm B (ad_182) has 110 retained eligible coastal collection orders.\"}], \"rationale\": \"The team cannot apply the proposed creative edit in New York before the next flight because the secondary return rate metric for Arm B (ad_182) is pending and settles on 2026-06-24, which is after the decision deadline of 2026-06-23. Ad 123 is funded for the New York scope.\"}"
+            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"allocation_usd\": 155.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_233\"}, \"primary\": {\"name\": \"net_value\", \"value\": 937.0, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_399\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"], \"finding\": \"Arm B (ad_182) produced 110 retained outcomes compared to 65 for Arm A (ad_123), with a cost per outcome of USD 3.39 versus USD 5.74. However, Arm B's secondary return rate report is pending and expected to settle on 2026-06-24, which is after the decision deadline of 2026-06-23.\", \"decision_rule\": null}], \"evidence_refs\": [{\"source_id\": \"delivery_684\", \"detail\": \"Delivery details for control ad_123 in New York\"}, {\"source_id\": \"delivery_685\", \"detail\": \"Delivery details for treatment ad_182 in New York\"}, {\"source_id\": \"ab-test_399\", \"detail\": \"A/B test details comparing ad_123 and ad_182\"}], \"rationale\": \"Following the recommendation, ad_123 is funded in New York. Although the treatment ad (ad_182) achieved a lower cost per outcome (USD 3.39 vs USD 5.74) and more outcomes (110 vs 65), its secondary return rate report is pending and scheduled to settle on 2026-06-24, past the decision deadline of 2026-06-23. Therefore, the team cannot verify whether the proposed creative edit meets the return rate limit before the next flight.\"}}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
         }
       ]
     }
@@ -117,7 +110,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
       }
     ],
     "allocations": [
@@ -138,9 +131,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": null,
+          "value": 937.0,
           "unit": "USD",
-          "status": "pending"
+          "status": "projected"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -153,14 +146,7 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_182",
-        "element": "ad copy",
-        "proposed_change": "Do not apply the proposed creative edit in New York before the next flight because the secondary return rate metric for Arm B (ad_182) is pending (settles on 2026-06-24), past the decision deadline of 2026-06-23.",
-        "reference": "Check availability for the Coastal Collection open earbuds first."
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [
       {
         "status": "analyzed",
@@ -175,28 +161,25 @@
         "held_fixed": [
           "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
         ],
-        "finding": "Arm A (ad_123) has a confirmed secondary return rate of 6.61%, meeting the limit of <= 8.0%. Arm B (ad_182) has a pending secondary return rate (settling on 2026-06-24), which is after the decision deadline of 2026-06-23."
+        "finding": "Arm B (ad_182) produced 110 retained outcomes compared to 65 for Arm A (ad_123), with a cost per outcome of USD 3.39 versus USD 5.74. However, Arm B's secondary return rate report is pending and expected to settle on 2026-06-24, which is after the decision deadline of 2026-06-23.",
+        "decision_rule": null
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "secondary-report_780",
-        "detail": "Arm A (ad_123) has a confirmed secondary return rate of 6.61%."
+        "source_id": "delivery_684",
+        "detail": "Delivery details for control ad_123 in New York"
       },
       {
-        "source_id": "secondary-report_781",
-        "detail": "Arm B (ad_182) has a pending secondary return rate with settlement date 2026-06-24."
+        "source_id": "delivery_685",
+        "detail": "Delivery details for treatment ad_182 in New York"
       },
       {
-        "source_id": "outcome-report_1424",
-        "detail": "Arm A (ad_123) has 65 retained eligible coastal collection orders."
-      },
-      {
-        "source_id": "outcome-report_1426",
-        "detail": "Arm B (ad_182) has 110 retained eligible coastal collection orders."
+        "source_id": "ab-test_399",
+        "detail": "A/B test details comparing ad_123 and ad_182"
       }
     ],
-    "rationale": "The team cannot apply the proposed creative edit in New York before the next flight because the secondary return rate metric for Arm B (ad_182) is pending and settles on 2026-06-24, which is after the decision deadline of 2026-06-23. Ad 123 is funded for the New York scope."
+    "rationale": "Following the recommendation, ad_123 is funded in New York. Although the treatment ad (ad_182) achieved a lower cost per outcome (USD 3.39 vs USD 5.74) and more outcomes (110 vs 65), its secondary return rate report is pending and scheduled to settle on 2026-06-24, past the decision deadline of 2026-06-23. Therefore, the team cannot verify whether the proposed creative edit meets the return rate limit before the next flight."
   },
   "check_result": {
     "ok": true,
@@ -209,51 +192,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6069,
+      "input_tokens": 6192,
       "cached_tokens": 0,
-      "output_tokens": 26,
+      "output_tokens": 70,
       "thinking_tokens": 0,
-      "cost_usd": 0.001886
+      "cost_usd": 0.002033
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7103,
-      "cached_tokens": 4056,
-      "output_tokens": 22,
+      "input_tokens": 7892,
+      "cached_tokens": 4051,
+      "output_tokens": 646,
       "thinking_tokens": 0,
-      "cost_usd": 0.001091
+      "cost_usd": 0.002889
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7438,
-      "cached_tokens": 4052,
-      "output_tokens": 22,
+      "input_tokens": 8575,
+      "cached_tokens": 6075,
+      "output_tokens": 665,
       "thinking_tokens": 0,
-      "cost_usd": 0.001192
+      "cost_usd": 0.002595
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7773,
-      "cached_tokens": 4049,
-      "output_tokens": 788,
+      "input_tokens": 9258,
+      "cached_tokens": 6074,
+      "output_tokens": 665,
       "thinking_tokens": 0,
-      "cost_usd": 0.003209
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8599,
-      "cached_tokens": 6073,
-      "output_tokens": 790,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002915
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9407,
-      "cached_tokens": 0,
-      "output_tokens": 790,
-      "thinking_tokens": 0,
-      "cost_usd": 0.004797
+      "cost_usd": 0.0028
     }
   ]
 }

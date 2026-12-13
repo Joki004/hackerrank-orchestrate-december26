@@ -54,13 +54,6 @@
           "result": "{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The image features bold typography on the left along with a CTA button and an illustration of a book titled 'API Platform Engineering: From API Sprawl to Governed by Default' on the right. The Postman logo is at the top left.\", \"on_screen_text\": [{\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 74}, {\"text\": \"A faster way to tame API sprawl.\", \"position\": \"middle\", \"from_top_pct\": 204}, {\"text\": \"Platform engineering tips for a growing API footprint.\", \"position\": \"middle\", \"from_top_pct\": 464}, {\"text\": \"Read the guide\", \"position\": \"bottom\", \"from_top_pct\": 732}, {\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 468}, {\"text\": \"API Platform Engineering: From API Sprawl to Governed by Default\", \"position\": \"middle\", \"from_top_pct\": 516}], \"people\": null, \"product\": \"A guide/book titled 'API Platform Engineering: From API Sprawl to Governed by Default' by Postman.\", \"background\": \"A gradient background shifting from white at the top to a peach/orange tone towards the bottom and left side.\", \"dominant_colours\": [\"white\", \"orange\", \"black\", \"peach\"], \"cta\": \"Read the guide\"}}"
         },
         {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_24"
-          },
-          "result": "{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The image features bold typography on the left along with a CTA button and an illustration of a book titled 'API Platform Engineering: From API Sprawl to Governed by Default' on the right. The Postman logo is at the top left.\", \"on_screen_text\": [{\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 74}, {\"text\": \"A faster way to tame API sprawl.\", \"position\": \"middle\", \"from_top_pct\": 204}, {\"text\": \"Platform engineering tips for a growing API footprint.\", \"position\": \"middle\", \"from_top_pct\": 464}, {\"text\": \"Read the guide\", \"position\": \"bottom\", \"from_top_pct\": 732}, {\"text\": \"POSTMAN\", \"position\": \"top\", \"from_top_pct\": 468}, {\"text\": \"API Platform Engineering: From API Sprawl to Governed by Default\", \"position\": \"middle\", \"from_top_pct\": 516}], \"people\": null, \"product\": \"A guide/book titled 'API Platform Engineering: From API Sprawl to Governed by Default' by Postman.\", \"background\": \"A gradient background shifting from white at the top to a peach/orange tone towards the bottom and left side.\", \"dominant_colours\": [\"white\", \"orange\", \"black\", \"peach\"], \"cta\": \"Read the guide\"}}"
-        },
-        {
           "tool": "get_ab_test",
           "args": {
             "comparison_id": "ab-test_244"
@@ -73,11 +66,28 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_150\", \"scope\": {\"scope_id\": \"scope_146\"}, \"allocation_usd\": 140.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_150\", \"scope\": {\"scope_id\": \"scope_146\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_150\", \"element\": \"ad copy and cta button\", \"proposed_change\": \"Use ad copy opening with 'Find out who owns each API before your next platform review.' and CTA 'Learn More'.\", \"reference\": \"ad_150 copy\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_244\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy: 'Find out who owns each API before your next platform review.'\", \"CTA changed from 'Download' to 'Learn More'.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"], \"finding\": \"Adding the opening line of copy and changing the CTA from 'Download' to 'Learn More' improved unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from USD 6.73 to USD 3.10, while keeping failed guide delivery rate within limits.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_1162\", \"detail\": \"Confirmed 156 unique confirmed intended guide downloads for ad_150.\"}, {\"source_id\": \"secondary-report_643\", \"detail\": \"Failed guide delivery rate for ad_150 is 6.84%, meeting the <= 8.0% limit.\"}, {\"source_id\": \"ab-test_244\", \"detail\": \"A/B test comparing ad_24 and ad_150 showing the effect of the creative edits.\"}, {\"source_id\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"detail\": \"Verified media for ad_150 showing Postman API platform engineering guide asset.\"}], \"rationale\": \"We fund ad_150 in scope_146 up to the budget of USD 140.0, following the recommendation. Ad_150 verified with media description showing Postman guide asset. The A/B test ab-test_244 confirms that adding the opening line 'Find out who owns each API before your next platform review.' and changing the CTA to 'Learn More' improved unique confirmed intended guide downloads and lowered cost per outcome to USD 3.10 while satisfying the failed guide delivery rate limit of <= 8.0%.\"}"
+            "args": {
+              "hist_outcomes": 72,
+              "value_per_outcome": 6.73,
+              "hist_spend": 484.32
+            },
+            "operation": "project_outcomes"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 484.32,
+              "value_per_outcome": 3.1,
+              "hist_outcomes": 156
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
         }
       ]
     },
@@ -85,9 +95,67 @@
       "round": 3,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 484.32,
+              "budget": 140,
+              "outcomes": 72
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_spend', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 484.32,
+              "outcomes": 156,
+              "budget": 140
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_spend', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 140,
+              "hist_spend": 484.32,
+              "outcomes": 72
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_spend', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"element\": \"Ad copy opening line and CTA button\",\n      \"proposed_change\": \"Retain the headline 'Find out who owns each API before your next platform review.' and the CTA button 'Learn More'.\",\n      \"reference\": \"ad_150 caption and CTA\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_244\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line added to caption\",\n        \"CTA button text changed from 'Download' to 'Learn More'\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Find out who owns each API before your next platform review.' and changing the CTA from 'Download' to 'Learn More' improved unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from USD 6.73 to USD 3.10, while keeping failed guide delivery rates within limits (6.84% vs 7.45%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1162\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_150.\"\n    },\n    {\n      \"source_id\": \"secondary-report_643\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_150.\"\n    },\n    {\n      \"source_id\": \"ab-test_244\",\n      \"detail\": \"A/B test details comparing ad_24 and ad_150.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_150 media description showing the Postman platform engineering guide and product framing. The account team credits the creative edits (opening caption line and 'Learn More' CTA). We can claim an improvement in unique confirmed intended guide downloads and repeat ad_150 in the US platform engineering scope.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_150\", \"scope\": {\"scope_id\": \"scope_146\"}, \"allocation_usd\": 140.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_150\", \"scope\": {\"scope_id\": \"scope_146\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_150\", \"element\": \"ad copy and cta button\", \"proposed_change\": \"Use ad copy opening with 'Find out who owns each API before your next platform review.' and CTA 'Learn More'.\", \"reference\": \"ad_150 copy\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_244\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added an opening line to the existing ad copy: 'Find out who owns each API before your next platform review.'\", \"CTA changed from 'Download' to 'Learn More'.\"], \"held_fixed\": [\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"], \"finding\": \"Adding the opening line of copy and changing the CTA from 'Download' to 'Learn More' improved unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from USD 6.73 to USD 3.10, while keeping failed guide delivery rate within limits.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_1162\", \"detail\": \"Confirmed 156 unique confirmed intended guide downloads for ad_150.\"}, {\"source_id\": \"secondary-report_643\", \"detail\": \"Failed guide delivery rate for ad_150 is 6.84%, meeting the <= 8.0% limit.\"}, {\"source_id\": \"ab-test_244\", \"detail\": \"A/B test comparing ad_24 and ad_150 showing the effect of the creative edits.\"}, {\"source_id\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"detail\": \"Verified media for ad_150 showing Postman API platform engineering guide asset.\"}], \"rationale\": \"We fund ad_150 in scope_146 up to the budget of USD 140.0, following the recommendation. Ad_150 verified with media description showing Postman guide asset. The A/B test ab-test_244 confirms that adding the opening line 'Find out who owns each API before your next platform review.' and changing the CTA to 'Learn More' improved unique confirmed intended guide downloads and lowered cost per outcome to USD 3.10 while satisfying the failed guide delivery rate limit of <= 8.0%.\"}"
+            "plan_json": "{\n  \"constraints\": [],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n    \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"element\": \"Ad copy opening line and CTA button\",\n      \"proposed_change\": \"Retain the headline 'Find out who owns each API before your next platform review.' and the CTA button 'Learn More'.\",\n      \"reference\": \"ad_150 caption and CTA\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_244\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line added to caption\",\n        \"CTA button text changed from 'Download' to 'Learn More'\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Find out who owns each API before your next platform review.' and changing the CTA from 'Download' to 'Learn More' improved unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from USD 6.73 to USD 3.10, while keeping failed guide delivery rates within limits (6.84% vs 7.45%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1162\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_150.\"\n    },\n    {\n      \"source_id\": \"secondary-report_643\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_150.\"\n    },\n    {\n      \"source_id\": \"ab-test_244\",\n      \"detail\": \"A/B test details comparing ad_24 and ad_150.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_150 media description showing the Postman platform engineering guide and product framing. The account team credits the creative edits (opening caption line and 'Learn More' CTA). We can claim an improvement in unique confirmed intended guide downloads and repeat ad_150 in the US platform engineering scope.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -95,12 +163,7 @@
     }
   ],
   "final_plan": {
-    "constraints": [
-      {
-        "type": "other",
-        "text": "Credit one download per eligible person when delivery of the guide advertised to them is confirmed."
-      }
-    ],
+    "constraints": [],
     "allocations": [
       {
         "ad_variant_id": "ad_150",
@@ -137,9 +200,9 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_150",
-        "element": "ad copy and cta button",
-        "proposed_change": "Use ad copy opening with 'Find out who owns each API before your next platform review.' and CTA 'Learn More'.",
-        "reference": "ad_150 copy"
+        "element": "Ad copy opening line and CTA button",
+        "proposed_change": "Retain the headline 'Find out who owns each API before your next platform review.' and the CTA button 'Learn More'.",
+        "reference": "ad_150 caption and CTA"
       }
     ],
     "comparisons": [
@@ -151,34 +214,36 @@
           "arm_02"
         ],
         "varied": [
-          "Added an opening line to the existing ad copy: 'Find out who owns each API before your next platform review.'",
-          "CTA changed from 'Download' to 'Learn More'."
+          "Opening line added to caption",
+          "CTA button text changed from 'Download' to 'Learn More'"
         ],
         "held_fixed": [
-          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend."
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
         ],
-        "finding": "Adding the opening line of copy and changing the CTA from 'Download' to 'Learn More' improved unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from USD 6.73 to USD 3.10, while keeping failed guide delivery rate within limits."
+        "finding": "Adding the opening line 'Find out who owns each API before your next platform review.' and changing the CTA from 'Download' to 'Learn More' improved unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from USD 6.73 to USD 3.10, while keeping failed guide delivery rates within limits (6.84% vs 7.45%)."
       }
     ],
     "evidence_refs": [
       {
         "source_id": "outcome-report_1162",
-        "detail": "Confirmed 156 unique confirmed intended guide downloads for ad_150."
+        "detail": "Confirmed unique confirmed intended guide downloads for ad_150."
       },
       {
         "source_id": "secondary-report_643",
-        "detail": "Failed guide delivery rate for ad_150 is 6.84%, meeting the <= 8.0% limit."
+        "detail": "Confirmed failed guide delivery rate for ad_150."
       },
       {
         "source_id": "ab-test_244",
-        "detail": "A/B test comparing ad_24 and ad_150 showing the effect of the creative edits."
-      },
-      {
-        "source_id": "media/postman/api-platform-guide-908447204974668.jpg",
-        "detail": "Verified media for ad_150 showing Postman API platform engineering guide asset."
+        "detail": "A/B test details comparing ad_24 and ad_150."
       }
     ],
-    "rationale": "We fund ad_150 in scope_146 up to the budget of USD 140.0, following the recommendation. Ad_150 verified with media description showing Postman guide asset. The A/B test ab-test_244 confirms that adding the opening line 'Find out who owns each API before your next platform review.' and changing the CTA to 'Learn More' improved unique confirmed intended guide downloads and lowered cost per outcome to USD 3.10 while satisfying the failed guide delivery rate limit of <= 8.0%."
+    "rationale": "Verified ad_150 media description showing the Postman platform engineering guide and product framing. The account team credits the creative edits (opening caption line and 'Learn More' CTA). We can claim an improvement in unique confirmed intended guide downloads and repeat ad_150 in the US platform engineering scope."
   },
   "check_result": {
     "ok": true,
@@ -191,27 +256,51 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6400,
+      "input_tokens": 6523,
       "cached_tokens": 0,
-      "output_tokens": 69,
+      "output_tokens": 48,
       "thinking_tokens": 0,
-      "cost_usd": 0.002093
+      "cost_usd": 0.002077
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8253,
-      "cached_tokens": 6080,
-      "output_tokens": 795,
+      "input_tokens": 7973,
+      "cached_tokens": 4056,
+      "output_tokens": 98,
       "thinking_tokens": 0,
-      "cost_usd": 0.002822
+      "cost_usd": 0.001542
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9066,
-      "cached_tokens": 6079,
-      "output_tokens": 795,
+      "input_tokens": 8191,
+      "cached_tokens": 6072,
+      "output_tokens": 89,
       "thinking_tokens": 0,
-      "cost_usd": 0.003066
+      "cost_usd": 0.00104
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8384,
+      "cached_tokens": 6061,
+      "output_tokens": 44,
+      "thinking_tokens": 0,
+      "cost_usd": 0.000989
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8481,
+      "cached_tokens": 6055,
+      "output_tokens": 840,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003009
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9339,
+      "cached_tokens": 0,
+      "output_tokens": 840,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004902
     }
   ]
 }

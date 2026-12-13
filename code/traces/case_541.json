@@ -77,9 +77,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit a developer’s first verified result for the assigned workflow after installation.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"opening line\",\n      \"proposed_change\": \"Change the opening line or test a clearer instruction since the current test evidence is inconclusive due to unlinked rosters and lack of first-install tracking.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_541\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"The new opening line in ad_187 did not improve verified completion for this cohort (cost per outcome is USD 8.52 vs USD 6.55 for control ad_139). Furthermore, the evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces, meaning replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to the original subject keys.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1478\",\n      \"detail\": \"Confirmed first verified assigned workflow after install count for ad_139 in delivery_711.\"\n    },\n    {\n      \"source_id\": \"secondary-report_809\",\n      \"detail\": \"Confirmed workflow verification failure rate for delivery_711.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1480\",\n      \"detail\": \"Confirmed first verified assigned workflow after install count for ad_187 in delivery_712.\"\n    },\n    {\n      \"source_id\": \"secondary-report_810\",\n      \"detail\": \"Confirmed workflow verification failure rate for delivery_712.\"\n    },\n    {\n      \"source_id\": \"ab-test_541\",\n      \"details\": \"A/B test details comparing ad_139 and ad_187 showing unlinked roster issues.\"\n    }\n  ],\n  \"rationale\": \"We reconstruct the opening-line experiment between ad_139 (control) and ad_187 (treatment). The new opening line ('Verify the assigned workflow result before finishing the exercise.') did not improve verified completion for this cohort (cost per outcome is USD 8.52 for ad_187 vs USD 6.55 for ad_139). Moreover, the evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces, so replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to original subject keys. Therefore, we fund the control ad_139 up to the Northeast scope limit of USD 130.0. Verified via describe_media that ad_139 displays the GitHub Copilot app automation UI.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit a developer's first verified result for the assigned workflow after installation.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_541\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"The opening-line experiment is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces. The replay accounts do not share the first-install eligibility check, and workflow completion IDs cannot be joined back to the original subject keys, meaning the new line does not reliably improve verified completion for this cohort.\",\n      \"decision_rule\": null\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1478\",\n      \"detail\": \"Confirmed first verified completed workflow outcomes for control delivery_711.\"\n    },\n    {\n      \"source_id\": \"secondary-report_809\",\n      \"detail\": \"Confirmed workflow verification failure rate for control delivery_711.\"\n    },\n    {\n      \"source_id\": \"ab-test_541\",\n      \"detail\": \"Details of A/B test ab-test_541 comparing ad_139 and ad_187.\"\n    }\n  ],\n  \"rationale\": \"The opening-line experiment compares control ad_139 (delivery_711) and treatment ad_187 (delivery_712). The evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces whose replay accounts do not share the first-install eligibility check, and workflow completion IDs cannot be joined back to the original subject keys. Therefore, the new line does not reliably improve verified completion for this cohort. To fix the design, we should ensure that the test cohort relies on a unified roster sharing the first-install eligibility check and allowing workflow completion IDs to be joined back to original subject keys. Following the recommendation, we allocate the 130.00 USD budget to ad_139 in scope_250.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit a developer’s first verified result for the assigned workflow after installation.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"opening line\",\n      \"proposed_change\": \"Change the opening line or test a clearer instruction since the current test evidence is inconclusive due to unlinked rosters and lack of first-install tracking.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_541\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"The new opening line in ad_187 did not improve verified completion for this cohort (cost per outcome is USD 8.52 vs USD 6.55 for control ad_139). Furthermore, the evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces, meaning replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to the original subject keys.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1478\",\n      \"detail\": \"Confirmed first verified assigned workflow after install count for ad_139 in delivery_711.\"\n    },\n    {\n      \"source_id\": \"secondary-report_809\",\n      \"detail\": \"Confirmed workflow verification failure rate for delivery_711.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1480\",\n      \"detail\": \"Confirmed first verified assigned workflow after install count for ad_187 in delivery_712.\"\n    },\n    {\n      \"source_id\": \"secondary-report_810\",\n      \"detail\": \"Confirmed workflow verification failure rate for delivery_712.\"\n    },\n    {\n      \"source_id\": \"ab-test_541\",\n      \"detail\": \"A/B test details comparing ad_139 and ad_187 showing unlinked roster issues.\"\n    }\n  ],\n  \"rationale\": \"We reconstruct the opening-line experiment between ad_139 (control) and ad_187 (treatment). The new opening line ('Verify the assigned workflow result before finishing the exercise.') did not improve verified completion for this cohort (cost per outcome is USD 8.52 for ad_187 vs USD 6.55 for ad_139). Moreover, the evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces, so replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to original subject keys. Therefore, we fund the control ad_139 up to the Northeast scope limit of USD 130.0. Verified via describe_media that ad_139 displays the GitHub Copilot app automation UI.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -90,7 +102,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Credit a developer's first verified result for the assigned workflow after installation."
+        "text": "Credit a developer’s first verified result for the assigned workflow after installation."
       }
     ],
     "allocations": [
@@ -126,7 +138,14 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "opening line",
+        "proposed_change": "Change the opening line or test a clearer instruction since the current test evidence is inconclusive due to unlinked rosters and lack of first-install tracking.",
+        "reference": "Verify the assigned workflow result before finishing the exercise."
+      }
+    ],
     "comparisons": [
       {
         "status": "analyzed",
@@ -136,30 +155,37 @@
           "arm_02"
         ],
         "varied": [
-          "The caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence."
+          "The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence."
         ],
         "held_fixed": [
           "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
         ],
-        "finding": "The opening-line experiment is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces. The replay accounts do not share the first-install eligibility check, and workflow completion IDs cannot be joined back to the original subject keys, meaning the new line does not reliably improve verified completion for this cohort.",
-        "decision_rule": null
+        "finding": "The new opening line in ad_187 did not improve verified completion for this cohort (cost per outcome is USD 8.52 vs USD 6.55 for control ad_139). Furthermore, the evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces, meaning replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to the original subject keys."
       }
     ],
     "evidence_refs": [
       {
         "source_id": "outcome-report_1478",
-        "detail": "Confirmed first verified completed workflow outcomes for control delivery_711."
+        "detail": "Confirmed first verified assigned workflow after install count for ad_139 in delivery_711."
       },
       {
         "source_id": "secondary-report_809",
-        "detail": "Confirmed workflow verification failure rate for control delivery_711."
+        "detail": "Confirmed workflow verification failure rate for delivery_711."
+      },
+      {
+        "source_id": "outcome-report_1480",
+        "detail": "Confirmed first verified assigned workflow after install count for ad_187 in delivery_712."
+      },
+      {
+        "source_id": "secondary-report_810",
+        "detail": "Confirmed workflow verification failure rate for delivery_712."
       },
       {
         "source_id": "ab-test_541",
-        "detail": "Details of A/B test ab-test_541 comparing ad_139 and ad_187."
+        "detail": "A/B test details comparing ad_139 and ad_187 showing unlinked roster issues."
       }
     ],
-    "rationale": "The opening-line experiment compares control ad_139 (delivery_711) and treatment ad_187 (delivery_712). The evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces whose replay accounts do not share the first-install eligibility check, and workflow completion IDs cannot be joined back to the original subject keys. Therefore, the new line does not reliably improve verified completion for this cohort. To fix the design, we should ensure that the test cohort relies on a unified roster sharing the first-install eligibility check and allowing workflow completion IDs to be joined back to original subject keys. Following the recommendation, we allocate the 130.00 USD budget to ad_139 in scope_250."
+    "rationale": "We reconstruct the opening-line experiment between ad_139 (control) and ad_187 (treatment). The new opening line ('Verify the assigned workflow result before finishing the exercise.') did not improve verified completion for this cohort (cost per outcome is USD 8.52 for ad_187 vs USD 6.55 for ad_139). Moreover, the evidence is inconclusive because a retry invitation used an unlinked roster of returning practice workspaces, so replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to original subject keys. Therefore, we fund the control ad_139 up to the Northeast scope limit of USD 130.0. Verified via describe_media that ad_139 displays the GitHub Copilot app automation UI."
   },
   "check_result": {
     "ok": true,
@@ -172,19 +198,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6879,
+      "input_tokens": 7002,
       "cached_tokens": 0,
       "output_tokens": 70,
       "thinking_tokens": 0,
-      "cost_usd": 0.002239
+      "cost_usd": 0.002276
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11146,
-      "cached_tokens": 6096,
-      "output_tokens": 866,
+      "input_tokens": 11269,
+      "cached_tokens": 6097,
+      "output_tokens": 1078,
       "thinking_tokens": 0,
-      "cost_usd": 0.003863
+      "cost_usd": 0.00443
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 12365,
+      "cached_tokens": 10161,
+      "output_tokens": 1078,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003661
     }
   ]
 }

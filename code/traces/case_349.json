@@ -63,7 +63,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"intended_audience_share_of_delivered_guides\",\n      \"operator\": \">=\",\n      \"value\": 80.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.01,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"intended_audience_share_of_delivered_guides\",\n        \"value\": 80.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2502\",\n      \"detail\": \"ad_25 intended audience share of delivered guides is 80.0%, meeting the 80% audit floor.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2258\",\n      \"detail\": \"ad_25 unique confirmed intended guide download count is 90.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, ad_25 is funded in scope_507 up to the scope max spend of 140.0 USD. Media description verified that ad_25 features the financial-services platform engineering guide matching the target audience. Its secondary audit rate is 80.0%, exactly meeting the required >= 80% audit floor, whereas ad_24 failed with 77.5%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide\\u2019s audience list. It excludes failed deliveries from the denominator.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.01,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"intended_audience_share_of_delivered_guides\",\n        \"value\": 80.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2258\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_25 in scope_507.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2502\",\n      \"detail\": \"Intended audience share of delivered guides for ad_25 in scope_507 is 80.0%, meeting the 80% secondary limit.\"\n    }\n  ],\n  \"rationale\": \"Verified via describe_media that ad_25 displays the Financial Services edition book titled 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default', matching the audience of financial-services teams. Ad_25 meets the secondary limit with an audited intended audience share of delivered guides of 80.0% (secondary-report_2502), whereas ad_24 achieved 77.5% (secondary-report_2501) and thus fails the 80% threshold required by constraints. Therefore, ad_25 is funded with USD 140.0 for scope_507 following the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -73,10 +73,8 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "audit_floor",
-        "metric": "intended_audience_share_of_delivered_guides",
-        "operator": ">=",
-        "value": 80.0
+        "type": "other",
+        "text": "The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator."
       }
     ],
     "allocations": [
@@ -116,15 +114,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "secondary-report_2502",
-        "detail": "ad_25 intended audience share of delivered guides is 80.0%, meeting the 80% audit floor."
+        "source_id": "outcome-report_2258",
+        "detail": "Confirmed unique confirmed intended guide downloads for ad_25 in scope_507."
       },
       {
-        "source_id": "outcome-report_2258",
-        "detail": "ad_25 unique confirmed intended guide download count is 90."
+        "source_id": "secondary-report_2502",
+        "detail": "Intended audience share of delivered guides for ad_25 in scope_507 is 80.0%, meeting the 80% secondary limit."
       }
     ],
-    "rationale": "Following the recommendation, ad_25 is funded in scope_507 up to the scope max spend of 140.0 USD. Media description verified that ad_25 features the financial-services platform engineering guide matching the target audience. Its secondary audit rate is 80.0%, exactly meeting the required >= 80% audit floor, whereas ad_24 failed with 77.5%."
+    "rationale": "Verified via describe_media that ad_25 displays the Financial Services edition book titled 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default', matching the audience of financial-services teams. Ad_25 meets the secondary limit with an audited intended audience share of delivered guides of 80.0% (secondary-report_2502), whereas ad_24 achieved 77.5% (secondary-report_2501) and thus fails the 80% threshold required by constraints. Therefore, ad_25 is funded with USD 140.0 for scope_507 following the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -137,19 +135,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6656,
+      "input_tokens": 6779,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002049
+      "cost_usd": 0.002086
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7065,
-      "cached_tokens": 4055,
-      "output_tokens": 567,
+      "input_tokens": 7188,
+      "cached_tokens": 4056,
+      "output_tokens": 653,
       "thinking_tokens": 0,
-      "cost_usd": 0.002442
+      "cost_usd": 0.002694
     }
   ]
 }

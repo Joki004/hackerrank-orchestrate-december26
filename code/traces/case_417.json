@@ -61,7 +61,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_540\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_540\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1136\",\n      \"detail\": \"Delivery for ad_24 in scope_540 with cost per outcome of 4.0 USD and failed guide delivery rate of 8.0%\"\n    },\n    {\n      \"source_id\": \"outcome-report_2368\",\n      \"detail\": \"Confirmed unique confirmed intended guide download outcomes for ad_24 in scope_540\"\n    },\n    {\n      \"source_id\": \"secondary-report_1205\",\n      \"detail\": \"Confirmed failed guide delivery rate report for ad_24 in scope_540 showing 8.0% rate\"\n    }\n  ],\n  \"rationale\": \"Ad 24 earns the next $140 because it has the lowest cost per outcome ($4.00 per unique confirmed intended guide download) among eligible ads in scope 540 while meeting the failed guide delivery rate cap of 8.0%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible scope: scope_540 (United States, eligible: 1). scope_541 is not eligible.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"failed_guide_delivery_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_540\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_540\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2368\",\n      \"detail\": \"Confirmed outcomes for ad_24 in scope_540\"\n    },\n    {\n      \"source_id\": \"secondary-report_1205\",\n      \"detail\": \"Failed guide delivery rate for ad_24 in scope_540 is 8.0%\"\n    }\n  ],\n  \"rationale\": \"Ad ad_24 earns the next $140 because it is the top-ranked passing ad for scope_540 with a cost per outcome of $4.00 and a failed guide delivery rate of 8.0%, which satisfies the <= 8% limit. Media description for ad_24 verified: features Postman's API Platform Engineering guide.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -69,7 +69,18 @@
     }
   ],
   "final_plan": {
-    "constraints": [],
+    "constraints": [
+      {
+        "type": "other",
+        "text": "Eligible scope: scope_540 (United States, eligible: 1). scope_541 is not eligible."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "failed_guide_delivery_rate",
+        "operator": "<=",
+        "value": 8.0
+      }
+    ],
     "allocations": [
       {
         "ad_variant_id": "ad_24",
@@ -107,19 +118,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1136",
-        "detail": "Delivery for ad_24 in scope_540 with cost per outcome of 4.0 USD and failed guide delivery rate of 8.0%"
-      },
-      {
         "source_id": "outcome-report_2368",
-        "detail": "Confirmed unique confirmed intended guide download outcomes for ad_24 in scope_540"
+        "detail": "Confirmed outcomes for ad_24 in scope_540"
       },
       {
         "source_id": "secondary-report_1205",
-        "detail": "Confirmed failed guide delivery rate report for ad_24 in scope_540 showing 8.0% rate"
+        "detail": "Failed guide delivery rate for ad_24 in scope_540 is 8.0%"
       }
     ],
-    "rationale": "Ad 24 earns the next $140 because it has the lowest cost per outcome ($4.00 per unique confirmed intended guide download) among eligible ads in scope 540 while meeting the failed guide delivery rate cap of 8.0%."
+    "rationale": "Ad ad_24 earns the next $140 because it is the top-ranked passing ad for scope_540 with a cost per outcome of $4.00 and a failed guide delivery rate of 8.0%, which satisfies the <= 8% limit. Media description for ad_24 verified: features Postman's API Platform Engineering guide."
   },
   "check_result": {
     "ok": true,
@@ -132,19 +139,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6397,
+      "input_tokens": 6520,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001972
+      "cost_usd": 0.002008
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6802,
-      "cached_tokens": 4054,
-      "output_tokens": 535,
+      "input_tokens": 6925,
+      "cached_tokens": 4055,
+      "output_tokens": 585,
       "thinking_tokens": 0,
-      "cost_usd": 0.002284
+      "cost_usd": 0.002445
     }
   ]
 }

@@ -20,6 +20,8 @@ from agent.tools import calculate as calc  # noqa: E402
 from agent.tools.db import DATASET  # noqa: E402
 from agent.tools.reports import precedence  # noqa: E402
 from agent.fallback import choose_fallback
+from agent.departure import unbacked_reason  # noqa: E402
+from agent.value_terms import question_values  # noqa: E402
 from agent.toolbox import Toolbox, parse_plan  # noqa: E402
 
 COLUMNS = {
@@ -191,7 +193,7 @@ def main():
     ]
     ok &= expect("signed report outranks a later export", max(reports, key=precedence)["report_id"] == "r_1")
 
-    empty = dict(plan, constraints=[], evidence_refs=[], comparisons=[], creative_recommendations=[], allocations=[], unallocated_budget_usd=pack["request"]["budget_usd"])
+    empty = dict(plan, constraints=[{"type": "other", "text": "client asked to hold"}], evidence_refs=[], comparisons=[], creative_recommendations=[], allocations=[], unallocated_budget_usd=pack["request"]["budget_usd"])
     explained = dict(empty, rationale=f"{DEPARTURE} the client asked to hold.")
     box = Toolbox(pack)
     submit = lambda p: box.run("submit_plan", {"plan_json": json.dumps(p)})
@@ -203,6 +205,22 @@ def main():
     ok &= expect("departure is sent back, then accepted only with a stated reason",
                  "error" in first and "error" in same_turn and "error" in unexplained
                  and accepted.get("ok") is True)
+
+    listed = {"constraints": [{"type": "other", "text": "x"}]}
+    why = lambda text: unbacked_reason(dict(listed, rationale=f"{DEPARTURE} {text}"))
+    ok &= expect("a deck credit is not a reason to depart",
+                 why("the latest performance deck explicitly credits ad_1.") is not None)
+    ok &= expect("a cap on one ad is not a reason to depart", why("ad_2 is capped at 70 USD.") is not None)
+    ok &= expect("a pending result is not a reason to depart", why("the edit's result is pending.") is not None)
+    ok &= expect("a placement condition is a reason to depart",
+                 why("the placement requires a storefront. A report is pending.") is None)
+    ok &= expect("a departure needs a listed constraint",
+                 unbacked_reason({"constraints": [], "rationale": f"{DEPARTURE} the client asked."}) is not None)
+
+    stated = {"question": "Signed contribution terms published and effective on 2026-12-15 are $22 per "
+                          "qualifying unit for ad_1 and $25 for ad_2.", "as_of": "2026-12-16"}
+    ok &= expect("value terms are read from the question", question_values(stated) == {"ad_1": 22.0, "ad_2": 25.0})
+    ok &= expect("value terms after as_of are ignored", question_values(dict(stated, as_of="2026-12-14")) == {})
 
     print("\nALL PASS" if ok else "\nSOME TESTS FAILED")
     sys.exit(0 if ok else 1)

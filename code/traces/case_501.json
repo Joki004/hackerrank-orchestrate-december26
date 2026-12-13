@@ -50,12 +50,14 @@
             "comparison_id": "ab-test_501"
           },
           "result": "{\"comparison_id\": \"ab-test_501\", \"reported_on\": \"2026-09-08\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_605\", \"ad_id\": \"ad_63\", \"scope_id\": \"scope_181\", \"spend_usd\": 516.84, \"assignment_method\": \"Arm A drew its control group at random from “Eligible adults exploring their first fantasy football app”. DraftKings ran this ad in designated area A on 2026-08-30.\", \"changed_element\": \"This is the DraftKings control in designated area A. The caption opens with “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the…” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DraftKings control ran on Facebook feed in designated area A on 2026-08-30.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1265\", \"delivery_id\": \"delivery_605\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 336, \"reported_on\": \"2026-08-31\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1266\", \"delivery_id\": \"delivery_605\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 78, \"reported_on\": \"2026-09-02\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_697\", \"delivery_id\": \"delivery_605\", \"metric\": \"install_eligibility_rejection_rate\", \"numerator\": 12, \"denominator\": 328, \"window_days\": 3, \"reported_on\": \"2026-09-09\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 78, \"cost_per_outcome\": 6.63, \"secondary_rate_pct\": 3.66, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_606\", \"ad_id\": \"ad_164\", \"scope_id\": \"scope_181\", \"spend_usd\": 516.84, \"assignment_method\": \"Arm B received a randomized share of “Eligible adults exploring their first fantasy footba"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_63"
+          },
+          "result": "{\"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Vertical layout featuring an orange banner at the top, a central logo for 'BATTLE ROYALE' with a crown icon, and legal text along with DraftKings and NFL logos at the bottom against a textured background.\", \"on_screen_text\": [{\"text\": \"INTRODUCING\", \"position\": \"top\", \"from_top_pct\": 200}, {\"text\": \"BATTLE ROYALE\", \"position\": \"middle\", \"from_top_pct\": 329}, {\"text\": \"GAMBLING PROBLEM? CALL 1-800-GAMBLER\\nor 877-8-HOPENY/text HOPENY (467369)\\n(NY). Help is available for problem gambling.\\nCall (888) 789-7777 or visit ccpg.org (CT).\\n18+ in most eligible states, but age varies by jurisdiction.\\nEligibility restrictions apply. Void where prohibited. See\\nterms at draftkings.com.\", \"position\": \"bottom\", \"from_top_pct\": 622}, {\"text\": \"DRAFT\\nKINGS\", \"position\": \"bottom\", \"from_top_pct\": 634}, {\"text\": \"NFL\\nOfficial Daily Fantasy Partner of the NFL\", \"position\": \"bottom\", \"from_top_pct\": 634}], \"people\": null, \"product\": \"DraftKings Battle Royale\", \"background\": \"Dark textured background with scale-like patterns and an orange bar at the top.\", \"dominant_colours\": [\"black\", \"orange\", \"white\"], \"cta\": null}}"
+        },
         {
           "tool": "describe_media",
           "args": {
@@ -66,24 +68,24 @@
       ]
     },
     {
-      "round": 3,
+      "round": 2,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible first app open following a new install attributed to the ad.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 3.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the single creative edit: adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the existing copy.\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_501\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy.\"\n      ],\n      \"held_fixed\": [\n        \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"\n      ],\n      \"finding\": \"Arm B (ad_164) with the single creative edit achieved a lower cost per eligible attributed first app open ($3.19 vs $6.63) and more qualifying outcomes (162 vs 78) while meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1268\",\n      \"detail\": \"Confirmed eligible attributed first app open count for ad_164 is 162.\"\n    },\n    {\n      \"source_id\": \"secondary-report_698\",\n      \"detail\": \"Confirmed install eligibility rejection rate for ad_164 is 3.74%.\"\n    },\n    {\n      \"source_id\": \"ab-test_501\",\n      \"detail\": \"Analyzed comparison ab-test_501 comparing ad_63 and ad_164.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation and analyzed A/B test ab-test_501, ad_164 with the single creative edit ('Eligible adults can open the fantasy app to see the Battle Royale format.') successfully improved eligible attributed first app opens and reduced cost per outcome from $6.63 to $3.19 while maintaining a 3.74% install eligibility rejection rate (well below the 5.0% limit). We fund ad_164 in scope_181 up to its max spend of $140.0. The creative edit can be claimed and repeated in similar eligible US adult fantasy football audiences on Facebook feed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Scope scope_182 is not eligible\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_eligible_attributed_first_app_open\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 3.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Retain the added opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' which improved eligible attributed first app opens.\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_501\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to ad_164 (Arm B) significantly improved performance compared to the control ad_63 (Arm E/Arm A), reducing cost per eligible attributed first app open from $6.63 to $3.19 while meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_606\",\n      \"detail\": \"ad_164 delivery performance in scope_181\"\n    },\n    {\n      \"source_id\": \"outcome-report_1268\",\n      \"detail\": \"eligible attributed first app opens count for ad_164\"\n    },\n    {\n      \"source_id\": \"secondary-report_698\",\n      \"detail\": \"install eligibility rejection rate for ad_164\"\n    },\n    {\n      \"source_id\": \"ab-test_501\",\n      \"detail\": \"A/B test comparing ad_63 and ad_164\"\n    }\n  ],\n  \"rationale\": \"We verified via describe_media that ad_164 displays the approved DraftKings Battle Royale image. Based on completed A/B test ab-test_501, adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to ad_63 resulted in ad_164 achieving a lower cost per eligible attributed first app open ($3.19 vs $6.63) while successfully meeting the secondary install eligibility rejection rate limit (3.74% <= 5.0%). We can claim that this single creative edit improved performance. We follow the recommendation to allocate the entire budget of USD 140.0 to ad_164 in scope_181.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 4,
+      "round": 3,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible first app open following a new install attributed to the ad.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 3.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the single creative edit: adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the existing copy.\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_501\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added an opening line to the existing ad copy.\"\n      ],\n      \"held_fixed\": [\n        \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"\n      ],\n      \"finding\": \"Arm B (ad_164) with the single creative edit achieved a lower cost per eligible attributed first app open ($3.19 vs $6.63) and more qualifying outcomes (162 vs 78) while meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1268\",\n      \"detail\": \"Confirmed eligible attributed first app open count for ad_164 is 162.\"\n    },\n    {\n      \"source_id\": \"secondary-report_698\",\n      \"detail\": \"Confirmed install eligibility rejection rate for ad_164 is $3.74$ percent.\"\n    },\n    {\n      \"source_id\": \"ab-test_501\",\n      \"detail\": \"Analyzed comparison ab-test_501 comparing ad_63 and ad_164.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation and analyzed A/B test ab-test_501, ad_164 with the single creative edit ('Eligible adults can open the fantasy app to see the Battle Royale format.') successfully improved eligible attributed first app opens and reduced cost per outcome from $6.63 to $3.19 while maintaining a 3.74% install eligibility rejection rate (well below the 5.0% limit). We fund ad_164 in scope_181 up to its max spend of $140.0. The creative edit can be claimed and repeated in similar eligible US adult fantasy football audiences on Facebook feed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Scope scope_182 is not eligible\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_181\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_eligible_attributed_first_app_open\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 3.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Retain the added opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' which improved eligible attributed first app opens.\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_501\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to ad_164 (Arm B) significantly improved performance compared to the control ad_63 (Arm A), reducing cost per eligible attributed first app open from $6.63 to $3.19 while meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_606\",\n      \"detail\": \"ad_164 delivery performance in scope_181\"\n    },\n    {\n      \"source_id\": \"outcome-report_1268\",\n      \"detail\": \"eligible attributed first app opens count for ad_164\"\n    },\n    {\n      \"source_id\": \"secondary-report_698\",\n      \"detail\": \"install eligibility rejection rate for ad_164\"\n    },\n    {\n      \"source_id\": \"ab-test_501\",\n      \"detail\": \"A/B test comparing ad_63 and ad_164\"\n    }\n  ],\n  \"rationale\": \"We verified via describe_media that ad_164 displays the approved DraftKings Battle Royale image. Based on completed A/B test ab-test_501, adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to ad_63 resulted in ad_164 achieving a lower cost per eligible attributed first app open ($3.19 vs $6.63) while successfully meeting the secondary install eligibility rejection rate limit (3.74% <= 5.0%). We can claim that this single creative edit improved performance. We follow the recommendation to allocate the entire budget of USD 140.0 to ad_164 in scope_181.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -94,7 +96,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Count one eligible first app open following a new install attributed to the ad."
+        "text": "Scope scope_182 is not eligible"
       }
     ],
     "allocations": [
@@ -114,7 +116,7 @@
           "scope_id": "scope_181"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_eligible_attributed_first_app_open",
           "value": 3.19,
           "unit": "USD",
           "status": "confirmed"
@@ -133,8 +135,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_164",
-        "element": "ad_copy",
-        "proposed_change": "Keep the single creative edit: adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the existing copy.",
+        "element": "ad copy opening line",
+        "proposed_change": "Retain the added opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' which improved eligible attributed first app opens.",
         "reference": "Eligible adults can open the fantasy app to see the Battle Royale format."
       }
     ],
@@ -147,29 +149,40 @@
           "arm_02"
         ],
         "varied": [
-          "Added an opening line to the existing ad copy."
+          "ad copy opening line"
         ],
         "held_fixed": [
-          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
         ],
-        "finding": "Arm B (ad_164) with the single creative edit achieved a lower cost per eligible attributed first app open ($3.19 vs $6.63) and more qualifying outcomes (162 vs 78) while meeting the secondary limit."
+        "finding": "Adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to ad_164 (Arm B) significantly improved performance compared to the control ad_63 (Arm A), reducing cost per eligible attributed first app open from $6.63 to $3.19 while meeting the secondary limit."
       }
     ],
     "evidence_refs": [
       {
+        "source_id": "delivery_606",
+        "detail": "ad_164 delivery performance in scope_181"
+      },
+      {
         "source_id": "outcome-report_1268",
-        "detail": "Confirmed eligible attributed first app open count for ad_164 is 162."
+        "detail": "eligible attributed first app opens count for ad_164"
       },
       {
         "source_id": "secondary-report_698",
-        "detail": "Confirmed install eligibility rejection rate for ad_164 is $3.74$ percent."
+        "detail": "install eligibility rejection rate for ad_164"
       },
       {
         "source_id": "ab-test_501",
-        "detail": "Analyzed comparison ab-test_501 comparing ad_63 and ad_164."
+        "detail": "A/B test comparing ad_63 and ad_164"
       }
     ],
-    "rationale": "Following the recommendation and analyzed A/B test ab-test_501, ad_164 with the single creative edit ('Eligible adults can open the fantasy app to see the Battle Royale format.') successfully improved eligible attributed first app opens and reduced cost per outcome from $6.63 to $3.19 while maintaining a 3.74% install eligibility rejection rate (well below the 5.0% limit). We fund ad_164 in scope_181 up to its max spend of $140.0. The creative edit can be claimed and repeated in similar eligible US adult fantasy football audiences on Facebook feed."
+    "rationale": "We verified via describe_media that ad_164 displays the approved DraftKings Battle Royale image. Based on completed A/B test ab-test_501, adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to ad_63 resulted in ad_164 achieving a lower cost per eligible attributed first app open ($3.19 vs $6.63) while successfully meeting the secondary install eligibility rejection rate limit (3.74% <= 5.0%). We can claim that this single creative edit improved performance. We follow the recommendation to allocate the entire budget of USD 140.0 to ad_164 in scope_181."
   },
   "check_result": {
     "ok": true,
@@ -182,35 +195,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6174,
+      "input_tokens": 6297,
       "cached_tokens": 0,
-      "output_tokens": 26,
+      "output_tokens": 69,
       "thinking_tokens": 0,
-      "cost_usd": 0.001917
+      "cost_usd": 0.002062
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7223,
-      "cached_tokens": 4056,
-      "output_tokens": 22,
-      "thinking_tokens": 0,
-      "cost_usd": 0.001127
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7661,
-      "cached_tokens": 4053,
-      "output_tokens": 926,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003519
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8605,
+      "input_tokens": 8217,
       "cached_tokens": 6080,
-      "output_tokens": 927,
+      "output_tokens": 988,
       "thinking_tokens": 0,
-      "cost_usd": 0.003257
+      "cost_usd": 0.003293
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9223,
+      "cached_tokens": 6080,
+      "output_tokens": 985,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003588
     }
   ]
 }

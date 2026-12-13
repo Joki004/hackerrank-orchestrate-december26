@@ -5,6 +5,7 @@ from google.genai import types
 
 from agent.checks import check_plan, collect_ids, known_ids
 from agent.config import DEPARTURE, MAX_ROUNDS
+from agent.departure import unbacked_reason
 from agent.recommend import departures
 from agent.tools import calculate as calc
 from agent.tools.ab_tests import get_ab_test
@@ -201,7 +202,9 @@ class Toolbox:
         result = check_plan(plan, self.pack)
         self.check_result = result
         self.last_constraints = plan["constraints"]
-        if result["ok"]:
+        differences = departures(plan, self.pack) if result["ok"] else []
+        unbacked = unbacked_reason(plan) if differences else None
+        if result["ok"] and not unbacked:
             self.last_clean = plan
         if not result["ok"]:
             return _error("; ".join(result["errors"]), "Fix these and call submit_plan again.")
@@ -222,7 +225,6 @@ class Toolbox:
         unsupported = self._unsupported_sources(plan)
         if unsupported and self.round < MAX_ROUNDS:
             return unsupported
-        differences = departures(plan, self.pack)
         # A departure is accepted only on a later round, once the model has read the reply
         # and states its reason. Never on the last round: there's no turn left to answer.
         explained = (self.held_back is not None and self.round > self.held_back[0]
@@ -234,6 +236,12 @@ class Toolbox:
                 "Your allocations differ from the recommendation: " + "; ".join(differences),
                 "Either submit the recommended amounts, or keep yours and add to the rationale a "
                 f"sentence starting '{DEPARTURE}' that cites the reason from the question or evidence.",
+            )
+        if differences and unbacked and self.round < MAX_ROUNDS:
+            return _error(
+                "Your reason for leaving the recommendation is not a constraint: " + unbacked,
+                "Submit the recommended amounts and remove the departure sentence, unless another "
+                "condition listed in constraints rules them out.",
             )
         self.accepted = plan
         return result

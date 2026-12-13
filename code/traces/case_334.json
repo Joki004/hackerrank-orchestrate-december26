@@ -82,9 +82,9 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and campaign-source ads.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_850\"}, \"allocation_usd\": 67.0},\n    {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_851\"}, \"allocation_usd\": 35.0}\n  ],\n  \"unallocated_budget_usd\": 33.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\"scope_id\": \"scope_850\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.15, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\"scope_id\": \"scope_851\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 18.3, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"visual\",\n      \"proposed_change\": \"Keep funding ad_23 as it is credited for confirmed free-gift claims in the performance deck and achieves a lower cost per outcome than ad_21.\",\n      \"reference\": \"Santa Claus with his finger in front of his mouth telling to be quiet\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_3401\", \"detail\": \"Confirmed eligible gift claims for ad_23 in scope_850.\"},\n    {\"source_id\": \"secondary-report_1686\", \"detail\": \"Rejected eligible area claim rate for ad_23 in scope_850.\"},\n    {\"source_id\": \"outcome-report_3403\", \"detail\": \"Confirmed eligible gift claims for ad_23 in scope_851.\"},\n    {\"source_id\": \"secondary-report_1687\", \"detail\": \"Rejected eligible area claim rate for ad_23 in scope_851.\"},\n    {\"source_id\": \"ad-limit_281\", \"detail\": \"Max spend limit for ad_23 in scope_850.\"}\n  ],\n  \"rationale\": \"We fund ad_23 in Greater London (scope_850) up to its ad limit of USD 67.0 and in West Midlands (scope_851) up to its max spend of USD 35.0, following the recommendation. Ad_23 is credited for confirmed free-gift claims and has a better cost per outcome ($6.15 vs $10.76 in scope_850) than ad_21. Both scopes satisfy the secondary metric limit of <= 8.0% rejected eligible area claim rate. Media description of ad_23 verified: vertical medium shot featuring Santa Claus with his finger in front of his mouth telling to be quiet. USD 33.0 remains unallocated because all approved market room for passing ads has been fully utilized.\"\n}"
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Use the available room in each approved market where the delivery-level results support it.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"allocation_usd\":67.0},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"allocation_usd\":35.0}],\"unallocated_budget_usd\":33.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[{\"ad_variant_id\":\"ad_23\",\"element\":\"shushing santa visual and 10s format\",\"proposed_change\":\"Fund ad_23 as credited in the latest performance deck for confirmed free-gift claims\",\"reference\":null}],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"outcome-report_3401\",\"detail\":\"Confirmed 182 free-gift claims for ad_23 in scope_850\"},{\"source_id\":\"secondary-report_1686\",\"detail\":\"Rejected eligible area claim rate 5.26% for ad_23 in scope_850 meeting limit <=8.0%\"},{\"source_id\":\"outcome-report_3403\",\"detail\":\"Confirmed 65 free-gift claims for ad_23 in scope_851\"},{\"source_id\":\"secondary-report_1687\",\"detail\":\"Rejected eligible area claim rate 6.12% for ad_23 in scope_851 meeting limit <=8.0%\"},{\"source_id\":\"ad-limit_281\",\"detail\":\"Placement approval max spend 67.0 USD for ad_23 in scope_850\"}],\"rationale\":\"Departs from the recommendation because the latest performance deck credits ad_23 for confirmed free-gift claims, and both recommended and funded scopes are fully supported by delivery-level results and ad limits. Ad_23 was verified via describe_media to feature Santa Claus with his finger in front of his mouth telling to be quiet on a purple background with white text and a 10-second format. We allocate 67.0 USD to scope_850 and 35.0 USD to scope_851, leaving 33.0 USD unallocated because all approved market room and supported delivery results have been fully utilized within the total budget of 135.0 USD.\"}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
         }
       ]
     },
@@ -92,9 +92,21 @@
       "round": 3,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Use the available room in each approved market where the delivery-level results support it.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"allocation_usd\":67.0},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"allocation_usd\":35.0}],\"unallocated_budget_usd\":33.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[{\"ad_variant_id\":\"ad_23\",\"element\":\"shushing santa visual and 10s format\",\"proposed_change\":\"Fund ad_23 as credited in the latest performance deck for confirmed free-gift claims\",\"reference\":null}],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"outcome-report_3401\",\"detail\":\"Confirmed 182 free-gift claims for ad_23 in scope_850\"},{\"source_id\":\"secondary-report_1686\",\"detail\":\"Rejected eligible area claim rate 5.26% for ad_23 in scope_850 meeting limit <=8.0%\"},{\"source_id\":\"outcome-report_3403\",\"detail\":\"Confirmed 65 free-gift claims for ad_23 in scope_851\"},{\"source_id\":\"secondary-report_1687\",\"detail\":\"Rejected eligible area claim rate 6.12% for ad_23 in scope_851 meeting limit <=8.0%\"},{\"source_id\":\"ad-limit_281\",\"detail\":\"Placement approval max spend 67.0 USD for ad_23 in scope_850\"}],\"rationale\":\"Following the recommendation, we fund ad_23, which is credited in the latest performance deck for confirmed free-gift claims. Ad_23 was verified via describe_media to feature Santa Claus with his finger in front of his mouth telling to be quiet on a purple background with white text and a 10-second format. We allocate 67.0 USD to scope_850 and 35.0 USD to scope_851 using the available room in each approved market where delivery-level results support it. 33.0 USD is left unallocated as all supported capacity and market room are fully utilized.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and campaign-source ads.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_850\"}, \"allocation_usd\": 67.0},\n    {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_851\"}, \"allocation_usd\": 35.0}\n  ],\n  \"unallocated_budget_usd\": 33.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\"scope_id\": \"scope_850\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.15, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\"scope_id\": \"scope_851\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 18.3, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"visual\",\n      \"proposed_change\": \"Keep funding ad_23 as it is credited for confirmed free-gift claims in the performance deck and achieves a lower cost per outcome than ad_21.\",\n      \"reference\": \"Santa Claus with his finger in front of his mouth telling to be quiet\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_3401\", \"detail\": \"Confirmed eligible gift claims for ad_23 in scope_850.\"},\n    {\"source_id\": \"secondary-report_1686\", \"detail\": \"Rejected eligible area claim rate for ad_23 in scope_850.\"},\n    {\"source_id\": \"outcome-report_3403\", \"detail\": \"Confirmed eligible gift claims for ad_23 in scope_851.\"},\n    {\"source_id\": \"secondary-report_1687\", \"detail\": \"Rejected eligible area claim rate for ad_23 in scope_851.\"},\n    {\"source_id\": \"ad-limit_281\", \"detail\": \"Max spend limit for ad_23 in scope_850.\"}\n  ],\n  \"rationale\": \"We fund ad_23 in Greater London (scope_850) up to its ad limit of USD 67.0 and in West Midlands (scope_851) up to its max spend of USD 35.0, following the recommendation. Ad_23 is credited for confirmed free-gift claims and has a better cost per outcome ($6.15 vs $10.76 in scope_850) than ad_21. Both scopes satisfy the secondary metric limit of <= 8.0% rejected eligible area claim rate. Media description of ad_23 verified: vertical medium shot featuring Santa Claus with his finger in front of his mouth telling to be quiet. USD 33.0 remains unallocated because all approved market room for passing ads has been fully utilized.\"\n}"
+            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Use the available room in each approved market where the delivery-level results support it.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"allocation_usd\":67.0},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"allocation_usd\":35.0}],\"unallocated_budget_usd\":33.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[{\"ad_variant_id\":\"ad_23\",\"element\":\"shushing santa visual and 10s format\",\"proposed_change\":\"Fund ad_23 as credited in the latest performance deck for confirmed free-gift claims\",\"reference\":null}],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"outcome-report_3401\",\"detail\":\"Confirmed 182 free-gift claims for ad_23 in scope_850\"},{\"source_id\":\"secondary-report_1686\",\"detail\":\"Rejected eligible area claim rate 5.26% for ad_23 in scope_850 meeting limit <=8.0%\"},{\"source_id\":\"outcome-report_3403\",\"detail\":\"Confirmed 65 free-gift claims for ad_23 in scope_851\"},{\"source_id\":\"secondary-report_1687\",\"detail\":\"Rejected eligible area claim rate 6.12% for ad_23 in scope_851 meeting limit <=8.0%\"},{\"source_id\":\"ad-limit_281\",\"detail\":\"Placement approval max spend 67.0 USD for ad_23 in scope_850\"}],\"rationale\":\"Following the recommendation, we fund ad_23, which is credited in the latest performance deck for confirmed free-gift claims. Ad_23 was verified via describe_media to feature Santa Claus with his finger in front of his mouth telling to be quiet on a purple background with white text and a 10-second format. We allocate 67.0 USD to scope_850 and 35.0 USD to scope_851 using the available room in each approved market where delivery-level results support it. 33.0 USD is left unallocated as all supported capacity and market room are fully utilized.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -105,7 +117,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes and campaign-source ads."
+        "text": "Use the available room in each approved market where the delivery-level results support it."
       }
     ],
     "allocations": [
@@ -172,35 +184,35 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_23",
-        "element": "visual",
-        "proposed_change": "Keep funding ad_23 as it is credited for confirmed free-gift claims in the performance deck and achieves a lower cost per outcome than ad_21.",
-        "reference": "Santa Claus with his finger in front of his mouth telling to be quiet"
+        "element": "shushing santa visual and 10s format",
+        "proposed_change": "Fund ad_23 as credited in the latest performance deck for confirmed free-gift claims",
+        "reference": null
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_3401",
-        "detail": "Confirmed eligible gift claims for ad_23 in scope_850."
+        "detail": "Confirmed 182 free-gift claims for ad_23 in scope_850"
       },
       {
         "source_id": "secondary-report_1686",
-        "detail": "Rejected eligible area claim rate for ad_23 in scope_850."
+        "detail": "Rejected eligible area claim rate 5.26% for ad_23 in scope_850 meeting limit <=8.0%"
       },
       {
         "source_id": "outcome-report_3403",
-        "detail": "Confirmed eligible gift claims for ad_23 in scope_851."
+        "detail": "Confirmed 65 free-gift claims for ad_23 in scope_851"
       },
       {
         "source_id": "secondary-report_1687",
-        "detail": "Rejected eligible area claim rate for ad_23 in scope_851."
+        "detail": "Rejected eligible area claim rate 6.12% for ad_23 in scope_851 meeting limit <=8.0%"
       },
       {
         "source_id": "ad-limit_281",
-        "detail": "Max spend limit for ad_23 in scope_850."
+        "detail": "Placement approval max spend 67.0 USD for ad_23 in scope_850"
       }
     ],
-    "rationale": "We fund ad_23 in Greater London (scope_850) up to its ad limit of USD 67.0 and in West Midlands (scope_851) up to its max spend of USD 35.0, following the recommendation. Ad_23 is credited for confirmed free-gift claims and has a better cost per outcome ($6.15 vs $10.76 in scope_850) than ad_21. Both scopes satisfy the secondary metric limit of <= 8.0% rejected eligible area claim rate. Media description of ad_23 verified: vertical medium shot featuring Santa Claus with his finger in front of his mouth telling to be quiet. USD 33.0 remains unallocated because all approved market room for passing ads has been fully utilized."
+    "rationale": "Following the recommendation, we fund ad_23, which is credited in the latest performance deck for confirmed free-gift claims. Ad_23 was verified via describe_media to feature Santa Claus with his finger in front of his mouth telling to be quiet on a purple background with white text and a 10-second format. We allocate 67.0 USD to scope_850 and 35.0 USD to scope_851 using the available room in each approved market where delivery-level results support it. 33.0 USD is left unallocated as all supported capacity and market room are fully utilized."
   },
   "check_result": {
     "ok": true,
@@ -213,27 +225,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8712,
-      "cached_tokens": 0,
+      "input_tokens": 8835,
+      "cached_tokens": 2034,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002666
+      "cost_usd": 0.002154
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9417,
-      "cached_tokens": 6098,
-      "output_tokens": 923,
+      "input_tokens": 9540,
+      "cached_tokens": 6099,
+      "output_tokens": 737,
       "thinking_tokens": 0,
-      "cost_usd": 0.003486
+      "cost_usd": 0.003058
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10358,
-      "cached_tokens": 8129,
-      "output_tokens": 923,
+      "input_tokens": 10315,
+      "cached_tokens": 8128,
+      "output_tokens": 724,
       "thinking_tokens": 0,
-      "cost_usd": 0.00322
+      "cost_usd": 0.00271
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11057,
+      "cached_tokens": 8125,
+      "output_tokens": 724,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002933
     }
   ]
 }

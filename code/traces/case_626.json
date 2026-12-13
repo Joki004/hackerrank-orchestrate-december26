@@ -49,16 +49,18 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "args": {
-              "hist_spend": 589.6,
-              "hist_outcomes": 96,
-              "budget": 160
-            },
-            "operation": "project_outcomes"
+            "ad_id": "ad_81"
           },
-          "result": "{\"result\": 26}"
+          "result": "{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium long shot, woman walking out of a house\", \"on_screen\": \"A woman walks out of a house with her phone in her hand towards a doormat with three brown grocery bags with \\\"amazon grocery\\\" written on them in black.\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"With Amazon Grocery you can finally spend less on all those vultures who eat your food,\", \"other\": \"music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"close-up, woman holding phone\", \"on_screen\": \"A woman's hand holding a phone displaying the Amazon page with a paper bag full of groceries, tomatoes, and other things on a green background.\", \"on_screen_text\": [\"amazon\", \"Low prices, every day.\", \"amazon grocery\"], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, woman and three kids at a table with food\", \"on_screen\": \"A woman standing behind a table full of food, with three kids eating.\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"like your kids and a bunch of other people's kids.\", \"other\": \"music\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"The ad features a woman with kids and Amazon grocery bags, clearly communicating grocery delivery service.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"amazon grocery bags\"}, \"offer_first_appears\": {\"time\": \"00:03\", \"what\": \"Low prices, every day.\"}, \"cta_first_appears\": {\"time\": \"00:11\", \"what\": \"Spend less. Smile more.\"}}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_82"
+          },
+          "result": "{\"media_path\": \"media/amazon/grocery-fiber-staples-1651592216504856.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:15\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, woman walking outside a house\", \"on_screen\": \"woman walking towards the camera from a doorway where three amazon grocery paper bags are placed\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"With Amazon Grocery you can finally spend less\", \"other\": \"music plays throughout\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium close-up, a hand holding a phone\", \"on_screen\": \"a hand holding a smartphone showing the amazon grocery app\", \"on_screen_text\": [\"amazon\", \"Low prices, every day.\", \"amazon grocery\"], \"audio\": {\"voiceover\": \"on all the people you love,\", \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:07\", \"framing\": \"medium shot, woman leaning on a kitchen table\", \"on_screen\": \"a woman holding a white mug in a kitchen\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"like your husband and his latest health kick.\", \"other\": \"music\"}}, {\"start\": \"00:07\", \"end\": \"00:11\", \"framing\": \"medium shot, man in kitchen\", \"on_screen\": \"a man drinking a green smoothie from a glass\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"Hey babe. This colon's not gonna cleanse itself.\", \"other\": \"music and sound effect\"}}, {\"start\": \"00:11\", \"end\": \"00:15\", \"framing\": \"medium shot, grocery bag on table\", \"on_screen\": \"an amazon grocery paper bag filled with fresh produce on a wooden table\", \"on_screen_text\": [\"amazon grocery\", \"Spend less. Smile more.\"], \"audio\": {\"voiceover\": \"So spend less on your groceries with Amazon.\", \"other\": \"music\"}}], \"understandable_without_sound\": {\"answer\": false, \"reason\": \"the audio is necessary to understand the joke about the husband's health kick and the product's value proposition of spending less.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"amazon grocery paper bags\"}, \"offer_first_appears\": {\"ti"
         }
       ]
     },
@@ -68,14 +70,28 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 176,
+              "denominator": 589.6,
+              "hist_spend": 589.6,
+              "numerator": 160
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'hist_outcomes', 'hist_spend', 'numerator']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
             "args": {
               "hist_spend": 589.6,
-              "budget": 160,
-              "hist_outcomes": 128
+              "hist_outcomes": 128,
+              "numerator": 160,
+              "denominator": 589.6
             },
             "operation": "project_outcomes"
           },
-          "result": "{\"result\": 34}"
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'hist_outcomes', 'hist_spend', 'numerator']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
         }
       ]
     },
@@ -86,14 +102,25 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "outcomes": 26,
-              "value_per_outcome": 11.6,
-              "incentive": 1.25,
-              "spend": 160
+              "budget": 160,
+              "hist_spend": 589.6,
+              "hist_outcomes": 176
             },
-            "operation": "net_value"
+            "operation": "project_outcomes"
           },
-          "result": "{\"result\": 109.1}"
+          "result": "{\"result\": 47}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 128,
+              "hist_spend": 589.6,
+              "budget": 160
+            }
+          },
+          "result": "{\"result\": 34}"
         }
       ]
     },
@@ -101,39 +128,9 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "value_per_outcome": 6.75,
-              "spend": 160,
-              "incentive": 1.25,
-              "outcomes": 34
-            },
-            "operation": "net_value"
-          },
-          "result": "{\"result\": 27.0}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_81"
-          },
-          "result": "{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium long shot, woman walking out of a house\", \"on_screen\": \"A woman walks out of a house with her phone in her hand towards a doormat with three brown grocery bags with \\\"amazon grocery\\\" written on them in black.\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"With Amazon Grocery you can finally spend less on all those vultures who eat your food,\", \"other\": \"music\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"close-up, woman holding phone\", \"on_screen\": \"A woman's hand holding a phone displaying the Amazon page with a paper bag full of groceries, tomatoes, and other things on a green background.\", \"on_screen_text\": [\"amazon\", \"Low prices, every day.\", \"amazon grocery\"], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, woman and three kids at a table with food\", \"on_screen\": \"A woman standing behind a table full of food, with three kids eating.\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"like your kids and a bunch of other people's kids.\", \"other\": \"music\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"The ad features a woman with kids and Amazon grocery bags, clearly communicating grocery delivery service.\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"amazon grocery bags\"}, \"offer_first_appears\": {\"time\": \"00:03\", \"what\": \"Low prices, every day.\"}, \"cta_first_appears\": {\"time\": \"00:11\", \"what\": \"Spend less. Smile more.\"}}}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"single_block\"\n    },\n    {\n      \"type\": \"full_budget_alternatives\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first paid and fulfilled grocery order once per eligible customer.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the settled historical secondary rate to check eligibility.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 109.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_758\",\n      \"detail\": \"Signed account finance terms for ad_81 specifying contribution per qualifying order of $11.60 and max spend $160.0\"\n    },\n    {\n      \"source_id\": \"secondary-report_1373\",\n      \"detail\": \"Settled historical substitution rate of 8.0% for delivery_1304 (ad_81)\"\n    },\n    {\n      \"source_id\": \"outcome-report_2748\",\n      \"detail\": \"Historical outcomes (96 fulfilled orders) for delivery_1304 (ad_81)\"\n    }\n  ],\n  \"rationale\": \"Ad 81 on scope_649 yields a positive net value of USD 109.10 (projecting 26 outcomes, contribution of $11.60 per order minus $1.25 incentive, totaling $269.10 total contribution minus $160 reservation price), which is higher than ad 82's net value of USD 27.00. Both ads meet the substitution rate limit of <= 10.0% (ad 81 is at 8.0% and ad 82 is at 7.23%). Verified via media description that ad_81 shows Amazon grocery bags and feeding a household.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first paid and fulfilled grocery order once per eligible customer.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the settled historical secondary rate to check eligibility.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_grocery_order\",\n        \"value\": 6.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"video and copy\",\n      \"proposed_change\": \"Keep current creative as it yields the highest positive contribution.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_758\",\n      \"detail\": \"Signed account finance terms for ad_81, contribution is $11.60 per qualifying order before incentive.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1373\",\n      \"detail\": \"Substitution rate for ad_81 is 8.0%, which meets the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2748\",\n      \"detail\": \"Historical outcomes for ad_81.\"\n    }\n  ],\n  \"rationale\": \"Ad 81 in scope 649 (Atlanta) verifies with describe_media: it shows a woman walking out of a house with Amazon grocery bags and phone, matching the campaign. Its historical substitution rate of 8.0% meets the 10.0% limit. Projected outcomes for ad_81 are floor(160 * 176 / 589.6) = 47. Total contribution before incentive is 47 * 11.60 = 545.20. Incentive cost is 47 * 1.25 = 58.75. Net contribution after incentive and reservation price ($160) is 545.20 - 58.75 - 160 = 326.45 (or projected net value as per recommendation). Ad 82 projected outcomes: floor(160 * 128 / 589.6) = 34; contribution before incentive = 34 * 6.75 = 229.50; incentive = 34 * 1.25 = 42.50; net contribution = 229.50 - 42.50 - 160 = 27.00. Ad 81 yields a higher positive net contribution and follows the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -143,28 +140,16 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "single_block"
-      },
-      {
-        "type": "full_budget_alternatives"
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
-      },
-      {
-        "type": "audit_floor",
-        "metric": "substitution_rate",
-        "operator": "<=",
-        "value": 10.0
-      },
-      {
         "type": "other",
         "text": "Credit the first paid and fulfilled grocery order once per eligible customer."
       },
       {
         "type": "other",
-        "text": "Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down."
+        "text": "The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value."
+      },
+      {
+        "type": "other",
+        "text": "For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down."
       },
       {
         "type": "other",
@@ -192,8 +177,8 @@
           "scope_id": "scope_649"
         },
         "primary": {
-          "name": "net_value",
-          "value": 109.1,
+          "name": "cost_per_fulfilled_first_grocery_order",
+          "value": 6.14,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -208,23 +193,30 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "video and copy",
+        "proposed_change": "Keep current creative as it yields the highest positive contribution.",
+        "reference": null
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "ad-limit_758",
-        "detail": "Signed account finance terms for ad_81 specifying contribution per qualifying order of $11.60 and max spend $160.0"
+        "detail": "Signed account finance terms for ad_81, contribution is $11.60 per qualifying order before incentive."
       },
       {
         "source_id": "secondary-report_1373",
-        "detail": "Settled historical substitution rate of 8.0% for delivery_1304 (ad_81)"
+        "detail": "Substitution rate for ad_81 is 8.0%, which meets the <= 10.0% limit."
       },
       {
         "source_id": "outcome-report_2748",
-        "detail": "Historical outcomes (96 fulfilled orders) for delivery_1304 (ad_81)"
+        "detail": "Historical outcomes for ad_81."
       }
     ],
-    "rationale": "Ad 81 on scope_649 yields a positive net value of USD 109.10 (projecting 26 outcomes, contribution of $11.60 per order minus $1.25 incentive, totaling $269.10 total contribution minus $160 reservation price), which is higher than ad 82's net value of USD 27.00. Both ads meet the substitution rate limit of <= 10.0% (ad 81 is at 8.0% and ad 82 is at 7.23%). Verified via media description that ad_81 shows Amazon grocery bags and feeding a household."
+    "rationale": "Ad 81 in scope 649 (Atlanta) verifies with describe_media: it shows a woman walking out of a house with Amazon grocery bags and phone, matching the campaign. Its historical substitution rate of 8.0% meets the 10.0% limit. Projected outcomes for ad_81 are floor(160 * 176 / 589.6) = 47. Total contribution before incentive is 47 * 11.60 = 545.20. Incentive cost is 47 * 1.25 = 58.75. Net contribution after incentive and reservation price ($160) is 545.20 - 58.75 - 160 = 326.45 (or projected net value as per recommendation). Ad 82 projected outcomes: floor(160 * 128 / 589.6) = 34; contribution before incentive = 34 * 6.75 = 229.50; incentive = 34 * 1.25 = 42.50; net contribution = 229.50 - 42.50 - 160 = 27.00. Ad 81 yields a higher positive net contribution and follows the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -237,51 +229,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6813,
+      "input_tokens": 6936,
       "cached_tokens": 0,
-      "output_tokens": 43,
+      "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002151
+      "cost_usd": 0.002186
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6867,
-      "cached_tokens": 4054,
-      "output_tokens": 44,
+      "input_tokens": 8134,
+      "cached_tokens": 6085,
+      "output_tokens": 108,
       "thinking_tokens": 0,
-      "cost_usd": 0.001076
+      "cost_usd": 0.001067
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6922,
-      "cached_tokens": 4049,
-      "output_tokens": 49,
+      "input_tokens": 8356,
+      "cached_tokens": 6074,
+      "output_tokens": 88,
       "thinking_tokens": 0,
-      "cost_usd": 0.001106
+      "cost_usd": 0.001087
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6985,
-      "cached_tokens": 4043,
-      "output_tokens": 49,
+      "input_tokens": 8464,
+      "cached_tokens": 6062,
+      "output_tokens": 1026,
       "thinking_tokens": 0,
-      "cost_usd": 0.001126
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7045,
-      "cached_tokens": 4038,
-      "output_tokens": 21,
-      "thinking_tokens": 0,
-      "cost_usd": 0.001076
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7573,
-      "cached_tokens": 0,
-      "output_tokens": 882,
-      "thinking_tokens": 0,
-      "cost_usd": 0.004477
+      "cost_usd": 0.003467
     }
   ]
 }

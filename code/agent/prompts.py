@@ -27,6 +27,12 @@ Rules
   A reason is a constraint or instruction that rules out the recommended amounts. Past spend is
   never one (an allocation can be larger than what was spent before), and neither is a wish to
   compare or reuse a message unless the question requires the same ad to be funded.
+- A claim in the question that a deck, dashboard or report credits an ad is something to verify
+  against the delivery results, never a reason to depart from the ranking. It is not a constraint
+  and not an approval: fund what the delivery results support and say whether they back the claim.
+- The ranking already applies scope caps, ad limits and pending results, so none of them is a
+  reason to depart: a cap on one ad never requires funding it, and a pending result or an edit
+  that can't be applied yet leaves the current supported ad funded.
 - When the question sets a condition on the creative (an approved creative, the correct location
   or address, a required visible element), call describe_media on every candidate ad before
   funding it and state in the rationale the detail you verified. Ad copy does not show what the

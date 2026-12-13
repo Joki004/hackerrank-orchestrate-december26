@@ -66,7 +66,12 @@
             "ad_id": "ad_102"
           },
           "result": "{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two polaroid-style photos showing a CHAGEE drink and its tea base on a textured light grey background, with handwritten descriptive notes pointing to various features and the product name at the bottom.\", \"on_screen_text\": [{\"text\": \"CHAGEE\", \"position\": \"top\", \"from_top_pct\": 72}, {\"text\": \"layered,\\ncreamy,\\nindulgent\", \"position\": \"top\", \"from_top_pct\": 149}, {\"text\": \"silky cap &\\ncocoa dusting\", \"position\": \"top\", \"from_top_pct\": 252}, {\"text\": \"tiramisu Base\", \"position\": \"bottom\", \"from_top_pct\": 756}, {\"text\": \"Da Hong Pao tea\", \"position\": \"bottom\", \"from_top_pct\": 693}, {\"text\": \"tea'ramisu Da Hong Pao\\nMilk tea with Cap\", \"position\": \"bottom\", \"from_top_pct\": 820}], \"people\": null, \"product\": \"tea'ramisu Da Hong Pao Milk tea with Cap from CHAGEE\", \"background\": \"Textured light grey paper background\", \"dominant_colours\": [\"white\", \"brown\", \"orange\", \"beige\"], \"cta\": null}}"
-        },
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
           "tool": "describe_media",
           "args": {
@@ -77,28 +82,12 @@
       ]
     },
     {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 1408,
-              "numerator": 1768
-            }
-          },
-          "result": "{\"result\": 125.57}"
-        }
-      ]
-    },
-    {
       "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2078 as the reference extract for this review.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_tiramisu_drink_order\",\n        \"value\": 3.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"product composition display\",\n      \"proposed_change\": \"Adopt Gong Cha Vietnam's style of showcasing multiple festive/seasonal drink variants together with thematic elements and ingredients in the product image to drive higher user engagement.\",\n      \"reference\": \"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4360\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders and cost per outcome for ad_102 in scope_1164 (delivery_2075).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2128\",\n      \"detail\": \"Confirmed paid pickup cancellation rate for ad_102 in scope_1164 (delivery_2075).\"\n    }\n  ],\n  \"rationale\": \"We cannot directly use Gong Cha Vietnam's metrics (such as interaction rates or funnel starts from delivery_740 or delivery_741) to set an engagement target for our creative test because Gong Cha Vietnam operates in a different market (Vietnam vs US), uses a different platform (Instagram), and tracks different funnel events ('next_step_started') rather than comparable purchase actions under the same measurement window. For fulfilled paid featured-drink orders, ad_102 in scope_1164 yields a confirmed cost per outcome of 3.92 USD with a paid pickup cancellation rate of 4.35%, which successfully meets the secondary limit of <= 8.0%. Funding ad_102 in scope_1164 with the full budget of 135.0 USD makes complete sense as it is the top-performing eligible ad and aligns with the recommendation. From the peer creative (ad_105, media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg), we can borrow the idea of arranging multiple seasonal product variants together with decorative/thematic props to enhance visual appeal.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2078 as the reference extract for this review.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"Product staging and thematic decor\",\n      \"proposed_change\": \"Incorporate seasonal/thematic props around the beverage (like mint leaves and ornaments seen in Gong cha Vietnam's ad) to enhance visual storytelling and engagement.\",\n      \"reference\": \"Light blue tabletop with Christmas decorations like a red paper Christmas tree, shiny red and blue ornaments, chocolate cookies, and fresh mint leaves.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4360\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for delivery_2075 (ad_102).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2128\",\n      \"detail\": \"Confirmed paid pickup cancellation rate for delivery_2075 (ad_102).\"\n    },\n    {\n      \"source_id\": \"delivery_2078\",\n      \"detail\": \"Reference delivery extract used for review.\"\n    }\n  ],\n  \"rationale\": \"We cannot use Gong cha Vietnam (a peer campaign from a different market, region, audience, and measurement window) to set an engagement target for our creative test. For fulfilled paid featured-drink orders, ad_102 achieved a confirmed cost per outcome of $3.92 with a paid pickup cancellation rate of 4.35% (meeting the <=8.0% limit), making continued spend up to the scope cap of $135.0 on scope_1164 fully sensible. Ad_102's media shows product-only framing on a textured light grey paper background with two polaroid-style photos and handwritten notes. Inspired by the peer creative (ad_105), which features a festive tabletop setting with props like a red paper Christmas tree, ornaments, cookies, and fresh mint leaves, we recommend incorporating seasonal or thematic props around the beverage.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -110,7 +99,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2078 as the reference extract for this review.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_tiramisu_drink_order\",\n        \"value\": 3.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"product composition display\",\n      \"proposed_change\": \"Adopt Gong Cha Vietnam's style of showcasing multiple festive/seasonal drink variants together with thematic elements and ingredients in the product image to drive higher user engagement.\",\n      \"reference\": \"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4360\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders and cost per outcome for ad_102 in scope_1164 (delivery_2075).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2128\",\n      \"detail\": \"Confirmed paid pickup cancellation rate for ad_102 in scope_1164 (delivery_2075).\"\n    }\n  ],\n  \"rationale\": \"We cannot directly use Gong Cha Vietnam's metrics (such as interaction rates or funnel starts from delivery_740 or delivery_741) to set an engagement target for our creative test because Gong Cha Vietnam operates in a different market (Vietnam vs US), uses a different platform (Instagram), and tracks different funnel events ('next_step_started') rather than comparable purchase actions under the same measurement window. For fulfilled paid featured-drink orders, ad_102 in scope_1164 yields a confirmed cost per outcome of 3.92 USD with a paid pickup cancellation rate of 4.35%, which successfully meets the secondary limit of <= 8.0%. Funding ad_102 in scope_1164 with the full budget of 135.0 USD makes complete sense as it is the top-performing eligible ad and aligns with the recommendation. From the peer creative (ad_105, media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg), we can borrow the idea of arranging multiple seasonal product variants together with decorative/thematic props to enhance visual appeal.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2078 as the reference extract for this review.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1164\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"Product staging and thematic decor\",\n      \"proposed_change\": \"Incorporate seasonal/thematic props around the beverage (like mint leaves and ornaments seen in Gong cha Vietnam's ad) to enhance visual storytelling and engagement.\",\n      \"reference\": \"Light blue tabletop with Christmas decorations like a red paper Christmas tree, shiny red and blue ornaments, chocolate cookies, and fresh mint leaves.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4360\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for delivery_2075 (ad_102).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2128\",\n      \"detail\": \"Confirmed paid pickup cancellation rate for delivery_2075 (ad_102).\"\n    },\n    {\n      \"source_id\": \"delivery_2078\",\n      \"detail\": \"Reference delivery extract used for review.\"\n    }\n  ],\n  \"rationale\": \"We cannot use Gong cha Vietnam to set an engagement target for the next creative test because it is a peer campaign from a different market, audience, and measurement window. For fulfilled paid featured-drink orders, ad_102 achieved a confirmed cost per outcome of $3.92 with a paid pickup cancellation rate of 4.35% (meeting the <=8.0% limit), making continued client spend up to the scope cap of $135.0 on scope_1164 sensible. Ad_102's media was verified via describe_media showing product-only framing on a textured light grey paper background with polaroid-style photos. Inspired by the peer creative ad_105, which features a styled tabletop setting with props and fresh mint leaves, we recommend incorporating thematic props to enhance visual engagement.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -145,7 +134,7 @@
           "scope_id": "scope_1164"
         },
         "primary": {
-          "name": "cost_per_fulfilled_featured_tiramisu_drink_order",
+          "name": "cost_per_outcome",
           "value": 3.92,
           "unit": "USD",
           "status": "confirmed"
@@ -164,23 +153,27 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_102",
-        "element": "product composition display",
-        "proposed_change": "Adopt Gong Cha Vietnam's style of showcasing multiple festive/seasonal drink variants together with thematic elements and ingredients in the product image to drive higher user engagement.",
-        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+        "element": "Product staging and thematic decor",
+        "proposed_change": "Incorporate seasonal/thematic props around the beverage (like mint leaves and ornaments seen in Gong cha Vietnam's ad) to enhance visual storytelling and engagement.",
+        "reference": "Light blue tabletop with Christmas decorations like a red paper Christmas tree, shiny red and blue ornaments, chocolate cookies, and fresh mint leaves."
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_4360",
-        "detail": "Confirmed fulfilled paid featured tiramisu drink orders and cost per outcome for ad_102 in scope_1164 (delivery_2075)."
+        "detail": "Confirmed fulfilled paid featured tiramisu drink orders for delivery_2075 (ad_102)."
       },
       {
         "source_id": "secondary-report_2128",
-        "detail": "Confirmed paid pickup cancellation rate for ad_102 in scope_1164 (delivery_2075)."
+        "detail": "Confirmed paid pickup cancellation rate for delivery_2075 (ad_102)."
+      },
+      {
+        "source_id": "delivery_2078",
+        "detail": "Reference delivery extract used for review."
       }
     ],
-    "rationale": "We cannot directly use Gong Cha Vietnam's metrics (such as interaction rates or funnel starts from delivery_740 or delivery_741) to set an engagement target for our creative test because Gong Cha Vietnam operates in a different market (Vietnam vs US), uses a different platform (Instagram), and tracks different funnel events ('next_step_started') rather than comparable purchase actions under the same measurement window. For fulfilled paid featured-drink orders, ad_102 in scope_1164 yields a confirmed cost per outcome of 3.92 USD with a paid pickup cancellation rate of 4.35%, which successfully meets the secondary limit of <= 8.0%. Funding ad_102 in scope_1164 with the full budget of 135.0 USD makes complete sense as it is the top-performing eligible ad and aligns with the recommendation. From the peer creative (ad_105, media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg), we can borrow the idea of arranging multiple seasonal product variants together with decorative/thematic props to enhance visual appeal."
+    "rationale": "We cannot use Gong cha Vietnam to set an engagement target for the next creative test because it is a peer campaign from a different market, audience, and measurement window. For fulfilled paid featured-drink orders, ad_102 achieved a confirmed cost per outcome of $3.92 with a paid pickup cancellation rate of 4.35% (meeting the <=8.0% limit), making continued client spend up to the scope cap of $135.0 on scope_1164 sensible. Ad_102's media was verified via describe_media showing product-only framing on a textured light grey paper background with polaroid-style photos. Inspired by the peer creative ad_105, which features a styled tabletop setting with props and fresh mint leaves, we recommend incorporating thematic props to enhance visual engagement."
   },
   "check_result": {
     "ok": true,
@@ -193,35 +186,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8267,
+      "input_tokens": 8390,
       "cached_tokens": 0,
-      "output_tokens": 44,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.00259
+      "cost_usd": 0.002572
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8911,
+      "input_tokens": 8767,
+      "cached_tokens": 6095,
+      "output_tokens": 22,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001039
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9036,
       "cached_tokens": 6090,
-      "output_tokens": 32,
+      "output_tokens": 833,
       "thinking_tokens": 0,
-      "cost_usd": 0.001109
+      "cost_usd": 0.003149
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8958,
-      "cached_tokens": 6084,
-      "output_tokens": 907,
+      "input_tokens": 9887,
+      "cached_tokens": 6088,
+      "output_tokens": 822,
       "thinking_tokens": 0,
-      "cost_usd": 0.003312
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9883,
-      "cached_tokens": 6083,
-      "output_tokens": 907,
-      "thinking_tokens": 0,
-      "cost_usd": 0.00359
+      "cost_usd": 0.003377
     }
   ]
 }

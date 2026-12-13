@@ -52,11 +52,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "check_plan",
           "args": {
-            "ad_id": "ad_131"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_132\"], \"max_usd\": 60.0},\n    {\"type\": \"min_outcomes\", \"value\": 8}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_486\"}, \"allocation_usd\": 60.0}\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\"scope_id\": \"scope_486\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.47, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_2182\", \"detail\": \"Confirmed 10 outcomes for ad_132 in scope_486, exceeding the minimum 8 outcomes requirement.\"},\n    {\"source_id\": \"secondary-report_1124\", \"detail\": \"Confirmed first sandbox publish failure rate of 8.14% for ad_132 in scope_486, meeting the limit of <= 10.0%.\"},\n    {\"source_id\": \"ad-limit_102\", \"detail\": \"Current approved ceiling of USD 60.0 for ad_132 in scope_486.\"}\n  ],\n  \"rationale\": \"We fund ad_132 with USD 60.0 in scope_486, reaching its ad limit. Ad_132 has 10 confirmed outcomes, satisfying the requirement of at least 8 confirmed outcomes before funding, and meets the secondary failure rate limit (8.14% <= 10.0%). Ad_131 is pending outcomes and cannot be funded since it does not have the required 8 confirmed outcomes. The remaining USD 60.0 is left unallocated due to the ad limit on ad_132 and lack of other qualified ads.\"\n}"
           },
-          "result": "{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A vertically oriented shot of a person reclining uncomfortably in a large, modern green armchair, holding a laptop. Large white text and the LinkedIn logo are overlaid on the left side.\", \"on_screen_text\": [{\"text\": \"Cut the\\nbull$pend.\", \"position\": \"middle\", \"from_top_pct\": 37}, {\"text\": \"Linked in\", \"position\": \"middle\", \"from_top_pct\": 59}], \"people\": [\"An East Asian man wearing a red sweater, blue pants, and dress shoes, reclining in a green chair while looking at a laptop.\"], \"product\": \"LinkedIn platform / B2B marketing services\", \"background\": \"An office or modern interior with a light-colored wooden floor and pale walls with windows in the background.\", \"dominant_colours\": [\"green\", \"red\", \"blue\", \"beige\"], \"cta\": null}}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -66,7 +66,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 8 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Current approved ceiling for ad_132 is max_spend_usd 60.0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"Image and ad copy\",\n      \"proposed_change\": \"Keep current creative for ad_132 as it meets all requirements and has 10 confirmed outcomes, exceeding the 8-outcome minimum.\",\n      \"reference\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2182\",\n      \"detail\": \"Confirmed 10 outcomes for ad_132 in scope_486, meeting the requirement of at least 8 confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1124\",\n      \"detail\": \"Confirmed first_sandbox_publish_failure_rate for ad_132 is 8.14%, which meets the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_102\",\n      \"detail\": \"Ad limit restricts ad_132 max spend to 60.0 USD.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_132 in scope_486 with 60.0 USD, following the recommendation. Ad_132 has 10 confirmed outcomes (meeting the requirement of at least 8 confirmed outcomes) and a secondary failure rate of 8.14%, which satisfies the <= 10.0% limit. The ad limit restricts ad_132 spend to 60.0 USD. The remaining $60 of the $120 budget is left unallocated because no other eligible ad capacity or supported ad variant meets the criteria within the scope's remaining limits.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_132\"], \"max_usd\": 60.0},\n    {\"type\": \"min_outcomes\", \"value\": 8}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_486\"}, \"allocation_usd\": 60.0}\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\"scope_id\": \"scope_486\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.47, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_2182\", \"detail\": \"Confirmed 10 outcomes for ad_132 in scope_486, exceeding the minimum 8 outcomes requirement.\"},\n    {\"source_id\": \"secondary-report_1124\", \"detail\": \"Confirmed first sandbox publish failure rate of 8.14% for ad_132 in scope_486, meeting the limit of <= 10.0%.\"},\n    {\"source_id\": \"ad-limit_102\", \"detail\": \"Current approved ceiling of USD 60.0 for ad_132 in scope_486.\"}\n  ],\n  \"rationale\": \"We fund ad_132 with USD 60.0 in scope_486, reaching its ad limit. Ad_132 has 10 confirmed outcomes, satisfying the requirement of at least 8 confirmed outcomes before funding, and meets the secondary failure rate limit (8.14% <= 10.0%). Ad_131 is pending outcomes and cannot be funded since it does not have the required 8 confirmed outcomes. The remaining USD 60.0 is left unallocated due to the ad limit on ad_132 and lack of other qualified ads.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -76,16 +76,15 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Require at least 8 confirmed outcomes before funding an unproven option."
+        "type": "shared_cap",
+        "ads": [
+          "ad_132"
+        ],
+        "max_usd": 60.0
       },
       {
-        "type": "other",
-        "text": "Count each eligible organization once when its first campaign is verified as published in the sandbox."
-      },
-      {
-        "type": "other",
-        "text": "Current approved ceiling for ad_132 is max_spend_usd 60.0."
+        "type": "min_outcomes",
+        "value": 8
       }
     ],
     "allocations": [
@@ -121,30 +120,23 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_132",
-        "element": "Image and ad copy",
-        "proposed_change": "Keep current creative for ad_132 as it meets all requirements and has 10 confirmed outcomes, exceeding the 8-outcome minimum.",
-        "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg"
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_2182",
-        "detail": "Confirmed 10 outcomes for ad_132 in scope_486, meeting the requirement of at least 8 confirmed outcomes."
+        "detail": "Confirmed 10 outcomes for ad_132 in scope_486, exceeding the minimum 8 outcomes requirement."
       },
       {
         "source_id": "secondary-report_1124",
-        "detail": "Confirmed first_sandbox_publish_failure_rate for ad_132 is 8.14%, which meets the <= 10.0% limit."
+        "detail": "Confirmed first sandbox publish failure rate of 8.14% for ad_132 in scope_486, meeting the limit of <= 10.0%."
       },
       {
         "source_id": "ad-limit_102",
-        "detail": "Ad limit restricts ad_132 max spend to 60.0 USD."
+        "detail": "Current approved ceiling of USD 60.0 for ad_132 in scope_486."
       }
     ],
-    "rationale": "We fund ad_132 in scope_486 with 60.0 USD, following the recommendation. Ad_132 has 10 confirmed outcomes (meeting the requirement of at least 8 confirmed outcomes) and a secondary failure rate of 8.14%, which satisfies the <= 10.0% limit. The ad limit restricts ad_132 spend to 60.0 USD. The remaining $60 of the $120 budget is left unallocated because no other eligible ad capacity or supported ad variant meets the criteria within the scope's remaining limits."
+    "rationale": "We fund ad_132 with USD 60.0 in scope_486, reaching its ad limit. Ad_132 has 10 confirmed outcomes, satisfying the requirement of at least 8 confirmed outcomes before funding, and meets the secondary failure rate limit (8.14% <= 10.0%). Ad_131 is pending outcomes and cannot be funded since it does not have the required 8 confirmed outcomes. The remaining USD 60.0 is left unallocated due to the ad limit on ad_132 and lack of other qualified ads."
   },
   "check_result": {
     "ok": true,
@@ -157,27 +149,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5588,
+      "input_tokens": 5711,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.001731
+      "cost_usd": 0.001768
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5882,
-      "cached_tokens": 2023,
-      "output_tokens": 22,
+      "input_tokens": 6005,
+      "cached_tokens": 2024,
+      "output_tokens": 602,
       "thinking_tokens": 0,
-      "cost_usd": 0.001273
+      "cost_usd": 0.00276
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6168,
-      "cached_tokens": 4043,
-      "output_tokens": 846,
+      "input_tokens": 6625,
+      "cached_tokens": 4047,
+      "output_tokens": 602,
       "thinking_tokens": 0,
-      "cost_usd": 0.002874
+      "cost_usd": 0.0024
     }
   ]
 }

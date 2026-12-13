@@ -127,9 +127,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_34"
+          },
+          "result": "{\"media_path\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A high-angle medium shot of a person sitting, holding a dark red smartphone case with camera cutouts and circular design elements on the back. The person is looking down at the phone.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a black blazer, dark shirt, and trousers, holding a phone and looking down at it.\", \"action\": \"holding a smartphone and looking at it\"}], \"product\": {\"name\": \"smartphone case\", \"description\": \"A dark red, matte finish smartphone case with a raised camera module section and three circular decorative indents near the bottom corner.\"}, \"background\": \"Indoor setting, dark surface, neutral backdrop.\", \"dominant_colours\": [\"black\", \"dark red\", \"grey\", \"brown\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Mumbai has one Stack Leatherette buy left before the stock refresh.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_36\", \"scope\": {\"scope_id\": \"scope_119\"}, \"allocation_usd\": 82.0}], \"unallocated_budget_usd\": 49.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_36\", \"scope\": {\"scope_id\": \"scope_119\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_118\", \"detail\": \"ad_36 in scope_119 confirmed cost per outcome and return rate\"}, {\"source_id\": \"outcome-report_236\", \"detail\": \"retained eligible stack case orders count for ad_36 in scope_119\"}, {\"source_id\": \"secondary-report_131\", \"detail\": \"compatible case return rate for ad_36 in scope_119\"}], \"rationale\": \"Mumbai has one Stack Leatherette buy left before the stock refresh. Ad ad_36 in scope_119 is funded with USD 82.0 following the recommendation. Its reviewed return rate is 6.25% (numerator 1, denominator 16). Counting one additional return in the same cohort (numerator becomes 2, denominator remains 16) yields a stressed return rate of 12.5% (2 / 16 = 12.5%). Since 12.5% exceeds the secondary limit of <= 9.0%, this additional return would cause the variant to fail release approval. Unused dollars (USD 49.0) sit in unallocated budget because eligible scope capacity and budget limits were respected.\"}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Mumbai has one Stack Leatherette buy left before the stock refresh.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"allocation_usd\": 82.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_236\",\n      \"detail\": \"Confirmed retained eligible stack case orders for ad_36 in scope_119.\"\n    },\n    {\n      \"source_id\": \"secondary-report_131\",\n      \"detail\": \"Confirmed compatible case return rate for ad_36 in scope_119 (1/16 = 6.25%).\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we fund ad_36 in scope_119 (Mumbai Facebook feed) with USD 82.0 (respecting the scope max spend). Unused dollars (USD 49.0) sit as unallocated budget because scope_119 is capped at USD 82.0 out of the total campaign budget of USD 131.0. Stress-testing ad_36's reviewed return rate by counting one additional return in the same cohort changes the numerator from 1 to 2, making the return rate (2/16 = 12.5%). Since 12.5% exceeds the limit of <= 9.0%, this stress test would mean the variant fails release approval under the secondary limit. Eligible Stack Leatherette orders paid for, fulfilled, and kept after the return window are counted via the retained eligible case order outcome.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Mumbai has one Stack Leatherette buy left before the stock refresh.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_36\", \"scope\": {\"scope_id\": \"scope_119\"}, \"allocation_usd\": 82.0}], \"unallocated_budget_usd\": 49.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_36\", \"scope\": {\"scope_id\": \"scope_119\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_path\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_118\", \"detail\": \"ad_36 in scope_119 confirmed cost per outcome and return rate\"}, {\"source_id\": \"outcome-report_236\", \"detail\": \"retained eligible stack case order count for ad_36 in scope_119\"}, {\"source_id\": \"secondary-report_131\", \"detail\": \"compatible case return rate for ad_36 in scope_119\"}], \"rationale\": \"Mumbai has one Stack Leatherette buy left before the stock refresh. Ad ad_36 in scope_119 is funded with USD 82.0 following the recommendation. Its reviewed return rate is 6.25% (numerator 1, denominator 16). Counting one additional return in the same cohort (numerator becomes 2, denominator remains 16) yields a stressed return rate of 12.5% (2 / 16 = 12.5%). Since 12.5% exceeds the secondary limit of <= 9.0%, this additional return would cause the variant to fail release approval. Unused dollars (USD 49.0) sit in unallocated budget because eligible scope capacity and budget limits were respected.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -141,10 +165,6 @@
       {
         "type": "other",
         "text": "Mumbai has one Stack Leatherette buy left before the stock refresh."
-      },
-      {
-        "type": "other",
-        "text": "Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
       }
     ],
     "allocations": [
@@ -170,7 +190,7 @@
           "status": "confirmed"
         },
         "secondary": {
-          "name": "compatible_case_return_rate",
+          "name": "compatible_case_return_path",
           "value": 6.25,
           "unit": "percent",
           "status": "confirmed",
@@ -184,15 +204,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_118",
+        "detail": "ad_36 in scope_119 confirmed cost per outcome and return rate"
+      },
+      {
         "source_id": "outcome-report_236",
-        "detail": "Confirmed retained eligible stack case orders for ad_36 in scope_119."
+        "detail": "retained eligible stack case order count for ad_36 in scope_119"
       },
       {
         "source_id": "secondary-report_131",
-        "detail": "Confirmed compatible case return rate for ad_36 in scope_119 (1/16 = 6.25%)."
+        "detail": "compatible case return rate for ad_36 in scope_119"
       }
     ],
-    "rationale": "Following the recommendation, we fund ad_36 in scope_119 (Mumbai Facebook feed) with USD 82.0 (respecting the scope max spend). Unused dollars (USD 49.0) sit as unallocated budget because scope_119 is capped at USD 82.0 out of the total campaign budget of USD 131.0. Stress-testing ad_36's reviewed return rate by counting one additional return in the same cohort changes the numerator from 1 to 2, making the return rate (2/16 = 12.5%). Since 12.5% exceeds the limit of <= 9.0%, this stress test would mean the variant fails release approval under the secondary limit. Eligible Stack Leatherette orders paid for, fulfilled, and kept after the return window are counted via the retained eligible case order outcome."
+    "rationale": "Mumbai has one Stack Leatherette buy left before the stock refresh. Ad ad_36 in scope_119 is funded with USD 82.0 following the recommendation. Its reviewed return rate is 6.25% (numerator 1, denominator 16). Counting one additional return in the same cohort (numerator becomes 2, denominator remains 16) yields a stressed return rate of 12.5% (2 / 16 = 12.5%). Since 12.5% exceeds the secondary limit of <= 9.0%, this additional return would cause the variant to fail release approval. Unused dollars (USD 49.0) sit in unallocated budget because eligible scope capacity and budget limits were respected."
   },
   "check_result": {
     "ok": true,
@@ -205,19 +229,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14463,
-      "cached_tokens": 12237,
+      "input_tokens": 14586,
+      "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001087
+      "cost_usd": 0.004428
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14838,
+      "input_tokens": 14961,
       "cached_tokens": 12230,
-      "output_tokens": 685,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002862
+      "cost_usd": 0.001239
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 15232,
+      "cached_tokens": 12223,
+      "output_tokens": 512,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002549
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 15762,
+      "cached_tokens": 12218,
+      "output_tokens": 512,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00271
     }
   ]
 }

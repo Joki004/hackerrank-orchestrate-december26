@@ -51,34 +51,6 @@
             "ad_id": "ad_51"
           },
           "result": "{\"media_path\": \"media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:29\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:02\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"a Calico Critters toy house with a red roof on a table\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\": \"Calico critters\", \"other\": \"music, fairy-like sound effect\"}}, {\"start\": \"00:02\", \"end\": \"00:04\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"the Calico Critters house opening up, showing furniture and toy figures inside\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\": \"Come and see!\", \"other\": \"music\"}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"a girl playing with the toy house\", \"on_screen_text\": [\"Calico Critters\", \"Each set sold separately.\"], \"audio\": {\"voiceover\": \"It's holiday time.\", \"other\": \"music\"}}, {\"start\": \"00:06\", \"end\": \"00:08\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"a girl playing with the toy house\", \"on_screen_text\": [\"Calico Critters\", \"Each set sold separately.\"], \"audio\": {\"voiceover\": \"Everyone is full of joy,\", \"other\": \"music\"}}, {\"start\": \"00:08\", \"end\": \"00:09\", \"framing\": \"close-up, static, eye level\", \"on_screen\": \"hands turning on a light in a doll house\", \"on_screen_text\": [\"Calico Critters\", \"Batteries not included.\"], \"audio\": {\"voiceover\": \"waiting for the party to begin.\", \"other\": \"music\"}}, {\"start\": \"00:09\", \"end\": \"00:11\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"two toy rabbits in front of a toy house door\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\": null, \"other\": \"music\"}}, {\"start\": \"00:11\", \"end\": \"00:13\", \"framing\": \"medium shot, static, eye level\", \"on_screen\": \"toy figures holding presents against a snowy background\", \"on_screen_text\": [\"Calico Critters\"], \"audio\": {\"voiceover\""
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "outcomes": 260,
-              "hist_spend": 921.05,
-              "hist_outcomes": 260,
-              "spend": 125,
-              "value_per_outcome": 18
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "value_per_outcome": 25,
-              "outcomes": 208,
-              "spend": 125,
-              "hist_outcomes": 208,
-              "hist_spend": 921.05
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
         }
       ]
     },
@@ -86,28 +58,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "hist_spend": 921.05,
-              "budget": 125,
-              "hist_outcomes": 260
-            },
-            "operation": "project_outcomes"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 is 4.84%\"\n    },\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed retained eligible playset order count for ad_51\"\n    }\n  ],\n  \"rationale\": \"Ad_51 should lead as recommended, allocating the $125 block to scope_1444. Ad_51 has a signed contribution of $25 per qualifying unit, whereas ad_50 has $18 per qualifying unit. Both meet the late gift delivery rate service limit.\"\n}"
           },
-          "result": "{\"result\": 35}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "hist_outcomes": 208,
-              "budget": 125,
-              "hist_spend": 921.05
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"result\": 28}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -115,64 +70,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "calculate",
-          "args": {
-            "operation": "net_value",
-            "args": {
-              "incentive": 0,
-              "outcomes": 35,
-              "value_per_outcome": 18,
-              "spend": 125
-            }
-          },
-          "result": "{\"result\": 505.0}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "net_value",
-            "args": {
-              "outcomes": 28,
-              "value_per_outcome": 25,
-              "incentive": 0,
-              "spend": 125
-            }
-          },
-          "result": "{\"result\": 575.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"},\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window\"},\n    {\"type\": \"other\", \"text\": \"Signed contribution terms: $18 per qualifying unit for ad_50 and $25 for ad_51\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 575.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2455\",\n      \"detail\": \"delivery_2455 delivered ad_51 with 208 retained eligible playset orders and late gift delivery rate of 4.84% meeting limit\"\n    },\n    {\n      \"source_id\": \"delivery_2454\",\n      \"detail\": \"delivery_2454 delivered ad_50 with 260 retained eligible playset orders and late gift delivery rate of 4.29% meeting limit\"\n    },\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed 208 retained eligible playset orders for ad_51\"\n    },\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate of 4.84% for ad_51\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation did not compute net value using the signed contribution terms. Projecting outcomes for a $125 block from historical delivery performance yields 35 units for ad_50 ($18/unit contribution, net value $505) and 28 units for ad_51 ($25/unit contribution, net value $575). Ad_51 (Country Home playset) yields a higher net value ($575 vs $505) while satisfying the secondary limit (late gift delivery rate of 4.84% <= 8.0%). Therefore, ad_51 should lead and be funded with the $125 block.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"},\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window\"},\n    {\"type\": \"other\", \"text\": \"Signed contribution terms: $18 per qualifying unit for ad_50 and $25 for ad_51\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 575.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2455\",\n      \"detail\": \"delivery_2455 delivered ad_51 with 208 retained eligible playset orders and late gift delivery rate of 4.84% meeting limit\"\n    },\n    {\n      \"source_id\": \"delivery_2454\",\n      \"detail\": \"delivery_2454 delivered ad_50 with 260 retained eligible playset orders and late gift delivery rate of 4.29% meeting limit\"\n    },\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed 208 retained eligible playset orders for ad_51\"\n    },\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate of 4.84% for ad_51\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the recommendation did not compute net value using the signed contribution terms. Projecting outcomes for a $125 block from historical delivery performance yields 35 units for ad_50 ($18/unit contribution, net value $505) and 28 units for ad_51 ($25/unit contribution, net value $575). Ad_51 (Country Home playset) yields a higher net value ($575 vs $505) while satisfying the secondary limit (late gift delivery rate of 4.84% <= 8.0%). Therefore, ad_51 should lead and be funded with the $125 block.\"\n}"
-          },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_51 in scope_1444: recommended USD 0, your plan USD 125\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"},\n    {\"type\": \"other\", \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window\"},\n    {\"type\": \"other\", \"text\": \"Signed contribution terms: $18 per qualifying unit for ad_50 and $25 for ad_51\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 575.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2455\",\n      \"detail\": \"delivery_2455 delivered ad_51 with 208 retained eligible playset orders and late gift delivery rate of 4.84% meeting limit\"\n    },\n    {\n      \"source_id\": \"delivery_2454\",\n      \"detail\": \"delivery_2454 delivered ad_50 with 260 retained eligible playset orders and late gift delivery rate of 4.29% meeting limit\"\n    },\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed 208 retained eligible playset orders for ad_51\"\n    },\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate of 4.84% for ad_51\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because the initial recommendation failed to calculate net value using the published signed contribution terms ($18 for ad_50 and $25 for ad_51). Projecting outcomes for a $125 block from historical delivery performance yields 35 units for ad_50 (net value $505) and 28 units for ad_51 (net value $575). Ad_51 (Country Home playset) yields a higher net value ($575 vs $505) while satisfying the secondary limit (late gift delivery rate of 4.84% <= 8.0%). Therefore, ad_51 should lead and be funded with the $125 block.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Maximize contribution from retained eligible units while preserving service limit\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1444\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 is 4.84%\"\n    },\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"Confirmed retained eligible playset order count for ad_51\"\n    }\n  ],\n  \"rationale\": \"Ad_51 should lead as recommended, allocating the $125 block to scope_1444. Ad_51 has a signed contribution of $25 per qualifying unit, whereas ad_50 has $18 per qualifying unit. Both meet the late gift delivery rate service limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -184,14 +84,6 @@
       {
         "type": "other",
         "text": "Maximize contribution from retained eligible units while preserving service limit"
-      },
-      {
-        "type": "other",
-        "text": "Count paid, fulfilled orders for eligible playsets that customers keep through the return window"
-      },
-      {
-        "type": "other",
-        "text": "Signed contribution terms: $18 per qualifying unit for ad_50 and $25 for ad_51"
       }
     ],
     "allocations": [
@@ -212,9 +104,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 575.0,
+          "value": null,
           "unit": "USD",
-          "status": "projected"
+          "status": "pending"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
@@ -231,23 +123,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2455",
-        "detail": "delivery_2455 delivered ad_51 with 208 retained eligible playset orders and late gift delivery rate of 4.84% meeting limit"
-      },
-      {
-        "source_id": "delivery_2454",
-        "detail": "delivery_2454 delivered ad_50 with 260 retained eligible playset orders and late gift delivery rate of 4.29% meeting limit"
+        "source_id": "secondary-report_2466",
+        "detail": "Confirmed late gift delivery rate for ad_51 is 4.84%"
       },
       {
         "source_id": "outcome-report_5146",
-        "detail": "Confirmed 208 retained eligible playset orders for ad_51"
-      },
-      {
-        "source_id": "secondary-report_2466",
-        "detail": "Confirmed late gift delivery rate of 4.84% for ad_51"
+        "detail": "Confirmed retained eligible playset order count for ad_51"
       }
     ],
-    "rationale": "Departs from the recommendation because the initial recommendation failed to calculate net value using the published signed contribution terms ($18 for ad_50 and $25 for ad_51). Projecting outcomes for a $125 block from historical delivery performance yields 35 units for ad_50 (net value $505) and 28 units for ad_51 (net value $575). Ad_51 (Country Home playset) yields a higher net value ($575 vs $505) while satisfying the secondary limit (late gift delivery rate of 4.84% <= 8.0%). Therefore, ad_51 should lead and be funded with the $125 block."
+    "rationale": "Ad_51 should lead as recommended, allocating the $125 block to scope_1444. Ad_51 has a signed contribution of $25 per qualifying unit, whereas ad_50 has $18 per qualifying unit. Both meet the late gift delivery rate service limit."
   },
   "check_result": {
     "ok": true,
@@ -256,55 +140,31 @@
   },
   "fallback": false,
   "fallback_kind": null,
-  "sent_back_for_departure": true,
+  "sent_back_for_departure": false,
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5650,
+      "input_tokens": 5900,
       "cached_tokens": 0,
-      "output_tokens": 168,
+      "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002115
+      "cost_usd": 0.001875
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8015,
-      "cached_tokens": 4048,
-      "output_tokens": 90,
+      "input_tokens": 8011,
+      "cached_tokens": 4056,
+      "output_tokens": 501,
       "thinking_tokens": 0,
-      "cost_usd": 0.001537
+      "cost_usd": 0.002561
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8125,
-      "cached_tokens": 6060,
-      "output_tokens": 88,
+      "input_tokens": 8530,
+      "cached_tokens": 6081,
+      "output_tokens": 501,
       "thinking_tokens": 0,
-      "cost_usd": 0.001021
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8235,
-      "cached_tokens": 6048,
-      "output_tokens": 780,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002788
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9033,
-      "cached_tokens": 6050,
-      "output_tokens": 780,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003026
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9897,
-      "cached_tokens": 0,
-      "output_tokens": 787,
-      "thinking_tokens": 0,
-      "cost_usd": 0.004937
+      "cost_usd": 0.00217
     }
   ]
 }

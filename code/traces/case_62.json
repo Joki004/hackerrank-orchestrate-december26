@@ -60,10 +60,9 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"}, {\"type\": \"other\", \"text\": \"Ad_135 max spend is 0.0 due to updated operations approval for worker slots (availability is local and cannot be transferred).\"}, {\"type\": \"other\", \"text\": \"Ad_136 max spend is 62.0 due to approved local backup capacity.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_675\"}, \"allocation_usd\": 62.0}], \"unallocated_budget_usd\": 63.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_675\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.34, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_136\", \"element\": \"demo-first-review video and CTA 'Sign Up'\", \"proposed_change\": \"Maintain current approved creative for West Coast deployment.\", \"reference\": null}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_2835\", \"detail\": \"Confirmed outcomes for ad_136 in scope_675\"}, {\"source_id\": \"secondary-report_1415\", \"detail\": \"Confirmed secondary metric failure rate for ad_136 in scope_675\"}, {\"source_id\": \"ad-limit_140\", \"detail\": \"Ad limit max spend USD 62.0 for ad_136 in scope_675\"}, {\"source_id\": \"ad-limit_138\", \"detail\": \"Ad limit max spend USD 0.0 for ad_135 in scope_674\"}], \"rationale\": \"We fund ad_136 in scope_675 (West Coast) up to its approved limit of 62.0 USD, achieving 10.34% on the secondary metric (passing the <= 12.0% limit). Scope_674 (Northeast) is allocated 0.0 USD because ad_135's ad limit is 0.0 due to updated operations approval for worker slots. Total allocations equal 62.0 USD, leaving 63.0 USD unallocated from the total budget of 125.0 USD because of capacity and ad limits.\"}}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"},\n    {\"type\": \"other\", \"text\": \"Ad limit for ad_135 in scope_674 is 0.0 USD due to updated operations approval for worker slots.\"},\n    {\"type\": \"other\", \"text\": \"Ad limit for ad_136 in scope_675 is 62.0 USD.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2835\",\n      \"detail\": \"Confirmed outcomes and spend for ad_136 in scope_675 giving cost per outcome of 5.59 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1415\",\n      \"detail\": \"Confirmed first_exercise_test_failure_rate of 10.34 percent for ad_136 in scope_675, meeting the <=12.0 limit.\"\n    },\n    {\n      \"source_id\": \"limit_id:ad-limit_140\",\n      \"detail\": \"Ad limit of 62.0 USD for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"limit_id:ad-limit_138\",\n      \"detail\": \"Ad limit of 0.0 USD for ad_135 in scope_674.\"\n    }\n  ],\n  \"rationale\": \"We fund scope_675 with ad_136 up to its ad limit of 62.0 USD because its secondary failure rate of 10.34% meets the limit of <=12.0% and has confirmed outcomes. Scope_674 has an ad limit of 0.0 USD due to updated operations approval for worker slots and cannot be funded. This follows the recommendation. The remaining 63.0 USD of the 125.0 USD total budget is left unallocated because no additional supported ad capacity remains. Creative inspection of ad_136 via describe_media shows a video featuring a man talking about running multiple agents and demos of their work.\"\n}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
-          "note": "Ignored 1 characters after the plan JSON: '}'"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": [\"Cited source 'limit_id:ad-limit_140' is not in the evidence pack\", \"Cited source 'limit_id:ad-limit_138' is not in the evidence pack\"]}"
         }
       ]
     },
@@ -71,12 +70,23 @@
       "round": 3,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"},\n    {\"type\": \"other\", \"text\": \"Ad limit for ad_135 in scope_674 is 0.0 USD due to updated operations approval for worker slots.\"},\n    {\"type\": \"other\", \"text\": \"Ad limit for ad_136 in scope_675 is 62.0 USD.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2835\",\n      \"detail\": \"Confirmed outcomes and spend for ad_136 in scope_675 giving cost per outcome of 5.59 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1415\",\n      \"detail\": \"Confirmed first_exercise_test_failure_rate of 10.34 percent for ad_136 in scope_675, meeting the <=12.0 limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_140\",\n      \"detail\": \"Ad limit of 62.0 USD for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"ad-limit_138\",\n      \"detail\": \"Ad limit of 0.0 USD for ad_135 in scope_674.\"\n    }\n  ],\n  \"rationale\": \"We fund scope_675 with ad_136 up to its ad limit of 62.0 USD because its secondary failure rate of 10.34% meets the limit of <=12.0% and has confirmed outcomes. Scope_674 has an ad limit of 0.0 USD due to updated operations approval for worker slots and cannot be funded. This follows the recommendation. The remaining 63.0 USD of the 125.0 USD total budget is left unallocated because no additional supported ad capacity remains. Creative inspection of ad_136 via describe_media shows a video featuring a man talking about running multiple agents and demos of their work.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"}, {\"type\": \"other\", \"text\": \"Ad_135 max spend is 0.0 due to updated operations approval for worker slots (availability is local and cannot be transferred).\"}, {\"type\": \"other\", \"text\": \"Ad_136 max spend is 62.0 due to approved local backup capacity.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_675\"}, \"allocation_usd\": 62.0}], \"unallocated_budget_usd\": 63.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_675\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.34, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_136\", \"element\": \"demo-first-review video and CTA 'Sign Up'\", \"proposed_change\": \"Maintain current approved creative for West Coast deployment.\", \"reference\": null}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_2835\", \"detail\": \"Confirmed outcomes for ad_136 in scope_675\"}, {\"source_id\": \"secondary-report_1415\", \"detail\": \"Confirmed secondary metric failure rate for ad_136 in scope_675\"}, {\"source_id\": \"ad-limit_140\", \"detail\": \"Ad limit max spend USD 62.0 for ad_136 in scope_675\"}, {\"source_id\": \"ad-limit_138\", \"detail\": \"Ad limit max spend USD 0.0 for ad_135 in scope_674\"}], \"rationale\": \"We fund ad_136 in scope_675 (West Coast) up to its approved limit of 62.0 USD, achieving 10.34% on the secondary metric (passing the <= 12.0% limit). Scope_674 (Northeast) is allocated 0.0 USD because ad_135's ad limit is 0.0 due to updated operations approval for worker slots. Total allocations equal 62.0 USD, leaving 63.0 USD unallocated from the total budget of 125.0 USD because of capacity and ad limits.\"}}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"},\n    {\"type\": \"other\", \"text\": \"Ad limit for ad_135 in scope_674 is 0.0 USD due to updated operations approval for worker slots.\"},\n    {\"type\": \"other\", \"text\": \"Ad limit for ad_136 in scope_675 is 62.0 USD.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2835\",\n      \"detail\": \"Confirmed outcomes and spend for ad_136 in scope_675 giving cost per outcome of 5.59 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1415\",\n      \"detail\": \"Confirmed first_exercise_test_failure_rate of 10.34 percent for ad_136 in scope_675, meeting the <=12.0 limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_140\",\n      \"detail\": \"Ad limit of 62.0 USD for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"ad-limit_138\",\n      \"detail\": \"Ad limit of 0.0 USD for ad_135 in scope_674.\"\n    }\n  ],\n  \"rationale\": \"We fund scope_675 with ad_136 up to its ad limit of 62.0 USD because its secondary failure rate of 10.34% meets the limit of <=12.0% and has confirmed outcomes. Scope_674 has an ad limit of 0.0 USD due to updated operations approval for worker slots and cannot be funded. This follows the recommendation. The remaining 63.0 USD of the 125.0 USD total budget is left unallocated because no additional supported ad capacity remains. Creative inspection of ad_136 via describe_media shows a video featuring a man talking about running multiple agents and demos of their work.\"\n}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
-          "note": "Ignored 1 characters after the plan JSON: '}'"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     }
@@ -89,11 +99,11 @@
       },
       {
         "type": "other",
-        "text": "Ad_135 max spend is 0.0 due to updated operations approval for worker slots (availability is local and cannot be transferred)."
+        "text": "Ad limit for ad_135 in scope_674 is 0.0 USD due to updated operations approval for worker slots."
       },
       {
         "type": "other",
-        "text": "Ad_136 max spend is 62.0 due to approved local backup capacity."
+        "text": "Ad limit for ad_136 in scope_675 is 62.0 USD."
       }
     ],
     "allocations": [
@@ -129,34 +139,27 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_136",
-        "element": "demo-first-review video and CTA 'Sign Up'",
-        "proposed_change": "Maintain current approved creative for West Coast deployment.",
-        "reference": null
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_2835",
-        "detail": "Confirmed outcomes for ad_136 in scope_675"
+        "detail": "Confirmed outcomes and spend for ad_136 in scope_675 giving cost per outcome of 5.59 USD."
       },
       {
         "source_id": "secondary-report_1415",
-        "detail": "Confirmed secondary metric failure rate for ad_136 in scope_675"
+        "detail": "Confirmed first_exercise_test_failure_rate of 10.34 percent for ad_136 in scope_675, meeting the <=12.0 limit."
       },
       {
         "source_id": "ad-limit_140",
-        "detail": "Ad limit max spend USD 62.0 for ad_136 in scope_675"
+        "detail": "Ad limit of 62.0 USD for ad_136 in scope_675."
       },
       {
         "source_id": "ad-limit_138",
-        "detail": "Ad limit max spend USD 0.0 for ad_135 in scope_674"
+        "detail": "Ad limit of 0.0 USD for ad_135 in scope_674."
       }
     ],
-    "rationale": "We fund ad_136 in scope_675 (West Coast) up to its approved limit of 62.0 USD, achieving 10.34% on the secondary metric (passing the <= 12.0% limit). Scope_674 (Northeast) is allocated 0.0 USD because ad_135's ad limit is 0.0 due to updated operations approval for worker slots. Total allocations equal 62.0 USD, leaving 63.0 USD unallocated from the total budget of 125.0 USD because of capacity and ad limits."
+    "rationale": "We fund scope_675 with ad_136 up to its ad limit of 62.0 USD because its secondary failure rate of 10.34% meets the limit of <=12.0% and has confirmed outcomes. Scope_674 has an ad limit of 0.0 USD due to updated operations approval for worker slots and cannot be funded. This follows the recommendation. The remaining 63.0 USD of the 125.0 USD total budget is left unallocated because no additional supported ad capacity remains. Creative inspection of ad_136 via describe_media shows a video featuring a man talking about running multiple agents and demos of their work."
   },
   "check_result": {
     "ok": true,
@@ -169,27 +172,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6232,
+      "input_tokens": 6355,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.001925
+      "cost_usd": 0.001962
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6998,
+      "input_tokens": 7121,
+      "cached_tokens": 4056,
+      "output_tokens": 815,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003079
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8001,
       "cached_tokens": 4055,
-      "output_tokens": 664,
+      "output_tokens": 807,
       "thinking_tokens": 0,
-      "cost_usd": 0.002665
+      "cost_usd": 0.003323
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7680,
-      "cached_tokens": 4053,
-      "output_tokens": 664,
+      "input_tokens": 8826,
+      "cached_tokens": 6081,
+      "output_tokens": 807,
       "thinking_tokens": 0,
-      "cost_usd": 0.00287
+      "cost_usd": 0.003023
     }
   ]
 }

@@ -99,7 +99,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"California has one Air Monarch IV placement under a retailer inventory reservation.\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_219\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Update ad copy to test a new call-out while preserving the approved white SKU presentation showing a light upper and contrasting Swoosh.\",\n      \"reference\": \"See available sizes for the Nike Air Monarch IV before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_78\",\n      \"arms\": [\n        \"arm_01 (ad_218)\",\n        \"arm_02 (ad_219)\"\n      ],\n      \"varied\": [\n        \"shoe color presentation / SKU display (black SKU vs white SKU)\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Arm 02 (ad_219, white SKU) achieved 93 retained eligible orders at $5.57 per outcome with a 7.02% return rate, outperforming Arm 01 (ad_218, black SKU) which achieved 69 outcomes at $7.51 per outcome with a 7.14% return rate. Both met the return rate limit of <= 10.0%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: ad_219 with existing copy\",\n        \"Variant: ad_219 with revised ad copy focusing on everyday comfort\"\n      ],\n      \"varied\": [\n        \"ad copy line\"\n      ],\n      \"held_fixed\": [\n        \"approved white SKU image presentation (light upper and contrasting Swoosh)\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"If the variant achieves a lower cost per retained eligible Air Monarch IV order while maintaining an eligible return rate <= 10.0%, roll out the new ad copy.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5270\",\n      \"detail\": \"Confirmed 93 final retained eligible Air Monarch IV orders for delivery_1992 (ad_219).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2056\",\n      \"detail\": \"Confirmed 7.02% eligible return rate for delivery_1992 (ad_219).\"\n    },\n    {\n      \"source_id\": \"ad-limit_927\",\n      \"detail\": \"Signed trafficking handoff confirming ad_219 (white SKU display, light upper and contrasting Swoosh) is the only approved presentation for California placement.\"\n    },\n    {\n      \"source_id\": \"ab-test_78\",\n      \"detail\": \"Completed test comparing ad_218 and ad_219 in scope_1104.\"\n    }\n  ],\n  \"rationale\": \"California has one Air Monarch IV placement under a retailer inventory reservation. Checking the media as served confirms ad_219 shows a white Nike Air Monarch sneaker with navy blue accents and swoosh (light upper and contrasting Swoosh), satisfying the signed trafficking handoff (ad-limit_927). The completed A/B test (ab-test_78) shows ad_219 (arm_02) outperformed ad_218 (arm_01) with a lower cost per outcome ($5.57 vs $7.51) and 93 retained eligible orders while meeting the <= 10.0% return rate limit (7.02%). Following the recommendation, the full $125.00 budget is allocated to ad_219 in scope_1104. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved white SKU presentation fixed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"California has one Air Monarch IV placement under a retailer inventory reservation.\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_219\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_air_monarch_iv_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"Ad copy\",\n      \"proposed_change\": \"Update ad copy to emphasize free shipping or expedited sizing availability while keeping the approved white SKU image (light upper and contrasting Swoosh).\",\n      \"reference\": \"See available sizes for the Nike Air Monarch IV before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_78\",\n      \"arms\": [\n        \"ad_218\",\n        \"ad_219\"\n      ],\n      \"varied\": [\n        \"Ad creative (ad_218 shows the black SKU media/nike/air-monarch-work-3422506447952881.jpg; ad_219 shows the white SKU media/nike/air-monarch-on-and-off-field-1362780035846833.jpg with light upper and contrasting Swoosh)\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Delivery dates\",\n        \"Qualifying cohort\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"Arm 02 (ad_219, white SKU) achieved 93 retained eligible Air Monarch IV orders at a cost per outcome of USD 5.57 and a return rate of 7.02%. Arm 01 (ad_218, black SKU) achieved 69 retained orders at USD 7.51 per outcome and a return rate of 7.14%. Both arms met the return rate limit <= 10.0%. ad_219 outperformed ad_218.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Baseline ad_219\",\n        \"Test ad variant\"\n      ],\n      \"varied\": [\n        \"Ad copy text variant focusing on sizing/availability details\"\n      ],\n      \"held_fixed\": [\n        \"Currently approved cue\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\",\n        \"Approved white SKU image presentation (light upper and contrasting Swoosh)\"\n      ],\n      \"decision_rule\": \"Switch to the test variant if it achieves a lower cost per retained Air Monarch IV order than ad_219 while keeping the return rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_927\",\n      \"detail\": \"Signed trafficking handoff confirming ad_219 (white SKU display) is the only approved presentation for this placement, requiring a light upper and contrasting Swoosh.\"\n    },\n    {\n      \"source_id\": \"delivery_1992\",\n      \"detail\": \"Delivery record and computed metrics for ad_219 showing cost per outcome of USD 5.57 and return rate of 7.02% (meets_limit true).\"\n    },\n    {\n      \"source_id\": \"delivery_1993\",\n      \"detail\": \"Delivery record and computed metrics for ad_218 showing cost per outcome of USD 7.51 and return rate of 7.14% (meets_limit true).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5270\",\n      \"detail\": \"Confirmed final attributed outcome count of 93 retained eligible Air Monarch IV orders for ad_219.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5271\",\n      \"detail\": \"Confirmed final attributed outcome count of 69 retained eligible Air Monarch IV orders for ad_218.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2056\",\n      \"detail\": \"Confirmed secondary return rate report for ad_219 showing 7.02% (28 / 399).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2057\",\n      \"detail\": \"Confirmed secondary return rate report for ad_218 showing 7.14% (23 / 322).\"\n    }\n  ],\n  \"rationale\": \"California has one Air Monarch IV placement under a retailer inventory reservation in scope_1104. Matching the current handoff (ad-limit_927) to the actual shoe still verifies that ad_219 is the approved white SKU display (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) showing a light upper and contrasting Swoosh, whereas ad_218 showed the black SKU. The completed A/B test (ab-test_78) compared ad_218 (black SKU) and ad_219 (white SKU): ad_219 achieved 93 retained orders at USD 5.57 per outcome with a 7.02% return rate, while ad_218 achieved 69 retained orders at USD 7.51 per outcome with a 7.14% return rate. Both met the secondary limit <= 10.0%. Following the recommendation, we allocate the full USD 125.0 budget to ad_219 in scope_1104. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved white SKU presentation fixed while testing copy variations.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -111,7 +111,19 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"California has one Air Monarch IV placement under a retailer inventory reservation.\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_219\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Update ad copy to test a new call-out while preserving the approved white SKU presentation showing a light upper and contrasting Swoosh.\",\n      \"reference\": \"See available sizes for the Nike Air Monarch IV before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_78\",\n      \"arms\": [\n        \"arm_01 (ad_218)\",\n        \"arm_02 (ad_219)\"\n      ],\n      \"varied\": [\n        \"shoe color presentation / SKU display (black SKU vs white SKU)\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Arm 02 (ad_219, white SKU) achieved 93 retained eligible orders at $5.57 per outcome with a 7.02% return rate, outperforming Arm 01 (ad_218, black SKU) which achieved 69 outcomes at $7.51 per outcome with a 7.14% return rate. Both met the return rate limit of <= 10.0%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: ad_219 with existing copy\",\n        \"Variant: ad_219 with revised ad copy focusing on everyday comfort\"\n      ],\n      \"varied\": [\n        \"ad copy line\"\n      ],\n      \"held_fixed\": [\n        \"approved white SKU image presentation (light upper and contrasting Swoosh)\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"If the variant achieves a lower cost per retained eligible Air Monarch IV order while maintaining an eligible return rate <= 10.0%, roll out the new ad copy.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5270\",\n      \"detail\": \"Confirmed 93 final retained eligible Air Monarch IV orders for delivery_1992 (ad_219).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2056\",\n      \"detail\": \"Confirmed 7.02% eligible return rate for delivery_1992 (ad_219).\"\n    },\n    {\n      \"source_id\": \"ad-limit_927\",\n      \"detail\": \"Signed trafficking handoff confirming ad_219 (white SKU display, light upper and contrasting Swoosh) is the only approved presentation for California placement.\"\n    },\n    {\n      \"source_id\": \"ab-test_78\",\n      \"detail\": \"Completed test comparing ad_218 and ad_219 in scope_1104.\"\n    }\n  ],\n  \"rationale\": \"California has one Air Monarch IV placement under a retailer inventory reservation. Checking the media as served confirms ad_219 shows a white Nike Air Monarch sneaker with navy blue accents and swoosh (light upper and contrasting Swoosh), satisfying the signed trafficking handoff (ad-limit_927). The completed A/B test (ab-test_78) shows ad_219 (arm_02) outperformed ad_218 (arm_01) with a lower cost per outcome ($5.57 vs $7.51) and 93 retained eligible orders while meeting the <= 10.0% return rate limit (7.02%). Following the recommendation, the full $125.00 budget is allocated to ad_219 in scope_1104. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved white SKU presentation fixed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"California has one Air Monarch IV placement under a retailer inventory reservation.\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_219\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_air_monarch_iv_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"Ad copy\",\n      \"proposed_change\": \"Update ad copy to emphasize free shipping or expedited sizing availability while keeping the approved white SKU image (light upper and contrasting Swoosh).\",\n      \"reference\": \"See available sizes for the Nike Air Monarch IV before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_78\",\n      \"arms\": [\n        \"ad_218\",\n        \"ad_219\"\n      ],\n      \"varied\": [\n        \"Ad creative (ad_218 shows the black SKU media/nike/air-monarch-work-3422506447952881.jpg; ad_219 shows the white SKU media/nike/air-monarch-on-and-off-field-1362780035846833.jpg with light upper and contrasting Swoosh)\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Delivery dates\",\n        \"Qualifying cohort\",\n        \"Offer\",\n        ><Destination></Destination>\n        \"Destination\"\n      ],\n      \"finding\": \"Arm 02 (ad_219, white SKU) achieved 93 retained eligible Air Monarch IV orders at a cost per outcome of USD 5.57 and a return rate of 7.02%. Arm 01 (ad_218, black SKU) achieved 69 retained orders at USD 7.51 per outcome and a return rate of 7.14%. Both arms met the return rate limit <= 10.0%. ad_219 outperformed ad_218.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Baseline ad_219\",\n        \"Test ad variant\"\n      ],\n      \"varied\": [\n        \"Ad copy text variant focusing on sizing/availability details\"\n      ],\n      \"held_fixed\": [\n        \"Currently approved cue\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\",\n        \"Approved white SKU image presentation (light upper and contrasting Swoosh)\"\n      ],\n      \"decision_rule\": \"Switch to the test variant if it achieves a lower cost per retained Air Monarch IV order than ad_219 while keeping the return rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_927\",\n      \"detail\": \"Signed trafficking handoff confirming ad_219 (white SKU display) is the only approved presentation for this placement, requiring a light upper and contrasting Swoosh.\"\n    },\n    {\n      \"source_id\": \"delivery_1992\",\n      \"detail\": \"Delivery record and computed metrics for ad_219 showing cost per outcome of USD 5.57 and return rate of 7.02% (meets_limit true).\"\n    },\n    {\n      \"source_id\": \"delivery_1993\",\n      \"detail\": \"Delivery record and computed metrics for ad_218 showing cost per outcome of USD 7.51 and return rate of 7.14% (meets_limit true).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5270\",\n      \"detail\": \"Confirmed final attributed outcome count of 93 retained eligible Air Monarch IV orders for ad_219.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5271\",\n      \"detail\": \"Confirmed final attributed outcome count of 69 retained eligible Air Monarch IV orders for ad_218.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2056\",\n      \"detail\": \"Confirmed secondary return rate report for ad_219 showing 7.02% (28 / 399).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2057\",\n      \"detail\": \"Confirmed secondary return rate report for ad_218 showing 7.14% (23 / 322).\"\n    }\n  ],\n  \"rationale\": \"California has one Air Monarch IV placement under a retailer inventory reservation in scope_1104. Matching the current handoff (ad-limit_927) to the actual shoe still verifies that ad_219 is the approved white SKU display (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) showing a light upper and contrasting Swoosh, whereas ad_218 showed the black SKU. The completed A/B test (ab-test_78) compared ad_218 (black SKU) and ad_219 (white SKU): ad_219 achieved 93 retained orders at USD 5.57 per outcome with a 7.02% return rate, while ad_218 achieved 69 retained orders at USD 7.51 per outcome with a 7.14% return rate. Both met the secondary limit <= 10.0%. Following the recommendation, we allocate the full USD 125.0 budget to ad_219 in scope_1104. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved white SKU presentation fixed while testing copy variations.\"\n}"
+          },
+          "result": "{\"error\": \"plan_json is not valid JSON: Expecting value: line 80 column 9 (char 2069)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"California has one Air Monarch IV placement under a retailer inventory reservation.\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_219\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_air_monarch_iv_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"Ad copy\",\n      \"proposed_change\": \"Update ad copy to emphasize free shipping or expedited sizing availability while keeping the approved white SKU image (light upper and contrasting Swoosh).\",\n      \"reference\": \"See available sizes for the Nike Air Monarch IV before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_78\",\n      \"arms\": [\n        \"ad_218\",\n        \"ad_219\"\n      ],\n      \"varied\": [\n        \"Ad creative (ad_218 shows the black SKU media/nike/air-monarch-work-3422506447952881.jpg; ad_219 shows the white SKU media/nike/air-monarch-on-and-off-field-1362780035846833.jpg with light upper and contrasting Swoosh)\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Delivery dates\",\n        \"Qualifying cohort\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"Arm 02 (ad_219, white SKU) achieved 93 retained eligible Air Monarch IV orders at a cost per outcome of USD 5.57 and a return rate of 7.02%. Arm 01 (ad_218, black SKU) achieved 69 retained orders at USD 7.51 per outcome and a return rate of 7.14%. Both arms met the return rate limit <= 10.0%. ad_219 outperformed ad_218.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Baseline ad_219\",\n        \"Test ad variant\"\n      ],\n      \"varied\": [\n        \"Ad copy text variant focusing on sizing/availability details\"\n      ],\n      \"held_fixed\": [\n        \"Currently approved cue\",\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\",\n        \"Approved white SKU image presentation (light upper and contrasting Swoosh)\"\n      ],\n      \"decision_rule\": \"Switch to the test variant if it achieves a lower cost per retained Air Monarch IV order than ad_219 while keeping the return rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_927\",\n      \"detail\": \"Signed trafficking handoff confirming ad_219 (white SKU display) is the only approved presentation for this placement, requiring a light upper and contrasting Swoosh.\"\n    },\n    {\n      \"source_id\": \"delivery_1992\",\n      \"detail\": \"Delivery record and computed metrics for ad_219 showing cost per outcome of USD 5.57 and return rate of 7.02% (meets_limit true).\"\n    },\n    {\n      \"source_id\": \"delivery_1993\",\n      \"detail\": \"Delivery record and computed metrics for ad_218 showing cost per outcome of USD 7.51 and return rate of 7.14% (meets_limit true).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5270\",\n      \"detail\": \"Confirmed final attributed outcome count of 93 retained eligible Air Monarch IV orders for ad_219.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5271\",\n      \"detail\": \"Confirmed final attributed outcome count of 69 retained eligible Air Monarch IV orders for ad_218.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2056\",\n      \"detail\": \"Confirmed secondary return rate report for ad_219 showing 7.02% (28 / 399).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2057\",\n      \"detail\": \"Confirmed secondary return rate report for ad_218 showing 7.14% (23 / 322).\"\n    }\n  ],\n  \"rationale\": \"California has one Air Monarch IV placement under a retailer inventory reservation in scope_1104. Matching the current handoff (ad-limit_927) to the actual shoe still verifies that ad_219 is the approved white SKU display (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) showing a light upper and contrasting Swoosh, whereas ad_218 showed the black SKU. The completed A/B test (ab-test_78) compared ad_218 (black SKU) and ad_219 (white SKU): ad_219 achieved 93 retained orders at USD 5.57 per outcome with a 7.02% return rate, while ad_218 achieved 69 retained orders at USD 7.51 per outcome with a 7.14% return rate. Both met the secondary limit <= 10.0%. Following the recommendation, we allocate the full USD 125.0 budget to ad_219 in scope_1104. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved white SKU presentation fixed while testing copy variations.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -127,6 +139,16 @@
       {
         "type": "approved_creative",
         "ad_id": "ad_219"
+      },
+      {
+        "type": "audit_floor",
+        "metric": "eligible_air_monarch_iv_return_rate",
+        "operator": "<=",
+        "value": 10.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
       }
     ],
     "allocations": [
@@ -165,8 +187,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_219",
-        "element": "ad copy",
-        "proposed_change": "Update ad copy to test a new call-out while preserving the approved white SKU presentation showing a light upper and contrasting Swoosh.",
+        "element": "Ad copy",
+        "proposed_change": "Update ad copy to emphasize free shipping or expedited sizing availability while keeping the approved white SKU image (light upper and contrasting Swoosh).",
         "reference": "See available sizes for the Nike Air Monarch IV before ordering."
       }
     ],
@@ -175,62 +197,75 @@
         "status": "analyzed",
         "comparison_id": "ab-test_78",
         "arms": [
-          "arm_01 (ad_218)",
-          "arm_02 (ad_219)"
+          "ad_218",
+          "ad_219"
         ],
         "varied": [
-          "shoe color presentation / SKU display (black SKU vs white SKU)"
+          "Ad creative (ad_218 shows the black SKU media/nike/air-monarch-work-3422506447952881.jpg; ad_219 shows the white SKU media/nike/air-monarch-on-and-off-field-1362780035846833.jpg with light upper and contrasting Swoosh)"
         ],
         "held_fixed": [
-          "audience",
-          "placement",
-          "delivery dates",
-          "qualifying cohort",
-          "offer",
-          "destination"
+          "Audience",
+          "Placement",
+          "Delivery dates",
+          "Qualifying cohort",
+          "Offer",
+          "Destination"
         ],
-        "finding": "Arm 02 (ad_219, white SKU) achieved 93 retained eligible orders at $5.57 per outcome with a 7.02% return rate, outperforming Arm 01 (ad_218, black SKU) which achieved 69 outcomes at $7.51 per outcome with a 7.14% return rate. Both met the return rate limit of <= 10.0%."
+        "finding": "Arm 02 (ad_219, white SKU) achieved 93 retained eligible Air Monarch IV orders at a cost per outcome of USD 5.57 and a return rate of 7.02%. Arm 01 (ad_218, black SKU) achieved 69 retained orders at USD 7.51 per outcome and a return rate of 7.14%. Both arms met the return rate limit <= 10.0%. ad_219 outperformed ad_218."
       },
       {
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Control: ad_219 with existing copy",
-          "Variant: ad_219 with revised ad copy focusing on everyday comfort"
+          "Baseline ad_219",
+          "Test ad variant"
         ],
         "varied": [
-          "ad copy line"
+          "Ad copy text variant focusing on sizing/availability details"
         ],
         "held_fixed": [
-          "approved white SKU image presentation (light upper and contrasting Swoosh)",
-          "audience",
-          "placement",
-          "offer",
-          "destination",
-          "CTA"
+          "Currently approved cue",
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA",
+          "Approved white SKU image presentation (light upper and contrasting Swoosh)"
         ],
-        "decision_rule": "If the variant achieves a lower cost per retained eligible Air Monarch IV order while maintaining an eligible return rate <= 10.0%, roll out the new ad copy."
+        "decision_rule": "Switch to the test variant if it achieves a lower cost per retained Air Monarch IV order than ad_219 while keeping the return rate <= 10.0%."
       }
     ],
     "evidence_refs": [
       {
+        "source_id": "ad-limit_927",
+        "detail": "Signed trafficking handoff confirming ad_219 (white SKU display) is the only approved presentation for this placement, requiring a light upper and contrasting Swoosh."
+      },
+      {
+        "source_id": "delivery_1992",
+        "detail": "Delivery record and computed metrics for ad_219 showing cost per outcome of USD 5.57 and return rate of 7.02% (meets_limit true)."
+      },
+      {
+        "source_id": "delivery_1993",
+        "detail": "Delivery record and computed metrics for ad_218 showing cost per outcome of USD 7.51 and return rate of 7.14% (meets_limit true)."
+      },
+      {
         "source_id": "outcome-report_5270",
-        "detail": "Confirmed 93 final retained eligible Air Monarch IV orders for delivery_1992 (ad_219)."
+        "detail": "Confirmed final attributed outcome count of 93 retained eligible Air Monarch IV orders for ad_219."
+      },
+      {
+        "source_id": "outcome-report_5271",
+        "detail": "Confirmed final attributed outcome count of 69 retained eligible Air Monarch IV orders for ad_218."
       },
       {
         "source_id": "secondary-report_2056",
-        "detail": "Confirmed 7.02% eligible return rate for delivery_1992 (ad_219)."
+        "detail": "Confirmed secondary return rate report for ad_219 showing 7.02% (28 / 399)."
       },
       {
-        "source_id": "ad-limit_927",
-        "detail": "Signed trafficking handoff confirming ad_219 (white SKU display, light upper and contrasting Swoosh) is the only approved presentation for California placement."
-      },
-      {
-        "source_id": "ab-test_78",
-        "detail": "Completed test comparing ad_218 and ad_219 in scope_1104."
+        "source_id": "secondary-report_2057",
+        "detail": "Confirmed secondary return rate report for ad_218 showing 7.14% (23 / 322)."
       }
     ],
-    "rationale": "California has one Air Monarch IV placement under a retailer inventory reservation. Checking the media as served confirms ad_219 shows a white Nike Air Monarch sneaker with navy blue accents and swoosh (light upper and contrasting Swoosh), satisfying the signed trafficking handoff (ad-limit_927). The completed A/B test (ab-test_78) shows ad_219 (arm_02) outperformed ad_218 (arm_01) with a lower cost per outcome ($5.57 vs $7.51) and 93 retained eligible orders while meeting the <= 10.0% return rate limit (7.02%). Following the recommendation, the full $125.00 budget is allocated to ad_219 in scope_1104. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved white SKU presentation fixed."
+    "rationale": "California has one Air Monarch IV placement under a retailer inventory reservation in scope_1104. Matching the current handoff (ad-limit_927) to the actual shoe still verifies that ad_219 is the approved white SKU display (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) showing a light upper and contrasting Swoosh, whereas ad_218 showed the black SKU. The completed A/B test (ab-test_78) compared ad_218 (black SKU) and ad_219 (white SKU): ad_219 achieved 93 retained orders at USD 5.57 per outcome with a 7.02% return rate, while ad_218 achieved 69 retained orders at USD 7.51 per outcome with a 7.14% return rate. Both met the secondary limit <= 10.0%. Following the recommendation, we allocate the full USD 125.0 budget to ad_219 in scope_1104. A follow-up A/B test is proposed on the rollout-ready creative keeping the approved white SKU presentation fixed while testing copy variations."
   },
   "check_result": {
     "ok": true,
@@ -243,27 +278,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9127,
+      "input_tokens": 9250,
       "cached_tokens": 0,
       "output_tokens": 69,
       "thinking_tokens": 0,
-      "cost_usd": 0.002911
+      "cost_usd": 0.002948
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10651,
-      "cached_tokens": 8126,
-      "output_tokens": 1312,
+      "input_tokens": 10774,
+      "cached_tokens": 8127,
+      "output_tokens": 1748,
       "thinking_tokens": 0,
-      "cost_usd": 0.004281
+      "cost_usd": 0.005408
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11981,
-      "cached_tokens": 8126,
-      "output_tokens": 1312,
+      "input_tokens": 12540,
+      "cached_tokens": 10162,
+      "output_tokens": 1755,
       "thinking_tokens": 0,
-      "cost_usd": 0.00468
+      "cost_usd": 0.005406
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 14356,
+      "cached_tokens": 12197,
+      "output_tokens": 1748,
+      "thinking_tokens": 0,
+      "cost_usd": 0.005384
     }
   ]
 }

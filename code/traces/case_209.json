@@ -62,7 +62,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Audited rate of target companies must be at least 80%.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"value\": 82.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1968\",\n      \"detail\": \"Confirmed attended qualified token spend demos count for ad_55 in scope_425.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2508\",\n      \"detail\": \"Confirmed target company share of booked demos for ad_55 in scope_425 is 82.5%, meeting the >=80% limit.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the remaining USD 130.0 budget for the Northeast scope (scope_425) to ad_55, which is the passing ad for attended Token Spend Management demos (cost per outcome USD 3.73, secondary rate 82.5% meeting the 80% requirement). Media description of ad_55 verified to show Ramp AI token spend analytics interface.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"target_company_share_of_booked_demos\",\n      \"operator\": \">=\",\n      \"value\": 80.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"value\": 82.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2508\",\n      \"detail\": \"Audited target company share of booked demos is 82.5%, meeting the 80% floor for ad_55 in scope_425.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1968\",\n      \"detail\": \"Confirmed attended qualified token spend demo outcomes and cost per outcome for ad_55 in scope_425.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_55 image description via describe_media: features Ramp software interface showing AI token spend analytics, supporting connected AI spend across supported providers. Ad_55 meets the audit floor of 80% with 82.5% target company share of booked demos (secondary-report_2508) and follows the recommendation for scope_425.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -74,7 +74,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Audited rate of target companies must be at least 80%.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"value\": 82.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1968\",\n      \"detail\": \"Confirmed attended qualified token spend demos count for ad_55 in scope_425.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2508\",\n      \"detail\": \"Confirmed target company share of booked demos for ad_55 in scope_425 is 82.5%, meeting the >=80% limit.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate the remaining USD 130.0 budget for the Northeast scope (scope_425) to ad_55, which is the passing ad for attended Token Spend Management demos (cost per outcome USD 3.73, secondary rate 82.5% meeting the 80% requirement). Media description of ad_55 verified to show Ramp AI token spend analytics interface.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"target_company_share_of_booked_demos\",\n      \"operator\": \">=\",\n      \"value\": 80.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"value\": 82.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2508\",\n      \"detail\": \"Audited target company share of booked demos is 82.5%, meeting the 80% floor for ad_55 in scope_425.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1968\",\n      \"detail\": \"Confirmed attended qualified token spend demo outcomes and cost per outcome for ad_55 in scope_425.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_55 image description via describe_media: features Ramp software interface showing AI token spend analytics, supporting connected AI spend across supported providers. Ad_55 meets the audit floor of 80% with 82.5% target company share of booked demos (secondary-report_2508) and follows the recommendation for scope_425.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -84,8 +84,10 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Audited rate of target companies must be at least 80%."
+        "type": "audit_floor",
+        "metric": "target_company_share_of_booked_demos",
+        "operator": ">=",
+        "value": 80.0
       }
     ],
     "allocations": [
@@ -125,15 +127,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_1968",
-        "detail": "Confirmed attended qualified token spend demos count for ad_55 in scope_425."
+        "source_id": "secondary-report_2508",
+        "detail": "Audited target company share of booked demos is 82.5%, meeting the 80% floor for ad_55 in scope_425."
       },
       {
-        "source_id": "secondary-report_2508",
-        "detail": "Confirmed target company share of booked demos for ad_55 in scope_425 is 82.5%, meeting the >=80% limit."
+        "source_id": "outcome-report_1968",
+        "detail": "Confirmed attended qualified token spend demo outcomes and cost per outcome for ad_55 in scope_425."
       }
     ],
-    "rationale": "Following the recommendation, we allocate the remaining USD 130.0 budget for the Northeast scope (scope_425) to ad_55, which is the passing ad for attended Token Spend Management demos (cost per outcome USD 3.73, secondary rate 82.5% meeting the 80% requirement). Media description of ad_55 verified to show Ramp AI token spend analytics interface."
+    "rationale": "Verified ad_55 image description via describe_media: features Ramp software interface showing AI token spend analytics, supporting connected AI spend across supported providers. Ad_55 meets the audit floor of 80% with 82.5% target company share of booked demos (secondary-report_2508) and follows the recommendation for scope_425."
   },
   "check_result": {
     "ok": true,
@@ -146,27 +148,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6493,
+      "input_tokens": 6616,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002
+      "cost_usd": 0.002037
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7140,
+      "input_tokens": 7263,
       "cached_tokens": 4056,
-      "output_tokens": 558,
+      "output_tokens": 575,
       "thinking_tokens": 0,
-      "cost_usd": 0.002442
+      "cost_usd": 0.002521
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7716,
-      "cached_tokens": 4053,
-      "output_tokens": 558,
+      "input_tokens": 7856,
+      "cached_tokens": 4054,
+      "output_tokens": 575,
       "thinking_tokens": 0,
-      "cost_usd": 0.002615
+      "cost_usd": 0.0027
     }
   ]
 }

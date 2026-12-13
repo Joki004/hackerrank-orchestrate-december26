@@ -68,16 +68,18 @@
       "round": 1,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "args": {
-              "hist_spend": 1480.87,
-              "hist_outcomes": 221,
-              "budget": 125
-            },
-            "operation": "project_outcomes"
+            "ad_id": "ad_92"
           },
-          "result": "{\"result\": 18}"
+          "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
+        },
+        {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_93"
+          },
+          "result": "{\"media_path\": \"media/nike/air-monarch-work-3422506447952881.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A single black athletic sneaker is shown from the side against a white background, angled slightly towards the left.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A black Nike sneaker with a thick sole and prominent swoosh logo on the side.\", \"background\": \"Solid white background.\", \"dominant_colours\": [\"black\", \"white\"], \"cta\": null}}"
         }
       ]
     },
@@ -88,9 +90,21 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "hist_outcomes": 289,
+              "hist_outcomes": 221,
               "hist_spend": 1480.87,
               "budget": 125
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"result\": 18}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 1480.87,
+              "budget": 125,
+              "hist_outcomes": 289
             },
             "operation": "project_outcomes"
           },
@@ -106,27 +120,22 @@
           "args": {
             "operation": "net_value",
             "args": {
-              "incentive": 2,
-              "value_per_outcome": 28,
               "spend": 125,
-              "outcomes": 18
+              "outcomes": 18,
+              "incentive": 2,
+              "value_per_outcome": 28
             }
           },
           "result": "{\"result\": 343.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
+        },
         {
           "tool": "calculate",
           "args": {
             "args": {
-              "value_per_outcome": 18,
-              "outcomes": 24,
               "incentive": 2,
-              "spend": 125
+              "outcomes": 24,
+              "spend": 125,
+              "value_per_outcome": 18
             },
             "operation": "net_value"
           },
@@ -135,24 +144,24 @@
       ]
     },
     {
-      "round": 5,
+      "round": 4,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "check_plan",
           "args": {
-            "ad_id": "ad_92"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"eligible_air_monarch_iv_return_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_92\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_389\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_389\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_retained_air_monarch_iv_order\",\n        \"value\": 6.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_749\",\n      \"detail\": \"Contribution is $28.00 per qualifying order for ad_92.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1844\",\n      \"detail\": \"Confirmed historical outcomes of 221 for delivery_906 (ad_92).\"\n    },\n    {\n      \"source_id\": \"secondary-report_975\",\n      \"detail\": \"Settled historical secondary return rate of 7.14% for delivery_906 (ad_92).\"\n    },\n    {\n      \"source_id\": \"ad-limit_751\",\n      \"detail\": \"Contribution is $18.00 per qualifying order for ad_93.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1843\",\n      \"detail\": \"Confirmed historical outcomes of 289 for delivery_907 (ad_93).\"\n    },\n    {\n      \"source_id\": \"secondary-report_976\",\n      \"detail\": \"Settled historical secondary return rate of 7.0% for delivery_907 (ad_93).\"\n    }\n  ],\n  \"rationale\": \"Verified ad_92 creative shows a white Nike Air Monarch sneaker with navy blue accents on a plain white background. Both ad_92 and ad_93 meet the secondary return rate limit of <= 10.0% (7.14% and 7.0% respectively). For ad_92, projected whole qualifying outcomes are 18, signed contribution before incentives is $504.00, incentive cost is $36.00 ($2 per order), total contribution after incentive is $468.00, and net value is $343.00. For ad_93, projected whole qualifying outcomes are 24, signed contribution before incentives is $432.00, incentive cost is $48.00 ($2 per order), total contribution after incentive is $384.00, and net value is $259.00. Ad_92 yields a higher net value ($343.00 vs $259.00), supporting the recommendation to fill the block with ad_92.\"\n}"
           },
-          "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 6,
+      "round": 5,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The California Nike team has reserved one Air Monarch IV media block.\"\n    },\n    {\n      \"type\": \"single_block\"\n    },\n    {\n      \"type\": \"full_budget_alternatives\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_air_monarch_iv_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_389\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_389\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 343.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_906\",\n      \"detail\": \"Delivery 906 historical outcomes and return rate for ad_92 in scope_389\"\n    },\n    {\n      \"source_id\": \"ad-limit_749\",\n      \"detail\": \"Ad limit 749 financial terms for ad_92 ($28 contribution per qualifying order)\"\n    },\n    {\n      \"source_id\": \"secondary-report_975\",\n      \"detail\": \"Secondary report 975 showing return rate of 7.14% for ad_92 meeting the 10% limit\"\n    }\n  ],\n  \"rationale\": \"Compared the two options for the reserved Air Monarch IV media block in California (scope_389). For ad_92: historical outcomes per dollar is 221 / 1480.87, projecting 18 whole qualifying outcomes for the $125 reservation price. Signed contribution before incentives is $28.00 per qualifying order, subtracting the $2-per-order incentive gives $26.00 per order, and multiplying by 18 gives $468.00 total contribution, which minus the $125 reservation price yields a net value of $343.00. Its settled historical secondary return rate is 7.14%, which meets the <= 10.0% limit. For ad_93: historical outcomes per dollar is 289 / 1480.87, projecting 24 whole qualifying outcomes for the $125 reservation price. Signed contribution before incentives is $18.00 per qualifying order, subtracting the $2-per-order incentive gives $16.00 per order, and multiplying by 24 gives $384.00 total contribution, which minus the $125 reservation price yields a net value of $259.00. Its settled historical secondary return rate is 7.0%, which meets the <= 10.0% limit. Both ads offer positive net value, but ad_92 achieves a higher net value ($343.00 vs $259.00) and is recommended to fill the reservation. Verified via describe_media that ad_92 shows the white Nike Air Monarch sneaker with navy blue accents on a clean white background.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"audit_floor\", \"metric\": \"eligible_air_monarch_iv_return_rate\", \"operator\": \"<=\", \"value\": 10.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_92\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_389\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_389\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_retained_air_monarch_iv_order\",\n        \"value\": 6.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_749\",\n      \"detail\": \"Contribution is $28.00 per qualifying order for ad_92.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1844\",\n      \"detail\": \"Confirmed historical outcomes of 221 for delivery_906 (ad_92).\"\n    },\n    {\n      \"source_id\": \"secondary-report_975\",\n      \"detail\": \"Settled historical secondary return rate of 7.14% for delivery_906 (ad_92).\"\n    },\n    {\n      \"source_id\": \"ad-limit_751\",\n      \"detail\": \"Contribution is $18.00 per qualifying order for ad_93.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1843\",\n      \"detail\": \"Confirmed historical outcomes of 289 for delivery_907 (ad_93).\"\n    },\n    {\n      \"source_id\": \"secondary-report_976\",\n      \"detail\": \"Settled historical secondary return rate of 7.0% for delivery_907 (ad_93).\"\n    }\n  ],\n  \"rationale\": \"Verified ad_92 creative shows a white Nike Air Monarch sneaker with navy blue accents on a plain white background. Both ad_92 and ad_93 meet the secondary return rate limit of <= 10.0% (7.14% and 7.0% respectively). For ad_92, projected whole qualifying outcomes are 18, signed contribution before incentives is $504.00, incentive cost is $36.00 ($2 per order), total contribution after incentive is $468.00, and net value is $343.00. For ad_93, projected whole qualifying outcomes are 24, signed contribution before incentives is $432.00, incentive cost is $48.00 ($2 per order), total contribution after incentive is $384.00, and net value is $259.00. Ad_92 yields a higher net value ($343.00 vs $259.00), supporting the recommendation to fill the block with ad_92.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -161,10 +170,6 @@
   ],
   "final_plan": {
     "constraints": [
-      {
-        "type": "other",
-        "text": "The California Nike team has reserved one Air Monarch IV media block."
-      },
       {
         "type": "single_block"
       },
@@ -178,8 +183,8 @@
         "value": 10.0
       },
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "approved_creative",
+        "ad_id": "ad_92"
       }
     ],
     "allocations": [
@@ -199,8 +204,8 @@
           "scope_id": "scope_389"
         },
         "primary": {
-          "name": "net_value",
-          "value": 343.0,
+          "name": "cost_per_retained_air_monarch_iv_order",
+          "value": 6.7,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -219,19 +224,31 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_906",
-        "detail": "Delivery 906 historical outcomes and return rate for ad_92 in scope_389"
+        "source_id": "ad-limit_749",
+        "detail": "Contribution is $28.00 per qualifying order for ad_92."
       },
       {
-        "source_id": "ad-limit_749",
-        "detail": "Ad limit 749 financial terms for ad_92 ($28 contribution per qualifying order)"
+        "source_id": "outcome-report_1844",
+        "detail": "Confirmed historical outcomes of 221 for delivery_906 (ad_92)."
       },
       {
         "source_id": "secondary-report_975",
-        "detail": "Secondary report 975 showing return rate of 7.14% for ad_92 meeting the 10% limit"
+        "detail": "Settled historical secondary return rate of 7.14% for delivery_906 (ad_92)."
+      },
+      {
+        "source_id": "ad-limit_751",
+        "detail": "Contribution is $18.00 per qualifying order for ad_93."
+      },
+      {
+        "source_id": "outcome-report_1843",
+        "detail": "Confirmed historical outcomes of 289 for delivery_907 (ad_93)."
+      },
+      {
+        "source_id": "secondary-report_976",
+        "detail": "Settled historical secondary return rate of 7.0% for delivery_907 (ad_93)."
       }
     ],
-    "rationale": "Compared the two options for the reserved Air Monarch IV media block in California (scope_389). For ad_92: historical outcomes per dollar is 221 / 1480.87, projecting 18 whole qualifying outcomes for the $125 reservation price. Signed contribution before incentives is $28.00 per qualifying order, subtracting the $2-per-order incentive gives $26.00 per order, and multiplying by 18 gives $468.00 total contribution, which minus the $125 reservation price yields a net value of $343.00. Its settled historical secondary return rate is 7.14%, which meets the <= 10.0% limit. For ad_93: historical outcomes per dollar is 289 / 1480.87, projecting 24 whole qualifying outcomes for the $125 reservation price. Signed contribution before incentives is $18.00 per qualifying order, subtracting the $2-per-order incentive gives $16.00 per order, and multiplying by 24 gives $384.00 total contribution, which minus the $125 reservation price yields a net value of $259.00. Its settled historical secondary return rate is 7.0%, which meets the <= 10.0% limit. Both ads offer positive net value, but ad_92 achieves a higher net value ($343.00 vs $259.00) and is recommended to fill the reservation. Verified via describe_media that ad_92 shows the white Nike Air Monarch sneaker with navy blue accents on a clean white background."
+    "rationale": "Verified ad_92 creative shows a white Nike Air Monarch sneaker with navy blue accents on a plain white background. Both ad_92 and ad_93 meet the secondary return rate limit of <= 10.0% (7.14% and 7.0% respectively). For ad_92, projected whole qualifying outcomes are 18, signed contribution before incentives is $504.00, incentive cost is $36.00 ($2 per order), total contribution after incentive is $468.00, and net value is $343.00. For ad_93, projected whole qualifying outcomes are 24, signed contribution before incentives is $432.00, incentive cost is $48.00 ($2 per order), total contribution after incentive is $384.00, and net value is $259.00. Ad_92 yields a higher net value ($343.00 vs $259.00), supporting the recommendation to fill the block with ad_92."
   },
   "check_result": {
     "ok": true,
@@ -244,51 +261,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8734,
+      "input_tokens": 8857,
       "cached_tokens": 0,
-      "output_tokens": 46,
+      "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002735
+      "cost_usd": 0.002762
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8791,
-      "cached_tokens": 6095,
-      "output_tokens": 46,
+      "input_tokens": 9221,
+      "cached_tokens": 6092,
+      "output_tokens": 92,
       "thinking_tokens": 0,
-      "cost_usd": 0.001107
+      "cost_usd": 0.001351
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8848,
-      "cached_tokens": 6088,
-      "output_tokens": 44,
+      "input_tokens": 9333,
+      "cached_tokens": 6081,
+      "output_tokens": 88,
       "thinking_tokens": 0,
-      "cost_usd": 0.001121
+      "cost_usd": 0.001378
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8904,
-      "cached_tokens": 6082,
-      "output_tokens": 44,
+      "input_tokens": 9443,
+      "cached_tokens": 6070,
+      "output_tokens": 949,
       "thinking_tokens": 0,
-      "cost_usd": 0.001139
+      "cost_usd": 0.003566
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8960,
-      "cached_tokens": 6076,
-      "output_tokens": 21,
+      "input_tokens": 10410,
+      "cached_tokens": 8095,
+      "output_tokens": 949,
       "thinking_tokens": 0,
-      "cost_usd": 0.0011
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9151,
-      "cached_tokens": 0,
-      "output_tokens": 993,
-      "thinking_tokens": 0,
-      "cost_usd": 0.005228
+      "cost_usd": 0.00331
     }
   ]
 }

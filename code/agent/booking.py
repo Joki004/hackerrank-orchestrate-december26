@@ -2,6 +2,7 @@
 import re
 
 from agent.tools.calculate import meets_limit, net_value, project_outcomes, rate_pct
+from agent.value_terms import outcome_value
 
 # Question wording that allows only one booking.
 SINGLE_BOOKING_PHRASES = ("no partial blocks", "full-budget alternatives")
@@ -90,7 +91,7 @@ def _option(scope, ad_id, request, budget):
               "projected_outcomes": projected, "secondary_rate_percent": rate}
     if request["objective"] == "net_value":
         term = TERM_VALUE.search(str((limit or {}).get("reason")))
-        value = float(term.group(1).replace(",", "")) if term else request.get("outcome_value_usd")
+        value = float(term.group(1).replace(",", "")) if term else outcome_value(request, ad_id)
         worth = net_value(projected, value, request.get("incentive_cost_usd"), price)
         if worth is None:
             return None

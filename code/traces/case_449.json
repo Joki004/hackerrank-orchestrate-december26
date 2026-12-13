@@ -74,18 +74,6 @@
             "comparison_id": "ab-test_449"
           },
           "result": "{\"comparison_id\": \"ab-test_449\", \"reported_on\": \"2026-09-26\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_643\", \"ad_id\": \"ad_92\", \"scope_id\": \"scope_206\", \"spend_usd\": 638.85, \"assignment_method\": \"Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1341\", \"delivery_id\": \"delivery_643\", \"event\": \"air_monarch_order_placed\", \"stage\": \"funnel\", \"count\": 1033, \"reported_on\": \"2026-09-08\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1342\", \"delivery_id\": \"delivery_643\", \"event\": \"retained_eligible_air_monarch_iv_order\", \"stage\": \"outcome\", \"count\": 65, \"reported_on\": \"2026-09-15\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_737\", \"delivery_id\": \"delivery_643\", \"metric\": \"eligible_air_monarch_iv_return_rate\", \"numerator\": 50, \"denominator\": 535, \"window_days\": 7, \"reported_on\": \"2026-09-18\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 65, \"cost_per_outcome\": 9.83, \"secondary_rate_pct\": 9.35, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_644\", \"ad_id\": \"ad_173\", \"scope_id\": \"scope_206\", \"spend_usd\": 383.35, \"assignment_method\": \"First treatment delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The "
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_92"
-          },
-          "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
         },
         {
           "tool": "describe_media",
@@ -95,26 +83,23 @@
           "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
         },
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "operation": "rate_pct",
-            "args": {
-              "denominator": 545,
-              "numerator": 50
-            }
+            "ad_id": "ad_92"
           },
-          "result": "{\"result\": 9.17}"
-        },
+          "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "rate_pct",
-            "args": {
-              "numerator": 50,
-              "denominator": 545
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one kept eligible Air Monarch IV order after the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 9.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the added size check phrasing in ad_173 ('Check available Air Monarch IV sizes before ordering.') as supported by the completed test.\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_449\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The completed A/B test (ab-test_449) shows that adding the size check copy in ad_173 (arm_02, pooled across deliveries delivery_644 and delivery_645: 638.85 USD spend, 120 qualifying outcomes, cost per outcome 5.32 USD, 50 returns out of 545 denominator giving a return rate of 9.17%) outperforms the control ad_92 (arm_01, delivery_643: 638.85 USD spend, 65 qualifying outcomes, cost per outcome 9.83 USD, 50 returns out of 535 denominator giving a return rate of 9.35%) in cost per outcome and meets the return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_449\",\n      \"detail\": \"Completed A/B test comparing control ad_92 and treatment ad_173.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1344\",\n      \"detail\": \"Confirmed retained eligible orders for delivery_644.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1346\",\n      \"detail\": \"Confirmed retained eligible orders for delivery_645.\"\n    },\n    {\n      \"source_id\": \"secondary-report_738\",\n      \"detail\": \"Confirmed return rate for delivery_644.\"\n    },\n    {\n      \"source_id\": \"secondary-report_739\",\n      \"detail\": \"Confirmed return rate for delivery_645.\"\n    },\n    {\n      \"source_id\": \"delivery_644\",\n      \"detail\": \"First treatment delivery for ad_173.\"\n    },\n    {\n      \"source_id\": \"delivery_645\",\n      \"detail\": \"Second treatment delivery for ad_173.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, scope_206 is allocated the full 125.0 USD budget on ad_173. The media for ad_173 (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) has been verified via describe_media as showing a white Nike Air Monarch sneaker with navy blue accents and swoosh against a plain solid white background. The completed comparison ab-test_449 demonstrates that the proposed change in ad_173 ('Check available Air Monarch IV sizes before ordering.') successfully improves the primary metric (cost per outcome of 5.32 USD pooled for ad_173 versus 9.83 USD for ad_92) while keeping the secondary return rate within the required limit (9.17% versus 10.0%).\"\n}\n"
           },
-          "result": "{\"result\": 9.17}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -122,21 +107,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"California has a proposed change to the Nike size message.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one kept eligible Air Monarch IV order after the return window.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship.\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_173\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 9.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the size availability pre-check caption to improve cost per outcome, and in a follow-up test a size guide link or fitting guidance element to further reduce return risk.\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_449\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The test shows that adding the size availability message in ad_173 achieves a lower combined cost per outcome (USD 5.32 across deliveries 644 and 645 combined) and a passing return rate (9.17%), supporting its rollout despite higher cost in delivery 644 alone.\",\n      \"decision_rule\": \"Fund ad_173 in scope_206 since its pooled cost per outcome and return rate meet all requirements.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1344\",\n      \"detail\": \"Confirmed outcomes for delivery_644\"\n    },\n    {\n      \"source_id\": \"outcome-report_1346\",\n      \"detail\": \"Confirmed outcomes for delivery_645\"\n    },\n    {\n      \"source_id\": \"secondary-report_738\",\n      \"detail\": \"Secondary return rate report for delivery_644\"\n    },\n    {\n      \"source_id\": \"secondary-report_739\",\n      \"detail\": \"Secondary return rate report for delivery_645\"\n    },\n    {\n      \"source_id\": \"delivery_644\",\n      \"detail\": \"Delivery details for ad_173 in scope_206\"\n    },\n    {\n      \"source_id\": \"delivery_645\",\n      \"detail\": \"Delivery details for ad_173 in scope_206\"\n    },\n    {\n      \"source_id\": \"ad_173\",\n      \"detail\": \"Ad variant details for ad_173\"\n    },\n    {\n      \"source_id\": \"ab-test_449\",\n      \"detail\": \"Completed A/B test ab-test_449\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation and completed test ab-test_449, ad_173 is funded for the full budget of 125.00 USD in California (scope_206). Media description for ad_173 confirms a side profile view of a white Nike Air Monarch sneaker with navy blue accents and swoosh on a plain white background. The test demonstrates that adding the size check message improves sales efficiency when pooled, and the return rate (9.17%) meets the secondary limit of <=10.0%.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"California has a proposed change to the Nike size message.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one kept eligible Air Monarch IV order after the return window.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship.\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_173\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 9.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the size availability pre-check caption to improve cost per outcome, and in a follow-up test a size guide link or fitting guidance element to further reduce return risk.\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_449\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The test shows that adding the size availability message in ad_173 achieves a lower combined cost per outcome (USD 5.32 across deliveries 644 and 645 combined) and a passing return rate (9.17%), supporting its rollout despite higher cost in delivery 644 alone.\",\n      \"decision_rule\": \"Fund ad_173 in scope_206 since its pooled cost per outcome and return rate meet all requirements.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1344\",\n      \"detail\": \"Confirmed outcomes for delivery_644\"\n    },\n    {\n      \"source_id\": \"outcome-report_1346\",\n      \"detail\": \"Confirmed outcomes for delivery_645\"\n    },\n    {\n      \"source_id\": \"secondary-report_738\",\n      \"detail\": \"Secondary return rate report for delivery_644\"\n    },\n    {\n      \"source_id\": \"secondary-report_739\",\n      \"detail\": \"Secondary return rate report for delivery_645\"\n    },\n    {\n      \"source_id\": \"delivery_644\",\n      \"detail\": \"Delivery deliveries for ad_173 in scope_206\"\n    },\n    {\n      \"source_id\": \"delivery_645\",\n      \"detail\": \"Delivery deliveries for ad_173 in scope_206\"\n    },\n    {\n      \"source_id\": \"ad_173\",\n      \"detail\": \"Ad variant details for ad_173\"\n    },\n    {\n      \"source_id\": \"ab-test_449\",\n      \"detail\": \"Completed A/B test ab-test_449\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation and completed test ab-test_449, ad_173 is funded for the full budget of 125.00 USD in California (scope_206). Media description for ad_173 confirms a side profile view of a white Nike Air Monarch sneaker with navy blue accents and swoosh on a plain white background. The test demonstrates that adding the size check message improves sales efficiency when pooled, and the return rate (9.17%) meets the secondary limit of <=10.0%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one kept eligible Air Monarch IV order after the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 9.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the added size check phrasing in ad_173 ('Check available Air Monarch IV sizes before ordering.') as supported by the completed test.\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_449\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The completed A/B test (ab-test_449) shows that adding the size check copy in ad_173 (arm_02, pooled across deliveries delivery_644 and delivery_645: 638.85 USD spend, 120 qualifying outcomes, cost per outcome 5.32 USD, 50 returns out of 545 denominator giving a return rate of 9.17%) outperforms the control ad_92 (arm_01, delivery_643: 638.85 USD spend, 65 qualifying outcomes, cost per outcome 9.83 USD, 50 returns out of 535 denominator giving a return rate of 9.35%) in cost per outcome and meets the return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_449\",\n      \"detail\": \"Completed A/B test comparing control ad_92 and treatment ad_173.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1344\",\n      \"detail\": \"Confirmed retained eligible orders for delivery_644.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1346\",\n      \"detail\": \"Confirmed retained eligible orders for delivery_645.\"\n    },\n    {\n      \"source_id\": \"secondary-report_738\",\n      \"detail\": \"Confirmed return rate for delivery_644.\"\n    },\n    {\n      \"source_id\": \"secondary-report_739\",\n      \"detail\": \"Confirmed return rate for delivery_645.\"\n    },\n    {\n      \"source_id\": \"delivery_644\",\n      \"detail\": \"First treatment delivery for ad_173.\"\n    },\n    {\n      \"source_id\": \"delivery_645\",\n      \"detail\": \"Second treatment delivery for ad_173.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, scope_206 is allocated the full 125.0 USD budget on ad_173. The media for ad_173 (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) has been verified via describe_media as showing a white Nike Air Monarch sneaker with navy blue accents and swoosh against a plain solid white background. The completed comparison ab-test_449 demonstrates that the proposed change in ad_173 ('Check available Air Monarch IV sizes before ordering.') successfully improves the primary metric (cost per outcome of 5.32 USD pooled for ad_173 versus 9.83 USD for ad_92) while keeping the secondary return rate within the required limit (9.17% versus 10.0%).\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -147,19 +120,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "California has a proposed change to the Nike size message."
-      },
-      {
-        "type": "other",
         "text": "Count one kept eligible Air Monarch IV order after the return window."
-      },
-      {
-        "type": "other",
-        "text": "Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship."
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_173"
       }
     ],
     "allocations": [
@@ -199,7 +160,7 @@
       {
         "ad_variant_id": "ad_173",
         "element": "ad_copy",
-        "proposed_change": "Keep the size availability pre-check caption to improve cost per outcome, and in a follow-up test a size guide link or fitting guidance element to further reduce return risk.",
+        "proposed_change": "Keep the added size check phrasing in ad_173 ('Check available Air Monarch IV sizes before ordering.') as supported by the completed test.",
         "reference": "Check available Air Monarch IV sizes before ordering."
       }
     ],
@@ -217,45 +178,40 @@
         "held_fixed": [
           "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
         ],
-        "finding": "The test shows that adding the size availability message in ad_173 achieves a lower combined cost per outcome (USD 5.32 across deliveries 644 and 645 combined) and a passing return rate (9.17%), supporting its rollout despite higher cost in delivery 644 alone.",
-        "decision_rule": "Fund ad_173 in scope_206 since its pooled cost per outcome and return rate meet all requirements."
+        "finding": "The completed A/B test (ab-test_449) shows that adding the size check copy in ad_173 (arm_02, pooled across deliveries delivery_644 and delivery_645: 638.85 USD spend, 120 qualifying outcomes, cost per outcome 5.32 USD, 50 returns out of 545 denominator giving a return rate of 9.17%) outperforms the control ad_92 (arm_01, delivery_643: 638.85 USD spend, 65 qualifying outcomes, cost per outcome 9.83 USD, 50 returns out of 535 denominator giving a return rate of 9.35%) in cost per outcome and meets the return rate limit."
       }
     ],
     "evidence_refs": [
       {
+        "source_id": "ab-test_449",
+        "detail": "Completed A/B test comparing control ad_92 and treatment ad_173."
+      },
+      {
         "source_id": "outcome-report_1344",
-        "detail": "Confirmed outcomes for delivery_644"
+        "detail": "Confirmed retained eligible orders for delivery_644."
       },
       {
         "source_id": "outcome-report_1346",
-        "detail": "Confirmed outcomes for delivery_645"
+        "detail": "Confirmed retained eligible orders for delivery_645."
       },
       {
         "source_id": "secondary-report_738",
-        "detail": "Secondary return rate report for delivery_644"
+        "detail": "Confirmed return rate for delivery_644."
       },
       {
         "source_id": "secondary-report_739",
-        "detail": "Secondary return rate report for delivery_645"
+        "detail": "Confirmed return rate for delivery_645."
       },
       {
         "source_id": "delivery_644",
-        "detail": "Delivery deliveries for ad_173 in scope_206"
+        "detail": "First treatment delivery for ad_173."
       },
       {
         "source_id": "delivery_645",
-        "detail": "Delivery deliveries for ad_173 in scope_206"
-      },
-      {
-        "source_id": "ad_173",
-        "detail": "Ad variant details for ad_173"
-      },
-      {
-        "source_id": "ab-test_449",
-        "detail": "Completed A/B test ab-test_449"
+        "detail": "Second treatment delivery for ad_173."
       }
     ],
-    "rationale": "Following the recommendation and completed test ab-test_449, ad_173 is funded for the full budget of 125.00 USD in California (scope_206). Media description for ad_173 confirms a side profile view of a white Nike Air Monarch sneaker with navy blue accents and swoosh on a plain white background. The test demonstrates that adding the size check message improves sales efficiency when pooled, and the return rate (9.17%) meets the secondary limit of <=10.0%."
+    "rationale": "Following the recommendation, scope_206 is allocated the full 125.0 USD budget on ad_173. The media for ad_173 (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) has been verified via describe_media as showing a white Nike Air Monarch sneaker with navy blue accents and swoosh against a plain solid white background. The completed comparison ab-test_449 demonstrates that the proposed change in ad_173 ('Check available Air Monarch IV sizes before ordering.') successfully improves the primary metric (cost per outcome of 5.32 USD pooled for ad_173 versus 9.83 USD for ad_92) while keeping the secondary return rate within the required limit (9.17% versus 10.0%)."
   },
   "check_result": {
     "ok": true,
@@ -268,35 +224,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8629,
-      "cached_tokens": 2033,
-      "output_tokens": 26,
+      "input_tokens": 8752,
+      "cached_tokens": 0,
+      "output_tokens": 69,
       "thinking_tokens": 0,
-      "cost_usd": 0.002105
+      "cost_usd": 0.002798
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10040,
-      "cached_tokens": 6101,
-      "output_tokens": 101,
+      "input_tokens": 10542,
+      "cached_tokens": 8125,
+      "output_tokens": 1241,
       "thinking_tokens": 0,
-      "cost_usd": 0.001617
+      "cost_usd": 0.004071
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10501,
-      "cached_tokens": 8111,
-      "output_tokens": 1239,
+      "input_tokens": 11801,
+      "cached_tokens": 8125,
+      "output_tokens": 1241,
       "thinking_tokens": 0,
-      "cost_usd": 0.004058
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11758,
-      "cached_tokens": 8113,
-      "output_tokens": 1239,
-      "thinking_tokens": 0,
-      "cost_usd": 0.004434
+      "cost_usd": 0.004449
     }
   ]
 }

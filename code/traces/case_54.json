@@ -74,12 +74,7 @@
             "ad_id": "ad_41"
           },
           "result": "{\"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:14\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium shot, frontal view of a woman sitting on a chair talking\", \"on_screen\": \"a woman with long brown hair sitting in a room, talking to someone\", \"on_screen_text\": [\"SAMSUNG\", \"presents\"], \"audio\": {\"voiceover\": \"What's holding you back?\", \"other\": null}}, {\"start\": \"00:01\", \"end\": \"00:03\", \"framing\": \"medium shot, side view of two men sitting on a blue sofa\", \"on_screen\": \"two men sitting on a blue sofa, one man is talking and gesturing with his hand\", \"on_screen_text\": [\"Switchers\"], \"audio\": {\"voiceover\": \"He's worried about being the green bubble guy.\", \"other\": null}}, {\"start\": \"00:03\", \"end\": \"00:05\", \"framing\": \"medium shot, frontal view of a woman talking\", \"on_screen\": \"a woman talking while sitting in a chair\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"No need to shame the green bubbles anymore.\", \"other\": null}}, {\"start\": \"00:05\", \"end\": \"00:07\", \"framing\": \"medium shot, side view of a man sitting on a sofa and holding a phone\", \"on_screen\": \"a man holding a phone and talking\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"Photos and videos, they're clear.\", \"other\": null}}, {\"start\": \"00:07\", \"end\": \"00:10\", \"framing\": \"medium shot, side view of two men sitting on a sofa\", \"on_screen\": \"two men sitting on a sofa, the man on the right holds a phone and shows his thumb\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"Emoji reactions? The three little dots at the bottom of my text.\", \"other\": null}}, {\"start\": \"00:10\", \"end\": \"00:11\", \"framing\": \"medium shot, side view of two men sitting on a sofa\", \"on_screen\": \"two men sitting on a sofa, the man on the left looks at the man on the right\", \"on_screen_text\": [], \"audio\": {\"voiceover\": \"Dot dot dot.\", \"other\": null}}, {\"start\": \"00:11\", \"end\": \"00:12\", \"framing\": \"medium sho"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
+        },
         {
           "tool": "describe_media",
           "args": {
@@ -90,12 +85,25 @@
       ]
     },
     {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Samsung can take one California Fold8 switcher booking before the return-window review. Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_336\"}, \"allocation_usd\": 150.0}], \"unallocated_budget_usd\": 10.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_336\"}, \"primary\": {\"name\": \"Cost per retained Fold8 switcher order\", \"value\": 13.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"ad-limit_713\", \"detail\": \"Signed indivisible booking quote for ad_41: $150 total.\"}, {\"source_id\": \"secondary-report_894\", \"detail\": \"Settled historical secondary rate for ad_41 in scope_336: 7.63%, meeting the <= 10.0% limit.\"}, {\"source_id\": \"outcome-report_1654\", \"detail\": \"Confirmed qualifying outcomes for ad_41 in scope_336: 108 retained orders.\"}, {\"source_id\": \"delivery_825\", \"detail\": \"Historical delivery spend for ad_41: $1453.08.\"}], \"rationale\": \"Departs from the recommendation because ad_41 supports more retained orders (projected 11 outcomes vs 7 for ad_42) after checking the returns ceiling and following the projection formula for the signed booking quote ($150 total budget divided by $1453.08 spend multiplied by 108 outcomes, rounded down to 11). Both ads meet the secondary return rate limit. Verified ad_41 creative depicts Galaxy Z Fold8 group chat feature as required.\"} DX"
+          },
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}",
+          "note": "Ignored 3 characters after the plan JSON: ' DX'"
+        }
+      ]
+    },
+    {
       "round": 3,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_fold8_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_336\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_336\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 108,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_713\",\n      \"detail\": \"Signed indivisible booking for ad_41 in scope_336: $150 total.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1654\",\n      \"detail\": \"Confirmed outcomes for ad_41 in scope_336: 108 retained eligible Fold8 switcher orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_894\",\n      \"detail\": \"Confirmed secondary rate for ad_41 in scope_336: eligible_fold8_return_rate of 7.63% (90/1180).\"\n    }\n  ],\n  \"rationale\": \"Verified ad_41 media description: shows Samsung Galaxy Z Fold8 group chat and messaging switching features with clear Samsung branding. Ad_41 meets the return rate ceiling of 10.0% with a settled historical secondary rate of 7.63% (passing <= 10.0%). Following the recommendation, ad_41 provides 11 projected outcomes (150 / 1453.08 * 108 = 11.15, rounded down to 11), which supports more retained orders than ad_42's 7 projected outcomes (71 / 1453.08 * 156 = 7.62, rounded down to 7). Book one complete block for ad_41 at $150.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Samsung can take one California Fold8 switcher booking before the return-window review. Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_336\"}, \"allocation_usd\": 150.0}], \"unallocated_budget_usd\": 10.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_336\"}, \"primary\": {\"name\": \"Cost per retained Fold8 switcher order\", \"value\": 13.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"ad-limit_713\", \"detail\": \"Signed indivisible booking quote for ad_41: $150 total.\"}, {\"source_id\": \"secondary-report_894\", \"detail\": \"Settled historical secondary rate for ad_41 in scope_336: 7.63%, meeting the <= 10.0% limit.\"}, {\"source_id\": \"outcome-report_1654\", \"detail\": \"Confirmed qualifying outcomes for ad_41 in scope_336: 108 retained orders.\"}, {\"source_id\": \"delivery_825\", \"detail\": \"Historical delivery spend for ad_41: $1453.08.\"}], \"rationale\": \"Following the recommendation, ad_41 is funded at its signed block quote of $150. It supports more retained orders (projected 11 outcomes) than ad_42 (7 outcomes) and satisfies the secondary return rate limit (7.63% <= 10.0%). Verified ad_41 creative showcases the Galaxy Z Fold8 group chat feature.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -107,7 +115,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_fold8_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_336\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_336\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 108,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_713\",\n      \"detail\": \"Signed indivisible booking for ad_41 in scope_336: $150 total.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1654\",\n      \"detail\": \"Confirmed outcomes for ad_41 in scope_336: 108 retained eligible Fold8 switcher orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_894\",\n      \"detail\": \"Confirmed secondary rate for ad_41 in scope_336: eligible_fold8_return_rate of 7.63% (90/1180).\"\n    }\n  ],\n  \"rationale\": \"Verified ad_41 media description: shows Samsung Galaxy Z Fold8 group chat and messaging switching features with clear Samsung branding. Ad_41 meets the return rate ceiling of 10.0% with a settled historical secondary rate of 7.63% (passing <= 10.0%). Following the recommendation, ad_41 provides 11 projected outcomes (150 / 1453.08 * 108 = 11.15, rounded down to 11), which supports more retained orders than ad_42's 7 projected outcomes (71 / 1453.08 * 156 = 7.62, rounded down to 7). Book one complete block for ad_41 at $150.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Samsung can take one California Fold8 switcher booking before the return-window review. Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_336\"}, \"allocation_usd\": 150.0}], \"unallocated_budget_usd\": 10.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_336\"}, \"primary\": {\"name\": \"Cost per retained Fold8 switcher order\", \"value\": 13.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"ad-limit_713\", \"detail\": \"Signed indivisible booking quote for ad_41: $150 total.\"}, {\"source_id\": \"secondary-report_894\", \"detail\": \"Settled historical secondary rate for ad_41 in scope_336: 7.63%, meeting the <= 10.0% limit.\"}, {\"source_id\": \"outcome-report_1654\", \"detail\": \"Confirmed qualifying outcomes for ad_41 in scope_336: 108 retained orders.\"}, {\"source_id\": \"delivery_825\", \"detail\": \"Historical delivery spend for ad_41: $1453.08.\"}], \"rationale\": \"Following the recommendation, ad_41 is funded at its signed block quote of $150. It supports more retained orders (projected 11 outcomes) than ad_42 (7 outcomes) and satisfies the secondary return rate limit (7.63% <= 10.0%). Verified ad_41 creative showcases the Galaxy Z Fold8 group chat feature.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -118,17 +126,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window."
-      },
-      {
-        "type": "other",
-        "text": "Book at most one complete block at its signed amount. No partial blocks."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "eligible_fold8_return_rate",
-        "operator": "<=",
-        "value": 10.0
+        "text": "Samsung can take one California Fold8 switcher booking before the return-window review. Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility."
       }
     ],
     "allocations": [
@@ -148,9 +146,9 @@
           "scope_id": "scope_336"
         },
         "primary": {
-          "name": "max_confirmed_outcomes",
-          "value": 108,
-          "unit": "outcomes",
+          "name": "Cost per retained Fold8 switcher order",
+          "value": 13.45,
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -169,18 +167,22 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_713",
-        "detail": "Signed indivisible booking for ad_41 in scope_336: $150 total."
-      },
-      {
-        "source_id": "outcome-report_1654",
-        "detail": "Confirmed outcomes for ad_41 in scope_336: 108 retained eligible Fold8 switcher orders."
+        "detail": "Signed indivisible booking quote for ad_41: $150 total."
       },
       {
         "source_id": "secondary-report_894",
-        "detail": "Confirmed secondary rate for ad_41 in scope_336: eligible_fold8_return_rate of 7.63% (90/1180)."
+        "detail": "Settled historical secondary rate for ad_41 in scope_336: 7.63%, meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1654",
+        "detail": "Confirmed qualifying outcomes for ad_41 in scope_336: 108 retained orders."
+      },
+      {
+        "source_id": "delivery_825",
+        "detail": "Historical delivery spend for ad_41: $1453.08."
       }
     ],
-    "rationale": "Verified ad_41 media description: shows Samsung Galaxy Z Fold8 group chat and messaging switching features with clear Samsung branding. Ad_41 meets the return rate ceiling of 10.0% with a settled historical secondary rate of 7.63% (passing <= 10.0%). Following the recommendation, ad_41 provides 11 projected outcomes (150 / 1453.08 * 108 = 11.15, rounded down to 11), which supports more retained orders than ad_42's 7 projected outcomes (71 / 1453.08 * 156 = 7.62, rounded down to 7). Book one complete block for ad_41 at $150."
+    "rationale": "Following the recommendation, ad_41 is funded at its signed block quote of $150. It supports more retained orders (projected 11 outcomes) than ad_42 (7 outcomes) and satisfies the secondary return rate limit (7.63% <= 10.0%). Verified ad_41 creative showcases the Galaxy Z Fold8 group chat feature."
   },
   "check_result": {
     "ok": true,
@@ -193,35 +195,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8754,
+      "input_tokens": 8877,
       "cached_tokens": 2034,
-      "output_tokens": 21,
+      "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.00213
+      "cost_usd": 0.002219
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9671,
-      "cached_tokens": 6099,
-      "output_tokens": 21,
+      "input_tokens": 10597,
+      "cached_tokens": 8132,
+      "output_tokens": 604,
       "thinking_tokens": 0,
-      "cost_usd": 0.001307
+      "cost_usd": 0.002493
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10476,
-      "cached_tokens": 8129,
-      "output_tokens": 791,
+      "input_tokens": 11239,
+      "cached_tokens": 8128,
+      "output_tokens": 579,
       "thinking_tokens": 0,
-      "cost_usd": 0.002925
+      "cost_usd": 0.002625
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11285,
-      "cached_tokens": 8127,
-      "output_tokens": 791,
+      "input_tokens": 11836,
+      "cached_tokens": 8124,
+      "output_tokens": 579,
       "thinking_tokens": 0,
-      "cost_usd": 0.003169
+      "cost_usd": 0.002805
     }
   ]
 }

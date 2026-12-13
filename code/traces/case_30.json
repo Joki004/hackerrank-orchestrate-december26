@@ -120,11 +120,20 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Cursor wants a Northeast and West Coast booking before the current review window ends.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"allocation_usd\": 71.0}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"allocation_usd\": 81.0}], \"unallocated_budget_usd\": 36.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"primary\": {\"name\": \"cost_per_first_verified_agent_change_review\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"primary\": {\"name\": \"cost_per_first_verified_agent_change_review\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_135\", \"element\": \"cta\", \"proposed_change\": \"Use 'Open the starter exercise' CTA as recommended for West Coast.\", \"reference\": null}, {\"ad_variant_id\": \"ad_137\", \"element\": \"cta\", \"proposed_change\": \"Use 'Sign Up' CTA as recommended for Northeast.\", \"reference\": null}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_494\", \"detail\": \"ad_135 in scope_71 achieved cost_per_outcome 3.62 USD and secondary rate 5.88%\"}, {\"source_id\": \"delivery_486\", \"detail\": \"ad_137 in scope_27 achieved cost_per_outcome 3.93 USD and secondary rate 6.67%\"}], \"rationale\": \"Funded ad_135 in scope_71 (West Coast) with 71.0 USD and ad_137 in scope_27 (Northeast) with 81.0 USD following the recommendation. Both clear at market level and meet the secondary failure rate limit of <= 16.0%.\"}"
+            "args": {
+              "hist_outcomes": 16,
+              "spend": 58,
+              "outcomes": 16,
+              "hist_spend": 58,
+              "operator": "<=",
+              "budget": 188,
+              "numerator": 16
+            },
+            "operation": "cost_per_outcome"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"wrong arguments for cost_per_outcome: got ['budget', 'hist_outcomes', 'hist_spend', 'numerator', 'operator', 'outcomes', 'spend']\", \"hint\": \"cost_per_outcome takes exactly: spend, outcomes.\"}"
         }
       ]
     },
@@ -132,9 +141,48 @@
       "round": 3,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 16,
+              "spend": 58
+            },
+            "operation": "cost_per_outcome"
+          },
+          "result": "{\"result\": 3.62}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "cost_per_outcome",
+            "args": {
+              "spend": 66,
+              "outcomes": 17
+            }
+          },
+          "result": "{\"result\": 3.88}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Cursor wants a Northeast and West Coast booking before the current review window ends.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"allocation_usd\": 71.0},\n    {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"allocation_usd\": 81.0}\n  ],\n  \"unallocated_budget_usd\": 36.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\"scope_id\": \"scope_71\"},\n      \"primary\": {\"name\": \"Cost per first verified agent-change review\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_137\",\n      \"scope\": {\"scope_id\": \"scope_27\"},\n      \"primary\": {\"name\": \"Cost per first verified agent-change review\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Keep CTA 'Open the starter exercise' as part of the contrasting pair at market level.\",\n      \"reference\": null\n    },\n    {\n      \"ad_variant_id\": \"ad_137\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Keep CTA 'Sign Up' as part of the contrasting pair at market level.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_988\", \"detail\": \"Confirmed outcomes and cost per outcome for ad_135 in scope_71.\"},\n    {\"source_id\": \"secondary-report_552\", \"detail\": \"Confirmed secondary rate for ad_135 in scope_71 meeting the limit.\"},\n    {\"source_id\": \"outcome-report_972\", \"detail\": \"Confirmed outcomes and cost per outcome for ad_137 in scope_27.\"},\n    {\"source_id\": \"secondary-report_543\", \"detail\": \"Confirmed secondary rate for ad_137 in scope_27 meeting the limit.\"}\n  ],\n  \"rationale\": \"Cursor wants a Northeast and West Coast booking before the current review window ends. Following the recommendation, we allocate USD 71.0 to ad_135 in scope_71 (West Coast) and USD 81.0 to ad_137 in scope_27 (Northeast). Both ads represent a contrasting pair of clearing ads at market level with distinct CTAs ('Open the starter exercise' vs 'Sign Up'). Verified media content: ad_135 shows a man talking about agents and demos with a CTA to open the exercise, and ad_137 shows a similar discussion with a 'Sign Up' CTA. Both meet the secondary limit of starter review test failure rate <= 16.0%. The remaining USD 36.0 of the total budget of USD 188.0 is left unallocated because scope caps and eligible audience limits are fully utilized.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Cursor wants a Northeast and West Coast booking before the current review window ends.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"allocation_usd\": 71.0}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"allocation_usd\": 81.0}], \"unallocated_budget_usd\": 36.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"primary\": {\"name\": \"cost_per_first_verified_agent_change_review\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"primary\": {\"name\": \"cost_per_first_verified_agent_change_review\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_135\", \"element\": \"cta\", \"proposed_change\": \"Use 'Open the starter exercise' CTA as recommended for West Coast.\", \"reference\": null}, {\"ad_variant_id\": \"ad_137\", \"element\": \"cta\", \"proposed_change\": \"Use 'Sign Up' CTA as recommended for Northeast.\", \"reference\": null}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_494\", \"detail\": \"ad_135 in scope_71 achieved cost_per_outcome 3.62 USD and secondary rate 5.88%\"}, {\"source_id\": \"delivery_486\", \"detail\": \"ad_137 in scope_27 achieved cost_per_outcome 3.93 USD and secondary rate 6.67%\"}], \"rationale\": \"Funded ad_135 in scope_71 (West Coast) with 71.0 USD and ad_137 in scope_27 (Northeast) with 81.0 USD following the recommendation. Both clear at market level and meet the secondary failure rate limit of <= 16.0%.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Cursor wants a Northeast and West Coast booking before ghosts/review window ends.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"allocation_usd\": 71.0},\n    {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"allocation_usd\": 81.0}\n  ],\n  \"unallocated_budget_usd\": 36.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\"scope_id\": \"scope_71\"},\n      \"primary\": {\"name\": \"Cost per first verified agent-change review\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_137\",\n      \"scope\": {\"scope_id\": \"scope_27\"},\n      \"primary\": {\"name\": \"Cost per first verified agent-change review\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Keep CTA 'Open the starter exercise' as part of the contrasting pair at market level.\",\n      \"reference\": null\n    },\n    {\n      \"ad_variant_id\": \"ad_137\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Keep CTA 'Sign Up' as part of the contrasting pair at market level.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_988\", \"detail\": \"Confirmed outcomes and cost per outcome for ad_135 in scope_71.\"},\n    {\"source_id\": \"secondary-report_552\", \"detail\": \"Confirmed secondary rate for ad_135 in scope_71 meeting the limit.\"},\n    {\"source_id\": \"outcome-report_972\", \"detail\": \"Confirmed outcomes and cost per outcome for ad_137 in scope_27.\"},\n    {\"source_id\": \"secondary-report_543\", \"detail\": \"Confirmed secondary rate for ad_137 in scope_27 meeting the limit.\"}\n  ],\n  \"rationale\": \"Cursor wants a Northeast and West Coast booking before the current review window ends. Following the recommendation, we allocate USD 71.0 to ad_135 in scope_71 (West Coast) and USD 81.0 to ad_137 in scope_27 (Northeast). Both ads represent a contrasting pair of clearing ads at market level with distinct CTAs ('Open the starter exercise' vs 'Sign Up'). Verified media content: ad_135 shows a man talking about agents and demos with a CTA to open the exercise, and ad_137 shows a similar discussion with a 'Sign Up' CTA. Both meet the secondary limit of starter review test failure rate <= 16.0%. The remaining USD 36.0 of the total budget of USD 188.0 is left unallocated because scope caps and eligible audience limits are fully utilized.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -145,7 +193,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Cursor wants a Northeast and West Coast booking before the current review window ends."
+        "text": "Cursor wants a Northeast and West Coast booking before ghosts/review window ends."
       }
     ],
     "allocations": [
@@ -172,7 +220,7 @@
           "scope_id": "scope_71"
         },
         "primary": {
-          "name": "cost_per_first_verified_agent_change_review",
+          "name": "Cost per first verified agent-change review",
           "value": 3.62,
           "unit": "USD",
           "status": "confirmed"
@@ -193,7 +241,7 @@
           "scope_id": "scope_27"
         },
         "primary": {
-          "name": "cost_per_first_verified_agent_change_review",
+          "name": "Cost per first verified agent-change review",
           "value": 3.93,
           "unit": "USD",
           "status": "confirmed"
@@ -213,28 +261,36 @@
       {
         "ad_variant_id": "ad_135",
         "element": "cta",
-        "proposed_change": "Use 'Open the starter exercise' CTA as recommended for West Coast.",
+        "proposed_change": "Keep CTA 'Open the starter exercise' as part of the contrasting pair at market level.",
         "reference": null
       },
       {
         "ad_variant_id": "ad_137",
         "element": "cta",
-        "proposed_change": "Use 'Sign Up' CTA as recommended for Northeast.",
+        "proposed_change": "Keep CTA 'Sign Up' as part of the contrasting pair at market level.",
         "reference": null
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_494",
-        "detail": "ad_135 in scope_71 achieved cost_per_outcome 3.62 USD and secondary rate 5.88%"
+        "source_id": "outcome-report_988",
+        "detail": "Confirmed outcomes and cost per outcome for ad_135 in scope_71."
       },
       {
-        "source_id": "delivery_486",
-        "detail": "ad_137 in scope_27 achieved cost_per_outcome 3.93 USD and secondary rate 6.67%"
+        "source_id": "secondary-report_552",
+        "detail": "Confirmed secondary rate for ad_135 in scope_71 meeting the limit."
+      },
+      {
+        "source_id": "outcome-report_972",
+        "detail": "Confirmed outcomes and cost per outcome for ad_137 in scope_27."
+      },
+      {
+        "source_id": "secondary-report_543",
+        "detail": "Confirmed secondary rate for ad_137 in scope_27 meeting the limit."
       }
     ],
-    "rationale": "Funded ad_135 in scope_71 (West Coast) with 71.0 USD and ad_137 in scope_27 (Northeast) with 81.0 USD following the recommendation. Both clear at market level and meet the secondary failure rate limit of <= 16.0%."
+    "rationale": "Cursor wants a Northeast and West Coast booking before the current review window ends. Following the recommendation, we allocate USD 71.0 to ad_135 in scope_71 (West Coast) and USD 81.0 to ad_137 in scope_27 (Northeast). Both ads represent a contrasting pair of clearing ads at market level with distinct CTAs ('Open the starter exercise' vs 'Sign Up'). Verified media content: ad_135 shows a man talking about agents and demos with a CTA to open the exercise, and ad_137 shows a similar discussion with a 'Sign Up' CTA. Both meet the secondary limit of starter review test failure rate <= 16.0%. The remaining USD 36.0 of the total budget of USD 188.0 is left unallocated because scope caps and eligible audience limits are fully utilized."
   },
   "check_result": {
     "ok": true,
@@ -247,27 +303,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12556,
-      "cached_tokens": 10191,
+      "input_tokens": 12679,
+      "cached_tokens": 0,
       "output_tokens": 44,
       "thinking_tokens": 0,
-      "cost_usd": 0.001125
+      "cost_usd": 0.003914
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14142,
-      "cached_tokens": 10183,
-      "output_tokens": 680,
+      "input_tokens": 14265,
+      "cached_tokens": 12221,
+      "output_tokens": 69,
       "thinking_tokens": 0,
-      "cost_usd": 0.003193
+      "cost_usd": 0.001152
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14841,
-      "cached_tokens": 12215,
-      "output_tokens": 681,
+      "input_tokens": 14393,
+      "cached_tokens": 12213,
+      "output_tokens": 62,
       "thinking_tokens": 0,
-      "cost_usd": 0.002857
+      "cost_usd": 0.001175
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 14479,
+      "cached_tokens": 12198,
+      "output_tokens": 951,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003428
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 15448,
+      "cached_tokens": 12196,
+      "output_tokens": 951,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003719
     }
   ]
 }

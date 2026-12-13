@@ -101,31 +101,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_attempt_assigned_test_link_share\",\n      \"operator\": \">=\",\n      \"value\": 94.0\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"=\",\n      \"value\": 0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 140.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2524\",\n      \"detail\": \"Ad 107 has a first-attempt assigned test link share of 93.0%, which fails the 94% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2525\",\n      \"detail\": \"Ad 108 has a first-attempt assigned test link share of 92.0%, which fails the 94% floor.\"\n    }\n    {\n      \"source_id\": \"secondary-report_1217\",\n      \"detail\": \"Ad 107 live mode misrouting rate is 0.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1218\",\n      \"detail\": \"Ad 108 live mode misrouting rate is 0.\"\n    }\n  ],\n  \"rationale\": \"Both candidate ads (ad_107 and ad_108) fail the first-attempt routing requirement floor of 94.0% (ad_107 achieved 93.0% and ad_108 achieved 92.0%). Although both achieved zero live-mode misroutes, the spend condition requires both safety checks to pass. Therefore, no budget is allocated and the full USD 140.0 remains unallocated.\"\n}"
-          },
-          "result": "{\"error\": \"plan_json is not valid JSON: Expecting ',' delimiter: line 34 column 5 (char 845)\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_attempt_assigned_test_link_share\",\n      \"operator\": \">=\",\n      \"value\": 94.0\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"=\",\n      \"value\": 0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 140.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2524\",\n      \"detail\": \"Ad 107 has a first-attempt assigned test link share of 93.0%, which fails the 94% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2525\",\n      \"detail\": \"Ad 108 has a first-attempt assigned test link share of 92.0%, which fails the 94% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1217\",\n      \"detail\": \"Ad 107 live mode misrouting rate is 0.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1218\",\n      \"detail\": \"Ad 108 live mode misrouting rate is 0.\"\n    }\n  ],\n  \"rationale\": \"Both candidate ads (ad_107 and ad_108) fail the first-attempt routing requirement floor of 94.0% (ad_107 achieved 93.0% and ad_108 achieved 92.0%). Although both achieved zero live-mode misroutes, the spend condition requires both safety checks to pass. Therefore, no budget is allocated and the full USD 140.0 remains unallocated.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_attempt_assigned_test_link_share\",\n      \"operator\": \">=\",\n      \"value\": 94.0\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"=\",\n      \"value\": 0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 140.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2524\",\n      \"detail\": \"Ad 107 has a first-attempt assigned test link share of 93.0%, which fails the 94% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2525\",\n      \"detail\": \"Ad 108 has a first-attempt assigned test link share of 92.0%, which fails the 94% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1217\",\n      \"detail\": \"Ad 107 live mode misrouting rate is 0.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1218\",\n      \"detail\": \"Ad 108 live mode misrouting rate is 0.\"\n    }\n  ],\n  \"rationale\": \"Both candidate ads (ad_107 and ad_108) fail the first-attempt routing requirement floor of 94.0% (ad_107 achieved 93.0% and ad_108 achieved 92.0%). Although both achieved zero live-mode misroutes, the spend condition requires both safety checks to pass. Therefore, no budget is allocated and the full USD 140.0 remains unallocated.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Spend only if both safety checks pass: audited first-attempt assigned test-link share must be at least 94% and live-mode misrouting rate must be zero.\"\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 140.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2524\",\n      \"detail\": \"ad_107 in scope_548 achieved a first_attempt_assigned_test_link_share of 93.0% (93/100), which fails the 94% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2525\",\n      \"detail\": \"ad_108 in scope_548 achieved a first_attempt_assigned_test_link_share of 92.0% (92/100), which fails the 94% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1217\",\n      \"detail\": \"ad_107 achieved zero live-mode misroutes (numerator 0, denominator 318).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1218\",\n      \"detail\": \"ad_108 achieved zero live-mode misroutes (numerator 0, denominator 435).\"\n    }\n  ],\n  \"rationale\": \"Before releasing the US Eastern Stripe budget, we confirmed whether either ad clears the first-attempt routing requirement. Ad 107 has a first-attempt assigned test link share of 93.0% (93/100) and Ad 108 has 92.0% (92/100), both of which fail the mandatory 94% floor. Although both ads passed the zero live-mode misroute check, they fail the first-attempt safety check. Because the prompt specifies to spend only if both safety checks pass, no ad is approved for funding. Therefore, the entire budget of USD 140.0 is left unallocated.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -135,20 +111,8 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "audit_floor",
-        "metric": "first_attempt_assigned_test_link_share",
-        "operator": ">=",
-        "value": 94.0
-      },
-      {
-        "type": "audit_floor",
-        "metric": "live_mode_misrouting_rate",
-        "operator": "=",
-        "value": 0
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "Spend only if both safety checks pass: audited first-attempt assigned test-link share must be at least 94% and live-mode misrouting rate must be zero."
       }
     ],
     "allocations": [],
@@ -159,22 +123,22 @@
     "evidence_refs": [
       {
         "source_id": "secondary-report_2524",
-        "detail": "Ad 107 has a first-attempt assigned test link share of 93.0%, which fails the 94% floor."
+        "detail": "ad_107 in scope_548 achieved a first_attempt_assigned_test_link_share of 93.0% (93/100), which fails the 94% limit."
       },
       {
         "source_id": "secondary-report_2525",
-        "detail": "Ad 108 has a first-attempt assigned test link share of 92.0%, which fails the 94% floor."
+        "detail": "ad_108 in scope_548 achieved a first_attempt_assigned_test_link_share of 92.0% (92/100), which fails the 94% limit."
       },
       {
         "source_id": "secondary-report_1217",
-        "detail": "Ad 107 live mode misrouting rate is 0."
+        "detail": "ad_107 achieved zero live-mode misroutes (numerator 0, denominator 318)."
       },
       {
         "source_id": "secondary-report_1218",
-        "detail": "Ad 108 live mode misrouting rate is 0."
+        "detail": "ad_108 achieved zero live-mode misroutes (numerator 0, denominator 435)."
       }
     ],
-    "rationale": "Both candidate ads (ad_107 and ad_108) fail the first-attempt routing requirement floor of 94.0% (ad_107 achieved 93.0% and ad_108 achieved 92.0%). Although both achieved zero live-mode misroutes, the spend condition requires both safety checks to pass. Therefore, no budget is allocated and the full USD 140.0 remains unallocated."
+    "rationale": "Before releasing the US Eastern Stripe budget, we confirmed whether either ad clears the first-attempt routing requirement. Ad 107 has a first-attempt assigned test link share of 93.0% (93/100) and Ad 108 has 92.0% (92/100), both of which fail the mandatory 94% floor. Although both ads passed the zero live-mode misroute check, they fail the first-attempt safety check. Because the prompt specifies to spend only if both safety checks pass, no ad is approved for funding. Therefore, the entire budget of USD 140.0 is left unallocated."
   },
   "check_result": {
     "ok": true,
@@ -187,35 +151,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9607,
+      "input_tokens": 9730,
       "cached_tokens": 0,
       "output_tokens": 44,
       "thinking_tokens": 0,
-      "cost_usd": 0.002992
+      "cost_usd": 0.003029
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12170,
-      "cached_tokens": 8139,
-      "output_tokens": 515,
+      "input_tokens": 12293,
+      "cached_tokens": 8140,
+      "output_tokens": 552,
       "thinking_tokens": 0,
-      "cost_usd": 0.002741
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12746,
-      "cached_tokens": 10169,
-      "output_tokens": 515,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002366
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13279,
-      "cached_tokens": 10164,
-      "output_tokens": 515,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002527
+      "cost_usd": 0.00287
     }
   ]
 }

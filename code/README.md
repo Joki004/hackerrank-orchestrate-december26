@@ -18,7 +18,10 @@ alternatives are in [DECISIONS.md](DECISIONS.md).
    are excluded; a result not yet known is marked pending. Code computes cost per outcome,
    secondary rates and whether each meets the limit.
 2. **Recommendation** (code, `agent/recommend.py`): ranks the passing ads for the client's
-   objective. The model may depart from it, but must say why. When the question allows only one
+   objective, using contribution values stated in the question when present
+   (`agent/value_terms.py`). The model may depart from it only for a listed constraint; a report
+   that credits an ad, a cap the ranking already applies or a pending result is not one
+   (`agent/departure.py`). When the question allows only one
    booking, it suggests only the best complete option (`agent/booking.py`), or none; when the
    question itself defines the options, it suggests nothing.
 3. **Agent loop** (model, at most 8 rounds): tools `describe_media`, `get_video_segments`,
@@ -95,7 +98,8 @@ prints those verdicts without rewriting the report. To include the sample accura
 Each scored case is reviewed twice.
 
 - **Code checks** (`evaluation/code_checks.py`): output contract, row equal to the traced plan, the
-  rule check against a freshly built pack, signed indivisible bookings funded in full or not at
+  rule check against a freshly built pack, a departure from the ranking with no listed constraint
+  behind it, signed indivisible bookings funded in full or not at
   all, every cited ID existing at `as_of`, reported metrics matching the records, and notes on tool
   use (for example a video question with no media tool call).
 - **AI judge** (`evaluation/judge.py`): grades evidence, reasoning and decision as pass, note or
@@ -114,9 +118,10 @@ submitted run, including errors the evaluator passed; after a new run it no long
 
 | | |
 |---|---|
-| Evaluator verdicts (500 cases) | 480 PASS, 12 PASS WITH NOTES, 8 FAIL |
-| FAIL verdicts confirmed by hand | 4 of 8 (the rest are judge or code-check false alarms) |
-| Fallbacks | 0 |
+| Evaluator verdicts (500 cases) | 481 PASS, 15 PASS WITH NOTES, 4 FAIL |
+| FAIL verdicts confirmed by hand | 0 of 4 (all judge or code-check false alarms) |
+| Wrong plans found by hand among passing cases | 5 (see `evaluation/hand_checks.md`) |
+| Fallbacks | 1 (the code ranking's plan) |
 | Exact allocation matches on the 37 worked samples | 36 (the rules were tuned on these) |
 
 ## Cost
@@ -126,7 +131,7 @@ $2.50 output per million tokens:
 
 | Part | Cost |
 |---|---|
-| Agent, 500 cases | about $4.89 ($0.0098 per case) |
+| Agent, 500 cases | about $5.09 ($0.0102 per case) |
 | Media descriptions, one-off (cached in `cache/media/`) | about $0.18 |
 | Evaluator's judge | about $0.65 |
 

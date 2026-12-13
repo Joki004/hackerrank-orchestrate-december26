@@ -66,17 +66,18 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "get_video_segments",
           "args": {
-            "operation": "total",
-            "args": {
-              "values": [
-                52,
-                83
-              ]
-            }
+            "delivery_id": "delivery_2430"
           },
-          "result": "{\"result\": 135.0}"
+          "result": "{\"error\": \"no segments for delivery_2430 in this case\", \"hint\": \"Use a delivery from video_segments_available.\"}"
+        },
+        {
+          "tool": "get_video_segments",
+          "args": {
+            "delivery_id": "delivery_2431"
+          },
+          "result": "{\"error\": \"no segments for delivery_2431 in this case\", \"hint\": \"Use a delivery from video_segments_available.\"}"
         }
       ]
     },
@@ -86,7 +87,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_67\"], \"max_usd\": 52.0},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_68\"], \"max_usd\": 83.0},\n    {\"type\": \"audit_floor\", \"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_67\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_68\"},\n    {\"type\": \"other\", \"text\": \"Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1425\"}, \"allocation_usd\": 52.0},\n    {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1426\"}, \"allocation_usd\": 83.0}\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\"scope_id\": \"scope_1425\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.02, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\"scope_id\": \"scope_1426\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.54, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 4.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"retailer availability / festive montage order\",\n      \"proposed_change\": \"Test whether retailer availability appearing before the festive montage affects conversion or cancellation rates.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"retailer availability first\", \"festive montage first\"],\n      \"varied\": [\"order of retailer availability message versus festive montage\"],\n      \"held_fixed\": [\"audience\", \"offer\", \"platform\", \"channel\", \"spend per arm\"],\n      \"decision_rule\": \"Adopt the sequence that achieves a lower cost per fulfilled multipack order while maintaining a stock-related cancellation rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_5096\", \"detail\": \"Confirmed fulfilled featured multipack orders for delivery_2430 (ad_67)\"},\n    {\"source_id\": \"secondary-report_2441\", \"detail\": \"Confirmed stock-related cancellation rate for delivery_2430 (ad_67)\"},\n    {\"source_id\": \"ad-limit_574\", \"detail\": \"Current signed spend clearance for ad_67 in scope_1425\"},\n    {\"source_id\": \"outcome-report_5098\", \"detail\": \"Confirmed fulfilled featured multipack orders for delivery_2431 (ad_68)\"},\n    {\"source_id\": \"secondary-report_2442\", \"detail\": \"Confirmed stock-related cancellation rate for delivery_2431 (ad_68)\"},\n    {\"source_id\": \"ad-limit_575\", \"detail\": \"Current signed spend clearance for ad_68 in scope_1426\"}\n  ],\n  \"rationale\": \"We split the $145 budget across the two approved markets (Greater London scope_1425 and West Midlands scope_1426) following the recommendation. For Greater London, ad_67 is funded at $52.0 (its current ad limit) with a cost per outcome of $7.02 and a stock-related cancellation rate of 5.33% (meeting the <=8.0% limit). For West Midlands, ad_68 is funded at $83.0 (its current ad limit) with a cost per outcome of $10.54 and a stock-related cancellation rate of 4.88% (meeting the <=8.0% limit). Total rollout allocation is $135.0, leaving $10.0 unallocated because no further ad capacity or approved ads remain. The proposed creative comparison ('should retailer availability appear before the festive montage?') is awaiting approval and should not affect today's spend per testing rules; it is proposed as a future test.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Split $145 across the two approved markets for fulfilled featured multipack orders.\"},\n    {\"type\": \"other\", \"text\": \"Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1425\"}, \"allocation_usd\": 52.0},\n    {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1426\"}, \"allocation_usd\": 83.0}\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\"scope_id\": \"scope_1425\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.02, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\"scope_id\": \"scope_1426\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.54, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 4.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_574\", \"detail\": \"Current signed spend clearance for ad_67 in Greater London scope_1425 is $52.0.\"},\n    {\"source_id\": \"ad-limit_575\", \"detail\": \"Current signed spend clearance for ad_68 in West Midlands scope_1426 is $83.0.\"},\n    {\"source_id\": \"outcome-report_5096\", \"detail\": \"Confirmed fulfilled featured multipack orders for ad_67 in scope_1425.\"},\n    {\"source_id\": \"secondary-report_2441\", \"detail\": \"Confirmed stock-related cancellation rate for ad_67 in scope_1425 is 5.33% (meets limit <= 8.0%).\"},\n    {\"source_id\": \"outcome-report_5098\", \"detail\": \"Confirmed fulfilled featured multipack orders for ad_68 in scope_1426.\"},\n    {\"source_id\": \"secondary-report_2442\", \"detail\": \"Confirmed stock-related cancellation rate for ad_68 in scope_1426 is 4.88% (meets limit <= 8.0%).\"}\n  ],\n  \"rationale\": \"We split $145 across the two approved markets (Greater London scope_1425 and West Midlands scope_1426) following the recommendation. For Greater London (scope_1425), ad_67 is funded at its current ad limit of $52.0 (verified media description: festive animation and product shot showing Red Bull cans). For West Midlands (scope_1426), ad_68 is funded at its current ad limit of $83.0 (verified media description: Christmas party animation and product shot). Both ads meet the secondary limit for stock-related cancellation rate (<= 8.0%). The total allocated budget is $135.0, leaving $10.0 unallocated because all passing ads have reached their respective ad spend limits. The proposed creative comparison ('should retailer availability appear before the festive montage?') is awaiting approval and should not affect today's spend.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -98,7 +99,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_67\"], \"max_usd\": 52.0},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_68\"], \"max_usd\": 83.0},\n    {\"type\": \"audit_floor\", \"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0},\n    {\"type\": \"min_outcomes\", \"value\": 1},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_67\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_68\"},\n    {\"type\": \"other\", \"text\": \"Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1425\"}, \"allocation_usd\": 52.0},\n    {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1426\"}, \"allocation_usd\": 83.0}\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\"scope_id\": \"scope_1425\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.02, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\"scope_id\": \"scope_1426\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.54, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 4.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"retailer availability / festive montage order\",\n      \"proposed_change\": \"Test whether retailer availability appearing before the festive montage affects conversion or cancellation rates.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"retailer availability first\", \"festive montage first\"],\n      \"varied\": [\"order of retailer availability message versus festive montage\"],\n      \"held_fixed\": [\"audience\", \"offer\", \"platform\", \"channel\", \"spend per arm\"],\n      \"decision_rule\": \"Adopt the sequence that achieves a lower cost per fulfilled multipack order while maintaining a stock-related cancellation rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_5096\", \"detail\": \"Confirmed fulfilled featured multipack orders for delivery_2430 (ad_67)\"},\n    {\"source_id\": \"secondary-report_2441\", \"detail\": \"Confirmed stock-related cancellation rate for delivery_2430 (ad_67)\"},\n    {\"source_id\": \"ad-limit_574\", \"detail\": \"Current signed spend clearance for ad_67 in scope_1425\"},\n    {\"source_id\": \"outcome-report_5098\", \"detail\": \"Confirmed fulfilled featured multipack orders for delivery_2431 (ad_68)\"},\n    {\"source_id\": \"secondary-report_2442\", \"detail\": \"Confirmed stock-related cancellation rate for delivery_2431 (ad_68)\"},\n    {\"source_id\": \"ad-limit_575\", \"detail\": \"Current signed spend clearance for ad_68 in scope_1426\"}\n  ],\n  \"rationale\": \"We split the $145 budget across the two approved markets (Greater London scope_1425 and West Midlands scope_1426) following the recommendation. For Greater London, ad_67 is funded at $52.0 (its current ad limit) with a cost per outcome of $7.02 and a stock-related cancellation rate of 5.33% (meeting the <=8.0% limit). For West Midlands, ad_68 is funded at $83.0 (its current ad limit) with a cost per outcome of $10.54 and a stock-related cancellation rate of 4.88% (meeting the <=8.0% limit). Total rollout allocation is $135.0, leaving $10.0 unallocated because no further ad capacity or approved ads remain. The proposed creative comparison ('should retailer availability appear before the festive montage?') is awaiting approval and should not affect today's spend per testing rules; it is proposed as a future test.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Split $145 across the two approved markets for fulfilled featured multipack orders.\"},\n    {\"type\": \"other\", \"text\": \"Count each paid order for the featured multipack once it is fulfilled.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1425\"}, \"allocation_usd\": 52.0},\n    {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1426\"}, \"allocation_usd\": 83.0}\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\"scope_id\": \"scope_1425\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.02, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\"scope_id\": \"scope_1426\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.54, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 4.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_574\", \"detail\": \"Current signed spend clearance for ad_67 in Greater London scope_1425 is $52.0.\"},\n    {\"source_id\": \"ad-limit_575\", \"detail\": \"Current signed spend clearance for ad_68 in West Midlands scope_1426 is $83.0.\"},\n    {\"source_id\": \"outcome-report_5096\", \"detail\": \"Confirmed fulfilled featured multipack orders for ad_67 in scope_1425.\"},\n    {\"source_id\": \"secondary-report_2441\", \"detail\": \"Confirmed stock-related cancellation rate for ad_67 in scope_1425 is 5.33% (meets limit <= 8.0%).\"},\n    {\"source_id\": \"outcome-report_5098\", \"detail\": \"Confirmed fulfilled featured multipack orders for ad_68 in scope_1426.\"},\n    {\"source_id\": \"secondary-report_2442\", \"detail\": \"Confirmed stock-related cancellation rate for ad_68 in scope_1426 is 4.88% (meets limit <= 8.0%).\"}\n  ],\n  \"rationale\": \"We split $145 across the two approved markets (Greater London scope_1425 and West Midlands scope_1426) following the recommendation. For Greater London (scope_1425), ad_67 is funded at its current ad limit of $52.0 (verified media description: festive animation and product shot showing Red Bull cans). For West Midlands (scope_1426), ad_68 is funded at its current ad limit of $83.0 (verified media description: Christmas party animation and product shot). Both ads meet the secondary limit for stock-related cancellation rate (<= 8.0%). The total allocated budget is $135.0, leaving $10.0 unallocated because all passing ads have reached their respective ad spend limits. The proposed creative comparison ('should retailer availability appear before the festive montage?') is awaiting approval and should not affect today's spend.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -108,36 +109,8 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "shared_cap",
-        "ads": [
-          "ad_67"
-        ],
-        "max_usd": 52.0
-      },
-      {
-        "type": "shared_cap",
-        "ads": [
-          "ad_68"
-        ],
-        "max_usd": 83.0
-      },
-      {
-        "type": "audit_floor",
-        "metric": "stock_related_cancellation_rate",
-        "operator": "<=",
-        "value": 8.0
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_67"
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_68"
+        "type": "other",
+        "text": "Split $145 across the two approved markets for fulfilled featured multipack orders."
       },
       {
         "type": "other",
@@ -205,62 +178,35 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": null,
-        "element": "retailer availability / festive montage order",
-        "proposed_change": "Test whether retailer availability appearing before the festive montage affects conversion or cancellation rates.",
-        "reference": null
-      }
-    ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "retailer availability first",
-          "festive montage first"
-        ],
-        "varied": [
-          "order of retailer availability message versus festive montage"
-        ],
-        "held_fixed": [
-          "audience",
-          "offer",
-          "platform",
-          "channel",
-          "spend per arm"
-        ],
-        "decision_rule": "Adopt the sequence that achieves a lower cost per fulfilled multipack order while maintaining a stock-related cancellation rate <= 8.0%."
-      }
-    ],
+    "creative_recommendations": [],
+    "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_5096",
-        "detail": "Confirmed fulfilled featured multipack orders for delivery_2430 (ad_67)"
-      },
-      {
-        "source_id": "secondary-report_2441",
-        "detail": "Confirmed stock-related cancellation rate for delivery_2430 (ad_67)"
-      },
-      {
         "source_id": "ad-limit_574",
-        "detail": "Current signed spend clearance for ad_67 in scope_1425"
-      },
-      {
-        "source_id": "outcome-report_5098",
-        "detail": "Confirmed fulfilled featured multipack orders for delivery_2431 (ad_68)"
-      },
-      {
-        "source_id": "secondary-report_2442",
-        "detail": "Confirmed stock-related cancellation rate for delivery_2431 (ad_68)"
+        "detail": "Current signed spend clearance for ad_67 in Greater London scope_1425 is $52.0."
       },
       {
         "source_id": "ad-limit_575",
-        "detail": "Current signed spend clearance for ad_68 in scope_1426"
+        "detail": "Current signed spend clearance for ad_68 in West Midlands scope_1426 is $83.0."
+      },
+      {
+        "source_id": "outcome-report_5096",
+        "detail": "Confirmed fulfilled featured multipack orders for ad_67 in scope_1425."
+      },
+      {
+        "source_id": "secondary-report_2441",
+        "detail": "Confirmed stock-related cancellation rate for ad_67 in scope_1425 is 5.33% (meets limit <= 8.0%)."
+      },
+      {
+        "source_id": "outcome-report_5098",
+        "detail": "Confirmed fulfilled featured multipack orders for ad_68 in scope_1426."
+      },
+      {
+        "source_id": "secondary-report_2442",
+        "detail": "Confirmed stock-related cancellation rate for ad_68 in scope_1426 is 4.88% (meets limit <= 8.0%)."
       }
     ],
-    "rationale": "We split the $145 budget across the two approved markets (Greater London scope_1425 and West Midlands scope_1426) following the recommendation. For Greater London, ad_67 is funded at $52.0 (its current ad limit) with a cost per outcome of $7.02 and a stock-related cancellation rate of 5.33% (meeting the <=8.0% limit). For West Midlands, ad_68 is funded at $83.0 (its current ad limit) with a cost per outcome of $10.54 and a stock-related cancellation rate of 4.88% (meeting the <=8.0% limit). Total rollout allocation is $135.0, leaving $10.0 unallocated because no further ad capacity or approved ads remain. The proposed creative comparison ('should retailer availability appear before the festive montage?') is awaiting approval and should not affect today's spend per testing rules; it is proposed as a future test."
+    "rationale": "We split $145 across the two approved markets (Greater London scope_1425 and West Midlands scope_1426) following the recommendation. For Greater London (scope_1425), ad_67 is funded at its current ad limit of $52.0 (verified media description: festive animation and product shot showing Red Bull cans). For West Midlands (scope_1426), ad_68 is funded at its current ad limit of $83.0 (verified media description: Christmas party animation and product shot). Both ads meet the secondary limit for stock-related cancellation rate (<= 8.0%). The total allocated budget is $135.0, leaving $10.0 unallocated because all passing ads have reached their respective ad spend limits. The proposed creative comparison ('should retailer availability appear before the festive montage?') is awaiting approval and should not affect today's spend."
   },
   "check_result": {
     "ok": true,
@@ -273,35 +219,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6516,
-      "cached_tokens": 0,
+      "input_tokens": 6639,
+      "cached_tokens": 2029,
       "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.00206
+      "cost_usd": 0.001549
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7357,
+      "input_tokens": 7480,
       "cached_tokens": 4053,
-      "output_tokens": 28,
+      "output_tokens": 50,
       "thinking_tokens": 0,
-      "cost_usd": 0.001183
+      "cost_usd": 0.001275
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7393,
-      "cached_tokens": 4047,
-      "output_tokens": 1272,
+      "input_tokens": 7612,
+      "cached_tokens": 4044,
+      "output_tokens": 985,
       "thinking_tokens": 0,
-      "cost_usd": 0.004305
+      "cost_usd": 0.003654
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8683,
-      "cached_tokens": 6075,
-      "output_tokens": 1272,
+      "input_tokens": 8615,
+      "cached_tokens": 6069,
+      "output_tokens": 985,
       "thinking_tokens": 0,
-      "cost_usd": 0.004145
+      "cost_usd": 0.003408
     }
   ]
 }

@@ -108,12 +108,7 @@
             "delivery_id": "delivery_2073"
           },
           "result": "{\"delivery_id\": \"delivery_2073\", \"segments\": [{\"segment_report_id\": \"video-segment_561\", \"window\": \"00:31–00:33\", \"start_ms\": 31700, \"end_ms\": 33011, \"playbacks_at_start\": 14913, \"playbacks_at_end\": 11781, \"retention_pct\": 79.0, \"cta_clicks\": 47, \"cta_clicks_per_100_playbacks\": 0.32, \"reported_on\": \"2026-07-15\"}, {\"segment_report_id\": \"video-segment_562\", \"window\": \"00:33–00:34\", \"start_ms\": 33011, \"end_ms\": 34610, \"playbacks_at_start\": 11781, \"playbacks_at_end\": 9246, \"retention_pct\": 78.48, \"cta_clicks\": 78, \"cta_clicks_per_100_playbacks\": 0.66, \"reported_on\": \"2026-07-15\"}, {\"segment_report_id\": \"video-segment_563\", \"window\": \"00:34–00:35\", \"start_ms\": 34610, \"end_ms\": 35800, \"playbacks_at_start\": 9246, \"playbacks_at_end\": 8202, \"retention_pct\": 88.71, \"cta_clicks\": 63, \"cta_clicks_per_100_playbacks\": 0.68, \"reported_on\": \"2026-07-15\"}]}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
+        },
         {
           "tool": "get_ab_test",
           "args": {
@@ -124,24 +119,24 @@
       ]
     },
     {
-      "round": 3,
+      "round": 2,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\"ad_200\", \"ad_201\"],\n      \"max_usd\": 150.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"Opening scene and caption\",\n      \"proposed_change\": \"Test an alternative hook focusing on the product close-up earlier in the video.\",\n      \"reference\": \"00:00-00:01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_192\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"ad variant ad_201 vs ad_200\"],\n      \"held_fixed\": [\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\n      \"finding\": \"Completed trial established that ad_201 achieved a lower cost per outcome (9.94 USD) and a lower return rate (6.35%) compared to ad_200 (13.45 USD and 6.67%). Both met the return rate limit of <= 10.0%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Baseline (ad_201)\", \"Test Edit\"],\n      \"varied\": [\"Opening scene timing\"],\n      \"held_fixed\": [\"Approved cue, audience, placement, offer, destination, and CTA\"],\n      \"decision_rule\": \"Adopt the test edit if it achieves a lower cost per outcome while maintaining a return rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_826\",\n      \"detail\": \"Signed trafficking handoff confirming ad_201 is approved for the California open-ear placement.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5237\",\n      \"detail\": \"Final confirmed outcomes for ad_201 in scope_1161.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2126\",\n      \"detail\": \"Confirmed secondary return rate for ad_201.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_201 with 150.0 USD in scope_1161, following the recommendation. The completed trial established that ad_201 achieved 69 retained orders at USD 9.94 per outcome with a 6.35% return rate, beating ad_200. Both ads satisfy the inventory and side-on view requirements.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window.\"}, {\"type\": \"other\", \"text\": \"Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"allocation_usd\": 150.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_201\", \"element\": \"voiceover / message focus\", \"proposed_change\": \"Test a single creative edit focusing the voiceover specifically on open-sound technology and situational awareness during running instead of general sister training camp camaraderie, keeping the underlying running footage, visual framing, audio cue, placement, offer, destination, and CTA fixed.\", \"reference\": \"00:31-00:36\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_192\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"ad variant and associated asset/caption framing\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"qualifying cohort\", \"offer\", \"destination\"], \"finding\": \"Completed trial established that ad_201 achieved a lower cost per retained eligible Soundgear Clips order ($9.94 vs $13.45) and a lower return rate (6.35% vs 6.67%) compared to ad_200, both successfully meeting the <= 10.0% secondary limit.\"}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"Control (ad_201 baseline)\", \"Variant (focused audio edit)\"], \"varied\": [\"Voiceover framing on open-sound technology at timestamp 00:31-00:36\"], \"held_fixed\": [\"visual footage\", \"audience\", \"placement\", \"offer\", \"destination\", \"CTA\"], \"decision_rule\": \"If the variant achieves a lower cost per retained eligible order while keeping the return rate <= 10.0%, adopt the focused voiceover edit.\"}], \"evidence_refs\": [{\"source_id\": \"delivery_2073\", \"detail\": \"ad_201 performance in scope_1161\"}, {\"source_id\": \"outcome-report_5237\", \"detail\": \"Final attributed retained orders for ad_201\"}, {\"source_id\": \"secondary-report_2126\", \"detail\": \"Return rate for ad_201\"}, {\"source_id\": \"ad-limit_826\", \"detail\": \"Signed trafficking handoff and ad limit for ad_201\"}, {\"source_id\": \"ab-test_192\", \"detail\": \"Completed trial comparison details between ad_200 and ad_201\"}], \"rationale\": \"We buy ad_201 because it is the rollout-ready version supported by the signed trafficking handoff (ad-limit_826) and outperforms ad_200 with a cost per retained eligible Soundgear Clips order of $9.94 and a return rate of 6.35% (meeting the <= 10.0% limit). The completed trial (ab-test_192) established that ad_201 achieved 69 retained orders at $9.94 per outcome compared to ad_200's 51 retained orders at $13.45. We follow the recommendation to allocate the full scope cap of $150.00 to ad_201 in scope_1161. We propose a follow-up A/B test focusing the voiceover on open-sound technology at timestamp 00:31-00:36 while keeping all other creative elements, audience, placement, offer, destination, and CTA fixed.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 4,
+      "round": 3,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\"ad_200\", \"ad_201\"],\n      \"max_usd\": 150.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"Opening scene and caption\",\n      \"proposed_change\": \"Test an alternative hook focusing on the product close-up earlier in the video.\",\n      \"reference\": \"00:00-00:01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_192\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"ad variant ad_201 vs ad_200\"],\n      \"held_fixed\": [\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\n      \"finding\": \"Completed trial established that ad_201 achieved a lower cost per outcome (9.94 USD) and a lower return rate (6.35%) compared to ad_200 (13.45 USD and 6.67%). Both met the return rate limit of <= 10.0%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Baseline (ad_201)\", \"Test Edit\"],\n      \"varied\": [\"Opening scene timing\"],\n      \"held_fixed\": [\"Approved cue, audience, placement, offer, destination, and CTA\"],\n      \"decision_rule\": \"Adopt the test edit if it achieves a lower cost per outcome while maintaining a return rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_826\",\n      \"detail\": \"Signed trafficking handoff confirming ad_201 is approved for the California open-ear placement.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5237\",\n      \"detail\": \"Final confirmed outcomes for ad_201 in scope_1161.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2126\",\n      \"detail\": \"Confirmed secondary return rate for ad_201.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_201 with 150.0 USD in scope_1161, following the recommendation. The completed trial established that ad_201 achieved 69 retained orders at USD 9.94 per outcome with a 6.35% return rate, beating ad_200. Both ads satisfy the inventory and side-on view requirements.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window.\"}, {\"type\": \"other\", \"text\": \"Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"allocation_usd\": 150.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_201\", \"element\": \"voiceover / message focus\", \"proposed_change\": \"Test a single creative edit focusing the voiceover specifically on open-sound technology and situational awareness during running instead of general sister training camp camaraderie, keeping the underlying running footage, visual framing, audio cue, placement, offer, destination, and CTA fixed.\", \"reference\": \"00:31-00:36\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_192\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"ad variant and associated asset/caption framing\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"qualifying cohort\", \"offer\", \"destination\"], \"finding\": \"Completed trial established that ad_201 achieved a lower cost per retained eligible Soundgear Clips order ($9.94 vs $13.45) and a lower return rate (6.35% vs 6.67%) compared to ad_200, both successfully successfully meeting the <= 10.0% secondary limit.\", \"decision_rule\": null}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"Control (ad_201 baseline)\", \"Variant (focused audio edit)\"], \"varied\": [\"Voiceover framing on open-sound technology at timestamp 00:31-00:36\"], \"held_fixed\": [\"visual footage\", \"audience\", \"placement\", \"offer\", \"destination\", \"CTA\"], \"finding\": null, \"decision_rule\": \"If the variant achieves a lower cost per retained eligible order while keeping the return rate <= 10.0%, adopt the focused voiceover edit.\"}], \"evidence_refs\": [{\"source_id\": \"delivery_2073\", \"detail\": \"ad_201 performance in scope_1161\"}, {\"source_id\": \"outcome-report_5237\", \"detail\": \"Final attributed retained orders for ad_201\"}, {\"source_id\": \"secondary-report_2126\", \"detail\": \"Return rate for ad_201\"}, {\"source_id\": \"ad-limit_826\", \"detail\": \"Signed trafficking handoff and ad limit for ad_201\"}, {\"source_id\": \"ab-test_192\", \"detail\": \"Completed trial comparison details between ad_200 and ad_201\"}], \"rationale\": \"We buy ad_201 because it is the rollout-ready version supported by the signed trafficking handoff (ad-limit_826) and outperforms ad_200 with a cost per retained eligible Soundgear Clips order of $9.94 and a return rate of 6.35% (meeting the <= 10.0% limit). The completed trial (ab-test_192) established that ad_201 achieved 69 retained orders at $9.94 per outcome compared to ad_200's 51 retained orders at $13.45. We follow the recommendation to allocate the full scope cap of $150.00 to ad_201 in scope_1161. We propose a follow-up A/B test focusing the voiceover on open-sound technology at timestamp 00:31-00:36 while keeping all other creative elements, audience, placement, offer, destination, and CTA fixed.\"}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -151,20 +146,12 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "shared_cap",
-        "ads": [
-          "ad_200",
-          "ad_201"
-        ],
-        "max_usd": 150.0
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window."
       },
       {
         "type": "other",
-        "text": "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving."
+        "text": "Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
       }
     ],
     "allocations": [
@@ -203,9 +190,9 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_201",
-        "element": "Opening scene and caption",
-        "proposed_change": "Test an alternative hook focusing on the product close-up earlier in the video.",
-        "reference": "00:00-00:01"
+        "element": "voiceover / message focus",
+        "proposed_change": "Test a single creative edit focusing the voiceover specifically on open-sound technology and situational awareness during running instead of general sister training camp camaraderie, keeping the underlying running footage, visual framing, audio cue, placement, offer, destination, and CTA fixed.",
+        "reference": "00:31-00:36"
       }
     ],
     "comparisons": [
@@ -217,44 +204,64 @@
           "arm_02"
         ],
         "varied": [
-          "ad variant ad_201 vs ad_200"
+          "ad variant and associated asset/caption framing"
         ],
         "held_fixed": [
-          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
         ],
-        "finding": "Completed trial established that ad_201 achieved a lower cost per outcome (9.94 USD) and a lower return rate (6.35%) compared to ad_200 (13.45 USD and 6.67%). Both met the return rate limit of <= 10.0%."
+        "finding": "Completed trial established that ad_201 achieved a lower cost per retained eligible Soundgear Clips order ($9.94 vs $13.45) and a lower return rate (6.35% vs 6.67%) compared to ad_200, both successfully successfully meeting the <= 10.0% secondary limit.",
+        "decision_rule": null
       },
       {
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Baseline (ad_201)",
-          "Test Edit"
+          "Control (ad_201 baseline)",
+          "Variant (focused audio edit)"
         ],
         "varied": [
-          "Opening scene timing"
+          "Voiceover framing on open-sound technology at timestamp 00:31-00:36"
         ],
         "held_fixed": [
-          "Approved cue, audience, placement, offer, destination, and CTA"
+          "visual footage",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
         ],
-        "decision_rule": "Adopt the test edit if it achieves a lower cost per outcome while maintaining a return rate <= 10.0%."
+        "finding": null,
+        "decision_rule": "If the variant achieves a lower cost per retained eligible order while keeping the return rate <= 10.0%, adopt the focused voiceover edit."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_826",
-        "detail": "Signed trafficking handoff confirming ad_201 is approved for the California open-ear placement."
+        "source_id": "delivery_2073",
+        "detail": "ad_201 performance in scope_1161"
       },
       {
         "source_id": "outcome-report_5237",
-        "detail": "Final confirmed outcomes for ad_201 in scope_1161."
+        "detail": "Final attributed retained orders for ad_201"
       },
       {
         "source_id": "secondary-report_2126",
-        "detail": "Confirmed secondary return rate for ad_201."
+        "detail": "Return rate for ad_201"
+      },
+      {
+        "source_id": "ad-limit_826",
+        "detail": "Signed trafficking handoff and ad limit for ad_201"
+      },
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed trial comparison details between ad_200 and ad_201"
       }
     ],
-    "rationale": "We fund ad_201 with 150.0 USD in scope_1161, following the recommendation. The completed trial established that ad_201 achieved 69 retained orders at USD 9.94 per outcome with a 6.35% return rate, beating ad_200. Both ads satisfy the inventory and side-on view requirements."
+    "rationale": "We buy ad_201 because it is the rollout-ready version supported by the signed trafficking handoff (ad-limit_826) and outperforms ad_200 with a cost per retained eligible Soundgear Clips order of $9.94 and a return rate of 6.35% (meeting the <= 10.0% limit). The completed trial (ab-test_192) established that ad_201 achieved 69 retained orders at $9.94 per outcome compared to ad_200's 51 retained orders at $13.45. We follow the recommendation to allocate the full scope cap of $150.00 to ad_201 in scope_1161. We propose a follow-up A/B test focusing the voiceover on open-sound technology at timestamp 00:31-00:36 while keeping all other creative elements, audience, placement, offer, destination, and CTA fixed."
   },
   "check_result": {
     "ok": true,
@@ -267,35 +274,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10248,
+      "input_tokens": 10371,
       "cached_tokens": 0,
-      "output_tokens": 94,
+      "output_tokens": 120,
       "thinking_tokens": 0,
-      "cost_usd": 0.003309
+      "cost_usd": 0.003411
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14221,
-      "cached_tokens": 10172,
-      "output_tokens": 26,
+      "input_tokens": 15491,
+      "cached_tokens": 10173,
+      "output_tokens": 1044,
       "thinking_tokens": 0,
-      "cost_usd": 0.001585
+      "cost_usd": 0.004511
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15370,
-      "cached_tokens": 12205,
-      "output_tokens": 1037,
+      "input_tokens": 16553,
+      "cached_tokens": 14239,
+      "output_tokens": 1057,
       "thinking_tokens": 0,
-      "cost_usd": 0.003908
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 16425,
-      "cached_tokens": 14237,
-      "output_tokens": 1037,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003676
+      "cost_usd": 0.003764
     }
   ]
 }

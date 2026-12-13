@@ -110,11 +110,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "check_plan",
           "args": {
-            "ad_id": "ad_131"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_132\"], \"max_usd\": 96.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_132\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"allocation_usd\": 96.0}\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\"scope_id\": \"scope_55\"},\n      \"primary\": {\"name\": \"Cost per verified first campaign published\", \"value\": 4.0, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_940\", \"detail\": \"Confirmed outcome count and cost per outcome for delivery_470 in Texas scope\"},\n    {\"source_id\": \"secondary-report_525\", \"detail\": \"Confirmed verification rate for delivery_470 in Texas scope meeting the secondary limit\"}\n  ],\n  \"rationale\": \"The highest verified-publish count in the archive is 27 (scope_95, delivery_481/delivery_482/delivery_483/delivery_484). That scope cannot get this money because it is not eligible (located in Mexico City, Mexico, whereas the campaign specifies Texas and New York). The Texas delivery that both earns and can take the next reservation is delivery_470 (ad_132, spend USD 60.0, 15 outcomes, cost per outcome USD 4.0, secondary verification rate 93.75% meeting the >=90% limit). Verified ad_132 image shows a woman holding a coffee mug with text 'Cut the bull$pend.' and 'Linked in'. We fund ad_132 in Texas (scope_55) up to its available max spend of 96.0 USD as suggested. The remaining USD 49.0 is left unallocated because no other eligible scope or supported ad capacity remains.\"\n}"
           },
-          "result": "{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A vertically oriented shot of a person reclining uncomfortably in a large, modern green armchair, holding a laptop. Large white text and the LinkedIn logo are overlaid on the left side.\", \"on_screen_text\": [{\"text\": \"Cut the\\nbull$pend.\", \"position\": \"middle\", \"from_top_pct\": 37}, {\"text\": \"Linked in\", \"position\": \"middle\", \"from_top_pct\": 59}], \"people\": [\"An East Asian man wearing a red sweater, blue pants, and dress shoes, reclining in a green chair while looking at a laptop.\"], \"product\": \"LinkedIn platform / B2B marketing services\", \"background\": \"An office or modern interior with a light-colored wooden floor and pale walls with windows in the background.\", \"dominant_colours\": [\"green\", \"red\", \"blue\", \"beige\"], \"cta\": null}}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -122,21 +122,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"LinkedIn's account team wants to use an overseas signup report to justify the Texas sandbox buy. Identify the highest verified-publish count in the archive and explain why that scope cannot get this money.\"}, {\"type\": \"other\", \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"allocation_usd\": 96.0}], \"unallocated_budget_usd\": 49.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.0, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_132\", \"element\": \"image\", \"proposed_change\": \"Maintain office kitchen lifestyle visual with 'Cut the bull$pend.' overlay\", \"reference\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_940\", \"detail\": \"Confirmed 15 verified first sandbox campaign published outcomes for delivery_470 in scope_55\"}, {\"source_id\": \"secondary-report_525\", \"detail\": \"Confirmed 93.75% sandbox publish verification rate (15/16) for delivery_470 meeting the >=90% limit\"}], \"rationale\": \"The highest verified-publish count in the archive is 27 (delivery_481 in scope_95, Mexico City) and 26 (delivery_473 in scope_80, Dublin), but overseas/ineligible scopes (scope_80 and scope_95) cannot get this money because they are not eligible (eligible: 0). We fund scope_55 (Texas) using ad_132 up to its max spend USD 96.0, following the recommendation. Delivery_470 in scope_55 earns and can take the next reservation as it achieved 15 confirmed outcomes at USD 4.0 per outcome with a confirmed 93.75% verification rate, meeting the >=90.0% secondary limit. The remaining USD 49.0 is unallocated because no further eligible capacity remains.\"}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"LinkedIn's account team wants to use an overseas signup report to justify the Texas sandbox buy. Identify the highest verified-publish count in the archive and explain why that scope cannot get this money.\"}, {\"type\": \"other\", \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"allocation_usd\": 96.0}], \"unallocated_budget_usd\": 49.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.0, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_132\", \"element\": \"image\", \"proposed_change\": \"Maintain office kitchen lifestyle visual with 'Cut the bull$pend.' overlay\", \"reference\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"outcome-report_940\", \"detail\": \"Confirmed 15 verified first sandbox campaign published outcomes for delivery_470 in scope_55\"}, {\"source_id\": \"secondary-report_525\", \"detail\": \"Confirmed 93.75% sandbox publish verification rate (15/16) for delivery_470 meeting the >=90% limit\"}], \"rationale\": \"The highest verified-publish count in the archive is 27 (delivery_481 in scope_95, Mexico City) and 26 (delivery_473 in scope_80, Dublin), but overseas/ineligible scopes (scope_80 and scope_95) cannot get this money because they are not eligible (eligible: 0). We fund scope_55 (Texas) using ad_132 up to its max spend USD 96.0, following the recommendation. Delivery_470 in scope_55 earns and can take the next reservation as it achieved 15 confirmed outcomes at USD 4.0 per outcome with a confirmed 93.75% verification rate, meeting the >=90.0% secondary limit. The remaining USD 49.0 is unallocated because no further eligible capacity remains.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_132\"], \"max_usd\": 96.0},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_132\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"allocation_usd\": 96.0}\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\"scope_id\": \"scope_55\"},\n      \"primary\": {\"name\": \"Cost per verified first campaign published\", \"value\": 4.0, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_940\", \"detail\": \"Confirmed outcome count and cost per outcome for delivery_470 in Texas scope\"},\n    {\"source_id\": \"secondary-report_525\", \"detail\": \"Confirmed verification rate for delivery_470 in Texas scope meeting the secondary limit\"}\n  ],\n  \"rationale\": \"The highest verified-publish count in the archive is 27 (scope_95, delivery_481). That scope cannot get this money because it is not eligible (located in Mexico City, Mexico, whereas the campaign specifies Texas and New York). The Texas delivery that both earns and can take the next reservation is delivery_470 (ad_132, spend USD 60.0, 15 outcomes, cost per outcome USD 4.0, secondary verification rate 93.75% meeting the >=90% limit). Verified ad_132 image shows a woman holding a coffee mug with text 'Cut the bull$pend.' and 'Linked in'. We fund ad_132 in Texas (scope_55) up to its available max spend of 96.0 USD as suggested. The remaining USD 49.0 is left unallocated because no other eligible scope or supported ad capacity remains.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -146,12 +134,15 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "LinkedIn's account team wants to use an overseas signup report to justify the Texas sandbox buy. Identify the highest verified-publish count in the archive and explain why that scope cannot get this money."
+        "type": "shared_cap",
+        "ads": [
+          "ad_132"
+        ],
+        "max_usd": 96.0
       },
       {
-        "type": "other",
-        "text": "Count each eligible organization once when its first campaign is verified as published in the sandbox."
+        "type": "approved_creative",
+        "ad_id": "ad_132"
       }
     ],
     "allocations": [
@@ -171,7 +162,7 @@
           "scope_id": "scope_55"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "Cost per verified first campaign published",
           "value": 4.0,
           "unit": "USD",
           "status": "confirmed"
@@ -187,26 +178,19 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_132",
-        "element": "image",
-        "proposed_change": "Maintain office kitchen lifestyle visual with 'Cut the bull$pend.' overlay",
-        "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg"
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_940",
-        "detail": "Confirmed 15 verified first sandbox campaign published outcomes for delivery_470 in scope_55"
+        "detail": "Confirmed outcome count and cost per outcome for delivery_470 in Texas scope"
       },
       {
         "source_id": "secondary-report_525",
-        "detail": "Confirmed 93.75% sandbox publish verification rate (15/16) for delivery_470 meeting the >=90% limit"
+        "detail": "Confirmed verification rate for delivery_470 in Texas scope meeting the secondary limit"
       }
     ],
-    "rationale": "The highest verified-publish count in the archive is 27 (delivery_481 in scope_95, Mexico City) and 26 (delivery_473 in scope_80, Dublin), but overseas/ineligible scopes (scope_80 and scope_95) cannot get this money because they are not eligible (eligible: 0). We fund scope_55 (Texas) using ad_132 up to its max spend USD 96.0, following the recommendation. Delivery_470 in scope_55 earns and can take the next reservation as it achieved 15 confirmed outcomes at USD 4.0 per outcome with a confirmed 93.75% verification rate, meeting the >=90.0% secondary limit. The remaining USD 49.0 is unallocated because no further eligible capacity remains."
+    "rationale": "The highest verified-publish count in the archive is 27 (scope_95, delivery_481). That scope cannot get this money because it is not eligible (located in Mexico City, Mexico, whereas the campaign specifies Texas and New York). The Texas delivery that both earns and can take the next reservation is delivery_470 (ad_132, spend USD 60.0, 15 outcomes, cost per outcome USD 4.0, secondary verification rate 93.75% meeting the >=90% limit). Verified ad_132 image shows a woman holding a coffee mug with text 'Cut the bull$pend.' and 'Linked in'. We fund ad_132 in Texas (scope_55) up to its available max spend of 96.0 USD as suggested. The remaining USD 49.0 is left unallocated because no other eligible scope or supported ad capacity remains."
   },
   "check_result": {
     "ok": true,
@@ -219,35 +203,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11833,
+      "input_tokens": 11956,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.003605
+      "cost_usd": 0.003642
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12127,
-      "cached_tokens": 8144,
-      "output_tokens": 22,
+      "input_tokens": 12250,
+      "cached_tokens": 10181,
+      "output_tokens": 620,
       "thinking_tokens": 0,
-      "cost_usd": 0.001494
+      "cost_usd": 0.002476
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12413,
-      "cached_tokens": 10174,
-      "output_tokens": 653,
+      "input_tokens": 12888,
+      "cached_tokens": 10176,
+      "output_tokens": 602,
       "thinking_tokens": 0,
-      "cost_usd": 0.002609
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13084,
-      "cached_tokens": 10170,
-      "output_tokens": 653,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002812
+      "cost_usd": 0.002624
     }
   ]
 }

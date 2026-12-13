@@ -57,11 +57,92 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"shared_cap\", \"ads\": [\"ad_50\", \"ad_51\"], \"max_usd\": 125.0}, {\"type\": \"audit_floor\", \"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"value\": 8.0}], \"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"primary\": {\"name\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"value\": 200, \"unit\": \"outcomes\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_953\", \"detail\": \"delivery details for ad_51 in scope_419\"}, {\"source_id\": \"secondary-report_1022\", \"detail\": \"secondary report for ad_51 showing late_gift_delivery_rate of 5.33 percent meeting limit\"}, {\"source_id\": \"outcome-report_1947\", \"detail\": \"outcome report for ad_51 showing 200 confirmed retained eligible playset orders\"}], \"rationale\": \"Following the recommendation, scope_419 is funded with USD 125.0 allocated to ad_51. Verified via describe_media that ad_51 shows the Calico Critters Country Home playset. Ad_51 met the secondary limit with a late gift delivery rate of 5.33 percent (<= 8.0 percent limit).\"}}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_419\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_419\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 577.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1947\",\n      \"detail\": \"Confirmed outcome count for ad_51 in scope_419 is 200 retained eligible playset orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1022\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 in scope_419 is 5.33%, which meets the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, allocate the full $125 budget to ad_51 in scope_419 (US Northeast), where cost per outcome is $4.55 and the late gift delivery rate is 5.33% (meeting the <= 8.0% limit). Verified ad_51's media shows the Calico Critters Country Home playset.\"\n}"
+            "plan_json": "{\"constraints\": [{\"type\": \"shared_cap\", \"ads\": [\"ad_50\", \"ad_51\"], \"max_usd\": 125.0}, {\"type\": \"audit_floor\", \"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"value\": 8.0}], \"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"primary\": {\"name\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"value\": 200, \"unit\": \"outcomes\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_953\", \"detail\": \"delivery details for ad_51 in scope_419\"}, {\"source_id\": \"secondary-report_1022\", \"detail\": \"secondary report for ad_51 showing late_gift_delivery_rate of 5.33 percent meeting limit\"}, {\"source_id\": \"outcome-report_1947\", \"detail\": \"outcome report for ad_51 showing 200 confirmed retained eligible playset orders\"}], \"rationale\": \"Following the recommendation, scope_419 is funded with USD 125.0 allocated to ad_51. Verified via describe_media that ad_51 shows the Calico Critters Country Home playset. Ad_51 met the secondary limit with a late gift delivery rate of 5.33 percent (<= 8.0 percent limit).\"}}"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"These net values did not come from calculate: [200]\", \"hint\": \"Call calculate with net_value for each option, then report exactly those results.\"}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 200,
+              "hist_spend": 909.5,
+              "value_per_outcome": 26,
+              "hist_outcomes": 200,
+              "spend": 125
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 125,
+              "hist_spend": 909.5,
+              "hist_outcomes": 200
+            }
+          },
+          "result": "{\"result\": 27}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "value_per_outcome": 26,
+              "spend": 125,
+              "outcomes": 27,
+              "incentive": 0
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 577.0}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\"constraints\": [{\"type\": \"shared_cap\", \"ads\": [\"ad_50\", \"ad_51\"], \"max_usd\": 125.0}, {\"type\": \"audit_floor\", \"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"value\": 8.0}], \"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"allocation_usd\": 125.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"primary\": {\"name\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"value\": 577, \"unit\": \"USD\", \"status\": \"projected\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_953\", \"detail\": \"delivery details for ad_51 in scope_419\"}, {\"source_id\": \"secondary-report_1022\", \"detail\": \"secondary report for ad_51 showing late_gift_delivery_rate of 5.33 percent meeting limit\"}, {\"source_id\": \"outcome-report_1947\", \"detail\": \"outcome report for ad_51 showing 200 confirmed retained eligible playset orders\"}], \"rationale\": \"Following the recommendation, scope_419 is funded with USD 125.0 allocated to ad_51. Verified via describe_media that ad_51 shows the Calico Critters Country Home playset. Ad_51 met the secondary limit with a late gift delivery rate of 5.33 percent (<= 8.0 percent limit).\"}}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}",
+          "note": "Ignored 1 characters after the plan JSON: '}'"
         }
       ]
     }
@@ -69,8 +150,18 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+        "type": "shared_cap",
+        "ads": [
+          "ad_50",
+          "ad_51"
+        ],
+        "max_usd": 125.0
+      },
+      {
+        "type": "audit_floor",
+        "metric": "late_gift_delivery_rate",
+        "operator": "<=",
+        "value": 8.0
       }
     ],
     "allocations": [
@@ -90,8 +181,8 @@
           "scope_id": "scope_419"
         },
         "primary": {
-          "name": "net_value",
-          "value": 577.0,
+          "name": "Net contribution from fulfilled playset orders after returns and ad spend.",
+          "value": 577,
           "unit": "USD",
           "status": "projected"
         },
@@ -110,15 +201,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_1947",
-        "detail": "Confirmed outcome count for ad_51 in scope_419 is 200 retained eligible playset orders."
+        "source_id": "delivery_953",
+        "detail": "delivery details for ad_51 in scope_419"
       },
       {
         "source_id": "secondary-report_1022",
-        "detail": "Confirmed late gift delivery rate for ad_51 in scope_419 is 5.33%, which meets the <= 8.0% limit."
+        "detail": "secondary report for ad_51 showing late_gift_delivery_rate of 5.33 percent meeting limit"
+      },
+      {
+        "source_id": "outcome-report_1947",
+        "detail": "outcome report for ad_51 showing 200 confirmed retained eligible playset orders"
       }
     ],
-    "rationale": "Following the recommendation, allocate the full $125 budget to ad_51 in scope_419 (US Northeast), where cost per outcome is $4.55 and the late gift delivery rate is 5.33% (meeting the <= 8.0% limit). Verified ad_51's media shows the Calico Critters Country Home playset."
+    "rationale": "Following the recommendation, scope_419 is funded with USD 125.0 allocated to ad_51. Verified via describe_media that ad_51 shows the Calico Critters Country Home playset. Ad_51 met the secondary limit with a late gift delivery rate of 5.33 percent (<= 8.0 percent limit)."
   },
   "check_result": {
     "ok": true,
@@ -131,19 +226,59 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6278,
-      "cached_tokens": 0,
+      "input_tokens": 6401,
+      "cached_tokens": 2028,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001936
+      "cost_usd": 0.001425
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7615,
-      "cached_tokens": 4058,
-      "output_tokens": 557,
+      "input_tokens": 7738,
+      "cached_tokens": 4059,
+      "output_tokens": 489,
       "thinking_tokens": 0,
-      "cost_usd": 0.002581
+      "cost_usd": 0.002448
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8245,
+      "cached_tokens": 6084,
+      "output_tokens": 489,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002053
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8782,
+      "cached_tokens": 6081,
+      "output_tokens": 64,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001153
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8910,
+      "cached_tokens": 6075,
+      "output_tokens": 44,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001143
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8965,
+      "cached_tokens": 0,
+      "output_tokens": 44,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002799
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9021,
+      "cached_tokens": 6212,
+      "output_tokens": 489,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002252
     }
   ]
 }

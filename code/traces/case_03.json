@@ -142,11 +142,17 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "calculate",
           "args": {
-            "ad_id": "ad_145"
+            "operation": "rate_pct",
+            "args": {
+              "denominator": 100,
+              "limit": 6,
+              "numerator": 6,
+              "operator": "<="
+            }
           },
-          "result": "{\"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Centered layout featuring two Apple Watch Series 12 units displayed against a light background with text above and below the products.\", \"on_screen_text\": [{\"text\": \"New\", \"position\": \"top\", \"from_top_pct\": 5}, {\"text\": \"The most accurate heart rate sensing in a wearable.\", \"position\": \"top\", \"from_top_pct\": 14}, {\"text\": \"WATCH SERIES 12\", \"position\": \"middle\", \"from_top_pct\": 64}, {\"text\": \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy\", \"position\": \"bottom\", \"from_top_pct\": 70}], \"people\": null, \"product\": \"Apple Watch Series 12 with brown metallic mesh bands, showing both the front screen with heart rate information and the back sensor emitting green light.\", \"background\": \"Solid off-white/light gray background.\", \"dominant_colours\": [\"white\", \"brown\", \"red\", \"black\"], \"cta\": null}}"
+          "result": "{\"error\": \"wrong arguments for rate_pct: got ['denominator', 'limit', 'numerator', 'operator']\", \"hint\": \"rate_pct takes exactly: numerator, denominator.\"}"
         }
       ]
     },
@@ -154,11 +160,15 @@
       "round": 3,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "calculate",
           "args": {
-            "ad_id": "ad_07"
+            "operation": "rate_pct",
+            "args": {
+              "numerator": 6,
+              "denominator": 100
+            }
           },
-          "result": "{\"media_path\": \"media/target/airpods-max-product-still-1136690552479592.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two white wireless earbuds centered against a plain white background, showing the left earbud from the back/side and the right earbud from the front/side.\", \"on_screen_text\": [], \"people\": null, \"product\": \"Wireless earbuds (Apple AirPods 4)\", \"background\": \"Solid white background\", \"dominant_colours\": [\"white\", \"black\", \"grey\"], \"cta\": null}}"
+          "result": "{\"result\": 6.0}"
         }
       ]
     },
@@ -166,11 +176,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "check_plan",
           "args": {
-            "ad_id": "ad_08"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Chicago holiday pickup slot open\"},\n    {\"type\": \"other\", \"text\": \"The Chicago creative with the most eligible fulfilled units also logged late orders. Work out the largest number of late orders that its reviewed cohort could tolerate under the limit.\"},\n    {\"type\": \"other\", \"text\": \"Book the slot and account for the Twin Cities balance.\"},\n    {\"type\": \"other\", \"text\": \"Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"late_gift_fulfillment_rate\", \"operator\": \"<=\", \"value\": 6.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_72\",\n      \"detail\": \"15 net fulfilled featured Apple units for ad_06 in scope_76 on 2026-11-29\"\n    },\n    {\n      \"source_id\": \"secondary-report_40\",\n      \"detail\": \"Late gift fulfillment rate 4.17% (1 numerator, 24 denominator) for ad_06 in scope_76\"\n    }\n  ],\n  \"rationale\": \"The Chicago creative with the most eligible fulfilled units in scope_76 is ad_06 (delivery_36), which logged 15 net fulfilled featured Apple units and a late gift fulfillment rate of 4.17% (numerator 1, denominator 24). For a cohort of 100 orders, the 6.0% secondary limit allows at most 6 late orders (6 out of 100). For its reviewed denominator of 24, 6.0% allows up to 1.44 late orders, meaning 1 late order is tolerated (since 2 would be 8.33%). Following the recommendation, we allocate USD 73.0 to ad_06 in scope_76, leaving USD 112.0 unallocated out of the USD 185.0 budget as other scopes are ineligible or have a cap of 0. Verified ad_06 media shows Apple iPhones, iPad with Magic Keyboard, and AirTag with text 'Give the gift of whoa!' matching the Target Apple gifting window.\"\n}"
           },
-          "result": "{\"media_path\": \"media/target/apple-holiday-assortment-1332346628909092.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The image features three smartphones at the top, a tablet with a keyboard below it on the left, and an AirTag on the right, all arranged symmetrically against a light beige background with text at the top and two dark green square blocks containing the tablet and AirTag.\", \"on_screen_text\": [{\"text\": \"Give the gift of whoa!\", \"position\": \"top\", \"from_top_pct\": 18}], \"people\": null, \"product\": \"Apple iPhones, iPad with Magic Keyboard, and AirTag\", \"background\": \"Light beige background with two dark green squares framing the iPad and AirTag\", \"dominant_colours\": [\"beige\", \"dark green\", \"orange\", \"black\", \"yellow\"], \"cta\": null}}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -178,21 +188,9 @@
       "round": 5,
       "calls": [
         {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_09"
-          },
-          "result": "{\"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Centered layout featuring two Apple Watch Series 12 units displayed against a light background with text above and below the products.\", \"on_screen_text\": [{\"text\": \"New\", \"position\": \"top\", \"from_top_pct\": 5}, {\"text\": \"The most accurate heart rate sensing in a wearable.\", \"position\": \"top\", \"from_top_pct\": 14}, {\"text\": \"WATCH SERIES 12\", \"position\": \"middle\", \"from_top_pct\": 64}, {\"text\": \"Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy\", \"position\": \"bottom\", \"from_top_pct\": 70}], \"people\": null, \"product\": \"Apple Watch Series 12 with brown metallic mesh bands, showing both the front screen with heart rate information and the back sensor emitting green light.\", \"background\": \"Solid off-white/light gray background.\", \"dominant_colours\": [\"white\", \"brown\", \"red\", \"black\"], \"cta\": null}}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Target has a Chicago holiday pickup slot open.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_76\",\n      \"detail\": \"Chicago scope max spend is 73.0 USD\"\n    },\n    {\n      \"source_id\": \"delivery_36\",\n      \"detail\": \"Ad ad_06 delivery 36 in Chicago scope generated 15 net fulfilled featured apple units with a late gift fulfillment rate of 4.17% (1 numerator out of 24 denominator)\"\n    }\n  ],\n  \"rationale\": \"The Chicago creative with the most eligible fulfilled units that logged late orders is ad_06, which delivered 15 net fulfilled featured Apple units (outcome-report_72) in Chicago scope_76 with 1 late order out of 24 reviewed units in its reviewed cohort (secondary-report_40), resulting in a late gift fulfillment rate of 4.17%. Under the 6.0% limit, the largest number of late orders that its 24-unit reviewed cohort could tolerate is 1 units (floor of 6.0% of 24 = 1.44 units, so 1 late order meets the limit). We book the Chicago pickup slot by allocating the maximum spend of 73.0 USD to ad_06 in scope_76 following the recommendation. The Twin Cities balance remains unallocated at 112.0 USD because Twin Cities scopes are either ineligible or have a spend cap of 0 USD.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Chicago holiday pickup slot open\"},\n    {\"type\": \"other\", \"text\": \"The Chicago creative with the most eligible fulfilled units also logged late orders. Work out the largest number of late orders that its reviewed cohort could tolerate under the limit.\"},\n    {\"type\": \"other\", \"text\": \"Book the slot and account for the Twin Cities balance.\"},\n    {\"type\": \"other\", \"text\": \"Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"late_gift_fulfillment_rate\", \"operator\": \"<=\", \"value\": 6.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"allocation_usd\": 73.0\n    }\n  ],\n  \"unallocated_budget_usd\": 112.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_06\",\n      \"scope\": {\n        \"scope_id\": \"scope_76\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 15,\n        \"unit\": \"units\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_72\",\n      \"detail\": \"15 net fulfilled featured Apple units for ad_06 in scope_76 on 2026-11-29\"\n    },\n    {\n      \"source_id\": \"secondary-report_40\",\n      \"detail\": \"Late gift fulfillment rate 4.17% (1 numerator, 24 denominator) for ad_06 in scope_76\"\n    }\n  ],\n  \"rationale\": \"The Chicago creative with the most eligible fulfilled units in scope_76 is ad_06 (delivery_36), which logged 15 net fulfilled featured Apple units and a late gift fulfillment rate of 4.17% (numerator 1, denominator 24). For a cohort of 100 orders, the 6.0% secondary limit allows at most 6 late orders (6 out of 100). For its reviewed denominator of 24, 6.0% allows up to 1.44 late orders, meaning 1 late order is tolerated (since 2 would be 8.33%). Following the recommendation, we allocate USD 73.0 to ad_06 in scope_76, leaving USD 112.0 unallocated out of the USD 185.0 budget as other scopes are ineligible or have a cap of 0. Verified ad_06 media shows Apple iPhones, iPad with Magic Keyboard, and AirTag with text 'Give the gift of whoa!' matching the Target Apple gifting window.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -203,11 +201,25 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Target has a Chicago holiday pickup slot open."
+        "text": "Chicago holiday pickup slot open"
       },
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "The Chicago creative with the most eligible fulfilled units also logged late orders. Work out the largest number of late orders that its reviewed cohort could tolerate under the limit."
+      },
+      {
+        "type": "other",
+        "text": "Book the slot and account for the Twin Cities balance."
+      },
+      {
+        "type": "other",
+        "text": "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "late_gift_fulfillment_rate",
+        "operator": "<=",
+        "value": 6.0
       }
     ],
     "allocations": [
@@ -247,15 +259,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "scope_76",
-        "detail": "Chicago scope max spend is 73.0 USD"
+        "source_id": "outcome-report_72",
+        "detail": "15 net fulfilled featured Apple units for ad_06 in scope_76 on 2026-11-29"
       },
       {
-        "source_id": "delivery_36",
-        "detail": "Ad ad_06 delivery 36 in Chicago scope generated 15 net fulfilled featured apple units with a late gift fulfillment rate of 4.17% (1 numerator out of 24 denominator)"
+        "source_id": "secondary-report_40",
+        "detail": "Late gift fulfillment rate 4.17% (1 numerator, 24 denominator) for ad_06 in scope_76"
       }
     ],
-    "rationale": "The Chicago creative with the most eligible fulfilled units that logged late orders is ad_06, which delivered 15 net fulfilled featured Apple units (outcome-report_72) in Chicago scope_76 with 1 late order out of 24 reviewed units in its reviewed cohort (secondary-report_40), resulting in a late gift fulfillment rate of 4.17%. Under the 6.0% limit, the largest number of late orders that its 24-unit reviewed cohort could tolerate is 1 units (floor of 6.0% of 24 = 1.44 units, so 1 late order meets the limit). We book the Chicago pickup slot by allocating the maximum spend of 73.0 USD to ad_06 in scope_76 following the recommendation. The Twin Cities balance remains unallocated at 112.0 USD because Twin Cities scopes are either ineligible or have a spend cap of 0 USD."
+    "rationale": "The Chicago creative with the most eligible fulfilled units in scope_76 is ad_06 (delivery_36), which logged 15 net fulfilled featured Apple units and a late gift fulfillment rate of 4.17% (numerator 1, denominator 24). For a cohort of 100 orders, the 6.0% secondary limit allows at most 6 late orders (6 out of 100). For its reviewed denominator of 24, 6.0% allows up to 1.44 late orders, meaning 1 late order is tolerated (since 2 would be 8.33%). Following the recommendation, we allocate USD 73.0 to ad_06 in scope_76, leaving USD 112.0 unallocated out of the USD 185.0 budget as other scopes are ineligible or have a cap of 0. Verified ad_06 media shows Apple iPhones, iPad with Magic Keyboard, and AirTag with text 'Give the gift of whoa!' matching the Target Apple gifting window."
   },
   "check_result": {
     "ok": true,
@@ -268,51 +280,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14972,
+      "input_tokens": 15095,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.004544
+      "cost_usd": 0.004581
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15225,
-      "cached_tokens": 12231,
-      "output_tokens": 22,
+      "input_tokens": 15348,
+      "cached_tokens": 12232,
+      "output_tokens": 38,
       "thinking_tokens": 0,
-      "cost_usd": 0.00132
+      "cost_usd": 0.001397
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15591,
-      "cached_tokens": 12225,
-      "output_tokens": 21,
+      "input_tokens": 15432,
+      "cached_tokens": 12224,
+      "output_tokens": 28,
       "thinking_tokens": 0,
-      "cost_usd": 0.001429
+      "cost_usd": 0.001399
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15773,
-      "cached_tokens": 12218,
-      "output_tokens": 21,
+      "input_tokens": 15470,
+      "cached_tokens": 12216,
+      "output_tokens": 817,
       "thinking_tokens": 0,
-      "cost_usd": 0.001486
+      "cost_usd": 0.003385
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 16026,
-      "cached_tokens": 12211,
-      "output_tokens": 21,
+      "input_tokens": 16305,
+      "cached_tokens": 14248,
+      "output_tokens": 817,
       "thinking_tokens": 0,
-      "cost_usd": 0.001563
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 16391,
-      "cached_tokens": 12371,
-      "output_tokens": 687,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003295
+      "cost_usd": 0.003087
     }
   ]
 }

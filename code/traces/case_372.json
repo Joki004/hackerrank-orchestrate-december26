@@ -101,9 +101,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect scope_886 max_spend_usd 150.0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.69,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3517\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_118 in scope_886\"\n    },\n    {\n      \"source_id\": \"secondary-report_1742\",\n      \"detail\": \"Confirmed return rate for ad_118 in scope_886 meeting the secondary limit\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope_886 (California, desktop, web, 18-24) using ad_118 (JBL Soundgear Clips training video), as it is the eligible scope with the most efficient qualified delivery for retained Soundgear Clips orders, achieving a cost per outcome of USD 4.69 and a return rate of 6.0%, which satisfies the secondary limit of <= 10.0%. The breakdown that matters is the scope breakdown (device/os/channel/region), which identifies scope_886 as eligible and efficient. Verified media for ad_118: shows JBL Soundgear Clips in an everyday workout setting. All suggested allocations and constraints from the recommendation are followed.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_soundgear_clips_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.69,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"workout setting and product demonstration\",\n      \"proposed_change\": \"Keep using ad_118 for everyday workout and open-ear earbud positioning in eligible desktop/web audiences.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1673\",\n      \"detail\": \"Delivery 1673 in scope_886 using ad_118 achieved a cost per retained eligible Soundgear Clips order of USD 4.69 with an eligible return rate of 6.0%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3517\",\n      \"detail\": \"Confirmed 209 retained eligible Soundgear Clips orders for delivery_1673.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1742\",\n      \"detail\": \"Confirmed 6.0% eligible return rate (33 returns out of 550 orders) for delivery_1673.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by delivery_1673 in scope_886 using ad_118, which is the most efficient qualified delivery for retained Soundgear Clips orders, achieving a cost per outcome of USD 4.69 and an eligible return rate of 6.0% (meeting the <=10.0% limit). The breakdown that matters is the scope/segment breakdown (region, device, OS, channel, platform, and audience), specifically scope_886 (California desktop/web shoppers who opened the fit guide), which is the only eligible scope for funding with a max spend of USD 150.0. Ad_118 features an everyday workout setting (verified via media description) and outperforms ad_117 in scope_886.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect scope_886 max_spend_usd 150.0.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.69,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3517\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_118 in scope_886\"\n    },\n    {\n      \"source_id\": \"secondary-report_1742\",\n      \"detail\": \"Confirmed return rate for ad_118 in scope_886 meeting the secondary limit\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope_886 (California, desktop, web, 18-24) using ad_118 (JBL Soundgear Clips training video), as it is the eligible scope with the most efficient qualified delivery for retained Soundgear Clips orders, achieving a cost per outcome of USD 4.69 and a return rate of 6.0%, which satisfies the secondary limit of <= 10.0%. The breakdown that matters is the scope breakdown (device/os/channel/region), which identifies scope_886 as eligible and efficient. Verified media for ad_118: shows JBL Soundgear Clips in an everyday workout setting. All suggested allocations and constraints from the recommendation are followed.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -117,14 +129,8 @@
         "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
       },
       {
-        "type": "audit_floor",
-        "metric": "eligible_soundgear_clips_return_rate",
-        "operator": "<=",
-        "value": 10.0
-      },
-      {
         "type": "other",
-        "text": "Count paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+        "text": "Respect scope_886 max_spend_usd 150.0."
       }
     ],
     "allocations": [
@@ -160,30 +166,19 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_118",
-        "element": "workout setting and product demonstration",
-        "proposed_change": "Keep using ad_118 for everyday workout and open-ear earbud positioning in eligible desktop/web audiences.",
-        "reference": null
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1673",
-        "detail": "Delivery 1673 in scope_886 using ad_118 achieved a cost per retained eligible Soundgear Clips order of USD 4.69 with an eligible return rate of 6.0%, meeting the limit."
-      },
-      {
         "source_id": "outcome-report_3517",
-        "detail": "Confirmed 209 retained eligible Soundgear Clips orders for delivery_1673."
+        "detail": "Confirmed outcomes and cost per outcome for ad_118 in scope_886"
       },
       {
         "source_id": "secondary-report_1742",
-        "detail": "Confirmed 6.0% eligible return rate (33 returns out of 550 orders) for delivery_1673."
+        "detail": "Confirmed return rate for ad_118 in scope_886 meeting the secondary limit"
       }
     ],
-    "rationale": "The next spend should be backed by delivery_1673 in scope_886 using ad_118, which is the most efficient qualified delivery for retained Soundgear Clips orders, achieving a cost per outcome of USD 4.69 and an eligible return rate of 6.0% (meeting the <=10.0% limit). The breakdown that matters is the scope/segment breakdown (region, device, OS, channel, platform, and audience), specifically scope_886 (California desktop/web shoppers who opened the fit guide), which is the only eligible scope for funding with a max spend of USD 150.0. Ad_118 features an everyday workout setting (verified via media description) and outperforms ad_117 in scope_886."
+    "rationale": "The next spend should be backed by scope_886 (California, desktop, web, 18-24) using ad_118 (JBL Soundgear Clips training video), as it is the eligible scope with the most efficient qualified delivery for retained Soundgear Clips orders, achieving a cost per outcome of USD 4.69 and a return rate of 6.0%, which satisfies the secondary limit of <= 10.0%. The breakdown that matters is the scope breakdown (device/os/channel/region), which identifies scope_886 as eligible and efficient. Verified media for ad_118: shows JBL Soundgear Clips in an everyday workout setting. All suggested allocations and constraints from the recommendation are followed."
   },
   "check_result": {
     "ok": true,
@@ -196,19 +191,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10745,
+      "input_tokens": 10868,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.003279
+      "cost_usd": 0.003315
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12300,
+      "input_tokens": 12423,
       "cached_tokens": 10182,
-      "output_tokens": 875,
+      "output_tokens": 653,
       "thinking_tokens": 0,
-      "cost_usd": 0.003128
+      "cost_usd": 0.00261
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 13094,
+      "cached_tokens": 10177,
+      "output_tokens": 653,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002813
     }
   ]
 }

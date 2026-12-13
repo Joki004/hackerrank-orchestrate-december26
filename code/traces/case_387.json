@@ -71,9 +71,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_grocery_order\",\n        \"value\": 4.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.27,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3534\",\n      \"detail\": \"Confirmed outcomes for ad_81 in scope_892.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1750\",\n      \"detail\": \"Confirmed substitution rate for ad_81 in scope_892.\"\n    },\n    {\n      \"source_id\": \"delivery_1681\",\n      \"detail\": \"Delivery record for ad_81 in scope_892.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by the most efficient qualified delivery for fulfilled first grocery orders in the eligible scope (scope_892, Atlanta mobile iOS, where eligible=1 and max_spend_usd is 160.0). Ad ad_81 achieved the lowest cost per outcome of USD 4.57 with 152 outcomes (delivery_1681) and met the secondary substitution rate limit of 7.27% <= 10.0% (secondary-report_1750). The breakdown that matters is by scope (region, platform, channel, device, OS, audience), specifically identifying the eligible scope cap where delivery is active. Verified media for ad_81 shows grocery bags and food delivery context (media/amazon/grocery-feeding-a-household-1075967455322605.mp4). Allocating the full budget of USD 160.0 to ad_81 in scope_892.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.27,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3534\",\n      \"detail\": \"Confirmed outcome count of 152 fulfilled eligible first grocery orders for delivery_1681 (ad_81 in scope_892).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1750\",\n      \"detail\": \"Confirmed substitution rate of 7.27% for delivery_1681 (ad_81 in scope_892), meeting the <=10% limit.\"\n    }\n  ],\n  \"rationale\": \"Scope_892 (Atlanta, mobile, iOS) is the eligible scope with max_spend_usd 160.0. Ad 81 in scope_892 delivered the most efficient qualified delivery for fulfilled first grocery orders with a cost per outcome of $4.57 and a substitution rate of 7.27% (meeting the <=10.0% limit). Media description for ad_81 verified amazon grocery branding and content. The breakdown that matters is by scope (region, platform, device, OS), specifically identifying the eligible scope_892 where shopping slots and first grocery orders are targeted.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_892\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_grocery_order\",\n        \"value\": 4.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.27,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3534\",\n      \"detail\": \"Confirmed outcomes for ad_81 in scope_892.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1750\",\n      \"detail\": \"Confirmed substitution rate for ad_81 in scope_892.\"\n    },\n    {\n      \"source_id\": \"delivery_1681\",\n      \"detail\": \"Delivery record for ad_81 in scope_892.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by the most efficient qualified delivery for fulfilled first grocery orders in the eligible scope (scope_892, Atlanta mobile iOS, where eligible=1 and max_spend_usd is 160.0). Ad ad_81 achieved the lowest cost per outcome of USD 4.57 with 152 outcomes (delivery_1681) and met the secondary substitution rate limit of 7.27% <= 10.0% (secondary-report_1750). The breakdown that matters is by scope (region, platform, channel, device, OS, audience), specifically identifying the eligible scope cap where delivery is active. Verified media for ad_81 shows grocery bags and food delivery context (media/amazon/grocery-feeding-a-household-1075967455322605.mp4). Allocating the full budget of USD 160.0 to ad_81 in scope_892.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -82,6 +94,10 @@
   ],
   "final_plan": {
     "constraints": [
+      {
+        "type": "other",
+        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+      },
       {
         "type": "other",
         "text": "Count one paid and fulfilled first grocery order per eligible customer."
@@ -104,7 +120,7 @@
           "scope_id": "scope_892"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_fulfilled_first_grocery_order",
           "value": 4.57,
           "unit": "USD",
           "status": "confirmed"
@@ -125,14 +141,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_3534",
-        "detail": "Confirmed outcome count of 152 fulfilled eligible first grocery orders for delivery_1681 (ad_81 in scope_892)."
+        "detail": "Confirmed outcomes for ad_81 in scope_892."
       },
       {
         "source_id": "secondary-report_1750",
-        "detail": "Confirmed substitution rate of 7.27% for delivery_1681 (ad_81 in scope_892), meeting the <=10% limit."
+        "detail": "Confirmed substitution rate for ad_81 in scope_892."
+      },
+      {
+        "source_id": "delivery_1681",
+        "detail": "Delivery record for ad_81 in scope_892."
       }
     ],
-    "rationale": "Scope_892 (Atlanta, mobile, iOS) is the eligible scope with max_spend_usd 160.0. Ad 81 in scope_892 delivered the most efficient qualified delivery for fulfilled first grocery orders with a cost per outcome of $4.57 and a substitution rate of 7.27% (meeting the <=10.0% limit). Media description for ad_81 verified amazon grocery branding and content. The breakdown that matters is by scope (region, platform, device, OS), specifically identifying the eligible scope_892 where shopping slots and first grocery orders are targeted."
+    "rationale": "The next spend should be backed by the most efficient qualified delivery for fulfilled first grocery orders in the eligible scope (scope_892, Atlanta mobile iOS, where eligible=1 and max_spend_usd is 160.0). Ad ad_81 achieved the lowest cost per outcome of USD 4.57 with 152 outcomes (delivery_1681) and met the secondary substitution rate limit of 7.27% <= 10.0% (secondary-report_1750). The breakdown that matters is by scope (region, platform, channel, device, OS, audience), specifically identifying the eligible scope cap where delivery is active. Verified media for ad_81 shows grocery bags and food delivery context (media/amazon/grocery-feeding-a-household-1075967455322605.mp4). Allocating the full budget of USD 160.0 to ad_81 in scope_892."
   },
   "check_result": {
     "ok": true,
@@ -145,19 +165,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7694,
+      "input_tokens": 7817,
       "cached_tokens": 2032,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001812
+      "cost_usd": 0.001849
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8222,
+      "input_tokens": 8345,
       "cached_tokens": 6092,
-      "output_tokens": 611,
+      "output_tokens": 722,
       "thinking_tokens": 0,
-      "cost_usd": 0.002349
+      "cost_usd": 0.002664
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9085,
+      "cached_tokens": 6090,
+      "output_tokens": 722,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002886
     }
   ]
 }

@@ -66,11 +66,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "get_video_segments",
+          "tool": "check_plan",
           "args": {
-            "delivery_id": "delivery_1496"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"allocation_usd\": 77.0\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 43.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 176,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 77,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3149\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1566\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_123 in scope_772 meeting limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3151\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_124 in scope_773.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1567\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_124 in scope_773 meeting limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_216\",\n      \"detail\": \"Placement approval and max spend limit for ad_124 in scope_772.\"\n    },\n    {\n      \"source_id\": \"ad-limit_217\",\n      \"detail\": \"Placement approval and max spend limit for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3152\",\n      \"detail\": \"Planning deck credits ad_124 across delivery records.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation and campaign instructions, we fund ad_123 in scope_772 (New York) with USD 77.0 and ad_124 in scope_773 (Massachusetts) with USD 35.0, utilizing the available room in each approved market. Verified ad_123 shows Bose Sport Open Earbuds on a light blue studio background and ad_124 shows QuietComfort Headphones (2nd Gen) in the Coastal Collection. Both ads meet the return rate limit of <= 8.0%. The planning deck credits ad_124 for outcomes across delivery records, which is verified in our delivery results. USD 43.0 remains unallocated because all available approved market capacity for eligible performing ads has been filled.\"\n}\n"
           },
-          "result": "{\"error\": \"no segments for delivery_1496 in this case\", \"hint\": \"Use a delivery from video_segments_available.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -78,11 +78,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"}, {\"type\": \"other\", \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"allocation_usd\": 77.0}, {\"ad_variant_id\": \"ad_124\", \"allocation_usd\": 35.0}], \"unallocated_budget_usd\": 43.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_772\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_773\"}, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"scope_772\", \"detail\": \"Scope 772 approved market and max spend cap USD 77.0.\"}, {\"source_id\": \"scope_773\", \"detail\": \"Scope 773 approved market and max spend cap USD 35.0.\"}, {\"source_id\": \"secondary-report_1566\", \"detail\": \"Ad 123 coastal collection return rate 6.25% in scope 772.\"}, {\"source_id\": \"secondary-report_1567\", \"detail\": \"Ad 124 coastal collection return rate 4.55% in scope 773.\"}, {\"source_id\": \"outcome-report_3149\", \"detail\": \"Ad 124 in planning deck credited outcomes and ad 123 outcomes confirmed.\"}, {\"source_id\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"detail\": \"Verified ad_123 creative shows Bose Sport Open Earbuds.\"}, {\"source_id\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\", \"detail\": \"Verified ad_124 creative shows Bose QuietComfort Headphones (2nd Gen).\"}], \"rationale\": \"We fund ad_123 in New York (scope_772) with USD 77.0 and ad_124 in Massachusetts (scope_773) with USD 35.0, following the recommended allocation structure which uses the available room in each approved market where delivery-level results support it and meet the return rate limit (< 8.0%). Ad_123 features Bose Sport Open Earbuds, and ad_124 features Bose QuietComfort Headphones (2nd Gen) as verified by media description. Unallocated budget is USD 43.0 because scope caps and budget limits prevent further spending.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"allocation_usd\": 77.0\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 43.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 176,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 77,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3149\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1566\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_123 in scope_772 meeting limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3151\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_124 in scope_773.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1567\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_124 in scope_773 meeting limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_216\",\n      \"detail\": \"Placement approval and max spend limit for ad_124 in scope_772.\"\n    },\n    {\n      \"source_id\": \"ad-limit_217\",\n      \"detail\": \"Placement approval and max spend limit for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3152\",\n      \"detail\": \"Planning deck credits ad_124 across delivery records.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation and campaign instructions, we fund ad_123 in scope_772 (New York) with USD 77.0 and ad_124 in scope_773 (Massachusetts) with USD 35.0, utilizing the available room in each approved market. Verified ad_123 shows Bose Sport Open Earbuds on a light blue studio background and ad_124 shows QuietComfort Headphones (2nd Gen) in the Coastal Collection. Both ads meet the return rate limit of <= 8.0%. The planning deck credits ad_124 for outcomes across delivery records, which is verified in our delivery results. USD 43.0 remains unallocated because all available approved market capacity for eligible performing ads has been filled.\"\n}\n"
           },
-          "result": "{\"error\": \"bad allocation: {'ad_variant_id': 'ad_123', 'allocation_usd': 77.0}\", \"hint\": \"Send one JSON object with all the plan keys, as described in the instructions.\"}"
+          "result": "{\"error\": \"These net values did not come from calculate: [176, 77]\", \"hint\": \"Call calculate with net_value for each option, then report exactly those results.\"}"
         }
       ]
     },
@@ -90,11 +90,28 @@
       "round": 4,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"allocation_usd\": 77.0\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 43.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_772\",\n      \"detail\": \"Scope 772 approved market and max spend cap USD 77.0.\"\n    },\n    {\n      \"source_id\": \"scope_773\",\n      \"detail\": \"Scope 773 approved market and max spend cap USD 35.0.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1566\",\n      \"detail\": \"Ad 123 coastal collection return rate 6.25% in scope 772.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1567\",\n      \"detail\": \"Ad 124 coastal collection return rate 4.55% in scope 773.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3152\",\n      \"detail\": \"Planning deck credits ad_124 across delivery records.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_123 in New York (scope_772) with USD 77.0 and ad_124 in Massachusetts (scope_773) with USD 35.0, following the recommended allocation structure which uses the available room in each approved market where delivery-level results support it and meet the return rate limit (< 8.0%). Ad_123 features Bose Sport Open Earbuds and ad_124 features Bose QuietComfort Headphones (2nd Gen) as verified by media description. Unallocated budget is USD 43.0 because scope caps and budget limits prevent further spending.\"\n}"
+            "args": {
+              "hist_spend": 1233.76,
+              "hist_outcomes": 176,
+              "value_per_outcome": 42
+            },
+            "operation": "project_outcomes"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "hist_spend": 1310.87,
+              "hist_outcomes": 77,
+              "value_per_outcome": 42
+            },
+            "operation": "project_outcomes"
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
         }
       ]
     },
@@ -102,9 +119,69 @@
       "round": 5,
       "calls": [
         {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 176,
+              "budget": 77,
+              "hist_spend": 1233.76
+            }
+          },
+          "result": "{\"result\": 10}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 35,
+              "hist_spend": 1310.87,
+              "hist_outcomes": 77
+            }
+          },
+          "result": "{\"result\": 2}"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "args": {
+              "outcomes": 10,
+              "incentive": 0,
+              "value_per_outcome": 42,
+              "spend": 77
+            },
+            "operation": "net_value"
+          },
+          "result": "{\"result\": 343.0}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "net_value",
+            "args": {
+              "outcomes": 2,
+              "value_per_outcome": 42,
+              "incentive": 0,
+              "spend": 35
+            }
+          },
+          "result": "{\"result\": 49.0}"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"allocation_usd\": 77.0\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 43.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_772\",\n      \"detail\": \"Scope 772 approved market and max spend cap USD 77.0.\"\n    },\n    {\n      \"source_id\": \"scope_773\",\n      \"detail\": \"Scope 773 approved market and max spend cap USD 35.0.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1566\",\n      \"detail\": \"Ad 123 coastal collection return rate 6.25% in scope 772.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1567\",\n      \"detail\": \"Ad 124 coastal collection return rate 4.55% in scope 773.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3152\",\n      \"detail\": \"Planning deck credits ad_124 across delivery records.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_123 in New York (scope_772) with USD 77.0 and ad_124 in Massachusetts (scope_773) with USD 35.0, following the recommended allocation structure which uses the available room in each approved market where delivery-level results support it and meet the return rate limit (< 8.0%). Ad_123 features Bose Sport Open Earbuds and ad_124 features Bose QuietComfort Headphones (2nd Gen) as verified by media description. Unallocated budget is USD 43.0 because scope caps and budget limits prevent further spending.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"allocation_usd\": 77.0\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 43.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_772\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 343.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_773\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 49.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3149\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1566\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_123 in scope_772 meeting limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3151\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for ad_124 in scope_773.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1567\",\n      \"detail\": \"Confirmed coastal collection return rate for ad_124 in scope_773 meeting limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_216\",\n      \"detail\": \"Placement approval and max spend limit for ad_124 in scope_772.\"\n    },\n    {\n      \"source_id\": \"ad-limit_217\",\n      \"detail\": \"Placement approval and max spend limit for ad_123 in scope_772.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3152\",\n      \"detail\": \"Planning deck credits ad_124 across delivery records.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation and campaign instructions, we fund ad_123 in scope_772 (New York) with USD 77.0 and ad_124 in scope_773 (Massachusetts) with USD 35.0, utilizing the available room in each approved market. Verified ad_123 shows Bose Sport Open Earbuds on a light blue studio background and ad_124 shows QuietComfort Headphones (2nd Gen) in the Coastal Collection. Both ads meet the return rate limit of <= 8.0%. The planning deck credits ad_124 for outcomes across delivery records, which is verified in our delivery results. USD 43.0 remains unallocated because all available approved market capacity for eligible performing ads has been filled.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -118,8 +195,10 @@
         "text": "Use the available room in each approved market where the delivery-level results support it."
       },
       {
-        "type": "other",
-        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+        "type": "audit_floor",
+        "metric": "coastal_collection_return_rate",
+        "operator": "<=",
+        "value": 8.0
       }
     ],
     "allocations": [
@@ -147,9 +226,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": null,
+          "value": 343.0,
           "unit": "USD",
-          "status": "pending"
+          "status": "projected"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -168,9 +247,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": null,
+          "value": 49.0,
           "unit": "USD",
-          "status": "pending"
+          "status": "projected"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -187,27 +266,35 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "scope_772",
-        "detail": "Scope 772 approved market and max spend cap USD 77.0."
-      },
-      {
-        "source_id": "scope_773",
-        "detail": "Scope 773 approved market and max spend cap USD 35.0."
+        "source_id": "outcome-report_3149",
+        "detail": "Confirmed retained eligible coastal collection orders for ad_123 in scope_772."
       },
       {
         "source_id": "secondary-report_1566",
-        "detail": "Ad 123 coastal collection return rate 6.25% in scope 772."
+        "detail": "Confirmed coastal collection return rate for ad_123 in scope_772 meeting limit."
+      },
+      {
+        "source_id": "outcome-report_3151",
+        "detail": "Confirmed retained eligible coastal collection orders for ad_124 in scope_773."
       },
       {
         "source_id": "secondary-report_1567",
-        "detail": "Ad 124 coastal collection return rate 4.55% in scope 773."
+        "detail": "Confirmed coastal collection return rate for ad_124 in scope_773 meeting limit."
+      },
+      {
+        "source_id": "ad-limit_216",
+        "detail": "Placement approval and max spend limit for ad_124 in scope_772."
+      },
+      {
+        "source_id": "ad-limit_217",
+        "detail": "Placement approval and max spend limit for ad_123 in scope_772."
       },
       {
         "source_id": "outcome-report_3152",
         "detail": "Planning deck credits ad_124 across delivery records."
       }
     ],
-    "rationale": "We fund ad_123 in New York (scope_772) with USD 77.0 and ad_124 in Massachusetts (scope_773) with USD 35.0, following the recommended allocation structure which uses the available room in each approved market where delivery-level results support it and meet the return rate limit (< 8.0%). Ad_123 features Bose Sport Open Earbuds and ad_124 features Bose QuietComfort Headphones (2nd Gen) as verified by media description. Unallocated budget is USD 43.0 because scope caps and budget limits prevent further spending."
+    "rationale": "Following the recommendation and campaign instructions, we fund ad_123 in scope_772 (New York) with USD 77.0 and ad_124 in scope_773 (Massachusetts) with USD 35.0, utilizing the available room in each approved market. Verified ad_123 shows Bose Sport Open Earbuds on a light blue studio background and ad_124 shows QuietComfort Headphones (2nd Gen) in the Coastal Collection. Both ads meet the return rate limit of <= 8.0%. The planning deck credits ad_124 for outcomes across delivery records, which is verified in our delivery results. USD 43.0 remains unallocated because all available approved market capacity for eligible performing ads has been filled."
   },
   "check_result": {
     "ok": true,
@@ -220,43 +307,59 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6573,
+      "input_tokens": 6696,
       "cached_tokens": 0,
       "output_tokens": 44,
       "thinking_tokens": 0,
-      "cost_usd": 0.002082
+      "cost_usd": 0.002119
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7570,
+      "input_tokens": 7693,
       "cached_tokens": 4054,
-      "output_tokens": 25,
+      "output_tokens": 1122,
       "thinking_tokens": 0,
-      "cost_usd": 0.001239
+      "cost_usd": 0.004018
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7637,
-      "cached_tokens": 4049,
-      "output_tokens": 840,
+      "input_tokens": 8833,
+      "cached_tokens": 6083,
+      "output_tokens": 1122,
       "thinking_tokens": 0,
-      "cost_usd": 0.003298
+      "cost_usd": 0.003812
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8540,
-      "cached_tokens": 6074,
-      "output_tokens": 977,
+      "input_tokens": 10007,
+      "cached_tokens": 6084,
+      "output_tokens": 101,
       "thinking_tokens": 0,
-      "cost_usd": 0.003365
+      "cost_usd": 0.001612
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9535,
-      "cached_tokens": 6075,
-      "output_tokens": 977,
+      "input_tokens": 10224,
+      "cached_tokens": 8100,
+      "output_tokens": 89,
       "thinking_tokens": 0,
-      "cost_usd": 0.003663
+      "cost_usd": 0.001103
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10332,
+      "cached_tokens": 0,
+      "output_tokens": 85,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003312
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10438,
+      "cached_tokens": 8245,
+      "output_tokens": 1126,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00372
     }
   ]
 }

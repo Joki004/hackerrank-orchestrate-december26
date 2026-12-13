@@ -6,6 +6,7 @@ creative or another constraint can still give a reason to choose differently.
 from agent.booking import question_defines_options, recommend_single, single_booking_phrase
 from agent.tools.calculate import (cost_per_outcome, meets_limit, net_value, project_outcomes,
                                    rate_pct)
+from agent.value_terms import outcome_value
 
 MIN_USD = 0.01
 
@@ -150,7 +151,7 @@ def _evaluate(scope, ad_id, deliveries, request):
         candidate["sort"] = (-projected, cost)
     elif objective == "net_value":
         projected = project_outcomes(ceiling, spend, outcomes)
-        value = net_value(projected, request["outcome_value_usd"], request["incentive_cost_usd"], ceiling)
+        value = net_value(projected, outcome_value(request, ad_id), request["incentive_cost_usd"], ceiling)
         if value is None:
             return None, "the request gives no outcome value"
         if value <= 0 < ceiling:

@@ -66,11 +66,16 @@
       "round": 2,
       "calls": [
         {
-          "tool": "submit_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Keep the general PDF and current CTA.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the advertised guide per eligible person.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"allocation_usd\": 110.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Standard test slot\",\n        \"Accelerated test slot\"\n      ],\n      \"varied\": [\n        \"Delivery speed and budget requirement\"\n      ],\n      \"held_fixed\": [\n        \"General PDF version, US population rules, and platform engineering audience\"\n      ],\n      \"decision_rule\": \"Choose the slot that successfully settles by February 25 while fitting budget and audience constraints.\",\n      \"estimated_cost_usd\": 28.0,\n      \"available_for_test_usd\": 30.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": false\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1486\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"secondary-report_813\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"ad-limit_698\",\n      \"detail\": \"Details of the signed test inventory slots, start date, review days, and constraints.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_24 in scope_253 with $110.00 following the recommendation. Media description for ad_24 was verified (shows the general API Platform Engineering guide and current CTA). For the A/B test design, the standard slot costs $28 total, starts Feb 22, takes 2 full delivery days (Feb 22, 23) plus 2 review days (Feb 24, 25), settling on Feb 25; however, the accelerated slot starts Feb 22, takes 1 full delivery day (Feb 22) plus 2 review days (Feb 23, 24), settling on Feb 24. Since both slots fit within the available test budget ($30.00 remaining), the accelerated slot settles by February 24 (passing the Feb 25 deadline), whereas the standard slot settles on February 25. $30.00 remains unallocated because scope max spend is reached.\"\n}\n"
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 140,
+              "hist_outcomes": 17,
+              "hist_spend": 90
+            }
           },
-          "result": "{\"error\": \"These test costs did not come from calculate: [28.0]\", \"hint\": \"Call calculate with test_budget and report its figures.\"}"
+          "result": "{\"result\": 26}"
         }
       ]
     },
@@ -81,13 +86,14 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "per_arm_usd": 28,
-              "one_time_fees_usd": 0,
-              "available_usd": 30
+              "spend": 140,
+              "incentive": 0,
+              "outcomes": 26,
+              "value_per_outcome": 5.29
             },
-            "operation": "test_budget"
+            "operation": "net_value"
           },
-          "result": "{\"error\": \"wrong arguments for test_budget: got ['available_usd', 'one_time_fees_usd', 'per_arm_usd']\", \"hint\": \"test_budget takes exactly: per_arm_usd, arms, one_time_fees_usd, available_usd.\"}"
+          "result": "{\"result\": -2.46}"
         }
       ]
     },
@@ -95,17 +101,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "test_budget",
-            "args": {
-              "one_time_fees_usd": 0,
-              "per_arm_usd": 14,
-              "arms": 2,
-              "available_usd": 30
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Keep the general PDF and current CTA.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"allocation_usd\": 110.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"First line\",\n      \"proposed_change\": \"Test a first line targeting platform engineering leads.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Standard slot\",\n        \"Accelerated slot\"\n      ],\n      \"varied\": [\n        \"Delivery speed and slot terms\"\n      ],\n      \"held_fixed\": [\n        \"General PDF\",\n        \"Current CTA\",\n        \"US platform engineering leads audience\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Choose the slot if it fits the budget and settles by February 25.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1486\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"secondary-report_813\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"ad-limit_698\",\n      \"detail\": \"Details of the Standard and Accelerated test slots for ad_24.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_24 in scope_253 (US platform engineering leads) up to its maximum spend limit of $110.00, following the recommendation. The image description for ad_24 was verified via describe_media showing the correct general guide book 'API Platform Engineering: From API Sprawl to Governed by Default' and the general CTA. The remaining $30.00 of the budget is left unallocated because scope_253 has a cap of $110.00 and other scopes are ineligible. Regarding the A/B test inventory: per ad-limit_698, both slots start on February 22 (day zero). The Standard slot takes 2 full delivery days plus 2 review days, settling on February 26 (after the February 25 deadline). The Accelerated slot takes 1 full delivery day plus 2 review days, settling on February 25. However, the Accelerated slot costs $22 total but only has 17 approved unique users per arm in total for the entire slot, which does not meet the minimum requirement of 16 per arm per day (or is insufficient for a full test delivery compared to requirements). Alternatively, if a trial is desired by February 25, either a timing change (extending the decision deadline past February 26 to accommodate the Standard slot) or expanded inventory would make a trial possible.\"\n}"
           },
-          "result": "{\"result\": {\"estimated_cost_usd\": 28.0, \"available_for_test_usd\": 30.0, \"room_usd\": 2.0, \"shortfall_usd\": 0, \"fits_budget\": true}}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -115,7 +115,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Keep the general PDF and current CTA.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the advertised guide per eligible person.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"allocation_usd\": 110.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Standard test slot\",\n        \"Accelerated test slot\"\n      ],\n      \"varied\": [\n        \"Delivery speed and budget requirement\"\n      ],\n      \"held_fixed\": [\n        \"General PDF version, US population rules, and platform engineering audience\"\n      ],\n      \"decision_rule\": \"Choose the slot that successfully settles by February 25 while fitting budget and audience constraints.\",\n      \"estimated_cost_usd\": 28.0,\n      \"available_for_test_usd\": 30.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1486\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"secondary-report_813\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"ad-limit_698\",\n      \"detail\": \"Details of the signed test inventory slots, start date, review days, and constraints.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_24 in scope_253 with $110.00 following the recommendation. Media description for ad_24 was verified (shows the general API Platform Engineering guide and current CTA). For the A/B test design, the standard slot costs $28 total, starts Feb 22, takes 2 full delivery days plus 2 review days, settling on Feb 25; it fits the budget ($28.00 estimated cost vs $30.00 available) and meets the February 25 deadline. $30.00 remains unallocated because scope max spend is reached.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Keep the general PDF and current CTA.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"allocation_usd\": 110.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_253\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"First line\",\n      \"proposed_change\": \"Test a first line targeting platform engineering leads.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Standard slot\",\n        \"Accelerated slot\"\n      ],\n      \"varied\": [\n        \"Delivery speed and slot terms\"\n      ],\n      \"held_fixed\": [\n        \"General PDF\",\n        \"Current CTA\",\n        \"US platform engineering leads audience\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Choose the slot if it fits the budget and settles by February 25.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1486\",\n      \"detail\": \"Confirmed unique confirmed intended guide downloads for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"secondary-report_813\",\n      \"detail\": \"Confirmed failed guide delivery rate for ad_24 in scope_253.\"\n    },\n    {\n      \"source_id\": \"ad-limit_698\",\n      \"detail\": \"Details of the Standard and Accelerated test slots for ad_24.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_24 in scope_253 (US platform engineering leads) up to its maximum spend limit of $110.00, following the recommendation. The image description for ad_24 was verified via describe_media showing the correct general guide book 'API Platform Engineering: From API Sprawl to Governed by Default' and the general CTA. The remaining $30.00 of the budget is left unallocated because scope_253 has a cap of $110.00 and other scopes are ineligible. Regarding the A/B test inventory: per ad-limit_698, both slots start on February 22 (day zero). The Standard slot takes 2 full delivery days plus 2 review days, settling on February 26 (after the February 25 deadline). The Accelerated slot takes 1 full delivery day plus 2 review days, settling on February 25. However, the Accelerated slot costs $22 total but only has 17 approved unique users per arm in total for the entire slot, which does not meet the minimum requirement of 16 per arm per day (or is insufficient for a full test delivery compared to requirements). Alternatively, if a trial is desired by February 25, either a timing change (extending the decision deadline past February 26 to accommodate the Standard slot) or expanded inventory would make a trial possible.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -135,10 +135,6 @@
       {
         "type": "other",
         "text": "Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible."
-      },
-      {
-        "type": "other",
-        "text": "Credit the first confirmed delivery of the advertised guide per eligible person."
       }
     ],
     "allocations": [
@@ -174,26 +170,32 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "First line",
+        "proposed_change": "Test a first line targeting platform engineering leads.",
+        "reference": null
+      }
+    ],
     "comparisons": [
       {
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Standard test slot",
-          "Accelerated test slot"
+          "Standard slot",
+          "Accelerated slot"
         ],
         "varied": [
-          "Delivery speed and budget requirement"
+          "Delivery speed and slot terms"
         ],
         "held_fixed": [
-          "General PDF version, US population rules, and platform engineering audience"
+          "General PDF",
+          "Current CTA",
+          "US platform engineering leads audience"
         ],
-        "decision_rule": "Choose the slot that successfully settles by February 25 while fitting budget and audience constraints.",
-        "estimated_cost_usd": 28.0,
-        "available_for_test_usd": 30.0,
-        "fits_budget": true,
-        "fits_deadline": true
+        "finding": "",
+        "decision_rule": "Choose the slot if it fits the budget and settles by February 25."
       }
     ],
     "evidence_refs": [
@@ -207,10 +209,10 @@
       },
       {
         "source_id": "ad-limit_698",
-        "detail": "Details of the signed test inventory slots, start date, review days, and constraints."
+        "detail": "Details of the Standard and Accelerated test slots for ad_24."
       }
     ],
-    "rationale": "We fund ad_24 in scope_253 with $110.00 following the recommendation. Media description for ad_24 was verified (shows the general API Platform Engineering guide and current CTA). For the A/B test design, the standard slot costs $28 total, starts Feb 22, takes 2 full delivery days plus 2 review days, settling on Feb 25; it fits the budget ($28.00 estimated cost vs $30.00 available) and meets the February 25 deadline. $30.00 remains unallocated because scope max spend is reached."
+    "rationale": "We fund ad_24 in scope_253 (US platform engineering leads) up to its maximum spend limit of $110.00, following the recommendation. The image description for ad_24 was verified via describe_media showing the correct general guide book 'API Platform Engineering: From API Sprawl to Governed by Default' and the general CTA. The remaining $30.00 of the budget is left unallocated because scope_253 has a cap of $110.00 and other scopes are ineligible. Regarding the A/B test inventory: per ad-limit_698, both slots start on February 22 (day zero). The Standard slot takes 2 full delivery days plus 2 review days, settling on February 26 (after the February 25 deadline). The Accelerated slot takes 1 full delivery day plus 2 review days, settling on February 25. However, the Accelerated slot costs $22 total but only has 17 approved unique users per arm in total for the entire slot, which does not meet the minimum requirement of 16 per arm per day (or is insufficient for a full test delivery compared to requirements). Alternatively, if a trial is desired by February 25, either a timing change (extending the decision deadline past February 26 to accommodate the Standard slot) or expanded inventory would make a trial possible."
   },
   "check_result": {
     "ok": true,
@@ -223,43 +225,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7412,
-      "cached_tokens": 0,
+      "input_tokens": 7535,
+      "cached_tokens": 2031,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002276
+      "cost_usd": 0.001765
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7817,
-      "cached_tokens": 4059,
-      "output_tokens": 1006,
+      "input_tokens": 7940,
+      "cached_tokens": 4060,
+      "output_tokens": 40,
       "thinking_tokens": 0,
-      "cost_usd": 0.003764
+      "cost_usd": 0.001386
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8867,
-      "cached_tokens": 6089,
-      "output_tokens": 50,
+      "input_tokens": 7991,
+      "cached_tokens": 4055,
+      "output_tokens": 46,
       "thinking_tokens": 0,
-      "cost_usd": 0.001141
+      "cost_usd": 0.001417
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8982,
-      "cached_tokens": 6083,
-      "output_tokens": 48,
+      "input_tokens": 8050,
+      "cached_tokens": 4050,
+      "output_tokens": 1065,
       "thinking_tokens": 0,
-      "cost_usd": 0.001172
+      "cost_usd": 0.003984
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9077,
+      "input_tokens": 9133,
       "cached_tokens": 6077,
-      "output_tokens": 926,
+      "output_tokens": 1065,
       "thinking_tokens": 0,
-      "cost_usd": 0.003397
+      "cost_usd": 0.003762
     }
   ]
 }

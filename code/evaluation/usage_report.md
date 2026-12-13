@@ -11,8 +11,8 @@ From the usage saved in the 500 scored traces (successful calls).
 
 | | Calls | Input | Cached input | Output | Thinking | Est. cost |
 |---|---|---|---|---|---|---|
-| Total | 1,719 | 14,814,607 | 7,104,161 | 943,966 | 0 | $4.8862 |
-| Average per request | 3.44 | 29,629 | 14,208 | 1,888 | 0 | $0.009772 |
+| Total | 1,794 | 15,852,747 | 7,711,177 | 966,010 | 0 | $5.0888 |
+| Average per request | 3.59 | 31,705 | 15,422 | 1,932 | 0 | $0.010178 |
 
 ## Media descriptions (one-off)
 
@@ -29,20 +29,20 @@ From the usage saved with the judgements in `code/evaluation/judgements/`, inclu
 
 | | Calls | Input | Cached input | Output | Thinking | Est. cost |
 |---|---|---|---|---|---|---|
-| Total | 500 | 1,600,644 | 0 | 69,107 | 0 | $0.6530 |
-| Average per request | 1.00 | 3,201 | 0 | 138 | 0 | $0.001306 |
+| Total | 500 | 1,597,330 | 0 | 68,672 | 0 | $0.6509 |
+| Average per request | 1.00 | 3,195 | 0 | 137 | 0 | $0.001302 |
 
 ## Overall
 
 | Part | Calls | Input | Cached input | Output | Thinking | Est. cost |
 |---|---|---|---|---|---|---|
-| Agent | 1,719 | 14,814,607 | 7,104,161 | 943,966 | 0 | $4.8862 |
+| Agent | 1,794 | 15,852,747 | 7,711,177 | 966,010 | 0 | $5.0888 |
 | Media descriptions | 88 | 136,587 | 0 | 53,698 | 0 | $0.1752 |
-| Judge | 500 | 1,600,644 | 0 | 69,107 | 0 | $0.6530 |
-| **All** | 2,307 | 16,551,838 | 7,104,161 | 1,066,771 | 0 | $5.7144 |
+| Judge | 500 | 1,597,330 | 0 | 68,672 | 0 | $0.6509 |
+| **All** | 2,382 | 17,586,664 | 7,711,177 | 1,088,380 | 0 | $5.9149 |
 
-Overall average per request: $0.011429.
+Overall average per request: $0.011830.
 
 ## Not included
 
-Development and tuning runs: the worked samples, smoke-test cases, single-case tests, an earlier full scored run and its evaluation (replaced by this one), and the two earlier prompt tests of the Starbucks video description (about 2 calls).
+Development and tuning runs: the worked samples, smoke-test cases, single-case tests, two earlier full scored runs and their evaluations (replaced by this one), and the two earlier prompt tests of the Starbucks video description (about 2 calls).

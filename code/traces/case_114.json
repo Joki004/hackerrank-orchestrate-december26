@@ -57,7 +57,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Require at least 10 confirmed outcomes before funding an unproven option.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"substitution_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_372\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_372\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1783\",\n      \"detail\": \"Ad 81 delivered 21 confirmed fulfilled first grocery orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_949\",\n      \"detail\": \"Ad 81 substitution rate is 7.89%, meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 81 has 21 confirmed outcomes (exceeding the 10-outcome requirement for proven options) and a substitution rate of 7.89% which passes the secondary limit of <= 10.0%. We follow the recommendation to allocate the full $160 budget to Ad 81 in scope_372.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one paid and fulfilled first grocery order per eligible customer.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 10\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_372\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_372\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_grocery_order\",\n        \"value\": 5.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1783\",\n      \"detail\": \"Confirmed 21 outcomes for ad_81 in scope_372 exceeding the 10 outcomes minimum requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_949\",\n      \"detail\": \"Confirmed substitution rate of 7.89% for ad_81, meeting the <= 10.0% secondary limit.\"\n    },\n    {\n      \"source_id\": \"delivery_880\",\n      \"detail\": \"Delivery record for ad_81 showing spend and computed metrics.\"\n    }\n  ],\n  \"rationale\": \"We verified ad_81 media content via describe_media: it shows amazon grocery bags, a woman holding a phone with Amazon grocery, and family feeding scenes appropriate for Amazon Grocery. Ad_81 meets all constraints, has 21 confirmed outcomes (exceeding the required 10), and a substitution rate of 7.89% which satisfies the <=10% secondary limit. Following the recommendation, we allocate the full $160 budget to ad_81 in scope_372.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -68,13 +68,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Require at least 10 confirmed outcomes before funding an unproven option."
+        "text": "Count one paid and fulfilled first grocery order per eligible customer."
       },
       {
-        "type": "audit_floor",
-        "metric": "substitution_rate",
-        "operator": "<=",
-        "value": 10.0
+        "type": "min_outcomes",
+        "value": 10
       }
     ],
     "allocations": [
@@ -94,7 +92,7 @@
           "scope_id": "scope_372"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_fulfilled_first_grocery_order",
           "value": 5.43,
           "unit": "USD",
           "status": "confirmed"
@@ -115,14 +113,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_1783",
-        "detail": "Ad 81 delivered 21 confirmed fulfilled first grocery orders."
+        "detail": "Confirmed 21 outcomes for ad_81 in scope_372 exceeding the 10 outcomes minimum requirement."
       },
       {
         "source_id": "secondary-report_949",
-        "detail": "Ad 81 substitution rate is 7.89%, meeting the <= 10.0% limit."
+        "detail": "Confirmed substitution rate of 7.89% for ad_81, meeting the <= 10.0% secondary limit."
+      },
+      {
+        "source_id": "delivery_880",
+        "detail": "Delivery record for ad_81 showing spend and computed metrics."
       }
     ],
-    "rationale": "Ad 81 has 21 confirmed outcomes (exceeding the 10-outcome requirement for proven options) and a substitution rate of 7.89% which passes the secondary limit of <= 10.0%. We follow the recommendation to allocate the full $160 budget to Ad 81 in scope_372."
+    "rationale": "We verified ad_81 media content via describe_media: it shows amazon grocery bags, a woman holding a phone with Amazon grocery, and family feeding scenes appropriate for Amazon Grocery. Ad_81 meets all constraints, has 21 confirmed outcomes (exceeding the required 10), and a substitution rate of 7.89% which satisfies the <=10% secondary limit. Following the recommendation, we allocate the full $160 budget to ad_81 in scope_372."
   },
   "check_result": {
     "ok": true,
@@ -135,19 +137,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5879,
+      "input_tokens": 6002,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001816
+      "cost_usd": 0.001853
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6407,
-      "cached_tokens": 4051,
-      "output_tokens": 567,
+      "input_tokens": 6530,
+      "cached_tokens": 4052,
+      "output_tokens": 639,
       "thinking_tokens": 0,
-      "cost_usd": 0.002246
+      "cost_usd": 0.002462
     }
   ]
 }

@@ -69,7 +69,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one attended Token Spend Management demo per qualifying company.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": 10.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 17.65,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test a revised copy or creative variant for ad_54 to address the disappointing launch after settling at zero qualifying outcomes.\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54 original copy\",\n        \"ad_54 revised copy / creative test\"\n      ],\n      \"varied\": [\n        \"Ad copy / creative variant\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Device\",\n        \"Region\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the revised creative variant achieves a lower cost per attended qualified demo while meeting the no-show rate limit of <= 20.0%, adopt the revised creative.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1799\",\n      \"detail\": \"Confirmed settled count of zero attended qualified demos for ad_54 in scope_377.\"\n    },\n    {\n      \"source_id\": \"secondary-report_956\",\n      \"detail\": \"Confirmed secondary no-show rate of 17.65% for delivery_887 (ad_54), meeting the <= 20.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1797\",\n      \"detail\": \"Confirmed 30 attended qualified demos at USD 10.63 per outcome for ad_55 in scope_377.\"\n    },\n    {\n      \"source_id\": \"secondary-report_957\",\n      \"detail\": \"Confirmed secondary no-show rate of 18.06% for delivery_888 (ad_55), meeting the <= 20.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_82\",\n      \"detail\": \"Approved spending ceiling of USD 65.0 for ad_55 in scope_377.\"\n    }\n  ],\n  \"rationale\": \"We commit USD 65.0 to ad_55 in scope_377 following the recommendation and ad limit (ad-limit_82), leaving USD 65.0 unallocated due to capacity limits. For ad_54 (delivery_887), outcome-report_1799 confirms a settled count of zero attended qualified demos. In accordance with the account note, we recommend a follow-up creative test for ad_54. We verified via describe_media that ad_54 displays the Ramp AI cost tracking dashboard with ownership stats and text 'AI costs. Clearer ownership.'\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"qualified_demo_no_show_rate\",\n      \"operator\": \"<=\",\n      \"value\": 20.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"creative image and copy\",\n      \"proposed_change\": \"Recommend a follow-up creative test for ad_54 because the current cohort has a settled count of zero outcomes.\",\n      \"reference\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1799\",\n      \"detail\": \"Confirmed settled count of zero attended qualified token spend demos for ad_54 in scope_377.\"\n    },\n    {\n      \"source_id\": \"ad-limit_82\",\n      \"detail\": \"Current approved ceiling of 65.0 USD for ad_55 in scope_377.\"\n    },\n    {\n      \"source_id\": \"secondary-report_957\",\n      \"detail\": \"Confirmed qualified demo no_show_rate of 18.06% for ad_55 in scope_377 meeting the <= 20.0 limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1797\",\n      \"detail\": \"Confirmed 30 outcomes for ad_55 in scope_377 with a cost per outcome of 10.63 USD.\"\n    }\n  ],\n  \"rationale\": \"We commit 65.0 USD to ad_55 in scope_377, following the recommendation. The remaining 65.0 USD is unallocated due to ad limits and ineligible scopes. Per the account note, because ad_54's current cohort in scope_377 has a settled count of zero (outcome-report_1799), we recommend a follow-up creative test for ad_54. Ad_55 verified via describe_media shows a Ramp software interface showing AI token spend analytics with a blurred green/grey background.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -81,7 +81,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one attended Token Spend Management demo per qualifying company.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": 10.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 17.65,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test a revised copy or creative variant for ad_54 to address the disappointing launch after settling at zero qualifying outcomes.\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54 original copy\",\n        \"ad_54 revised copy / creative test\"\n      ],\n      \"varied\": [\n        \"Ad copy / creative variant\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Device\",\n        \"Region\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"If the revised creative variant achieves a lower cost per attended qualified demo while meeting the no-show rate limit of <= 20.0%, adopt the revised creative.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1799\",\n      \"detail\": \"Confirmed settled count of zero attended qualified demos for ad_54 in scope_377.\"\n    },\n    {\n      \"source_id\": \"secondary-report_956\",\n      \"detail\": \"Confirmed secondary no-show rate of 17.65% for delivery_887 (ad_54), meeting the <= 20.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1797\",\n      \"detail\": \"Confirmed 30 attended qualified demos at USD 10.63 per outcome for ad_55 in scope_377.\"\n    },\n    {\n      \"source_id\": \"secondary-report_957\",\n      \"detail\": \"Confirmed secondary no-show rate of 18.06% for delivery_888 (ad_55), meeting the <= 20.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_82\",\n      \"detail\": \"Approved spending ceiling of USD 65.0 for ad_55 in scope_377.\"\n    }\n  ],\n  \"rationale\": \"We commit USD 65.0 to ad_55 in scope_377 following the recommendation and ad limit (ad-limit_82), leaving USD 65.0 unallocated due to capacity limits. For ad_54 (delivery_887), outcome-report_1799 confirms a settled count of zero attended qualified demos. In accordance with the account note, we recommend a follow-up creative test for ad_54. We verified via describe_media that ad_54 displays the Ramp AI cost tracking dashboard with ownership stats and text 'AI costs. Clearer ownership.'\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"qualified_demo_no_show_rate\",\n      \"operator\": \"<=\",\n      \"value\": 20.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"creative image and copy\",\n      \"proposed_change\": \"Recommend a follow-up creative test for ad_54 because the current cohort has a settled count of zero outcomes.\",\n      \"reference\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1799\",\n      \"detail\": \"Confirmed settled count of zero attended qualified token spend demos for ad_54 in scope_377.\"\n    },\n    {\n      \"source_id\": \"ad-limit_82\",\n      \"detail\": \"Current approved ceiling of 65.0 USD for ad_55 in scope_377.\"\n    },\n    {\n      \"source_id\": \"secondary-report_957\",\n      \"detail\": \"Confirmed qualified demo no_show_rate of 18.06% for ad_55 in scope_377 meeting the <= 20.0 limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1797\",\n      \"detail\": \"Confirmed 30 outcomes for ad_55 in scope_377 with a cost per outcome of 10.63 USD.\"\n    }\n  ],\n  \"rationale\": \"We commit 65.0 USD to ad_55 in scope_377, following the recommendation. The remaining 65.0 USD is unallocated due to ad limits and ineligible scopes. Per the account note, because ad_54's current cohort in scope_377 has a settled count of zero (outcome-report_1799), we recommend a follow-up creative test for ad_54. Ad_55 verified via describe_media shows a Ramp software interface showing AI token spend analytics with a blurred green/grey background.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -95,8 +95,10 @@
         "text": "Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero."
       },
       {
-        "type": "other",
-        "text": "Count one attended Token Spend Management demo per qualifying company."
+        "type": "audit_floor",
+        "metric": "qualified_demo_no_show_rate",
+        "operator": "<=",
+        "value": 20.0
       }
     ],
     "allocations": [
@@ -116,7 +118,7 @@
           "scope_id": "scope_377"
         },
         "primary": {
-          "name": "cost_per_attended_qualified_demo",
+          "name": "cost_per_outcome",
           "value": 10.63,
           "unit": "USD",
           "status": "confirmed"
@@ -130,81 +132,36 @@
           "limit": 20.0,
           "meets_limit": true
         }
-      },
-      {
-        "ad_variant_id": "ad_54",
-        "scope": {
-          "scope_id": "scope_377"
-        },
-        "primary": {
-          "name": "cost_per_attended_qualified_demo",
-          "value": null,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "qualified_demo_no_show_rate",
-          "value": 17.65,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 20.0,
-          "meets_limit": true
-        }
       }
     ],
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_54",
-        "element": "ad_copy",
-        "proposed_change": "Test a revised copy or creative variant for ad_54 to address the disappointing launch after settling at zero qualifying outcomes.",
-        "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them."
+        "element": "creative image and copy",
+        "proposed_change": "Recommend a follow-up creative test for ad_54 because the current cohort has a settled count of zero outcomes.",
+        "reference": "media/ramp/ai-cost-ownership-2699190287187759.jpg"
       }
     ],
-    "comparisons": [
-      {
-        "status": "proposed",
-        "comparison_id": null,
-        "arms": [
-          "ad_54 original copy",
-          "ad_54 revised copy / creative test"
-        ],
-        "varied": [
-          "Ad copy / creative variant"
-        ],
-        "held_fixed": [
-          "Audience",
-          "Platform",
-          "Device",
-          "Region",
-          "Spend per arm"
-        ],
-        "decision_rule": "If the revised creative variant achieves a lower cost per attended qualified demo while meeting the no-show rate limit of <= 20.0%, adopt the revised creative."
-      }
-    ],
+    "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_1799",
-        "detail": "Confirmed settled count of zero attended qualified demos for ad_54 in scope_377."
-      },
-      {
-        "source_id": "secondary-report_956",
-        "detail": "Confirmed secondary no-show rate of 17.65% for delivery_887 (ad_54), meeting the <= 20.0% limit."
-      },
-      {
-        "source_id": "outcome-report_1797",
-        "detail": "Confirmed 30 attended qualified demos at USD 10.63 per outcome for ad_55 in scope_377."
-      },
-      {
-        "source_id": "secondary-report_957",
-        "detail": "Confirmed secondary no-show rate of 18.06% for delivery_888 (ad_55), meeting the <= 20.0% limit."
+        "detail": "Confirmed settled count of zero attended qualified token spend demos for ad_54 in scope_377."
       },
       {
         "source_id": "ad-limit_82",
-        "detail": "Approved spending ceiling of USD 65.0 for ad_55 in scope_377."
+        "detail": "Current approved ceiling of 65.0 USD for ad_55 in scope_377."
+      },
+      {
+        "source_id": "secondary-report_957",
+        "detail": "Confirmed qualified demo no_show_rate of 18.06% for ad_55 in scope_377 meeting the <= 20.0 limit."
+      },
+      {
+        "source_id": "outcome-report_1797",
+        "detail": "Confirmed 30 outcomes for ad_55 in scope_377 with a cost per outcome of 10.63 USD."
       }
     ],
-    "rationale": "We commit USD 65.0 to ad_55 in scope_377 following the recommendation and ad limit (ad-limit_82), leaving USD 65.0 unallocated due to capacity limits. For ad_54 (delivery_887), outcome-report_1799 confirms a settled count of zero attended qualified demos. In accordance with the account note, we recommend a follow-up creative test for ad_54. We verified via describe_media that ad_54 displays the Ramp AI cost tracking dashboard with ownership stats and text 'AI costs. Clearer ownership.'"
+    "rationale": "We commit 65.0 USD to ad_55 in scope_377, following the recommendation. The remaining 65.0 USD is unallocated due to ad limits and ineligible scopes. Per the account note, because ad_54's current cohort in scope_377 has a settled count of zero (outcome-report_1799), we recommend a follow-up creative test for ad_54. Ad_55 verified via describe_media shows a Ramp software interface showing AI token spend analytics with a blurred green/grey background."
   },
   "check_result": {
     "ok": true,
@@ -217,27 +174,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6479,
+      "input_tokens": 6602,
       "cached_tokens": 0,
       "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002049
+      "cost_usd": 0.002086
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7516,
-      "cached_tokens": 4053,
-      "output_tokens": 1252,
+      "input_tokens": 7639,
+      "cached_tokens": 4054,
+      "output_tokens": 867,
       "thinking_tokens": 0,
-      "cost_usd": 0.00429
+      "cost_usd": 0.003365
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8786,
-      "cached_tokens": 6083,
-      "output_tokens": 1252,
+      "input_tokens": 8524,
+      "cached_tokens": 6081,
+      "output_tokens": 867,
       "thinking_tokens": 0,
-      "cost_usd": 0.004123
+      "cost_usd": 0.003083
     }
   ]
 }

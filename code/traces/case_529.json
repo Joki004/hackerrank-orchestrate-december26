@@ -71,13 +71,6 @@
             "ad_id": "ad_93"
           },
           "result": "{\"media_path\": \"media/nike/air-monarch-work-3422506447952881.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A single black athletic sneaker is shown from the side against a white background, angled slightly towards the left.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A black Nike sneaker with a thick sole and prominent swoosh logo on the side.\", \"background\": \"Solid white background.\", \"dominant_colours\": [\"black\", \"white\"], \"cta\": null}}"
-        },
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_92"
-          },
-          "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
         }
       ]
     },
@@ -85,9 +78,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\"},\n    {\"type\": \"other\", \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 28.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3839\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_93 in scope_994.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1896\",\n      \"detail\": \"Confirmed return rate for ad_93 in scope_994 meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3841\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_93 in scope_995.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1897\",\n      \"detail\": \"Confirmed return rate for ad_93 in scope_995 meeting the secondary limit.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_93, which displays a black Nike sneaker against a white background (media/nike/air-monarch-work-3422506447952881.jpg) and matches the planning deck credit/ranking as the top-performing creative variant across the approved scopes. In California (scope_994), ad_93 achieved a cost per outcome of USD 3.19 and a return rate of 7.50% (meeting the <10.0% limit), utilizing its full scope cap of USD 62.0. In New York (scope_995), ad_93 achieved a cost per outcome of USD 6.15 and a return rate of 4.76% (meeting the <10.0% limit), utilizing its full scope cap of USD 35.0. This accounts for USD 97.0 of the total USD 125.0 budget. The remaining USD 28.0 is left unallocated because all available approved market capacity has been fully funded based on the delivery-level results supporting them.\"\n}\n"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect each scope's max_spend_usd and latest ad limit per ad.\"},\n    {\"type\": \"other\", \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"},\n    {\"type\": \"other\", \"text\": \"An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 28.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"element\": \"creative\",\n      \"proposed_change\": \"Fund ad_93 featuring the black Nike sneaker (media/nike/air-monarch-work-3422506447952881.jpg) as credited by performance results in the latest performance deck for retained eligible Air Monarch IV orders.\",\n      \"reference\": \"media/nike/air-monarch-work-3422506447952881.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3839\",\n      \"detail\": \"Confirmed retained eligible Air Monarch IV orders for ad_93 in scope_994.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1896\",\n      \"detail\": \"Confirmed return rate for ad_93 in scope_994 meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3841\",\n      \"detail\": \"Confirmed retained eligible Air Monarch IV orders for ad_93 in scope_995.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1897\",\n      \"detail\": \"Confirmed return rate for ad_93 in scope_995 meeting the <=10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_413\",\n      \"detail\": \"Ad limit and placement approval for ad_93 in scope_994.\"\n    }\n  ],\n  \"rationale\": \"Following the campaign recommendation, ad_93 is funded across approved scopes scope_994 (USD 62.0) and scope_995 (USD 35.0) where delivery-level results support it and return rates meet the secondary limit. Both ad_93 creatives show a black athletic sneaker with a thick sole and prominent swoosh logo against a solid white background.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\"},\n    {\"type\": \"other\", \"text\": \"Use the available room in each approved market where the delivery-level results support it.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 28.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3839\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_93 in scope_994.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1896\",\n      \"detail\": \"Confirmed return rate for ad_93 in scope_994 meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3841\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_93 in scope_995.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1897\",\n      \"detail\": \"Confirmed return rate for ad_93 in scope_995 meeting the secondary limit.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_93, which displays a black Nike sneaker against a white background (media/nike/air-monarch-work-3422506447952881.jpg) and matches the planning deck credit/ranking as the top-performing creative variant across the approved scopes. In California (scope_994), ad_93 achieved a cost per outcome of USD 3.19 and a return rate of 7.50% (meeting the <10.0% limit), utilizing its full scope cap of USD 62.0. In New York (scope_995), ad_93 achieved a cost per outcome of USD 6.15 and a return rate of 4.76% (meeting the <10.0% limit), utilizing its full scope cap of USD 35.0. This accounts for USD 97.0 of the total USD 125.0 budget. The remaining USD 28.0 is left unallocated because all available approved market capacity has been fully funded based on the delivery-level results supporting them.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -98,19 +103,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes and ads with ad_source campaign."
-      },
-      {
-        "type": "other",
-        "text": "Respect each scope's max_spend_usd and latest ad limit per ad."
+        "text": "An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window."
       },
       {
         "type": "other",
         "text": "Use the available room in each approved market where the delivery-level results support it."
-      },
-      {
-        "type": "other",
-        "text": "An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window."
       }
     ],
     "allocations": [
@@ -174,38 +171,27 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_93",
-        "element": "creative",
-        "proposed_change": "Fund ad_93 featuring the black Nike sneaker (media/nike/air-monarch-work-3422506447952881.jpg) as credited by performance results in the latest performance deck for retained eligible Air Monarch IV orders.",
-        "reference": "media/nike/air-monarch-work-3422506447952881.jpg"
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_3839",
-        "detail": "Confirmed retained eligible Air Monarch IV orders for ad_93 in scope_994."
+        "detail": "Confirmed outcomes and cost per outcome for ad_93 in scope_994."
       },
       {
         "source_id": "secondary-report_1896",
-        "detail": "Confirmed return rate for ad_93 in scope_994 meeting the <=10.0% limit."
+        "detail": "Confirmed return rate for ad_93 in scope_994 meeting the secondary limit."
       },
       {
         "source_id": "outcome-report_3841",
-        "detail": "Confirmed retained eligible Air Monarch IV orders for ad_93 in scope_995."
+        "detail": "Confirmed outcomes and cost per outcome for ad_93 in scope_995."
       },
       {
         "source_id": "secondary-report_1897",
-        "detail": "Confirmed return rate for ad_93 in scope_995 meeting the <=10.0% limit."
-      },
-      {
-        "source_id": "ad-limit_413",
-        "detail": "Ad limit and placement approval for ad_93 in scope_994."
+        "detail": "Confirmed return rate for ad_93 in scope_995 meeting the secondary limit."
       }
     ],
-    "rationale": "Following the campaign recommendation, ad_93 is funded across approved scopes scope_994 (USD 62.0) and scope_995 (USD 35.0) where delivery-level results support it and return rates meet the secondary limit. Both ad_93 creatives show a black athletic sneaker with a thick sole and prominent swoosh logo against a solid white background."
+    "rationale": "We fund ad_93, which displays a black Nike sneaker against a white background (media/nike/air-monarch-work-3422506447952881.jpg) and matches the planning deck credit/ranking as the top-performing creative variant across the approved scopes. In California (scope_994), ad_93 achieved a cost per outcome of USD 3.19 and a return rate of 7.50% (meeting the <10.0% limit), utilizing its full scope cap of USD 62.0. In New York (scope_995), ad_93 achieved a cost per outcome of USD 6.15 and a return rate of 4.76% (meeting the <10.0% limit), utilizing its full scope cap of USD 35.0. This accounts for USD 97.0 of the total USD 125.0 budget. The remaining USD 28.0 is left unallocated because all available approved market capacity has been fully funded based on the delivery-level results supporting them."
   },
   "check_result": {
     "ok": true,
@@ -218,19 +204,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8403,
-      "cached_tokens": 2033,
-      "output_tokens": 42,
+      "input_tokens": 8526,
+      "cached_tokens": 0,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002077
+      "cost_usd": 0.00261
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8767,
-      "cached_tokens": 6089,
-      "output_tokens": 1138,
+      "input_tokens": 8701,
+      "cached_tokens": 6094,
+      "output_tokens": 1053,
       "thinking_tokens": 0,
-      "cost_usd": 0.003831
+      "cost_usd": 0.003597
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9772,
+      "cached_tokens": 6094,
+      "output_tokens": 1053,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003919
     }
   ]
 }

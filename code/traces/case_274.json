@@ -66,7 +66,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"kit_eligibility_rejection_rate\",\n      \"operator\": \"<=\",\n      \"value\": 12.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1202\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1202\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2132\",\n      \"detail\": \"Reference extract for review; outcomes status is unavailable because measurement definition only covers outbound clicks without confirmed fulfillment.\"\n    },\n    {\n      \"source_id\": \"delivery_2129\",\n      \"detail\": \"Ad ad_01 in scope_1202 achieved 80 confirmed eligible kit requests at USD 504.15 spend (cost per outcome USD 6.3) and a kit eligibility rejection rate of 9.09%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4472\",\n      \"detail\": \"Confirmed 80 eligible kit requests for delivery_2129.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2176\",\n      \"detail\": \"Confirmed kit eligibility rejection rate of 9.09% (20 numerators, 220 denominators) for delivery_2129.\"\n    }\n  ],\n  \"rationale\": \"delivery_2132 serves as a reference extract, but its outcome report (outcome-report_4478) only measures paid outbound clicks and lacks confirmed fulfillment for eligible kit requests, making it unusable as a primary benchmark for cost per confirmed eligible kit request. For active spending, scope_1202 is the only eligible scope. Ad ad_01 in scope_1202 meets the client's objective with a cost per outcome of USD 6.30 and satisfies the secondary limit with a kit eligibility rejection rate of 9.09% (<= 12.0%). We allocate the entire campaign budget of USD 120.00 to ad_01 in scope_1202, following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1202\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1202\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4472\",\n      \"detail\": \"Confirmed eligible kit requests for delivery_2129\"\n    },\n    {\n      \"source_id\": \"secondary-report_2176\",\n      \"detail\": \"Confirmed secondary kit eligibility rejection rate for delivery_2129\"\n    }\n  ],\n  \"rationale\": \"delivery_2132 serves as a past reference extract with paid outbound clicks but no confirmed confirmed_eligible_kit_request outcomes, meaning it does not give a usable benchmark outcome cost for this client's objective. We spend in scope_1202 following the recommendation for ad_01, which achieved a cost per outcome of USD 6.30 and met the secondary kit eligibility rejection rate limit at 9.09% (<= 12.0%). Media description for ad_01 shows an indoor lifestyle setting with a woman holding a drill and a child playing with blocks, aligning with the campaign request.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -78,12 +78,6 @@
       {
         "type": "other",
         "text": "Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "kit_eligibility_rejection_rate",
-        "operator": "<=",
-        "value": 12.0
       }
     ],
     "allocations": [
@@ -123,23 +117,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2132",
-        "detail": "Reference extract for review; outcomes status is unavailable because measurement definition only covers outbound clicks without confirmed fulfillment."
-      },
-      {
-        "source_id": "delivery_2129",
-        "detail": "Ad ad_01 in scope_1202 achieved 80 confirmed eligible kit requests at USD 504.15 spend (cost per outcome USD 6.3) and a kit eligibility rejection rate of 9.09%."
-      },
-      {
         "source_id": "outcome-report_4472",
-        "detail": "Confirmed 80 eligible kit requests for delivery_2129."
+        "detail": "Confirmed eligible kit requests for delivery_2129"
       },
       {
         "source_id": "secondary-report_2176",
-        "detail": "Confirmed kit eligibility rejection rate of 9.09% (20 numerators, 220 denominators) for delivery_2129."
+        "detail": "Confirmed secondary kit eligibility rejection rate for delivery_2129"
       }
     ],
-    "rationale": "delivery_2132 serves as a reference extract, but its outcome report (outcome-report_4478) only measures paid outbound clicks and lacks confirmed fulfillment for eligible kit requests, making it unusable as a primary benchmark for cost per confirmed eligible kit request. For active spending, scope_1202 is the only eligible scope. Ad ad_01 in scope_1202 meets the client's objective with a cost per outcome of USD 6.30 and satisfies the secondary limit with a kit eligibility rejection rate of 9.09% (<= 12.0%). We allocate the entire campaign budget of USD 120.00 to ad_01 in scope_1202, following the recommendation."
+    "rationale": "delivery_2132 serves as a past reference extract with paid outbound clicks but no confirmed confirmed_eligible_kit_request outcomes, meaning it does not give a usable benchmark outcome cost for this client's objective. We spend in scope_1202 following the recommendation for ad_01, which achieved a cost per outcome of USD 6.30 and met the secondary kit eligibility rejection rate limit at 9.09% (<= 12.0%). Media description for ad_01 shows an indoor lifestyle setting with a woman holding a drill and a child playing with blocks, aligning with the campaign request."
   },
   "check_result": {
     "ok": true,
@@ -152,19 +138,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7018,
+      "input_tokens": 7141,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002158
+      "cost_usd": 0.002195
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7308,
+      "input_tokens": 7431,
       "cached_tokens": 4057,
-      "output_tokens": 804,
+      "output_tokens": 578,
       "thinking_tokens": 0,
-      "cost_usd": 0.003107
+      "cost_usd": 0.002579
     }
   ]
 }

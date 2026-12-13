@@ -60,9 +60,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_58"
+          },
+          "result": "{\"error\": \"ad_58 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad-limit_99): max spend USD 67.0 for ad_61 in scope_459.\"},\n    {\"type\": \"other\", \"text\": \"Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"two_channel_publication_failure_rate\", \"operator\": \"<=\", \"value\": 12.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.16,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Recommend a follow-up creative test because the current cohort has a pending count and is not settled at zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2089\",\n      \"detail\": \"Confirmed outcome count of 44 for ad_61 in scope_459\"\n    },\n    {\n      \"source_id\": \"secondary-report_1083\",\n      \"detail\": \"Confirmed secondary publication failure rate of 10.11% for ad_61 meeting the <=12% limit\"\n    },\n    {\n      \"source_id\": \"ad-limit_99\",\n      \"detail\": \"Ad limit of USD 67.0 for ad_61 in scope_459\"\n    },\n    {\n      \"source_id\": \"outcome-report_2090\",\n      \"detail\": \"Pending outcome report for ad_58 in scope_459, meaning its count is not settled at zero\"\n    }\n  ],\n  \"rationale\": \"We commit USD 67.0 to ad_61 in scope_459 as recommended, adhering to its ad limit. USD 68.0 remains unallocated because scope_460 is ineligible and ad_58's current cohort outcome report is pending (status: pending, expected settling date 2026-04-11), so its settled count is not zero. Per account note instructions, we do not recommend a follow-up creative test for ad_58 because its current cohort does not have a settled count of zero.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.16,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1014\",\n      \"detail\": \"ad_61 has confirmed outcome report and secondary failure rate meeting limit in scope_459\"\n    },\n    {\n      \"source_id\": \"ad-limit_99\",\n      \"detail\": \"ad_61 max spend limit is 67.0 USD in scope_459\"\n    },\n    {\n      \"source_id\": \"delivery_1013\",\n      \"detail\": \"ad_58 outcome report is pending (qualification review still open for this cohort, settles on 2026-04-11)\"\n    }\n  ],\n  \"rationale\": \"We commit 67.0 USD to ad_61 in scope_459 following the recommendation, up to its ad limit. Scope_460 is not eligible. Ad_58's current cohort outcome report is pending (settles on 2026-04-11), so its settled count is not zero as of the cutoff (2026-04-07); therefore, no follow-up creative test for ad_58 is recommended. 68.0 USD remains unallocated because no further eligible capacity remains within ad limits.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad-limit_99): max spend USD 67.0 for ad_61 in scope_459.\"},\n    {\"type\": \"other\", \"text\": \"Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"two_channel_publication_failure_rate\", \"operator\": \"<=\", \"value\": 12.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_459\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.16,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Do not recommend a follow-up creative test yet because the current cohort status is pending rather than settled at zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2089\",\n      \"detail\": \"Confirmed outcome count of 44 for ad_61 in scope_459\"\n    },\n    {\n      \"source_id\": \"secondary-report_1083\",\n      \"detail\": \"Confirmed secondary publication failure rate of 10.11% for ad_61 meeting the <=12% limit\"\n    },\n    {\n      \"source_id\": \"ad-limit_99\",\n      \"detail\": \"Ad limit of USD 67.0 for ad_61 in scope_459\"\n    },\n    {\n      \"source_id\": \"outcome-report_2090\",\n      \"detail\": \"Pending outcome report for ad_58 in scope_459, meaning its count is not settled at zero\"\n    }\n  ],\n  \"rationale\": \"We commit USD 67.0 to ad_61 in scope_459 as recommended, adhering to its ad limit. USD 68.0 remains unallocated because scope_460 is ineligible and ad_58's current cohort outcome report is pending (status: pending, expected settling date 2026-04-11), so its settled count is not zero. Per account note instructions, we do not recommend a follow-up creative test for ad_58 because its current cohort does not have a settled count of zero.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -72,12 +96,18 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "Current approved ceiling for this delivery line (ad-limit_99): max spend USD 67.0 for ad_61 in scope_459."
       },
       {
         "type": "other",
-        "text": "Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero."
+        "text": "Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "two_channel_publication_failure_rate",
+        "operator": "<=",
+        "value": 12.0
       }
     ],
     "allocations": [
@@ -113,23 +143,34 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "proposed_change": "Do not recommend a follow-up creative test yet because the current cohort status is pending rather than settled at zero.",
+        "reference": null
+      }
+    ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1014",
-        "detail": "ad_61 has confirmed outcome report and secondary failure rate meeting limit in scope_459"
+        "source_id": "outcome-report_2089",
+        "detail": "Confirmed outcome count of 44 for ad_61 in scope_459"
+      },
+      {
+        "source_id": "secondary-report_1083",
+        "detail": "Confirmed secondary publication failure rate of 10.11% for ad_61 meeting the <=12% limit"
       },
       {
         "source_id": "ad-limit_99",
-        "detail": "ad_61 max spend limit is 67.0 USD in scope_459"
+        "detail": "Ad limit of USD 67.0 for ad_61 in scope_459"
       },
       {
-        "source_id": "delivery_1013",
-        "detail": "ad_58 outcome report is pending (qualification review still open for this cohort, settles on 2026-04-11)"
+        "source_id": "outcome-report_2090",
+        "detail": "Pending outcome report for ad_58 in scope_459, meaning its count is not settled at zero"
       }
     ],
-    "rationale": "We commit 67.0 USD to ad_61 in scope_459 following the recommendation, up to its ad limit. Scope_460 is not eligible. Ad_58's current cohort outcome report is pending (settles on 2026-04-11), so its settled count is not zero as of the cutoff (2026-04-07); therefore, no follow-up creative test for ad_58 is recommended. 68.0 USD remains unallocated because no further eligible capacity remains within ad limits."
+    "rationale": "We commit USD 67.0 to ad_61 in scope_459 as recommended, adhering to its ad limit. USD 68.0 remains unallocated because scope_460 is ineligible and ad_58's current cohort outcome report is pending (status: pending, expected settling date 2026-04-11), so its settled count is not zero. Per account note instructions, we do not recommend a follow-up creative test for ad_58 because its current cohort does not have a settled count of zero."
   },
   "check_result": {
     "ok": true,
@@ -142,19 +183,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6237,
-      "cached_tokens": 0,
+      "input_tokens": 6360,
+      "cached_tokens": 2028,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001924
+      "cost_usd": 0.001413
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6301,
-      "cached_tokens": 4050,
-      "output_tokens": 673,
+      "input_tokens": 6424,
+      "cached_tokens": 4051,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002479
+      "cost_usd": 0.000886
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6488,
+      "cached_tokens": 4046,
+      "output_tokens": 844,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002964
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7350,
+      "cached_tokens": 4046,
+      "output_tokens": 845,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003225
     }
   ]
 }

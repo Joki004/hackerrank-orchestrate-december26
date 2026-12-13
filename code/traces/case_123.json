@@ -62,13 +62,6 @@
             "ad_id": "ad_176"
           },
           "result": "{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two polaroid-style photos showing a CHAGEE drink and its tea base on a textured light grey background, with handwritten descriptive notes pointing to various features and the product name at the bottom.\", \"on_screen_text\": [{\"text\": \"CHAGEE\", \"position\": \"top\", \"from_top_pct\": 72}, {\"text\": \"layered,\\ncreamy,\\nindulgent\", \"position\": \"top\", \"from_top_pct\": 149}, {\"text\": \"silky cap &\\ncocoa dusting\", \"position\": \"top\", \"from_top_pct\": 252}, {\"text\": \"tiramisu Base\", \"position\": \"bottom\", \"from_top_pct\": 756}, {\"text\": \"Da Hong Pao tea\", \"position\": \"bottom\", \"from_top_pct\": 693}, {\"text\": \"tea'ramisu Da Hong Pao\\nMilk tea with Cap\", \"position\": \"bottom\", \"from_top_pct\": 820}], \"people\": null, \"product\": \"tea'ramisu Da Hong Pao Milk tea with Cap from CHAGEE\", \"background\": \"Textured light grey paper background\", \"dominant_colours\": [\"white\", \"brown\", \"orange\", \"beige\"], \"cta\": null}}"
-        },
-        {
-          "tool": "get_ab_test",
-          "args": {
-            "comparison_id": "ab-test_123"
-          },
-          "result": "{\"comparison_id\": \"ab-test_123\", \"reported_on\": \"2026-07-21\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_660\", \"ad_id\": \"ad_102\", \"scope_id\": \"scope_217\", \"spend_usd\": 606.06, \"assignment_method\": \"Arm A drew its control group at random from “Customers near participating shops browsing tiramisu tea”. CHAGEE ran this ad in Los Angeles on 2026-07-12.\", \"changed_element\": \"This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1375\", \"delivery_id\": \"delivery_660\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 459, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1376\", \"delivery_id\": \"delivery_660\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 78, \"reported_on\": \"2026-07-15\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_755\", \"delivery_id\": \"delivery_660\", \"metric\": \"paid_pickup_cancellation_rate\", \"numerator\": 28, \"denominator\": 424, \"window_days\": 3, \"reported_on\": \"2026-07-22\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 78, \"cost_per_outcome\": 7.77, \"secondary_rate_pct\": 6.6, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_661\", \"ad_id\": \"ad_176\", \"scope_id\": \"scope_217\", \"spend_usd\": 606.06, \"assignment_method\": \"Arm B received a randomized share of “Customers near participating shops browsing ti"
         }
       ]
     },
@@ -76,11 +69,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "describe_media",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_drink_order\",\n        \"value\": 3.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"element\": \"ad copy opening line and CTA button\",\n      \"proposed_change\": \"Keep the opening copy line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' CTA button when running ads in eligible regions like Los Angeles.\",\n      \"reference\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_123\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changed CTA from no label to 'Learn More'.\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"\n      ],\n      \"finding\": \"Adding the opening line to the ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changing the CTA to 'Learn More' improved fulfilled paid featured tiramisu drink orders from 78 to 162 and lowered cost per outcome from $7.77 to $3.74, while keeping the paid pickup cancellation rate at 7.5% (meeting the <=8.0% limit).\",\n      \"decision_rule\": \"\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1378\",\n      \"detail\": \"162 fulfilled paid featured tiramisu drink orders for ad_176 in scope_217.\"\n    },\n    {\n      \"source_id\": \"secondary-report_756\",\n      \"detail\": \"Paid pickup cancellation rate for ad_176 is 7.5% (36/480), meeting the <=8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_123\",\n      \"detail\": \"Analyzed comparison ab-test_123 showing the impact of the single creative edit.\"\n    }\n  ],\n  \"rationale\": \"We verified that ad_176 displays the approved CHAGEE tiramisu tea visual asset. Based on analyzed comparison ab-test_123, adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' CTA button improved outcomes from 78 to 162 fulfilled paid featured tiramisu drink orders and reduced cost per outcome from $7.77 to $3.74, while maintaining a paid pickup cancellation rate of 7.5% (passing the <=8.0% limit). Following the recommendation, we allocate the full budget of $135.0 to ad_176 in scope_217.\"\n}"
+            "ad_id": "ad_102"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"Two polaroid-style photos showing a CHAGEE drink and its tea base on a textured light grey background, with handwritten descriptive notes pointing to various features and the product name at the bottom.\", \"on_screen_text\": [{\"text\": \"CHAGEE\", \"position\": \"top\", \"from_top_pct\": 72}, {\"text\": \"layered,\\ncreamy,\\nindulgent\", \"position\": \"top\", \"from_top_pct\": 149}, {\"text\": \"silky cap &\\ncocoa dusting\", \"position\": \"top\", \"from_top_pct\": 252}, {\"text\": \"tiramisu Base\", \"position\": \"bottom\", \"from_top_pct\": 756}, {\"text\": \"Da Hong Pao tea\", \"position\": \"bottom\", \"from_top_pct\": 693}, {\"text\": \"tea'ramisu Da Hong Pao\\nMilk tea with Cap\", \"position\": \"bottom\", \"from_top_pct\": 820}], \"people\": null, \"product\": \"tea'ramisu Da Hong Pao Milk tea with Cap from CHAGEE\", \"background\": \"Textured light grey paper background\", \"dominant_colours\": [\"white\", \"brown\", \"orange\", \"beige\"], \"cta\": null}}"
         }
       ]
     },
@@ -88,9 +81,21 @@
       "round": 3,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.74,\n        \"value_unit\": \"USD\",\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Include pre-check guidance in ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and add a 'Learn More' CTA to guide customer pickup expectations, which improved cost per fulfilled paid featured-drink order from USD 7.77 (ad_102) to USD 3.74 (ad_176).\",\n      \"reference\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1378\",\n      \"detail\": \"Confirmed 162 fulfilled paid featured tiramisu drink orders for delivery_661 (ad_176).\"\n    },\n    {\n      \"source_id\": \"secondary-report_756\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 7.5% for delivery_661 (ad_176).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1376\",\n      \"detail\": \"Confirmed 78 fulfilled paid featured tiramisu drink orders for delivery_660 (ad_102).\"\n    },\n    {\n      \"source_id\": \"secondary-report_755\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 6.6% for delivery_660 (ad_102).\"\n    }\n  ],\n  \"rationale\": \"Verified media for ad_176 and ad_102: both show polaroid-style photos of CHAGEE tea with handwritten notes on textured light grey paper. Ad_176 incorporates ad copy prompting customers to check shop availability ('Picking up one tiramisu tea? Check which drinks your shop has available.') and a 'Learn More' CTA, which successfully improved cost per outcome compared to base ad_102 (USD 3.74 vs USD 7.77). Both ads meet the paid pickup cancellation rate secondary limit of <= 8.0% (7.5% for ad_176 and 6.6% for ad_102). Following the recommendation, we allocate the full USD 135.0 budget to ad_176 in scope_217.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"paid_pickup_cancellation_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_featured_drink_order\",\n        \"value\": 3.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"element\": \"ad copy opening line and CTA button\",\n      \"proposed_change\": \"Keep the opening copy line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' CTA button when running ads in eligible regions like Los Angeles.\",\n      \"reference\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_123\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changed CTA from no label to 'Learn More'.\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"\n      ],\n      \"finding\": \"Adding the opening line to the ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changing the CTA to 'Learn More' improved fulfilled paid featured tiramisu drink orders from 78 to 162 and lowered cost per outcome from $7.77 to $3.74, while keeping the paid pickup cancellation rate at 7.5% (meeting the <=8.0% limit).\",\n      \"decision_rule\": \"\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1378\",\n      \"detail\": \"162 fulfilled paid featured tiramisu drink orders for ad_176 in scope_217.\"\n    },\n    {\n      \"source_id\": \"secondary-report_756\",\n      \"detail\": \"Paid pickup cancellation rate for ad_176 is 7.5% (36/480), meeting the <=8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_123\",\n      \"detail\": \"Analyzed comparison ab-test_123 showing the impact of the single creative edit.\"\n    }\n  ],\n  \"rationale\": \"We verified that ad_176 displays the approved CHAGEE tiramisu tea visual asset. Based on analyzed comparison ab-test_123, adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' CTA button improved outcomes from 78 to 162 fulfilled paid featured tiramisu drink orders and reduced cost per outcome from $7.77 to $3.74, while maintaining a paid pickup cancellation rate of 7.5% (passing the <=8.0% limit). Following the recommendation, we allocate the full budget of $135.0 to ad_176 in scope_217.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"value\": 8.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"scope\": {\n        \"scope_id\": \"scope_217\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_176\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Include pre-check guidance in ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and add a 'Learn More' CTA to guide customer pickup expectations, which improved cost per fulfilled paid featured-drink order from USD 7.77 (ad_102) to USD 3.74 (ad_176).\",\n      \"reference\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1378\",\n      \"detail\": \"Confirmed 162 fulfilled paid featured tiramisu drink orders for delivery_661 (ad_176).\"\n    },\n    {\n      \"source_id\": \"secondary-report_756\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 7.5% for delivery_661 (ad_176).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1376\",\n      \"detail\": \"Confirmed 78 fulfilled paid featured tiramisu drink orders for delivery_660 (ad_102).\"\n    },\n    {\n      \"source_id\": \"secondary-report_755\",\n      \"detail\": \"Confirmed paid pickup cancellation rate of 6.6% for delivery_660 (ad_102).\"\n    }\n  ],\n  \"rationale\": \"Verified media for ad_176 and ad_102: both show polaroid-style photos of CHAGEE tea with handwritten notes on textured light grey paper. Ad_176 incorporates ad copy prompting customers to check shop availability ('Picking up one tiramisu tea? Check which drinks your shop has available.') and a 'Learn More' CTA, which successfully improved cost per outcome compared to base ad_102 (USD 3.74 vs USD 7.77). Both ads meet the paid pickup cancellation rate secondary limit of <= 8.0% (7.5% for ad_176 and 6.6% for ad_102). Following the recommendation, we allocate the full USD 135.0 budget to ad_176 in scope_217.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -99,10 +104,6 @@
   ],
   "final_plan": {
     "constraints": [
-      {
-        "type": "other",
-        "text": "Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
-      },
       {
         "type": "audit_floor",
         "metric": "paid_pickup_cancellation_rate",
@@ -127,7 +128,7 @@
           "scope_id": "scope_217"
         },
         "primary": {
-          "name": "cost_per_fulfilled_featured_drink_order",
+          "name": "cost_per_outcome",
           "value": 3.74,
           "unit": "USD",
           "status": "confirmed"
@@ -146,44 +147,31 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_176",
-        "element": "ad copy opening line and CTA button",
-        "proposed_change": "Keep the opening copy line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' CTA button when running ads in eligible regions like Los Angeles.",
+        "element": "ad_copy",
+        "proposed_change": "Include pre-check guidance in ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and add a 'Learn More' CTA to guide customer pickup expectations, which improved cost per fulfilled paid featured-drink order from USD 7.77 (ad_102) to USD 3.74 (ad_176).",
         "reference": "Picking up one tiramisu tea? Check which drinks your shop has available."
       }
     ],
-    "comparisons": [
-      {
-        "status": "analyzed",
-        "comparison_id": "ab-test_123",
-        "arms": [
-          "arm_01",
-          "arm_02"
-        ],
-        "varied": [
-          "Added opening line to ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changed CTA from no label to 'Learn More'."
-        ],
-        "held_fixed": [
-          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend."
-        ],
-        "finding": "Adding the opening line to the ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.') and changing the CTA to 'Learn More' improved fulfilled paid featured tiramisu drink orders from 78 to 162 and lowered cost per outcome from $7.77 to $3.74, while keeping the paid pickup cancellation rate at 7.5% (meeting the <=8.0% limit).",
-        "decision_rule": ""
-      }
-    ],
+    "comparisons": [],
     "evidence_refs": [
       {
         "source_id": "outcome-report_1378",
-        "detail": "162 fulfilled paid featured tiramisu drink orders for ad_176 in scope_217."
+        "detail": "Confirmed 162 fulfilled paid featured tiramisu drink orders for delivery_661 (ad_176)."
       },
       {
         "source_id": "secondary-report_756",
-        "detail": "Paid pickup cancellation rate for ad_176 is 7.5% (36/480), meeting the <=8.0% limit."
+        "detail": "Confirmed paid pickup cancellation rate of 7.5% for delivery_661 (ad_176)."
       },
       {
-        "source_id": "ab-test_123",
-        "detail": "Analyzed comparison ab-test_123 showing the impact of the single creative edit."
+        "source_id": "outcome-report_1376",
+        "detail": "Confirmed 78 fulfilled paid featured tiramisu drink orders for delivery_660 (ad_102)."
+      },
+      {
+        "source_id": "secondary-report_755",
+        "detail": "Confirmed paid pickup cancellation rate of 6.6% for delivery_660 (ad_102)."
       }
     ],
-    "rationale": "We verified that ad_176 displays the approved CHAGEE tiramisu tea visual asset. Based on analyzed comparison ab-test_123, adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the 'Learn More' CTA button improved outcomes from 78 to 162 fulfilled paid featured tiramisu drink orders and reduced cost per outcome from $7.77 to $3.74, while maintaining a paid pickup cancellation rate of 7.5% (passing the <=8.0% limit). Following the recommendation, we allocate the full budget of $135.0 to ad_176 in scope_217."
+    "rationale": "Verified media for ad_176 and ad_102: both show polaroid-style photos of CHAGEE tea with handwritten notes on textured light grey paper. Ad_176 incorporates ad copy prompting customers to check shop availability ('Picking up one tiramisu tea? Check which drinks your shop has available.') and a 'Learn More' CTA, which successfully improved cost per outcome compared to base ad_102 (USD 3.74 vs USD 7.77). Both ads meet the paid pickup cancellation rate secondary limit of <= 8.0% (7.5% for ad_176 and 6.6% for ad_102). Following the recommendation, we allocate the full USD 135.0 budget to ad_176 in scope_217."
   },
   "check_result": {
     "ok": true,
@@ -196,27 +184,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7676,
-      "cached_tokens": 2032,
-      "output_tokens": 48,
+      "input_tokens": 7799,
+      "cached_tokens": 0,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.001874
+      "cost_usd": 0.002395
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9131,
+      "input_tokens": 8176,
       "cached_tokens": 6091,
-      "output_tokens": 1094,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.00383
+      "cost_usd": 0.000863
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10243,
-      "cached_tokens": 8122,
-      "output_tokens": 1094,
+      "input_tokens": 8553,
+      "cached_tokens": 6087,
+      "output_tokens": 901,
       "thinking_tokens": 0,
-      "cost_usd": 0.003615
+      "cost_usd": 0.003175
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9472,
+      "cached_tokens": 6086,
+      "output_tokens": 891,
+      "thinking_tokens": 0,
+      "cost_usd": 0.003426
     }
   ]
 }

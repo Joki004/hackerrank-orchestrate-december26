@@ -69,11 +69,16 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "calculate",
           "args": {
-            "ad_id": "ad_123"
+            "operation": "project_outcomes",
+            "args": {
+              "budget": 155,
+              "hist_spend": 673.28,
+              "hist_outcomes": 208
+            }
           },
-          "result": "{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"close-up\", \"composition\": \"The image is split into two sections horizontally. The top section shows a young man wearing a navy blue jacket over a green t-shirt and blue open earbuds. Large white text spans the bottom left. The bottom section is a close-up of the man's ear wearing the Bose earbud, with white text in the upper right.\", \"on_screen_text\": [{\"text\": \"Flex a cool hue\", \"position\": \"middle\", \"from_top_pct\": 43}, {\"text\": \"BOSE\", \"position\": \"middle\", \"from_top_pct\": 50}, {\"text\": \"Sport Open Earbuds\", \"position\": \"middle\", \"from_top_pct\": 58}], \"people\": [{\"description\": \"A young man with curly brown hair, wearing a navy blue jacket and a green t-shirt, adjusting his jacket hood while wearing blue sport open earbuds.\"}], \"product\": \"Bose Sport Open Earbuds\", \"background\": \"A solid light blue studio background.\", \"dominant_colours\": [\"blue\", \"green\", \"white\", \"black\"], \"cta\": null}}"
+          "result": "{\"result\": 47}"
         }
       ]
     },
@@ -81,11 +86,17 @@
       "round": 3,
       "calls": [
         {
-          "tool": "check_plan",
+          "tool": "calculate",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_1010 max_spend_usd is 0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_1012 is not eligible\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_1011 max_spend_usd is 155.0\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_124\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_1924\",\n      \"detail\": \"Return rate for ad_124 in scope_1011 is 5.0% (meets limit <= 8.0%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_3899\",\n      \"detail\": \"Retained eligible coastal collection orders count for ad_124 in scope_1011\"\n    }\n  ],\n  \"rationale\": \"We allocate the entire budget of USD 155.0 to scope_1011 using ad_124, which achieved the most efficient cost per outcome (USD 3.24) and met the return rate threshold (5.0% <= 8.0%). We verified ad_124's media via describe_media showing Bose QuietComfort Headphones in the Coastal Collection. Scope_1010 has max spend USD 0, and scope_1012 is not eligible. The device breakdown (desktop/web) matters for scope_1011 where ad_124 performed exceptionally well.\"\n}"
+            "args": {
+              "spend": 155,
+              "incentive": 0,
+              "outcomes": 47,
+              "value_per_outcome": 42
+            },
+            "operation": "net_value"
           },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+          "result": "{\"result\": 1819.0}"
         }
       ]
     },
@@ -95,7 +106,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_1010 max_spend_usd is 0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_1012 is not eligible\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_1011 max_spend_usd is 155.0\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_124\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_1924\",\n      \"detail\": \"Return rate for ad_124 in scope_1011 is 5.0% (meets limit <= 8.0%)\"\n    },\n    {\n      \"source_id\": \"outcome-report_3899\",\n      \"detail\": \"Retained eligible coastal collection orders count for ad_124 in scope_1011\"\n    }\n  ],\n  \"rationale\": \"We allocate the entire budget of USD 155.0 to scope_1011 using ad_124, which achieved the most efficient cost per outcome (USD 3.24) and met the return rate threshold (5.0% <= 8.0%). We verified ad_124's media via describe_media showing Bose QuietComfort Headphones in the Coastal Collection. Scope_1010 has max spend USD 0, and scope_1012 is not eligible. The device breakdown (desktop/web) matters for scope_1011 where ad_124 performed exceptionally well.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and ads with ad_source 'campaign'.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect each scope's max_spend_usd and latest ad limit.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1011\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1819.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3899\",\n      \"detail\": \"Confirmed outcomes for ad_124 in scope_1011\"\n    },\n    {\n      \"source_id\": \"secondary-report_1924\",\n      \"detail\": \"Confirmed return rate for ad_124 in scope_1011\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders in scope_1011 (New York, desktop, web, 35-54) using ad_124. Ad_124 achieved a cost per outcome of USD 3.24 and a return rate of 5.0%, which satisfies the limit of <=8.0%. The breakdown that matters is by scope (region, device, OS, audience), which isolates desktop web users in New York where ad_124 performed most efficiently. Calling describe_media on ad_124 verified it features the Bose Coastal Collection limited-edition headphones and products appropriately. Projected net value for the 155 USD budget allocation is USD 1819.0.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -106,19 +117,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Scope scope_1010 max_spend_usd is 0"
+        "text": "Fund only eligible scopes and ads with ad_source 'campaign'."
       },
       {
         "type": "other",
-        "text": "Scope scope_1012 is not eligible"
-      },
-      {
-        "type": "other",
-        "text": "Scope scope_1011 max_spend_usd is 155.0"
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_124"
+        "text": "Respect each scope's max_spend_usd and latest ad limit."
       }
     ],
     "allocations": [
@@ -139,9 +142,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": null,
+          "value": 1819.0,
           "unit": "USD",
-          "status": "pending"
+          "status": "projected"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -158,15 +161,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "secondary-report_1924",
-        "detail": "Return rate for ad_124 in scope_1011 is 5.0% (meets limit <= 8.0%)"
+        "source_id": "outcome-report_3899",
+        "detail": "Confirmed outcomes for ad_124 in scope_1011"
       },
       {
-        "source_id": "outcome-report_3899",
-        "detail": "Retained eligible coastal collection orders count for ad_124 in scope_1011"
+        "source_id": "secondary-report_1924",
+        "detail": "Confirmed return rate for ad_124 in scope_1011"
       }
     ],
-    "rationale": "We allocate the entire budget of USD 155.0 to scope_1011 using ad_124, which achieved the most efficient cost per outcome (USD 3.24) and met the return rate threshold (5.0% <= 8.0%). We verified ad_124's media via describe_media showing Bose QuietComfort Headphones in the Coastal Collection. Scope_1010 has max spend USD 0, and scope_1012 is not eligible. The device breakdown (desktop/web) matters for scope_1011 where ad_124 performed exceptionally well."
+    "rationale": "The next spend should be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders in scope_1011 (New York, desktop, web, 35-54) using ad_124. Ad_124 achieved a cost per outcome of USD 3.24 and a return rate of 5.0%, which satisfies the limit of <=8.0%. The breakdown that matters is by scope (region, device, OS, audience), which isolates desktop web users in New York where ad_124 performed most efficiently. Calling describe_media on ad_124 verified it features the Bose Coastal Collection limited-edition headphones and products appropriately. Projected net value for the 155 USD budget allocation is USD 1819.0."
   },
   "check_result": {
     "ok": true,
@@ -179,35 +182,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7626,
-      "cached_tokens": 0,
+      "input_tokens": 7749,
+      "cached_tokens": 2032,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002343
+      "cost_usd": 0.001831
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8290,
-      "cached_tokens": 6092,
-      "output_tokens": 22,
+      "input_tokens": 8413,
+      "cached_tokens": 6093,
+      "output_tokens": 47,
       "thinking_tokens": 0,
-      "cost_usd": 0.000897
+      "cost_usd": 0.000996
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8625,
-      "cached_tokens": 6087,
-      "output_tokens": 702,
+      "input_tokens": 8469,
+      "cached_tokens": 6086,
+      "output_tokens": 44,
       "thinking_tokens": 0,
-      "cost_usd": 0.002699
+      "cost_usd": 0.001007
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9345,
-      "cached_tokens": 6085,
-      "output_tokens": 702,
+      "input_tokens": 8526,
+      "cached_tokens": 6079,
+      "output_tokens": 654,
       "thinking_tokens": 0,
-      "cost_usd": 0.002916
+      "cost_usd": 0.002551
     }
   ]
 }

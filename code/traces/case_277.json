@@ -64,7 +64,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Count the first assigned workflow after an attributed new install if its output matches the expected result.\"}, {\"type\": \"other\", \"text\": \"Use delivery_2139 as the reference extract for this review.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"allocation_usd\": 130.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"primary\": {\"name\": \"cost_per_first_verified_completed_workflow\", \"value\": 4.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 10.53, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_2139\", \"detail\": \"delivery_2139 is the reference extract for this review.\"}, {\"source_id\": \"delivery_2136\", \"scope_id\": \"scope_1207\", \"detail\": \"ad_139 achieved cost per outcome of 4.51 USD and workflow verification failure rate of 10.53 percent, meeting the limit <= 12.0 percent.\"}, {\"source_id\": \"outcome-report_4486\", \"detail\": \"confirmed 96 outcomes for ad_139 in scope_1207\"}, {\"source_id\": \"secondary-report_2182\", \"detail\": \"confirmed workflow verification failure rate 10.53 percent for ad_139 in scope_1207\"}], \"rationale\": \"delivery_2139 is a past campaign report in scope_1206 (US Northeast, iOS, mobile) which only has outbound clicks reported (unavailable cost per outcome and secondary metric due to incomplete conversion tracking at that early date), so it does not give a usable benchmark for cost per outcome or secondary metrics for this client. For active eligible scope_1207, ad_139 is funded with USD 130.0, matching the scope max spend and recommendation. Verified via describe_media that ad_139 displays the release-notes workflow in the GitHub Copilot app, matching campaign requirements.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count the first assigned workflow after an attributed new install if its output matches the expected result.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"value\": 12.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1207\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1207\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.51,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2139\",\n      \"detail\": \"Reference extract delivery_2139 shows outbound clicks and interaction data but lacks confirmed outcome or secondary failure rate reports for the specific workflow outcome, meaning it cannot serve as a direct benchmark for the current client's cost per outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4486\",\n      \"detail\": \"Confirmed outcomes for ad_139 in scope_1207.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2182\",\n      \"detail\": \"Confirmed workflow verification failure rate for ad_139 in scope_1207.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2139 does not provide a usable benchmark for the client's cost per first verified assigned workflow after install because its outcome reports only track outbound clicks, lacking verified workflow completion metrics. For the current eligible scope scope_1207, ad_139 is funded with the full budget of 130.0 USD, achieving a confirmed cost per outcome of 4.51 USD and a workflow verification failure rate of 10.53%, which meets the <= 12.0% limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -76,7 +76,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\": [{\"type\": \"other\", \"text\": \"Count the first assigned workflow after an attributed new install if its output matches the expected result.\"}, {\"type\": \"other\", \"text\": \"Use delivery_2139 as the reference extract for this review.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"allocation_usd\": 130.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"primary\": {\"name\": \"cost_per_first_verified_completed_workflow\", \"value\": 4.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 10.53, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}}], \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"delivery_2139\", \"detail\": \"delivery_2139 is the reference extract for this review.\"}, {\"source_id\": \"delivery_2136\", \"scope_id\": \"scope_1207\", \"detail\": \"ad_139 achieved cost per outcome of 4.51 USD and workflow verification failure rate of 10.53 percent, meeting the limit <= 12.0 percent.\"}, {\"source_id\": \"outcome-report_4486\", \"detail\": \"confirmed 96 outcomes for ad_139 in scope_1207\"}, {\"source_id\": \"secondary-report_2182\", \"detail\": \"confirmed workflow verification failure rate 10.53 percent for ad_139 in scope_1207\"}], \"rationale\": \"delivery_2139 is a past campaign report in scope_1206 (US Northeast, iOS, mobile) which only has outbound clicks reported (unavailable cost per outcome and secondary metric due to incomplete conversion tracking at that early date), so it does not give a usable benchmark for cost per outcome or secondary metrics for this client. For active eligible scope_1207, ad_139 is funded with USD 130.0, matching the scope max spend and recommendation. Verified via describe_media that ad_139 displays the release-notes workflow in the GitHub Copilot app, matching campaign requirements.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Count the first assigned workflow after an attributed new install if its output matches the expected result.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"value\": 12.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1207\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1207\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.51,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2139\",\n      \"detail\": \"Reference extract delivery_2139 shows outbound clicks and interaction data but lacks confirmed outcome or secondary failure rate reports for the specific workflow outcome, meaning it cannot serve as a direct benchmark for the current client's cost per outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4486\",\n      \"detail\": \"Confirmed outcomes for ad_139 in scope_1207.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2182\",\n      \"detail\": \"Confirmed workflow verification failure rate for ad_139 in scope_1207.\"\n    }\n  ],\n  \"rationale\": \"Delivery_2139 does not provide a usable benchmark for the client's cost per first verified assigned workflow after install because its outcome reports only track outbound clicks, lacking verified workflow completion metrics. For the current eligible scope scope_1207, ad_139 is funded with the full budget of 130.0 USD, achieving a confirmed cost per outcome of 4.51 USD and a workflow verification failure rate of 10.53%, which meets the <= 12.0% limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -90,8 +90,10 @@
         "text": "Count the first assigned workflow after an attributed new install if its output matches the expected result."
       },
       {
-        "type": "other",
-        "text": "Use delivery_2139 as the reference extract for this review."
+        "type": "audit_floor",
+        "metric": "workflow_verification_failure_rate",
+        "operator": "<=",
+        "value": 12.0
       }
     ],
     "allocations": [
@@ -111,7 +113,7 @@
           "scope_id": "scope_1207"
         },
         "primary": {
-          "name": "cost_per_first_verified_completed_workflow",
+          "name": "cost_per_outcome",
           "value": 4.51,
           "unit": "USD",
           "status": "confirmed"
@@ -132,23 +134,18 @@
     "evidence_refs": [
       {
         "source_id": "delivery_2139",
-        "detail": "delivery_2139 is the reference extract for this review."
-      },
-      {
-        "source_id": "delivery_2136",
-        "scope_id": "scope_1207",
-        "detail": "ad_139 achieved cost per outcome of 4.51 USD and workflow verification failure rate of 10.53 percent, meeting the limit <= 12.0 percent."
+        "detail": "Reference extract delivery_2139 shows outbound clicks and interaction data but lacks confirmed outcome or secondary failure rate reports for the specific workflow outcome, meaning it cannot serve as a direct benchmark for the current client's cost per outcome."
       },
       {
         "source_id": "outcome-report_4486",
-        "detail": "confirmed 96 outcomes for ad_139 in scope_1207"
+        "detail": "Confirmed outcomes for ad_139 in scope_1207."
       },
       {
         "source_id": "secondary-report_2182",
-        "detail": "confirmed workflow verification failure rate 10.53 percent for ad_139 in scope_1207"
+        "detail": "Confirmed workflow verification failure rate for ad_139 in scope_1207."
       }
     ],
-    "rationale": "delivery_2139 is a past campaign report in scope_1206 (US Northeast, iOS, mobile) which only has outbound clicks reported (unavailable cost per outcome and secondary metric due to incomplete conversion tracking at that early date), so it does not give a usable benchmark for cost per outcome or secondary metrics for this client. For active eligible scope_1207, ad_139 is funded with USD 130.0, matching the scope max spend and recommendation. Verified via describe_media that ad_139 displays the release-notes workflow in the GitHub Copilot app, matching campaign requirements."
+    "rationale": "Delivery_2139 does not provide a usable benchmark for the client's cost per first verified assigned workflow after install because its outcome reports only track outbound clicks, lacking verified workflow completion metrics. For the current eligible scope scope_1207, ad_139 is funded with the full budget of 130.0 USD, achieving a confirmed cost per outcome of 4.51 USD and a workflow verification failure rate of 10.53%, which meets the <= 12.0% limit."
   },
   "check_result": {
     "ok": true,
@@ -161,27 +158,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6846,
+      "input_tokens": 6969,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002109
+      "cost_usd": 0.002146
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8285,
-      "cached_tokens": 6092,
-      "output_tokens": 607,
+      "input_tokens": 8408,
+      "cached_tokens": 6093,
+      "output_tokens": 673,
       "thinking_tokens": 0,
-      "cost_usd": 0.002358
+      "cost_usd": 0.00256
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8910,
-      "cached_tokens": 6089,
-      "output_tokens": 607,
+      "input_tokens": 9099,
+      "cached_tokens": 6090,
+      "output_tokens": 673,
       "thinking_tokens": 0,
-      "cost_usd": 0.002546
+      "cost_usd": 0.002768
     }
   ]
 }

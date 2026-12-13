@@ -53,37 +53,6 @@
             "ad_id": "ad_131"
           },
           "result": "{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A vertically oriented shot of a person reclining uncomfortably in a large, modern green armchair, holding a laptop. Large white text and the LinkedIn logo are overlaid on the left side.\", \"on_screen_text\": [{\"text\": \"Cut the\\nbull$pend.\", \"position\": \"middle\", \"from_top_pct\": 37}, {\"text\": \"Linked in\", \"position\": \"middle\", \"from_top_pct\": 59}], \"people\": [\"An East Asian man wearing a red sweater, blue pants, and dress shoes, reclining in a green chair while looking at a laptop.\"], \"product\": \"LinkedIn platform / B2B marketing services\", \"background\": \"An office or modern interior with a light-colored wooden floor and pale walls with windows in the background.\", \"dominant_colours\": [\"green\", \"red\", \"blue\", \"beige\"], \"cta\": null}}"
-        },
-        {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_132"
-          },
-          "result": "{\"media_path\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A medium shot of a woman standing in an office kitchen setting, with a smoke effect or steam in the foreground and text overlaying the left side of the image.\", \"on_screen_text\": [{\"text\": \"Cut the\\nbull$pend.\", \"position\": \"middle\", \"from_top_pct\": 37}, {\"text\": \"Linked in\", \"position\": \"middle\", \"from_top_pct\": 60}], \"people\": \"A woman with light brown hair wearing a reddish-brown top and necklaces is holding a white coffee mug and looking up with a slightly concerned or confused expression.\", \"product\": \"LinkedIn\", \"background\": \"An office or modern workspace with glass partitions, a counter with a wooden tray of coffee beans, a small glass flask, and another person blurred in the background.\", \"dominant_colours\": [\"reddish-brown\", \"white\", \"brown\", \"black\"], \"cta\": null}}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "outcomes": 70,
-              "numerator": 112,
-              "denominator": 617.33
-            },
-            "operation": "project_outcomes"
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'numerator', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "outcomes": 98,
-              "numerator": 55,
-              "denominator": 617.33
-            }
-          },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['denominator', 'numerator', 'outcomes']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
         }
       ]
     },
@@ -91,28 +60,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "describe_media",
           "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_spend": 617.33,
-              "hist_outcomes": 70,
-              "budget": 112
-            }
+            "ad_id": "ad_132"
           },
-          "result": "{\"result\": 12}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "operation": "project_outcomes",
-            "args": {
-              "hist_spend": 617.33,
-              "budget": 55,
-              "hist_outcomes": 98
-            }
-          },
-          "result": "{\"result\": 8}"
+          "result": "{\"media_path\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"A medium shot of a woman standing in an office kitchen setting, with a smoke effect or steam in the foreground and text overlaying the left side of the image.\", \"on_screen_text\": [{\"text\": \"Cut the\\nbull$pend.\", \"position\": \"middle\", \"from_top_pct\": 37}, {\"text\": \"Linked in\", \"position\": \"middle\", \"from_top_pct\": 60}], \"people\": \"A woman with light brown hair wearing a reddish-brown top and necklaces is holding a white coffee mug and looking up with a slightly concerned or confused expression.\", \"product\": \"LinkedIn\", \"background\": \"An office or modern workspace with glass partitions, a counter with a wooden tray of coffee beans, a small glass flask, and another person blurred in the background.\", \"dominant_colours\": [\"reddish-brown\", \"white\", \"brown\", \"black\"], \"cta\": null}}"
         }
       ]
     },
@@ -122,7 +74,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"For the upcoming Texas sandbox enrollment, the account team wants the highest total verified first publications from one of the offered LinkedIn blocks.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first verified sandbox campaign publication once per eligible organization.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_sandbox_publish_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"allocation_usd\": 112.0\n    }\n  ],\n  \"unallocated_budget_usd\": 8.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 12.0,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2171\",\n      \"detail\": \"Confirmed qualifying outcomes of 70 for ad_131 in scope_482\"\n    },\n    {\n      \"source_id\": \"secondary-report_1117\",\n      \"detail\": \"Confirmed secondary failure rate of 7.92% for ad_131 in scope_482, meeting the <= 10.0% limit\"\n    },\n    {\n      \"source_id\": \"ad-limit_734\",\n      \"detail\": \"Signed indivisible booking for ad_131 in scope_482: $112 total\"\n    },\n    {\n      \"source_id\": \"ad-limit_736\",\n      \"detail\": \"Signed indivisible booking for ad_132 in scope_482: $55 total\"\n    }\n  ],\n  \"rationale\": \"We evaluate the two offered LinkedIn blocks in scope_482 for Texas sandbox enrollment. Ad ad_131 has a block price of $112 with 70 historical outcomes and $617.33 historical spend, projecting 12 outcomes, and a confirmed secondary failure rate of 7.92% (passing the <= 10.0% failure ceiling). Ad ad_132 has a block price of $55 with 98 historical outcomes and $617.33 historical spend, projecting 8 outcomes, and a confirmed secondary failure rate of 7.04% (passing the limit). Following the objective to maximize confirmed verified first publications from one block, ad_131 yields 12 projected outcomes compared to 8 for ad_132. We fund ad_131 at its full signed amount of $112.00, leaving $8.00 unallocated out of the $120.00 total budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"For the upcoming Texas sandbox enrollment, the account team wants the highest total verified first publications from one of the offered LinkedIn blocks.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_sandbox_publish_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"single_block\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"allocation_usd\": 112.0\n    }\n  ],\n  \"unallocated_budget_usd\": 8.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"primary\": {\n        \"name\": \"Cost per verified first campaign published\",\n        \"value\": 8.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_734\",\n      \"detail\": \"Signed indivisible booking for ad_131 in scope_482: $112 total.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1117\",\n      \"detail\": \"First sandbox publish failure rate for ad_131 is 7.92%, meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2171\",\n      \"detail\": \"Confirmed outcomes for ad_131 in scope_482 is 70.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_131 in scope_482 (Texas) with an allocation of $112.0, following the recommendation. Ad_131's creative has been verified: an East Asian man wearing a red sweater and blue pants reclining in a green chair while looking at a laptop, with text 'Cut the bull$pend.' and 'Linked in'. It meets the failure rate limit of 7.92% <= 10.0%. Projecting outcomes: ($112.0 / $617.33) * 70 = 12.69, rounded down to 12 outcomes. This provides the highest total verified first publications among the offered blocks (ad_131 projected 12 vs ad_132 projected 8). $8.0 remains unallocated because the single block price is $112.0 against a $120.0 budget limit and partial blocks are not allowed.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -134,7 +86,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"For the upcoming Texas sandbox enrollment, the account team wants the highest total verified first publications from one of the offered LinkedIn blocks.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first verified sandbox campaign publication once per eligible organization.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_sandbox_publish_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"allocation_usd\": 112.0\n    }\n  ],\n  \"unallocated_budget_usd\": 8.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 12.0,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2171\",\n      \"detail\": \"Confirmed qualifying outcomes of 70 for ad_131 in scope_482\"\n    },\n    {\n      \"source_id\": \"secondary-report_1117\",\n      \"detail\": \"Confirmed secondary failure rate of 7.92% for ad_131 in scope_482, meeting the <= 10.0% limit\"\n    },\n    {\n      \"source_id\": \"ad-limit_734\",\n      \"detail\": \"Signed indivisible booking for ad_131 in scope_482: $112 total\"\n    },\n    {\n      \"source_id\": \"ad-limit_736\",\n      \"detail\": \"Signed indivisible booking for ad_132 in scope_482: $55 total\"\n    }\n  ],\n  \"rationale\": \"We evaluate the two offered LinkedIn blocks in scope_482 for Texas sandbox enrollment. Ad ad_131 has a block price of $112 with 70 historical outcomes and $617.33 historical spend, projecting 12 outcomes, and a confirmed secondary failure rate of 7.92% (passing the <= 10.0% failure ceiling). Ad ad_132 has a block price of $55 with 98 historical outcomes and $617.33 historical spend, projecting 8 outcomes, and a confirmed secondary failure rate of 7.04% (passing the limit). Following the objective to maximize confirmed verified first publications from one block, ad_131 yields 12 projected outcomes compared to 8 for ad_132. We fund ad_131 at its full signed amount of $112.00, leaving $8.00 unallocated out of the $120.00 total budget.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"For the upcoming Texas sandbox enrollment, the account team wants the highest total verified first publications from one of the offered LinkedIn blocks.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_sandbox_publish_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"single_block\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Book at most one complete block at its signed amount. No partial blocks.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"allocation_usd\": 112.0\n    }\n  ],\n  \"unallocated_budget_usd\": 8.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"primary\": {\n        \"name\": \"Cost per verified first campaign published\",\n        \"value\": 8.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_734\",\n      \"detail\": \"Signed indivisible booking for ad_131 in scope_482: $112 total.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1117\",\n      \"detail\": \"First sandbox publish failure rate for ad_131 is 7.92%, meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2171\",\n      \"detail\": \"Confirmed outcomes for ad_131 in scope_482 is 70.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_131 in scope_482 (Texas) with an allocation of $112.0, following the recommendation. Ad_131's creative has been verified: an East Asian man wearing a red sweater and blue pants reclining in a green chair while looking at a laptop, with text 'Cut the bull$pend.' and 'Linked in'. It meets the failure rate limit of 7.92% <= 10.0%. Projecting outcomes: ($112.0 / $617.33) * 70 = 12.69, rounded down to 12 outcomes. This provides the highest total verified first publications among the offered blocks (ad_131 projected 12 vs ad_132 projected 8). $8.0 remains unallocated because the single block price is $112.0 against a $120.0 budget limit and partial blocks are not allowed.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -148,18 +100,21 @@
         "text": "For the upcoming Texas sandbox enrollment, the account team wants the highest total verified first publications from one of the offered LinkedIn blocks."
       },
       {
-        "type": "other",
-        "text": "Credit the first verified sandbox campaign publication once per eligible organization."
-      },
-      {
-        "type": "other",
-        "text": "Book at most one complete block at its signed amount. No partial blocks."
-      },
-      {
         "type": "audit_floor",
         "metric": "first_sandbox_publish_failure_rate",
         "operator": "<=",
         "value": 10.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
+      },
+      {
+        "type": "single_block"
+      },
+      {
+        "type": "other",
+        "text": "Book at most one complete block at its signed amount. No partial blocks."
       }
     ],
     "allocations": [
@@ -179,9 +134,9 @@
           "scope_id": "scope_482"
         },
         "primary": {
-          "name": "max_confirmed_outcomes",
-          "value": 12.0,
-          "unit": "outcomes",
+          "name": "Cost per verified first campaign published",
+          "value": 8.82,
+          "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
@@ -199,23 +154,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_2171",
-        "detail": "Confirmed qualifying outcomes of 70 for ad_131 in scope_482"
+        "source_id": "ad-limit_734",
+        "detail": "Signed indivisible booking for ad_131 in scope_482: $112 total."
       },
       {
         "source_id": "secondary-report_1117",
-        "detail": "Confirmed secondary failure rate of 7.92% for ad_131 in scope_482, meeting the <= 10.0% limit"
+        "detail": "First sandbox publish failure rate for ad_131 is 7.92%, meeting the <= 10.0% limit."
       },
       {
-        "source_id": "ad-limit_734",
-        "detail": "Signed indivisible booking for ad_131 in scope_482: $112 total"
-      },
-      {
-        "source_id": "ad-limit_736",
-        "detail": "Signed indivisible booking for ad_132 in scope_482: $55 total"
+        "source_id": "outcome-report_2171",
+        "detail": "Confirmed outcomes for ad_131 in scope_482 is 70."
       }
     ],
-    "rationale": "We evaluate the two offered LinkedIn blocks in scope_482 for Texas sandbox enrollment. Ad ad_131 has a block price of $112 with 70 historical outcomes and $617.33 historical spend, projecting 12 outcomes, and a confirmed secondary failure rate of 7.92% (passing the <= 10.0% failure ceiling). Ad ad_132 has a block price of $55 with 98 historical outcomes and $617.33 historical spend, projecting 8 outcomes, and a confirmed secondary failure rate of 7.04% (passing the limit). Following the objective to maximize confirmed verified first publications from one block, ad_131 yields 12 projected outcomes compared to 8 for ad_132. We fund ad_131 at its full signed amount of $112.00, leaving $8.00 unallocated out of the $120.00 total budget."
+    "rationale": "We fund ad_131 in scope_482 (Texas) with an allocation of $112.0, following the recommendation. Ad_131's creative has been verified: an East Asian man wearing a red sweater and blue pants reclining in a green chair while looking at a laptop, with text 'Cut the bull$pend.' and 'Linked in'. It meets the failure rate limit of 7.92% <= 10.0%. Projecting outcomes: ($112.0 / $617.33) * 70 = 12.69, rounded down to 12 outcomes. This provides the highest total verified first publications among the offered blocks (ad_131 projected 12 vs ad_132 projected 8). $8.0 remains unallocated because the single block price is $112.0 against a $120.0 budget limit and partial blocks are not allowed."
   },
   "check_result": {
     "ok": true,
@@ -228,35 +179,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6661,
+      "input_tokens": 6784,
       "cached_tokens": 0,
-      "output_tokens": 123,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002306
+      "cost_usd": 0.00209
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7420,
-      "cached_tokens": 4044,
-      "output_tokens": 87,
+      "input_tokens": 7070,
+      "cached_tokens": 4055,
+      "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.001352
+      "cost_usd": 0.001081
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7526,
-      "cached_tokens": 4035,
-      "output_tokens": 918,
+      "input_tokens": 7364,
+      "cached_tokens": 4051,
+      "output_tokens": 861,
       "thinking_tokens": 0,
-      "cost_usd": 0.003463
+      "cost_usd": 0.003268
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8462,
-      "cached_tokens": 6056,
-      "output_tokens": 918,
+      "input_tokens": 8243,
+      "cached_tokens": 6077,
+      "output_tokens": 861,
       "thinking_tokens": 0,
-      "cost_usd": 0.003198
+      "cost_usd": 0.002985
     }
   ]
 }

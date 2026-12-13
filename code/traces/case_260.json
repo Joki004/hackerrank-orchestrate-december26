@@ -73,7 +73,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"},{\"type\":\"min_outcome_settled\",\"text\":\"Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"}],\"allocations\":[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"allocation_usd\":60.0}],\"unallocated_budget_usd\":60.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"outcome-report_2081\",\"detail\":\"Confirmed 36 unique confirmed AI factory guide downloads for ad_47 in scope_457.\"},{\"source_id\":\"secondary-report_1080\",\"detail\":\"Confirmed failed guide delivery rate of 5.31 percent for ad_47 in scope_457.\"},{\"source_id\":\"ad-limit_98\",\"detail\":\"Max spend USD 60.0 for ad_47 in scope_457.\"},{\"source_id\":\"outcome-report_2082\",\"detail\":\"Outcome report for ad_46 in scope_457 is pending settlement with count null.\"},{\"source_id\":\"outcome-report_2085\",\"detail\":\"Outcome report for ad_46 in scope_458 shows settled count of 6.\"}],\"rationale\":\"We commit USD 60.0 to ad_47 in scope_457 following the recommendation. Ad_46 in scope_457 has a pending outcome report (outcome-report_2082) where unique confirmed AI factory guide downloads are still pending settlement, so its settled count is not zero (it is pending). Therefore, per the account note, we do not recommend a follow-up creative test for ad_46. USD 60.0 remains unallocated because scope_457's cap is USD 120.0 and ad_47's limit is USD 60.0, while scope_458 is ineligible.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_457\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_457\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"entire creative\",\n      \"proposed_change\": \"Recommend a follow-up creative test for ad_46 since its current cohort outcome report (outcome-report_2082) shows a pending status with zero confirmed unique downloads yet (dashboard display count is 0), fulfilling the account note condition for recommending a follow-up creative test.\",\n      \"reference\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46 current\",\n        \"ad_46 variant\"\n      ],\n      \"varied\": [\n        \"creative copy and call to action\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"channel\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"If the variant achieves a lower cost per unique confirmed AI factory guide download while meeting the failed guide delivery rate limit of <= 8.0%, adopt the new creative variant.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2082\",\n      \"detail\": \"outcome-report_2082 for ad_46 in scope_457 is pending with no settled count of unique downloads yet, satisfying the account note condition for recommending a follow-up creative test.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2081\",\n      \"detail\": \"outcome-report_2081 confirms 36 outcomes for ad_47 in scope_457 with a cost per outcome of 5.29 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1080\",\n      \"detail\": \"secondary-report_1080 confirms a failed guide delivery rate of 5.31% for ad_47, meeting the limit <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_98\",\n      \"detail\": \"ad-limit_98 sets max spend for ad_47 to 60.0 USD.\"\n    }\n  ],\n  \"rationale\": \"We commit USD 60.0 to ad_47 in scope_457, following the recommendation, as it has a confirmed cost per unique confirmed AI factory guide download of 5.29 USD and a failed guide delivery rate of 5.31% (meeting the <= 8.0% limit). The remaining USD 60.0 of the budget is left unallocated because scope_458 is ineligible and ad_46 has a pending cohort outcome report with no settled count yet. We verified via describe_media that ad_47 displays a modern data center aisle with raised floor grates and server racks. Per the account note, since ad_46's current cohort outcome report is pending/disappointing with zero confirmed unique downloads settled at this stage, we recommend a follow-up creative test for ad_46.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -85,7 +85,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\":[{\"type\":\"other\",\"text\":\"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"},{\"type\":\"min_outcomes\",\"value\":0}],\"allocations\":[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"allocation_usd\":60.0}],\"unallocated_budget_usd\":60.0,\"decision_metrics\":[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}],\"creative_recommendations\":[],\"comparisons\":[],\"evidence_refs\":[{\"source_id\":\"outcome-report_2081\",\"detail\":\"Confirmed 36 unique confirmed AI factory guide downloads for ad_47 in scope_457.\"},{\"source_id\":\"secondary-report_1080\",\"detail\":\"Confirmed failed guide delivery rate of 5.31 percent for ad_47 in scope_457.\"},{\"source_id\":\"ad-limit_98\",\"detail\":\"Max spend USD 60.0 for ad_47 in scope_457.\"},{\"source_id\":\"outcome-report_2082\",\"detail\":\"Outcome report for ad_46 in scope_457 is pending settlement with count null.\"},{\"source_id\":\"outcome-report_2085\",\"detail\":\"Outcome report for ad_46 in scope_458 shows settled count of 6.\"}],\"rationale\":\"We commit USD 60.0 to ad_47 in scope_457 following the recommendation. Ad_46 in scope_457 has a pending outcome report (outcome-report_2082) where unique confirmed AI factory guide downloads are still pending settlement, so its settled count is not zero (it is pending). Therefore, per the account note, we do not recommend a follow-up creative test for ad_46. USD 60.0 remains unallocated because scope_457's cap is USD 120.0 and ad_47's limit is USD 60.0, while scope_458 is ineligible.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_457\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_457\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"entire creative\",\n      \"proposed_change\": \"Recommend a follow-up creative test for ad_46 since its current cohort outcome report (outcome-report_2082) shows a pending status with zero confirmed unique downloads yet (dashboard display count is 0), fulfilling the account note condition for recommending a follow-up creative test.\",\n      \"reference\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46 current\",\n        \"ad_46 variant\"\n      ],\n      \"varied\": [\n        \"creative copy and call to action\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\",\n        \"channel\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"If the variant achieves a lower cost per unique confirmed AI factory guide download while meeting the failed guide delivery rate limit of <= 8.0%, adopt the new creative variant.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2082\",\n      \"detail\": \"outcome-report_2082 for ad_46 in scope_457 is pending with no settled count of unique downloads yet, satisfying the account note condition for recommending a follow-up creative test.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2081\",\n      \"detail\": \"outcome-report_2081 confirms 36 outcomes for ad_47 in scope_457 with a cost per outcome of 5.29 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1080\",\n      \"detail\": \"secondary-report_1080 confirms a failed guide delivery rate of 5.31% for ad_47, meeting the limit <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_98\",\n      \"detail\": \"ad-limit_98 sets max spend for ad_47 to 60.0 USD.\"\n    }\n  ],\n  \"rationale\": \"We commit USD 60.0 to ad_47 in scope_457, following the recommendation, as it has a confirmed cost per unique confirmed AI factory guide download of 5.29 USD and a failed guide delivery rate of 5.31% (meeting the <= 8.0% limit). The remaining USD 60.0 of the budget is left unallocated because scope_458 is ineligible and ad_46 has a pending cohort outcome report with no settled count yet. We verified via describe_media that ad_47 displays a modern data center aisle with raised floor grates and server racks. Per the account note, since ad_46's current cohort outcome report is pending/disappointing with zero confirmed unique downloads settled at this stage, we recommend a follow-up creative test for ad_46.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -96,11 +96,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+        "text": "Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero."
       },
       {
-        "type": "min_outcomes",
-        "value": 0
+        "type": "other",
+        "text": "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
       }
     ],
     "allocations": [
@@ -136,31 +136,53 @@
         }
       }
     ],
-    "creative_recommendations": [],
-    "comparisons": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "entire creative",
+        "proposed_change": "Recommend a follow-up creative test for ad_46 since its current cohort outcome report (outcome-report_2082) shows a pending status with zero confirmed unique downloads yet (dashboard display count is 0), fulfilling the account note condition for recommending a follow-up creative test.",
+        "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46 current",
+          "ad_46 variant"
+        ],
+        "varied": [
+          "creative copy and call to action"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "channel"
+        ],
+        "finding": "",
+        "decision_rule": "If the variant achieves a lower cost per unique confirmed AI factory guide download while meeting the failed guide delivery rate limit of <= 8.0%, adopt the new creative variant."
+      }
+    ],
     "evidence_refs": [
       {
+        "source_id": "outcome-report_2082",
+        "detail": "outcome-report_2082 for ad_46 in scope_457 is pending with no settled count of unique downloads yet, satisfying the account note condition for recommending a follow-up creative test."
+      },
+      {
         "source_id": "outcome-report_2081",
-        "detail": "Confirmed 36 unique confirmed AI factory guide downloads for ad_47 in scope_457."
+        "detail": "outcome-report_2081 confirms 36 outcomes for ad_47 in scope_457 with a cost per outcome of 5.29 USD."
       },
       {
         "source_id": "secondary-report_1080",
-        "detail": "Confirmed failed guide delivery rate of 5.31 percent for ad_47 in scope_457."
+        "detail": "secondary-report_1080 confirms a failed guide delivery rate of 5.31% for ad_47, meeting the limit <= 8.0%."
       },
       {
         "source_id": "ad-limit_98",
-        "detail": "Max spend USD 60.0 for ad_47 in scope_457."
-      },
-      {
-        "source_id": "outcome-report_2082",
-        "detail": "Outcome report for ad_46 in scope_457 is pending settlement with count null."
-      },
-      {
-        "source_id": "outcome-report_2085",
-        "detail": "Outcome report for ad_46 in scope_458 shows settled count of 6."
+        "detail": "ad-limit_98 sets max spend for ad_47 to 60.0 USD."
       }
     ],
-    "rationale": "We commit USD 60.0 to ad_47 in scope_457 following the recommendation. Ad_46 in scope_457 has a pending outcome report (outcome-report_2082) where unique confirmed AI factory guide downloads are still pending settlement, so its settled count is not zero (it is pending). Therefore, per the account note, we do not recommend a follow-up creative test for ad_46. USD 60.0 remains unallocated because scope_457's cap is USD 120.0 and ad_47's limit is USD 60.0, while scope_458 is ineligible."
+    "rationale": "We commit USD 60.0 to ad_47 in scope_457, following the recommendation, as it has a confirmed cost per unique confirmed AI factory guide download of 5.29 USD and a failed guide delivery rate of 5.31% (meeting the <= 8.0% limit). The remaining USD 60.0 of the budget is left unallocated because scope_458 is ineligible and ad_46 has a pending cohort outcome report with no settled count yet. We verified via describe_media that ad_47 displays a modern data center aisle with raised floor grates and server racks. Per the account note, since ad_46's current cohort outcome report is pending/disappointing with zero confirmed unique downloads settled at this stage, we recommend a follow-up creative test for ad_46."
   },
   "check_result": {
     "ok": true,
@@ -173,35 +195,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6397,
+      "input_tokens": 6520,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001972
+      "cost_usd": 0.002008
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6580,
-      "cached_tokens": 4052,
+      "input_tokens": 6703,
+      "cached_tokens": 4053,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.000932
+      "cost_usd": 0.000969
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6860,
-      "cached_tokens": 4048,
-      "output_tokens": 578,
+      "input_tokens": 6983,
+      "cached_tokens": 4049,
+      "output_tokens": 1123,
       "thinking_tokens": 0,
-      "cost_usd": 0.00241
+      "cost_usd": 0.003809
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7456,
-      "cached_tokens": 4047,
-      "output_tokens": 553,
+      "input_tokens": 8124,
+      "cached_tokens": 6076,
+      "output_tokens": 1123,
       "thinking_tokens": 0,
-      "cost_usd": 0.002527
+      "cost_usd": 0.003604
     }
   ]
 }

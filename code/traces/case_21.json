@@ -131,20 +131,15 @@
             "ad_id": "ad_94"
           },
           "result": "{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"The shoe is centered horizontally, shown from a side profile view facing left, with a soft drop shadow beneath it on a clean white background.\", \"on_screen_text\": [], \"people\": null, \"product\": \"A white Nike Air Monarch sneaker with navy blue accents and swoosh.\", \"background\": \"Plain solid white background.\", \"dominant_colours\": [\"white\", \"navy blue\", \"black\"], \"cta\": null}}"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
+        },
         {
           "tool": "calculate",
           "args": {
+            "operation": "difference",
             "args": {
-              "a": 10,
-              "b": 5.88
-            },
-            "operation": "difference"
+              "b": 5.88,
+              "a": 10
+            }
           },
           "result": "{\"result\": 4.12}"
         },
@@ -152,8 +147,8 @@
           "tool": "calculate",
           "args": {
             "args": {
-              "a": 10,
-              "b": 5.56
+              "b": 5.56,
+              "a": 10
             },
             "operation": "difference"
           },
@@ -162,24 +157,24 @@
       ]
     },
     {
-      "round": 3,
+      "round": 2,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund the two ads recommended in California and New York (ad_92 in California, ad_94 in New York).\"},\n    {\"type\": \"other\", \"text\": \"Calculate the percentage-point cushion for each recommended ad relative to the 10.0% return ceiling.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_68\"}, \"allocation_usd\": 99.0},\n    {\"ad_variant_id\": \"ad_94\", \"scope\": {\"scope_id\": \"scope_08\"}, \"allocation_usd\": 55.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_68\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.94, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\"scope_id\": \"scope_08\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_676\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"secondary-report_377\", \"detail\": \"Confirmed return rate of 5.88% for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"outcome-report_692\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_94 in New York (scope_08).\"},\n    {\"source_id\": \"secondary-report_386\", \"detail\": \"Confirmed return rate of 5.56% for ad_94 in New York (scope_08).\"}\n  ],\n  \"rationale\": \"In California (scope_68), ad_92 achieved a confirmed return rate of 5.88%, which is 4.12 percentage points below the 10.0% return ceiling. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56%, which is 4.44 percentage points below the 10.0% return ceiling. Both ad recommendations are funded following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Identify the two ads to fund in California and New York and calculate the percentage-point cushion for each using retained orders when judging the spend.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 99.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"California delivery for ad_92 with confirmed return rate of 5.88%\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"New York delivery for ad_94 with confirmed return rate of 5.56%\"\n    }\n  ],\n  \"rationale\": \"Funding ad_92 in California (scope_68) with USD 99.0 and ad_94 in New York (scope_08) with USD 55.0 per recommendation, matching the total budget of USD 154.0. Verified ad_92 and ad_94 via describe_media: both show a white Nike Air Monarch sneaker with navy blue accents and swoosh against a plain solid white background. The return ceiling is 10.0%. For ad_92 in California, the return rate is 5.88%, leaving a percentage-point cushion of 4.12 percentage points. For ad_94 in New York, the return rate is 5.56%, leaving a percentage-point cushion of 4.44 percentage points.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 4,
+      "round": 3,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund the two ads recommended in California and New York (ad_92 in California, ad_94 in New York).\"},\n    {\"type\": \"other\", \"text\": \"Calculate the percentage-point cushion for each recommended ad relative to the 10.0% return ceiling.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_68\"}, \"allocation_usd\": 99.0},\n    {\"ad_variant_id\": \"ad_94\", \"scope\": {\"scope_id\": \"scope_08\"}, \"allocation_usd\": 55.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\"scope_id\": \"scope_68\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.94, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\"scope_id\": \"scope_08\"},\n      \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"air_monarch_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_676\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"secondary-report_377\", \"detail\": \"Confirmed return rate of 5.88% for ad_92 in California (scope_68).\"},\n    {\"source_id\": \"outcome-report_692\", \"detail\": \"Confirmed retained Air Monarch IV orders for ad_94 in New York (scope_08).\"},\n    {\"source_id\": \"secondary-report_386\", \"detail\": \"Confirmed return rate of 5.56% for ad_94 in New York (scope_08).\"}\n  ],\n  \"rationale\": \"In California (scope_68), ad_92 achieved a confirmed return rate of 5.88%, giving a percentage-point cushion of 4.12 percentage points below the 10.0% return ceiling. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56%, giving a percentage-point cushion of 4.44 percentage points below the 10.0% return ceiling. Both ads are funded according to the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Identify the two ads to fund in California and New York and calculate the percentage-point cushion for each using retained orders when judging the spend.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"allocation_usd\": 99.0\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_68\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_94\",\n      \"scope\": {\n        \"scope_id\": \"scope_08\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"air_monarch_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_338\",\n      \"detail\": \"California delivery for ad_92 with confirmed return rate of 5.88%\"\n    },\n    {\n      \"source_id\": \"delivery_346\",\n      \"detail\": \"New York delivery for ad_94 with confirmed return rate of 5.56%\"\n    }\n  ],\n  \"rationale\": \"Funding ad_92 in California (scope_68) with USD 99.0 and ad_94 in New York (scope_08) with USD 55.0 per recommendation, matching the total budget of USD 154.0. Verified ad_92 and ad_94 via describe_media: both show a white Nike Air Monarch sneaker with navy blue accents and swoosh against a plain solid white background. The return ceiling is 10.0%. For ad_92 in California, the return rate is 5.88%, leaving a percentage-point cushion of 4.12 percentage points. For ad_94 in New York, the return rate is 5.56%, leaving a percentage-point cushion of 4.44 percentage points.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -190,11 +185,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund the two ads recommended in California and New York (ad_92 in California, ad_94 in New York)."
-      },
-      {
-        "type": "other",
-        "text": "Calculate the percentage-point cushion for each recommended ad relative to the 10.0% return ceiling."
+        "text": "Identify the two ads to fund in California and New York and calculate the percentage-point cushion for each using retained orders when judging the spend."
       }
     ],
     "allocations": [
@@ -262,23 +253,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_676",
-        "detail": "Confirmed retained Air Monarch IV orders for ad_92 in California (scope_68)."
+        "source_id": "delivery_338",
+        "detail": "California delivery for ad_92 with confirmed return rate of 5.88%"
       },
       {
-        "source_id": "secondary-report_377",
-        "detail": "Confirmed return rate of 5.88% for ad_92 in California (scope_68)."
-      },
-      {
-        "source_id": "outcome-report_692",
-        "detail": "Confirmed retained Air Monarch IV orders for ad_94 in New York (scope_08)."
-      },
-      {
-        "source_id": "secondary-report_386",
-        "detail": "Confirmed return rate of 5.56% for ad_94 in New York (scope_08)."
+        "source_id": "delivery_346",
+        "detail": "New York delivery for ad_94 with confirmed return rate of 5.56%"
       }
     ],
-    "rationale": "In California (scope_68), ad_92 achieved a confirmed return rate of 5.88%, giving a percentage-point cushion of 4.12 percentage points below the 10.0% return ceiling. In New York (scope_08), ad_94 achieved a confirmed return rate of 5.56%, giving a percentage-point cushion of 4.44 percentage points below the 10.0% return ceiling. Both ads are funded according to the recommendation."
+    "rationale": "Funding ad_92 in California (scope_68) with USD 99.0 and ad_94 in New York (scope_08) with USD 55.0 per recommendation, matching the total budget of USD 154.0. Verified ad_92 and ad_94 via describe_media: both show a white Nike Air Monarch sneaker with navy blue accents and swoosh against a plain solid white background. The return ceiling is 10.0%. For ad_92 in California, the return rate is 5.88%, leaving a percentage-point cushion of 4.12 percentage points. For ad_94 in New York, the return rate is 5.56%, leaving a percentage-point cushion of 4.44 percentage points."
   },
   "check_result": {
     "ok": true,
@@ -291,35 +274,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14078,
-      "cached_tokens": 10196,
-      "output_tokens": 42,
+      "input_tokens": 14201,
+      "cached_tokens": 0,
+      "output_tokens": 102,
       "thinking_tokens": 0,
-      "cost_usd": 0.001575
+      "cost_usd": 0.004515
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14458,
-      "cached_tokens": 12222,
-      "output_tokens": 60,
+      "input_tokens": 14659,
+      "cached_tokens": 12209,
+      "output_tokens": 853,
       "thinking_tokens": 0,
-      "cost_usd": 0.001187
+      "cost_usd": 0.003234
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 14538,
-      "cached_tokens": 12207,
-      "output_tokens": 787,
+      "input_tokens": 15530,
+      "cached_tokens": 12206,
+      "output_tokens": 853,
       "thinking_tokens": 0,
-      "cost_usd": 0.003033
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 15343,
-      "cached_tokens": 12203,
-      "output_tokens": 797,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003301
+      "cost_usd": 0.003496
     }
   ]
 }

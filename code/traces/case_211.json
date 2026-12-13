@@ -69,17 +69,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "value_per_outcome": 26,
-              "hist_outcomes": 364,
-              "budget": 125,
-              "hist_spend": 1570.38
-            },
-            "operation": "project_outcomes"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_769 max_spend_usd is 0.0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_771 is not eligible\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 364.0,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3141\",\n      \"detail\": \"Confirmed retained eligible playset orders for delivery_1493 (ad_51 in scope_770)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1562\",\n      \"detail\": \"Confirmed late gift delivery rate for delivery_1493 (ad_51 in scope_770)\"\n    }\n  ],\n  \"rationale\": \"Verified ad_51 media shows a Calico Critters toy house with a red roof. Following the recommendation, allocate the full budget of 125.0 USD to ad_51 in scope_770, as it achieved the lowest cost per outcome (4.31 USD) and met the late gift delivery rate limit of 8.0% (actual rate 4.55%). The Northeast desktop breakdown matters because it represents the eligible scope with available spend capacity where ad_51 achieved superior efficiency.\"\n}"
           },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['budget', 'hist_outcomes', 'hist_spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -87,13 +81,43 @@
       "round": 3,
       "calls": [
         {
+          "tool": "submit_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_769 max_spend_usd is 0.0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_771 is not eligible\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 364.0,\n        \"unit\": \"outcomes\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3141\",\n      \"detail\": \"Confirmed retained eligible playset orders for delivery_1493 (ad_51 in scope_770)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1562\",\n      \"detail\": \"Confirmed late gift delivery rate for delivery_1493 (ad_51 in scope_770)\"\n    }\n  ],\n  \"rationale\": \"Verified ad_51 media shows a Calico Critters toy house with a red roof. Following the recommendation, allocate the full budget of 125.0 USD to ad_51 in scope_770, as it achieved the lowest cost per outcome (4.31 USD) and met the late gift delivery rate limit of 8.0% (actual rate 4.55%). The Northeast desktop breakdown matters because it represents the eligible scope with available spend capacity where ad_51 achieved superior efficiency.\"\n}"
+          },
+          "result": "{\"error\": \"These net values did not come from calculate: [364.0]\", \"hint\": \"Call calculate with net_value for each option, then report exactly those results.\"}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_outcomes": 364,
+              "value_per_outcome": 26,
+              "spend": 125,
+              "hist_spend": 1570.38
+            }
+          },
+          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'spend', 'value_per_outcome']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "calls": [
+        {
           "tool": "calculate",
           "args": {
             "operation": "project_outcomes",
             "args": {
               "budget": 125,
-              "hist_outcomes": 364,
-              "hist_spend": 1570.38
+              "hist_spend": 1570.38,
+              "hist_outcomes": 364
             }
           },
           "result": "{\"result\": 28}"
@@ -101,7 +125,7 @@
       ]
     },
     {
-      "round": 4,
+      "round": 6,
       "calls": [
         {
           "tool": "calculate",
@@ -119,24 +143,12 @@
       ]
     },
     {
-      "round": 5,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Fund only eligible scopes and ads with ad_source campaign.\"},\n    {\"type\": \"other\", \"text\": \"Respect max_spend_usd per scope and latest ad limits.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"primary\": {\n        \"name\": \"retained_eligible_playset_order\",\n        \"value\": 364,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3141\",\n      \"detail\": \"Confirmed retained eligible playset orders for delivery_1493 in scope_770.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1562\",\n      \"detail\": \"Confirmed late gift delivery rate for delivery_1493 in scope_770.\"\n    }\n  ],\n  \"rationale\": \"Scope_770 is eligible with a max_spend_usd of 125.0 USD, while scope_769 has a max spend cap of 0 USD and scope_770/scope_771 have ineligible statuses or zero caps. Ad_51 in scope_770 achieved the most efficient qualified delivery with a cost per outcome of 4.31 USD and a late gift delivery rate of 4.55 percent, meeting the secondary limit of <= 8.0 percent. The desktop device breakdown matters as desktop users yielded significantly better efficiency (4.31 USD per outcome) compared to mobile users (8.63 USD per outcome) for ad_51. Projected net value for the 125.0 USD budget allocation is 603.0 USD based on project_outcomes and net_value calculations.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 6,
+      "round": 7,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes and campaign ads.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect scope max_spend_usd limits.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"primary\": {\n        \"name\": \"retained_eligible_playset_order\",\n        \"value\": 364,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3141\",\n      \"detail\": \"Confirmed retained eligible playset orders for delivery_1493 in scope_770.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1562\",\n      \"detail\": \"Confirmed late gift delivery rate for delivery_1493 in scope_770.\"\n    }\n  ],\n  \"rationale\": \"Scope_770 is eligible with a max_spend_usd of 125.0 USD, while other scopes are either capped at 0 USD or ineligible. Ad_51 in scope_770 achieved the most efficient qualified delivery with a cost per outcome of 4.31 USD and a late gift delivery rate of 4.55 percent, meeting the secondary limit of <= 8.0 percent. The device breakdown matters because desktop delivery (scope_770) performed significantly better than mobile delivery (scope_769) for ad_51 (4.31 USD versus 8.01 USD cost per outcome). Projected net value for the 125.0 USD allocation is 603.0 USD.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_769 max_spend_usd is 0.0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_771 is not eligible\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_770\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 603.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3141\",\n      \"detail\": \"Confirmed retained eligible playset orders for delivery_1493 (ad_51 in scope_770)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1562\",\n      \"detail\": \"Confirmed late gift delivery rate for delivery_1493 (ad_51 in scope_770)\"\n    }\n  ],\n  \"rationale\": \"Verified ad_51 media shows a Calico Critters toy house with a red roof. Following the recommendation, allocate the full budget of 125.0 USD to ad_51 in scope_770, as it achieved the lowest cost per outcome (4.31 USD) and met the late gift delivery rate limit of 8.0% (actual rate 4.55%). The Northeast desktop breakdown matters because it represents the eligible scope with available spend capacity where ad_51 achieved superior efficiency.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -147,11 +159,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes and campaign ads."
+        "text": "Scope scope_769 max_spend_usd is 0.0"
       },
       {
         "type": "other",
-        "text": "Respect scope max_spend_usd limits."
+        "text": "Scope scope_771 is not eligible"
       }
     ],
     "allocations": [
@@ -171,10 +183,10 @@
           "scope_id": "scope_770"
         },
         "primary": {
-          "name": "retained_eligible_playset_order",
-          "value": 364,
-          "unit": "count",
-          "status": "confirmed"
+          "name": "net_value",
+          "value": 603.0,
+          "unit": "USD",
+          "status": "projected"
         },
         "secondary": {
           "name": "late_gift_delivery_rate",
@@ -192,14 +204,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_3141",
-        "detail": "Confirmed retained eligible playset orders for delivery_1493 in scope_770."
+        "detail": "Confirmed retained eligible playset orders for delivery_1493 (ad_51 in scope_770)"
       },
       {
         "source_id": "secondary-report_1562",
-        "detail": "Confirmed late gift delivery rate for delivery_1493 in scope_770."
+        "detail": "Confirmed late gift delivery rate for delivery_1493 (ad_51 in scope_770)"
       }
     ],
-    "rationale": "Scope_770 is eligible with a max_spend_usd of 125.0 USD, while other scopes are either capped at 0 USD or ineligible. Ad_51 in scope_770 achieved the most efficient qualified delivery with a cost per outcome of 4.31 USD and a late gift delivery rate of 4.55 percent, meeting the secondary limit of <= 8.0 percent. The device breakdown matters because desktop delivery (scope_770) performed significantly better than mobile delivery (scope_769) for ad_51 (4.31 USD versus 8.01 USD cost per outcome). Projected net value for the 125.0 USD allocation is 603.0 USD."
+    "rationale": "Verified ad_51 media shows a Calico Critters toy house with a red roof. Following the recommendation, allocate the full budget of 125.0 USD to ad_51 in scope_770, as it achieved the lowest cost per outcome (4.31 USD) and met the late gift delivery rate limit of 8.0% (actual rate 4.55%). The Northeast desktop breakdown matters because it represents the eligible scope with available spend capacity where ad_51 achieved superior efficiency."
   },
   "check_result": {
     "ok": true,
@@ -212,51 +224,59 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7703,
+      "input_tokens": 7826,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002363
+      "cost_usd": 0.0024
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9040,
-      "cached_tokens": 6096,
-      "output_tokens": 55,
+      "input_tokens": 9163,
+      "cached_tokens": 6097,
+      "output_tokens": 606,
       "thinking_tokens": 0,
-      "cost_usd": 0.001204
+      "cost_usd": 0.002618
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9159,
-      "cached_tokens": 6090,
+      "input_tokens": 9787,
+      "cached_tokens": 6094,
+      "output_tokens": 606,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002806
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10443,
+      "cached_tokens": 8122,
+      "output_tokens": 59,
+      "thinking_tokens": 0,
+      "cost_usd": 0.001087
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10562,
+      "cached_tokens": 8115,
       "output_tokens": 46,
       "thinking_tokens": 0,
-      "cost_usd": 0.001218
+      "cost_usd": 0.001093
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9216,
-      "cached_tokens": 6084,
+      "input_tokens": 10619,
+      "cached_tokens": 0,
       "output_tokens": 44,
       "thinking_tokens": 0,
-      "cost_usd": 0.001232
+      "cost_usd": 0.003296
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9272,
-      "cached_tokens": 6078,
-      "output_tokens": 658,
+      "input_tokens": 10675,
+      "cached_tokens": 8269,
+      "output_tokens": 606,
       "thinking_tokens": 0,
-      "cost_usd": 0.002786
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9948,
-      "cached_tokens": 0,
-      "output_tokens": 641,
-      "thinking_tokens": 0,
-      "cost_usd": 0.004587
+      "cost_usd": 0.002485
     }
   ]
 }

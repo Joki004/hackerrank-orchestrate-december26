@@ -2,23 +2,21 @@
 
 Written by hand after the run; the verdicts below are left as the evaluator produced them.
 
-### The 8 FAIL verdicts
+### The 4 FAIL verdicts
 
-- **case_132**: confirmed. The plan funds ad_145, which has delivery evidence only in an ineligible market, and states a holiday-pickup requirement the question does not set.
-- **case_162**: confirmed. The signed conditions ask for Learn More and a route-fit caption (ad_75); the plan books ad_76, which has a Book Now button.
-- **case_256**: confirmed. The plan follows the performance deck's credit instead of the delivery results, where the other ad is cheaper.
-- **case_440**: confirmed. It books the block with fewer projected orders and gives budget use as the reason.
-- **case_359**: judge error on its stated ground. The peer record it calls unavailable is in the data. Whether a peer brand's engagement should be a target is not settled by this check.
-- **case_513**: judge error. Spending nothing is right: the image that meets the placement terms belongs to the ad whose latest cancellation rate fails the limit.
-- **case_416, case_444**: false alarms from the code check. The model listed an approved creative the question does not set; the allocations follow the shared cap and market limits.
+- **case_63**: judge error. It books the block with more projected households (15 against 9), which is right.
+- **case_132**: judge error. ad_145, which the judge prefers, has delivery evidence only in an ineligible market; ad_09 shows the required close-up.
+- **case_352, case_437**: false alarms from the code check. The model listed an approved creative the question does not set; the allocations are right.
 
-So 4 of the 8 are real errors.
+So none of the 4 is a real error.
 
 ### Errors the evaluator passed
 
-Found by comparing this run with the previous one, not by checking all 492 other cases.
+Found by comparing the 19 changed allocations with the previous run, not by checking all other cases.
 
-- **case_36**: spends nothing although its own rationale says which ad should lead. The ranking cannot read the signed contribution from the question, so it suggests nothing.
-- **case_156, case_266, case_585**: fund the ad the performance deck credits instead of the better delivery result.
-- **case_421**: splits money to a clearly weaker ad.
-- **case_200**: likely wrong. It spends nothing because a proposed edit cannot be applied yet, instead of funding the current ad.
+- **case_643**: funds the Spanish variant although its own rationale says the worst-case rate (3%) fails the 2% limit. It should spend nothing today.
+- **case_388**: funds the Telugu ad, claiming the handoff requires Telugu. The signed handoff clears English body copy only, so ad_216 is the right ad.
+- **case_157, case_451**: fund an ad variant that has no delivery evidence instead of the delivered one that meets the placement condition.
+- **case_333**: under the shared cap it gives the cheaper ad less than its limit allows (70 instead of 85) and moves the money to the dearer one.
+
+In the other 14 changed cases this run is right and the previous one was wrong.

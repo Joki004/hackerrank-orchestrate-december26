@@ -79,26 +79,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "args": {
-              "denominator": 504,
-              "numerator": 24
-            },
-            "operation": "rate_pct"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_completed_eligible_trade_in_estimate\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.97,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Change CTA from Check trade-in value to Shop Now\",\n      \"reference\": \"Shop Now\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_454\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_variant_id\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery_dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_215 achieved a lower cost per outcome ($7.04 vs $9.51) and met the invalid estimate rate limit (5.97% <= 8.0%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_215 (current CTA)\",\n        \"ad_215 with 'Shop Now' CTA\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"cue\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"media_path\"\n      ],\n      \"decision_rule\": \"Switch if cost per completed eligible trade-in estimate decreases while keeping invalid estimate rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_909\",\n      \"detail\": \"The trade-in slot is cleared for the light silver device hero.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5265\",\n      \"detail\": \"Final attributed outcome for ad_215 showing 100 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2288\",\n      \"detail\": \"Invalid estimate rate for ad_215 is 5.97%.\"\n    },\n    {\n      \"source_id\": \"ab-test_454\",\n      \"detail\": \"Analyzed comparison between ad_214 and ad_215.\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_215 features the approved light silver device hero required by ad-limit_909 ('The trade-in slot is cleared for the light silver device hero'), whereas ad_214 features a dark device hero. ad_215 delivered 100 outcomes at $7.04 per outcome with an invalid estimate rate of 5.97%, meeting the limit of 8.0%. One verified trade-in estimate count is 100 for ad_215. A follow-up A/B test is proposed on ad_215 varying only the CTA.\"\n}\n"
           },
-          "result": "{\"result\": 4.76}"
-        },
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
-              "numerator": 32,
-              "denominator": 536
-            },
-            "operation": "rate_pct"
-          },
-          "result": "{\"result\": 5.97}"
+          "result": "{\"ok\": false, \"errors\": [\"The amounts match the recommendation: remove the sentence starting 'Departs from the recommendation because'\"], \"warnings\": []}"
         }
       ]
     },
@@ -108,7 +93,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The California trade-in placement needs one existing iPhone render matching the active inventory requirement: the trade-in slot is cleared for the light silver device hero (ad_215).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_estimate_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.97,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test a variation of the ad copy focusing on immediate model valuation while keeping the approved light silver device hero, audience, placement, offer, destination, and CTA fixed.\",\n      \"reference\": \"Check your current phone model and condition for an eligible trade-in estimate.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_454\",\n      \"arms\": [\n        \"ad_215 (arm_01)\",\n        \"ad_214 (arm_02)\"\n      ],\n      \"varied\": [\n        \"Device render finish (light silver device hero vs dark device hero)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"ad_215 (light silver device hero) achieved a lower cost per qualifying outcome ($7.04 vs $9.51) with 100 qualifying outcomes versus 74 for ad_214, and met the secondary invalid estimate rate limit (5.97% <= 8.0%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Rollout-ready variant (ad_215)\",\n        \"Copy variation test arm\"\n      ],\n      \"varied\": [\n        \"Ad copy line\"\n      ],\n      \"held_fixed\": [\n        \"Approved light silver device hero, audience, placement, offer, destination, and CTA\"\n      ],\n      \"decision_rule\": \"Adopt the copy variation if it decreases cost per qualifying outcome while maintaining an invalid estimate rate below 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_910\",\n      \"detail\": \"The trade-in slot is cleared for the light silver device hero (ad_215).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5265\",\n      \"detail\": \"ad_215 achieved 100 confirmed qualifying outcomes with a cost per outcome of $7.04.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2288\",\n      \"detail\": \"ad_215 achieved a confirmed invalid estimate rate of 5.97%.\"\n    },\n    {\n      \"source_id\": \"ab-test_454\",\n      \"detail\": \"Results of the completed A/B test between ad_215 and ad_214.\"\n    }\n  ],\n  \"rationale\": \"The California trade-in placement (scope_1299) has a budget of USD 155.0. Ad limits ad-limit_909 and ad-limit_910 specify that the trade-in slot is cleared for the light silver device hero. Checking media via describe_media confirms ad_215 displays white/silver smartphones matching the active inventory requirement, whereas ad_214 displays black smartphones. The past readout (ab-test_454) shows ad_215 achieved 100 confirmed qualifying outcomes with a cost per outcome of USD 7.04 and an invalid estimate rate of 5.97%, meeting the secondary limit of <= 8.0% (secondary-report_2288). Therefore, ad_215 is fully funded for USD 155.0 today. A follow-up A/B test on the rollout-ready creative (ad_215) is proposed keeping the approved light silver device hero, audience, placement, offer, destination, and CTA fixed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_completed_eligible_trade_in_estimate\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.97,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Change CTA from Check trade-in value to Shop Now\",\n      \"reference\": \"Shop Now\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_454\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_variant_id\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery_dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_215 achieved a lower cost per outcome ($7.04 vs $9.51) and met the invalid estimate rate limit (5.97% <= 8.0%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_215 (current CTA)\",\n        \"ad_215 with 'Shop Now' CTA\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"cue\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"media_path\"\n      ],\n      \"decision_rule\": \"Switch if cost per completed eligible trade-in estimate decreases while keeping invalid estimate rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_909\",\n      \"detail\": \"The trade-in slot is cleared for the light silver device hero.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5265\",\n      \"detail\": \"Final attributed outcome for ad_215 showing 100 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2288\",\n      \"detail\": \"Invalid estimate rate for ad_215 is 5.97%.\"\n    },\n    {\n      \"source_id\": \"ab-test_454\",\n      \"detail\": \"Analyzed comparison between ad_214 and ad_215.\"\n    }\n  ],\n  \"rationale\": \"Ad_215 features the approved light silver device hero required by ad-limit_909 ('The trade-in slot is cleared for the light silver device hero'), whereas ad_214 features a dark device hero. Ad_215 delivered 100 outcomes at $7.04 per outcome with an invalid estimate rate of 5.97%, meeting the limit of 8.0%. One verified trade-in estimate count is 100 for ad_215. A follow-up A/B test is proposed on ad_215 varying only the CTA.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -120,7 +105,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The California trade-in placement needs one existing iPhone render matching the active inventory requirement: the trade-in slot is cleared for the light silver device hero (ad_215).\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"invalid_estimate_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.97,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test a variation of the ad copy focusing on immediate model valuation while keeping the approved light silver device hero, audience, placement, offer, destination, and CTA fixed.\",\n      \"reference\": \"Check your current phone model and condition for an eligible trade-in estimate.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_454\",\n      \"arms\": [\n        \"ad_215 (arm_01)\",\n        \"ad_214 (arm_02)\"\n      ],\n      \"varied\": [\n        \"Device render finish (light silver device hero vs dark device hero)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"ad_215 (light silver device hero) achieved a lower cost per qualifying outcome ($7.04 vs $9.51) with 100 qualifying outcomes versus 74 for ad_214, and met the secondary invalid estimate rate limit (5.97% <= 8.0%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Rollout-ready variant (ad_215)\",\n        \"Copy variation test arm\"\n      ],\n      \"varied\": [\n        \"Ad copy line\"\n      ],\n      \"held_fixed\": [\n        \"Approved light silver device hero, audience, placement, offer, destination, and CTA\"\n      ],\n      \"decision_rule\": \"Adopt the copy variation if it decreases cost per qualifying outcome while maintaining an invalid estimate rate below 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_910\",\n      \"detail\": \"The trade-in slot is cleared for the light silver device hero (ad_215).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5265\",\n      \"detail\": \"ad_215 achieved 100 confirmed qualifying outcomes with a cost per outcome of $7.04.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2288\",\n      \"detail\": \"ad_215 achieved a confirmed invalid estimate rate of 5.97%.\"\n    },\n    {\n      \"source_id\": \"ab-test_454\",\n      \"detail\": \"Results of the completed A/B test between ad_215 and ad_214.\"\n    }\n  ],\n  \"rationale\": \"The California trade-in placement (scope_1299) has a budget of USD 155.0. Ad limits ad-limit_909 and ad-limit_910 specify that the trade-in slot is cleared for the light silver device hero. Checking media via describe_media confirms ad_215 displays white/silver smartphones matching the active inventory requirement, whereas ad_214 displays black smartphones. The past readout (ab-test_454) shows ad_215 achieved 100 confirmed qualifying outcomes with a cost per outcome of USD 7.04 and an invalid estimate rate of 5.97%, meeting the secondary limit of <= 8.0% (secondary-report_2288). Therefore, ad_215 is fully funded for USD 155.0 today. A follow-up A/B test on the rollout-ready creative (ad_215) is proposed keeping the approved light silver device hero, audience, placement, offer, destination, and CTA fixed.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"scope\": {\n        \"scope_id\": \"scope_1299\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_completed_eligible_trade_in_estimate\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.97,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_215\",\n      \"element\": \"cta\",\n      \"proposed_change\": \"Change CTA from Check trade-in value to Shop Now\",\n      \"reference\": \"Shop Now\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_454\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_variant_id\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery_dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_215 achieved a lower cost per outcome ($7.04 vs $9.51) and met the invalid estimate rate limit (5.97% <= 8.0%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_215 (current CTA)\",\n        \"ad_215 with 'Shop Now' CTA\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"cue\",\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"media_path\"\n      ],\n      \"decision_rule\": \"Switch if cost per completed eligible trade-in estimate decreases while keeping invalid estimate rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_909\",\n      \"detail\": \"The trade-in slot is cleared for the light silver device hero.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5265\",\n      \"detail\": \"Final attributed outcome for ad_215 showing 100 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2288\",\n      \"detail\": \"Invalid estimate rate for ad_215 is 5.97%.\"\n    },\n    {\n      \"source_id\": \"ab-test_454\",\n      \"detail\": \"Analyzed comparison between ad_214 and ad_215.\"\n    }\n  ],\n  \"rationale\": \"Ad_215 features the approved light silver device hero required by ad-limit_909 ('The trade-in slot is cleared for the light silver device hero'), whereas ad_214 features a dark device hero. Ad_215 delivered 100 outcomes at $7.04 per outcome with an invalid estimate rate of 5.97%, meeting the limit of 8.0%. One verified trade-in estimate count is 100 for ad_215. A follow-up A/B test is proposed on ad_215 varying only the CTA.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -131,13 +116,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "The California trade-in placement needs one existing iPhone render matching the active inventory requirement: the trade-in slot is cleared for the light silver device hero (ad_215)."
-      },
-      {
-        "type": "audit_floor",
-        "metric": "invalid_estimate_rate",
-        "operator": "<=",
-        "value": 8.0
+        "text": "The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy."
       }
     ],
     "allocations": [
@@ -157,7 +136,7 @@
           "scope_id": "scope_1299"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_completed_eligible_trade_in_estimate",
           "value": 7.04,
           "unit": "USD",
           "status": "confirmed"
@@ -176,9 +155,9 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_215",
-        "element": "ad_copy",
-        "proposed_change": "Test a variation of the ad copy focusing on immediate model valuation while keeping the approved light silver device hero, audience, placement, offer, destination, and CTA fixed.",
-        "reference": "Check your current phone model and condition for an eligible trade-in estimate."
+        "element": "cta",
+        "proposed_change": "Change CTA from Check trade-in value to Shop Now",
+        "reference": "Shop Now"
       }
     ],
     "comparisons": [
@@ -186,52 +165,62 @@
         "status": "analyzed",
         "comparison_id": "ab-test_454",
         "arms": [
-          "ad_215 (arm_01)",
-          "ad_214 (arm_02)"
+          "arm_01",
+          "arm_02"
         ],
         "varied": [
-          "Device render finish (light silver device hero vs dark device hero)"
+          "ad_variant_id",
+          "media_path"
         ],
         "held_fixed": [
-          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+          "audience",
+          "placement",
+          "delivery_dates",
+          "offer",
+          "destination"
         ],
-        "finding": "ad_215 (light silver device hero) achieved a lower cost per qualifying outcome ($7.04 vs $9.51) with 100 qualifying outcomes versus 74 for ad_214, and met the secondary invalid estimate rate limit (5.97% <= 8.0%)."
+        "finding": "ad_215 achieved a lower cost per outcome ($7.04 vs $9.51) and met the invalid estimate rate limit (5.97% <= 8.0%)."
       },
       {
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Rollout-ready variant (ad_215)",
-          "Copy variation test arm"
+          "ad_215 (current CTA)",
+          "ad_215 with 'Shop Now' CTA"
         ],
         "varied": [
-          "Ad copy line"
+          "cta"
         ],
         "held_fixed": [
-          "Approved light silver device hero, audience, placement, offer, destination, and CTA"
+          "cue",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "media_path"
         ],
-        "decision_rule": "Adopt the copy variation if it decreases cost per qualifying outcome while maintaining an invalid estimate rate below 8.0%."
+        "decision_rule": "Switch if cost per completed eligible trade-in estimate decreases while keeping invalid estimate rate <= 8.0%."
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_910",
-        "detail": "The trade-in slot is cleared for the light silver device hero (ad_215)."
+        "source_id": "ad-limit_909",
+        "detail": "The trade-in slot is cleared for the light silver device hero."
       },
       {
         "source_id": "outcome-report_5265",
-        "detail": "ad_215 achieved 100 confirmed qualifying outcomes with a cost per outcome of $7.04."
+        "detail": "Final attributed outcome for ad_215 showing 100 qualifying outcomes."
       },
       {
         "source_id": "secondary-report_2288",
-        "detail": "ad_215 achieved a confirmed invalid estimate rate of 5.97%."
+        "detail": "Invalid estimate rate for ad_215 is 5.97%."
       },
       {
         "source_id": "ab-test_454",
-        "detail": "Results of the completed A/B test between ad_215 and ad_214."
+        "detail": "Analyzed comparison between ad_214 and ad_215."
       }
     ],
-    "rationale": "The California trade-in placement (scope_1299) has a budget of USD 155.0. Ad limits ad-limit_909 and ad-limit_910 specify that the trade-in slot is cleared for the light silver device hero. Checking media via describe_media confirms ad_215 displays white/silver smartphones matching the active inventory requirement, whereas ad_214 displays black smartphones. The past readout (ab-test_454) shows ad_215 achieved 100 confirmed qualifying outcomes with a cost per outcome of USD 7.04 and an invalid estimate rate of 5.97%, meeting the secondary limit of <= 8.0% (secondary-report_2288). Therefore, ad_215 is fully funded for USD 155.0 today. A follow-up A/B test on the rollout-ready creative (ad_215) is proposed keeping the approved light silver device hero, audience, placement, offer, destination, and CTA fixed."
+    "rationale": "Ad_215 features the approved light silver device hero required by ad-limit_909 ('The trade-in slot is cleared for the light silver device hero'), whereas ad_214 features a dark device hero. Ad_215 delivered 100 outcomes at $7.04 per outcome with an invalid estimate rate of 5.97%, meeting the limit of 8.0%. One verified trade-in estimate count is 100 for ad_215. A follow-up A/B test is proposed on ad_215 varying only the CTA."
   },
   "check_result": {
     "ok": true,
@@ -244,35 +233,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7296,
+      "input_tokens": 7419,
       "cached_tokens": 0,
       "output_tokens": 70,
       "thinking_tokens": 0,
-      "cost_usd": 0.002364
+      "cost_usd": 0.002401
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8799,
-      "cached_tokens": 6084,
-      "output_tokens": 58,
+      "input_tokens": 8922,
+      "cached_tokens": 6085,
+      "output_tokens": 1075,
       "thinking_tokens": 0,
-      "cost_usd": 0.001142
+      "cost_usd": 0.003721
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8881,
-      "cached_tokens": 6072,
-      "output_tokens": 1288,
+      "input_tokens": 10035,
+      "cached_tokens": 6085,
+      "output_tokens": 1069,
       "thinking_tokens": 0,
-      "cost_usd": 0.004245
+      "cost_usd": 0.00404
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10187,
-      "cached_tokens": 8101,
-      "output_tokens": 1288,
+      "input_tokens": 11122,
+      "cached_tokens": 8114,
+      "output_tokens": 1069,
       "thinking_tokens": 0,
-      "cost_usd": 0.004089
+      "cost_usd": 0.003818
     }
   ]
 }

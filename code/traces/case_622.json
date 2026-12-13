@@ -48,7 +48,12 @@
             "ad_id": "ad_97"
           },
           "result": "{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"lifestyle\", \"composition\": \"The image features two models in a vintage-themed room. On the left, a woman stands near a wooden table holding a boombox. On the right, a man wearing Puma gear sits on a speaker. A Puma logo is in the top-left corner, and a cart is in the background on the right.\", \"on_screen_text\": [], \"people\": [{\"description\": \"A woman wearing a dark top, a red plaid skirt, and red shoes, standing near the back wall.\"}, {\"description\": \"A man wearing a dark patterned jacket and trousers with orange stripes, an orange shirt, a dark baseball cap, and red-and-yellow sneakers, sitting on a red speaker.\"}], \"product\": \"Puma clothing and footwear\", \"background\": \"A vintage room with beige walls, a wooden table, a boombox, framed posters, and a metal cart with a fan on top.\", \"dominant_colours\": [\"brown\", \"red\", \"beige\", \"blue\"], \"cta\": null}}"
-        },
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
         {
           "tool": "describe_media",
           "args": {
@@ -59,36 +64,12 @@
       ]
     },
     {
-      "round": 2,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Availability is local and cannot be transferred.\"},\n    {\"type\": \"audit_floor\", \"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1070\"}, \"allocation_usd\": 130.0},\n    {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_1071\"}, \"allocation_usd\": 0.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\"scope_id\": \"scope_1070\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 5.21, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_4089\", \"detail\": \"Confirmed fulfilled first app orders for ad_97 in scope_1070\"},\n    {\"source_id\": \"secondary-report_2014\", \"detail\": \"Confirmed seven day uninstall rate for ad_97 in scope_1070\"},\n    {\"source_id\": \"ad-limit_476\", \"detail\": \"Ad limit and update for ad_97 in scope_1070\"},\n    {\"source_id\": \"ad-limit_478\", \"detail\": \"Ad limit for ad_98 in scope_1071\"}\n  ],\n  \"rationale\": \"We fund scope_1070 with ad_97 up to its limit of USD 130.0, matching the recommendation. Scope_1071 (Texas) is not allocated budget because the available budget of USD 130.0 is fully absorbed by scope_1070 and availability is local and cannot be transferred. Ad_97 has a cost per outcome of USD 5.21 and a 7-day uninstall rate of 6.12%, which meets the <= 10.0% limit.\"\n}"
-          },
-          "result": "{\"ok\": false, \"errors\": [\"Allocation must be a positive number: {'ad_variant_id': 'ad_98', 'scope': {'scope_id': 'scope_1071'}, 'allocation_usd': 0.0}\", \"ad_98 in scope_1071: add a decision_metrics entry with secondary value 6.45, meets_limit true\"], \"warnings\": []}"
-        }
-      ]
-    },
-    {
       "round": 3,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Availability is local and cannot be transferred.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1070\"}, \"allocation_usd\": 130.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\"scope_id\": \"scope_1070\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 5.21, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\"scope_id\": \"scope_1071\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 7.3, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_4089\", \"detail\": \"Confirmed fulfilled first app orders for ad_97 in scope_1070\"},\n    {\"source_id\": \"secondary-report_2014\", \"detail\": \"Confirmed seven day uninstall rate for ad_97 in scope_1070\"},\n    {\"source_id\": \"ad-limit_476\", \"detail\": \"Ad limit and update for ad_97 in scope_1070\"},\n    {\"source_id\": \"outcome-report_4091\", \"detail\": \"Confirmed fulfilled first app orders for ad_98 in scope_1071\"},\n    {\"source_id\": \"secondary-report_2015\", \"detail\": \"Confirmed seven day uninstall rate for ad_98 in scope_1071\"},\n    {\"source_id\": \"ad-limit_478\", \"detail\": \"Ad limit for ad_98 in scope_1071\"}\n  ],\n  \"rationale\": \"We fund scope_1070 with ad_97 up to its limit of USD 130.0, matching the recommendation. Scope_1071 is not allocated budget because total campaign budget is USD 130.0, which is fully allocated to scope_1070. Ad_97 has a cost per outcome of USD 5.21 and a 7-day uninstall rate of 6.12% (passing the <= 10.0% limit). Ad_98 has a cost per outcome of USD 7.30 and a 7-day uninstall rate of 6.45% (passing the <= 10.0% limit).\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Availability is local and cannot be transferred.\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1070\"}, \"allocation_usd\": 130.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\"scope_id\": \"scope_1070\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 5.21, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\"scope_id\": \"scope_1071\"},\n      \"primary\": {\"name\": \"cost_per_fulfilled_first_app_order\", \"value\": 7.3, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"outcome-report_4089\", \"detail\": \"Confirmed fulfilled first app orders for ad_97 in scope_1070\"},\n    {\"source_id\": \"secondary-report_2014\", \"detail\": \"Confirmed seven day uninstall rate for ad_97 in scope_1070\"},\n    {\"source_id\": \"ad-limit_476\", \"detail\": \"Ad limit and update for ad_97 in scope_1070\"},\n    {\"source_id\": \"outcome-report_4091\", \"detail\": \"Confirmed fulfilled first app orders for ad_98 in scope_1071\"},\n    {\"source_id\": \"secondary-report_2015\", \"detail\": \"Confirmed seven day uninstall rate for ad_98 in scope_1071\"},\n    {\"source_id\": \"ad-limit_478\", \"detail\": \"Ad limit for ad_98 in scope_1071\"}\n  ],\n  \"rationale\": \"We fund scope_1070 with ad_97 up to its limit of USD 130.0, matching the recommendation. Scope_1071 is not allocated budget because total campaign budget is USD 130.0, which is fully allocated to scope_1070. Ad_97 has a cost per outcome of USD 5.21 and a 7-day uninstall rate of 6.12% (passing the <= 10.0% limit). Ad_98 has a cost per outcome of USD 7.30 and a 7-day uninstall rate of 6.45% (passing the <= 10.0% limit).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Target mobile shoppers in Colorado and Texas who have yet to place an order through the app.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_97\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_98\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1070\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1070\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_fulfilled_first_app_order\",\n        \"value\": 5.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4089\",\n      \"detail\": \"Confirmed fulfilled first app orders for scope_1070 (ad_97).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2014\",\n      \"detail\": \"Confirmed seven day uninstall rate of 6.12% for delivery_1945 (ad_97), meeting the limit of <= 10.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_476\",\n      \"detail\": \"Updated operations approval for ad_97 in scope_1070 with max_spend_usd of 130.0.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_97 in scope_1070 with 130.0 USD, following the recommendation, as it meets all criteria with a cost per outcome of 5.21 USD and a 7-day uninstall rate of 6.12% (passing the <=10.0% secondary limit). We verified via describe_media that ad_97 depicts Puma clothing and footwear in a vintage room lifestyle setting. Scope_1071 (ad_98) is not funded because the total campaign budget is 130.0 USD and scope_1070 fully exhausts it.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -99,7 +80,21 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Availability is local and cannot be transferred."
+        "text": "Target mobile shoppers in Colorado and Texas who have yet to place an order through the app."
+      },
+      {
+        "type": "audit_floor",
+        "metric": "seven_day_uninstall_rate",
+        "operator": "<=",
+        "value": 10.0
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_97"
+      },
+      {
+        "type": "approved_creative",
+        "ad_id": "ad_98"
       }
     ],
     "allocations": [
@@ -133,27 +128,6 @@
           "limit": 10.0,
           "meets_limit": true
         }
-      },
-      {
-        "ad_variant_id": "ad_98",
-        "scope": {
-          "scope_id": "scope_1071"
-        },
-        "primary": {
-          "name": "cost_per_fulfilled_first_app_order",
-          "value": 7.3,
-          "unit": "USD",
-          "status": "confirmed"
-        },
-        "secondary": {
-          "name": "seven_day_uninstall_rate",
-          "value": 6.45,
-          "unit": "percent",
-          "status": "confirmed",
-          "operator": "<=",
-          "limit": 10.0,
-          "meets_limit": true
-        }
       }
     ],
     "creative_recommendations": [],
@@ -161,30 +135,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_4089",
-        "detail": "Confirmed fulfilled first app orders for ad_97 in scope_1070"
+        "detail": "Confirmed fulfilled first app orders for scope_1070 (ad_97)."
       },
       {
         "source_id": "secondary-report_2014",
-        "detail": "Confirmed seven day uninstall rate for ad_97 in scope_1070"
+        "detail": "Confirmed seven day uninstall rate of 6.12% for delivery_1945 (ad_97), meeting the limit of <= 10.0%."
       },
       {
         "source_id": "ad-limit_476",
-        "detail": "Ad limit and update for ad_97 in scope_1070"
-      },
-      {
-        "source_id": "outcome-report_4091",
-        "detail": "Confirmed fulfilled first app orders for ad_98 in scope_1071"
-      },
-      {
-        "source_id": "secondary-report_2015",
-        "detail": "Confirmed seven day uninstall rate for ad_98 in scope_1071"
-      },
-      {
-        "source_id": "ad-limit_478",
-        "detail": "Ad limit for ad_98 in scope_1071"
+        "detail": "Updated operations approval for ad_97 in scope_1070 with max_spend_usd of 130.0."
       }
     ],
-    "rationale": "We fund scope_1070 with ad_97 up to its limit of USD 130.0, matching the recommendation. Scope_1071 is not allocated budget because total campaign budget is USD 130.0, which is fully allocated to scope_1070. Ad_97 has a cost per outcome of USD 5.21 and a 7-day uninstall rate of 6.12% (passing the <= 10.0% limit). Ad_98 has a cost per outcome of USD 7.30 and a 7-day uninstall rate of 6.45% (passing the <= 10.0% limit)."
+    "rationale": "We fund ad_97 in scope_1070 with 130.0 USD, following the recommendation, as it meets all criteria with a cost per outcome of 5.21 USD and a 7-day uninstall rate of 6.12% (passing the <=10.0% secondary limit). We verified via describe_media that ad_97 depicts Puma clothing and footwear in a vintage room lifestyle setting. Scope_1071 (ad_98) is not funded because the total campaign budget is 130.0 USD and scope_1070 fully exhausts it."
   },
   "check_result": {
     "ok": true,
@@ -197,35 +159,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 5954,
-      "cached_tokens": 2027,
-      "output_tokens": 42,
+      "input_tokens": 6077,
+      "cached_tokens": 0,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001344
+      "cost_usd": 0.001876
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6476,
-      "cached_tokens": 4047,
-      "output_tokens": 646,
+      "input_tokens": 6383,
+      "cached_tokens": 4051,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002465
+      "cost_usd": 0.000874
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7222,
+      "input_tokens": 6601,
       "cached_tokens": 4046,
-      "output_tokens": 821,
+      "output_tokens": 777,
       "thinking_tokens": 0,
-      "cost_usd": 0.003127
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8061,
-      "cached_tokens": 4046,
-      "output_tokens": 821,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003378
+      "cost_usd": 0.00283
     }
   ]
 }

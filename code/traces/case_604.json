@@ -59,9 +59,33 @@
       "round": 2,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_72"
+          },
+          "result": "{\"media_path\": \"media/amul/parbhani-parlour-1705825387657865.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"framing\": \"product-only\", \"composition\": \"A centered photograph of an Amul parlour kiosk set against a light blue background with clouds, overlaid with text at the top and bottom, featuring a location pin icon above the address.\", \"on_screen_text\": [{\"text\": \"ALL OF AMUL. ALL IN ONE PLACE.\", \"position\": \"top\", \"from_top_pct\": 77}, {\"text\": \"Amul\", \"position\": \"middle\", \"from_top_pct\": 266}, {\"text\": \"Amul Milk\", \"position\": \"middle\", \"from_top_pct\": 386}, {\"text\": \"Amul Milk\", \"position\": \"middle\", \"from_top_pct\": 386}, {\"text\": \"AMUL PARLOUR NOW OPEN AT\", \"position\": \"bottom\", \"from_top_pct\": 772}, {\"text\": \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\", \"position\": \"bottom\", \"from_top_pct\": 825}], \"people\": [{\"description\": \"Two male store workers wearing red polo shirts and caps, standing inside the Amul parlour.\"}], \"product\": \"Amul Parlour franchise store offering Amul dairy and food products\", \"background\": \"Solid light blue sky background with two white clouds at the top, a red and white Amul kiosk structure in the center, and a white curved wave section at the bottom with a red polka-dot pattern.\", \"dominant_colours\": [\"red\", \"blue\", \"white\"], \"cta\": null}}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Eligible scope only (Parbhani or Nashik)\"},\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by store receipt\"},\n    {\"type\": \"other\", \"text\": \"Scope 645 is not eligible\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.93,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2725\",\n      \"detail\": \"Confirmed verified eligible in-store purchases for scope_644 (ad_71)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1365\",\n      \"detail\": \"Confirmed invalid campaign code rate for scope_644 (ad_71)\"\n    }\n  ],\n  \"rationale\": \"The question asks why parlour directions taps and the final result disagree and where the next $150 should go. Parlour directions taps measure user interest (intent to visit), whereas the final result measures verified eligible in-store purchases confirmed via store receipts and campaign codes; conversion rates from taps to purchases differ across locations (e.g. Nashik scope_644 yields 42 purchases from 225 taps, whereas Parbhani scope_643 yields 30 purchases from 200 taps). Following the recommendation, the next $150 should go to scope_644 (Nashik) using ad_71, which has a lower cost per outcome ($3.93 vs $5.51) and meets the secondary limit for invalid campaign code rate (6.67% <= 10.0%). Media for ad_71 shows an Amul ice-cream parlour storefront with Nashik branding.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.93,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2724\",\n      \"detail\": \"Parlour directions taps count for delivery_1296\"\n    },\n    {\n      \"source_id\": \"outcome-report_2725\",\n      \"detail\": \"Verified eligible in-store purchases count for delivery_1296\"\n    },\n    {\n      \"source_id\": \"secondary-report_1365\",\n      \"detail\": \"Invalid campaign code rate for delivery_1296\"\n    }\n  ],\n  \"rationale\": \"The client asks why parlour directions taps and the final result disagree. The difference between parlour directions taps (e.g., 225 taps in scope_644) and final verified in-store purchases (42 purchases) is explained by user drop-off between clicking/tapping for directions and actually visiting the parlour, as well as exclusions such as repeat campaign codes, wrong parlours, or missing eligible receipts as defined in the outcome measurement definition. Following the recommendation, the next $150 should go to ad_71 in scope_644 (Nashik), which achieved the best confirmed cost per outcome of $3.93 and an invalid campaign code rate of 6.67%, satisfying the secondary limit of <= 10.0%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Eligible scope only (Parbhani or Nashik)\"},\n    {\"type\": \"other\", \"text\": \"Count one eligible paid parlour purchase per campaign code, verified by store receipt\"},\n    {\"type\": \"other\", \"text\": \"Scope 645 is not eligible\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.93,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2725\",\n      \"detail\": \"Confirmed verified eligible in-store purchases for scope_644 (ad_71)\"\n    },\n    {\n      \"source_id\": \"secondary-report_1365\",\n      \"detail\": \"Confirmed invalid campaign code rate for scope_644 (ad_71)\"\n    }\n  ],\n  \"rationale\": \"The question asks why parlour directions taps and the final result disagree and where the next $150 should go. Parlour directions taps measure intermediate user intent (clicks/taps for directions), whereas the final result measures verified eligible in-store purchases confirmed via store receipts and unique campaign codes (excluding repeat codes, wrong parlours, or missing receipts). The next $150 should go to scope_644 (Nashik) using ad_71, which achieves a lower cost per verified outcome ($3.93) than scope_643 ($5.51) and meets the secondary limit for invalid campaign code rate (6.67% <= 10.0%). Media description for ad_71 was verified as showing an Amul ice-cream parlour storefront with Nashik branding.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -72,7 +96,15 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+        "text": "Eligible scope only (Parbhani or Nashik)"
+      },
+      {
+        "type": "other",
+        "text": "Count one eligible paid parlour purchase per campaign code, verified by store receipt"
+      },
+      {
+        "type": "other",
+        "text": "Scope 645 is not eligible"
       }
     ],
     "allocations": [
@@ -112,19 +144,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_2724",
-        "detail": "Parlour directions taps count for delivery_1296"
-      },
-      {
         "source_id": "outcome-report_2725",
-        "detail": "Verified eligible in-store purchases count for delivery_1296"
+        "detail": "Confirmed verified eligible in-store purchases for scope_644 (ad_71)"
       },
       {
         "source_id": "secondary-report_1365",
-        "detail": "Invalid campaign code rate for delivery_1296"
+        "detail": "Confirmed invalid campaign code rate for scope_644 (ad_71)"
       }
     ],
-    "rationale": "The client asks why parlour directions taps and the final result disagree. The difference between parlour directions taps (e.g., 225 taps in scope_644) and final verified in-store purchases (42 purchases) is explained by user drop-off between clicking/tapping for directions and actually visiting the parlour, as well as exclusions such as repeat campaign codes, wrong parlours, or missing eligible receipts as defined in the outcome measurement definition. Following the recommendation, the next $150 should go to ad_71 in scope_644 (Nashik), which achieved the best confirmed cost per outcome of $3.93 and an invalid campaign code rate of 6.67%, satisfying the secondary limit of <= 10.0%."
+    "rationale": "The question asks why parlour directions taps and the final result disagree and where the next $150 should go. Parlour directions taps measure intermediate user intent (clicks/taps for directions), whereas the final result measures verified eligible in-store purchases confirmed via store receipts and unique campaign codes (excluding repeat codes, wrong parlours, or missing receipts). The next $150 should go to scope_644 (Nashik) using ad_71, which achieves a lower cost per verified outcome ($3.93) than scope_643 ($5.51) and meets the secondary limit for invalid campaign code rate (6.67% <= 10.0%). Media description for ad_71 was verified as showing an Amul ice-cream parlour storefront with Nashik branding."
   },
   "check_result": {
     "ok": true,
@@ -137,19 +165,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6425,
+      "input_tokens": 6548,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.00198
+      "cost_usd": 0.002017
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6894,
-      "cached_tokens": 4054,
-      "output_tokens": 647,
+      "input_tokens": 7017,
+      "cached_tokens": 4055,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002591
+      "cost_usd": 0.001063
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7450,
+      "cached_tokens": 4052,
+      "output_tokens": 689,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002863
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8157,
+      "cached_tokens": 0,
+      "output_tokens": 659,
+      "thinking_tokens": 0,
+      "cost_usd": 0.004095
     }
   ]
 }

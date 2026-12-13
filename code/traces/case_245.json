@@ -50,14 +50,26 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "project_outcomes",
             "args": {
+              "hist_spend": 661.25,
               "budget": 150,
-              "hist_outcomes": 90,
-              "hist_spend": 661.25
-            },
-            "operation": "project_outcomes"
+              "hist_outcomes": 90
+            }
           },
           "result": "{\"result\": 20}"
+        },
+        {
+          "tool": "calculate",
+          "args": {
+            "operation": "project_outcomes",
+            "args": {
+              "hist_spend": 661.25,
+              "hist_outcomes": 110,
+              "budget": 150
+            }
+          },
+          "result": "{\"result\": 24}"
         }
       ]
     },
@@ -67,46 +79,24 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "net_value",
             "args": {
-              "budget": 150,
-              "hist_outcomes": 110,
-              "hist_spend": 661.25
-            },
-            "operation": "project_outcomes"
+              "incentive": 0.75,
+              "value_per_outcome": 10.5,
+              "spend": 150,
+              "outcomes": 20
+            }
           },
-          "result": "{\"result\": 24}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
+          "result": "{\"result\": 45.0}"
+        },
         {
           "tool": "calculate",
           "args": {
             "args": {
               "spend": 150,
-              "incentive": 0.75,
-              "value_per_outcome": 10.5,
-              "outcomes": 20
-            },
-            "operation": "net_value"
-          },
-          "result": "{\"result\": 45.0}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "calculate",
-          "args": {
-            "args": {
               "value_per_outcome": 7.4,
-              "incentive": 0.75,
               "outcomes": 24,
-              "spend": 150
+              "incentive": 0.75
             },
             "operation": "net_value"
           },
@@ -115,12 +105,24 @@
       ]
     },
     {
-      "round": 5,
+      "round": 3,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_33\", \"ad_34\"], \"max_usd\": 150.0},\n    {\"type\": \"audit_floor\", \"metric\": \"eligible_case_return_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_449\"}, \"allocation_usd\": 150.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\"scope_id\": \"scope_449\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 45.0, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_743\", \"detail\": \"Contribution is $10.50 per qualifying order for ad_33.\"},\n    {\"source_id\": \"ad-limit_745\", \"detail\": \"Contribution is $7.40 per qualifying order for ad_34.\"},\n    {\"source_id\": \"secondary-report_1066\", \"detail\": \"Settled historical secondary rate for ad_33 is 7.63%.\"},\n    {\"source_id\": \"secondary-report_1067\", \"detail\": \"Settled historical secondary rate for ad_34 is 7.25%.\"}\n  ],\n  \"rationale\": \"Ad 33 yields a net value of $45.00 ($10.50 contribution per qualifying order minus $0.75 incentive = $9.75 net per order * 20 projected outcomes = $195.00 total contribution - $150.00 reservation price), whereas Ad 34 yields a net value of $9.60 ($7.40 contribution minus $0.75 incentive = $6.65 net per order * 24 projected outcomes = $159.60 total contribution - $150.00 reservation price). Both ads meet the secondary limit of <= 10.0% return rate (Ad 33 at 7.63%, Ad 34 at 7.25%). Following the recommendation, Ad 33 is funded with the full $150.00 reservation price as it delivers higher positive net value.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 4,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"eligible_case_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    },\n    {\n      \"type\": \"single_block\"\n    },\n    {\n      \"type\": \"full_budget_alternatives\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_449\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 45.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_743\",\n      \"detail\": \"Ad ad_33 finance terms: contribution is $10.50 per qualifying order before incentive for the full $150 booking.\"\n    },\n    {\n      \"source_id\": \"ad-limit_745\",\n      \"detail\": \"Ad ad_34 finance terms: contribution is $7.40 per qualifying order before incentive for the full $150 booking.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2052\",\n      \"detail\": \"Ad ad_33 historical outcomes (90 kept orders) in scope scope_449.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2051\",\n      \"detail\": \"Ad ad_34 historical outcomes (110 kept orders) in scope scope_449.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1066\",\n      \"detail\": \"Ad ad_33 historical secondary return rate (7.63%) in scope scope_449.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1067\",\n      \"detail\": \"Ad ad_34 historical secondary return rate (7.25%) in scope scope_449.\"\n    }\n  ],\n  \"rationale\": \"We evaluate the two full-budget alternative reservations in scope scope_449 (Mumbai). For ad_33, historical spend is $661.25 with 90 outcomes, yielding 20 projected outcomes for $150 ($150 * 90 / 661.25 = 20.41, rounded down to 20). Net value for ad_33 is $45.00 using a contribution of $10.50 per order minus the $0.75 incentive ($9.75 per order * 20 = $195.00 total contribution minus $150 spend). For ad_34, historical spend is $661.25 with 110 outcomes, yielding 24 projected outcomes for $150 ($150 * 110 / 661.25 = 24.95, rounded down to 24). Net value for ad_34 is $9.60 using a contribution of $7.40 per order minus the $0.75 incentive ($6.65 per order * 24 = $159.60 total contribution minus $150 spend). Both ads meet the secondary return rate limit of <= 10.0% (ad_33 at 7.63%, ad_34 at 7.25%). Ad_33 offers higher net value ($45.00 vs $9.60) and is selected per the recommendation.\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"single_block\"},\n    {\"type\": \"full_budget_alternatives\"},\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_33\", \"ad_34\"], \"max_usd\": 150.0},\n    {\"type\": \"audit_floor\", \"metric\": \"eligible_case_return_rate\", \"operator\": \"<=\", \"value\": 10.0}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_449\"}, \"allocation_usd\": 150.0}\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\"scope_id\": \"scope_449\"},\n      \"primary\": {\"name\": \"net_value\", \"value\": 45.0, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"ad-limit_743\", \"detail\": \"Contribution is $10.50 per qualifying order for ad_33.\"},\n    {\"source_id\": \"ad-limit_745\", \"detail\": \"Contribution is $7.40 per qualifying order for ad_34.\"},\n    {\"source_id\": \"secondary-report_1066\", \"detail\": \"Settled historical secondary rate for ad_33 is 7.63%.\"},\n    {\"source_id\": \"secondary-report_1067\", \"detail\": \"Settled historical secondary rate for ad_34 is 7.25%.\"}\n  ],\n  \"rationale\": \"Ad 33 yields a net value of $45.00 ($10.50 contribution per qualifying order minus $0.75 incentive = $9.75 net per order * 20 projected outcomes = $195.00 total contribution - $150.00 reservation price), whereas Ad 34 yields a net value of $9.60 ($7.40 contribution minus $0.75 incentive = $6.65 net per order * 24 projected outcomes = $159.60 total contribution - $150.00 reservation price). Both ads meet the secondary limit of <= 10.0% return rate (Ad 33 at 7.63%, Ad 34 at 7.25%). Following the recommendation, Ad 33 is funded with the full $150.00 reservation price as it delivers higher positive net value.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -130,24 +132,24 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "other",
-        "text": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders."
+        "type": "single_block"
       },
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "full_budget_alternatives"
+      },
+      {
+        "type": "shared_cap",
+        "ads": [
+          "ad_33",
+          "ad_34"
+        ],
+        "max_usd": 150.0
       },
       {
         "type": "audit_floor",
         "metric": "eligible_case_return_rate",
         "operator": "<=",
         "value": 10.0
-      },
-      {
-        "type": "single_block"
-      },
-      {
-        "type": "full_budget_alternatives"
       }
     ],
     "allocations": [
@@ -188,30 +190,22 @@
     "evidence_refs": [
       {
         "source_id": "ad-limit_743",
-        "detail": "Ad ad_33 finance terms: contribution is $10.50 per qualifying order before incentive for the full $150 booking."
+        "detail": "Contribution is $10.50 per qualifying order for ad_33."
       },
       {
         "source_id": "ad-limit_745",
-        "detail": "Ad ad_34 finance terms: contribution is $7.40 per qualifying order before incentive for the full $150 booking."
-      },
-      {
-        "source_id": "outcome-report_2052",
-        "detail": "Ad ad_33 historical outcomes (90 kept orders) in scope scope_449."
-      },
-      {
-        "source_id": "outcome-report_2051",
-        "detail": "Ad ad_34 historical outcomes (110 kept orders) in scope scope_449."
+        "detail": "Contribution is $7.40 per qualifying order for ad_34."
       },
       {
         "source_id": "secondary-report_1066",
-        "detail": "Ad ad_33 historical secondary return rate (7.63%) in scope scope_449."
+        "detail": "Settled historical secondary rate for ad_33 is 7.63%."
       },
       {
         "source_id": "secondary-report_1067",
-        "detail": "Ad ad_34 historical secondary return rate (7.25%) in scope scope_449."
+        "detail": "Settled historical secondary rate for ad_34 is 7.25%."
       }
     ],
-    "rationale": "We evaluate the two full-budget alternative reservations in scope scope_449 (Mumbai). For ad_33, historical spend is $661.25 with 90 outcomes, yielding 20 projected outcomes for $150 ($150 * 90 / 661.25 = 20.41, rounded down to 20). Net value for ad_33 is $45.00 using a contribution of $10.50 per order minus the $0.75 incentive ($9.75 per order * 20 = $195.00 total contribution minus $150 spend). For ad_34, historical spend is $661.25 with 110 outcomes, yielding 24 projected outcomes for $150 ($150 * 110 / 661.25 = 24.95, rounded down to 24). Net value for ad_34 is $9.60 using a contribution of $7.40 per order minus the $0.75 incentive ($6.65 per order * 24 = $159.60 total contribution minus $150 spend). Both ads meet the secondary return rate limit of <= 10.0% (ad_33 at 7.63%, ad_34 at 7.25%). Ad_33 offers higher net value ($45.00 vs $9.60) and is selected per the recommendation."
+    "rationale": "Ad 33 yields a net value of $45.00 ($10.50 contribution per qualifying order minus $0.75 incentive = $9.75 net per order * 20 projected outcomes = $195.00 total contribution - $150.00 reservation price), whereas Ad 34 yields a net value of $9.60 ($7.40 contribution minus $0.75 incentive = $6.65 net per order * 24 projected outcomes = $159.60 total contribution - $150.00 reservation price). Both ads meet the secondary limit of <= 10.0% return rate (Ad 33 at 7.63%, Ad 34 at 7.25%). Following the recommendation, Ad 33 is funded with the full $150.00 reservation price as it delivers higher positive net value."
   },
   "check_result": {
     "ok": true,
@@ -224,43 +218,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7559,
+      "input_tokens": 7682,
       "cached_tokens": 0,
-      "output_tokens": 44,
+      "output_tokens": 89,
       "thinking_tokens": 0,
-      "cost_usd": 0.002378
+      "cost_usd": 0.002527
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7614,
-      "cached_tokens": 4058,
-      "output_tokens": 45,
+      "input_tokens": 7791,
+      "cached_tokens": 4055,
+      "output_tokens": 97,
       "thinking_tokens": 0,
-      "cost_usd": 0.001301
+      "cost_usd": 0.001485
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7670,
-      "cached_tokens": 4053,
-      "output_tokens": 49,
+      "input_tokens": 7909,
+      "cached_tokens": 4046,
+      "output_tokens": 738,
       "thinking_tokens": 0,
-      "cost_usd": 0.001329
+      "cost_usd": 0.003125
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7730,
-      "cached_tokens": 4048,
-      "output_tokens": 48,
+      "input_tokens": 8665,
+      "cached_tokens": 6069,
+      "output_tokens": 738,
       "thinking_tokens": 0,
-      "cost_usd": 0.001346
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7790,
-      "cached_tokens": 4044,
-      "output_tokens": 1124,
-      "thinking_tokens": 0,
-      "cost_usd": 0.004055
+      "cost_usd": 0.002806
     }
   ]
 }

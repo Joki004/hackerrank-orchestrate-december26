@@ -112,21 +112,9 @@
       "round": 2,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Northeast: blocked because scope_60 is ineligible (eligible: 0)\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"West Coast: blocked because scope_25 candidate ads lack confirmed secondary results\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Pending Northeast candidate: ad_56 in scope_105 (delivery_203), needs its secondary report (secondary-report_226) to settle and confirm it meets the <= 15.0% no-show rate limit\"\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_60\",\n      \"detail\": \"Northeast Instagram Reels scope_60 is ineligible (eligible: 0)\"\n    },\n    {\n      \"source_id\": \"scope_25\",\n      \"detail\": \"West Coast Facebook Feed scope_25 ads lack confirmed secondary results\"\n    },\n    {\n      \"source_id\": \"delivery_203\",\n      \"detail\": \"Pending Northeast candidate ad_56 in scope_105 has pending secondary report secondary-report_226 expected to settle on 2026-01-20\"\n    }\n  ],\n  \"rationale\": \"Ramp needs a signed media plan before the demo-buy deadline. The Northeast is blocked because scope_60 is ineligible (eligible: 0). The West Coast is blocked because all candidate ads in scope_25 lack confirmed secondary results (all are pending settlement on 2023-01-23 / 2026-01-23). One pending Northeast candidate the buyer could revisit before the deadline is ad_56 in scope_105 (delivery_203), which would need its secondary report (secondary-report_226, expected 2026-01-20) to clear and confirm a qualified demo no-show rate <= 15.0%. Since no eligible scopes have passing, confirmed ads at as_of (2026-01-19), the amount that can be committed today is USD 0.0 (the entire USD 200.0 budget is unallocated).\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Northeast: blocked because scope_60 is ineligible (eligible: 0)\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"West Coast: blocked because scope_25 candidate ads lack confirmed secondary results\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Pending Northeast candidate: ad_56 in scope_105 (delivery_203), needs its secondary report (secondary-report_226) to settle and confirm it meets the <= 15.0% no-show rate limit\"\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_60\",\n      \"detail\": \"Northeast Instagram Reels scope_60 is ineligible (eligible: 0)\"\n    },\n    {\n      \"source_id\": \"scope_25\",\n      \"detail\": \"West Coast Facebook Feed scope_25 ads lack confirmed secondary results\"\n    },\n    {\n      \"source_id\": \"delivery_203\",\n      \"detail\": \"Pending Northeast candidate ad_56 in scope_105 has pending secondary report secondary-report_226 expected to settle on 2026-01-20\"\n    }\n  ],\n  \"rationale\": \"Ramp needs a signed media plan before the demo-buy deadline. The Northeast is blocked because scope_60 is ineligible (eligible: 0). The West Coast is blocked because all candidate ads in scope_25 lack confirmed secondary results (all are pending settlement on 2026-01-23). One pending Northeast candidate the buyer could revisit before the deadline is ad_56 in scope_105 (delivery_203), which would need its secondary report (secondary-report_226, expected 2026-01-20) to clear and confirm a qualified demo no-show rate <= 15.0%. Since no eligible scopes have passing, confirmed ads at as_of (2026-01-19), the amount that can be committed today is USD 0.0 (the entire USD 200.0 budget is unallocated).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Ramp needs a signed media plan before the demo-buy deadline.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"qualified_demo_no_show_rate\",\n      \"operator\": \"<=\",\n      \"value\": 15.0\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_226\",\n      \"detail\": \"Ad 56 in scope_105 (Northeast) is pending its confirmed secondary metric report expected on 2026-01-20.\"\n    }\n  ],\n  \"rationale\": \"Ramp needs a signed media plan before the demo-buy deadline. The West Coast eligible scope (scope_25) is blocked because none of its candidate ads (ad_54, ad_55, ad_56, ad_57) have a confirmed secondary metric (qualified demo no-show rate) settled by the cutoff; all are pending until 2023-01-23. The Northeast eligible scope (scope_105) is blocked because its funded candidate ads fail the secondary limit of <=15.0% (ad_54 has 25.0%, ad_55 has 28.57%, ad_57 has 25.0%) or are pending (ad_56 has a pending secondary report expected 2026-01-20). The pending Northeast candidate the buyer could revisit before the deadline is ad_56 in scope_105, which needs its pending secondary report (expected 2026-01-20) to settle and clear the <=15.0% no-show rate limit. Since no eligible scope has a confirmed passing ad today, the amount that can be committed today is USD 0.0, leaving the entire USD 200.0 unallocated.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -137,15 +125,13 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Northeast: blocked because scope_60 is ineligible (eligible: 0)"
+        "text": "Ramp needs a signed media plan before the demo-buy deadline."
       },
       {
-        "type": "other",
-        "text": "West Coast: blocked because scope_25 candidate ads lack confirmed secondary results"
-      },
-      {
-        "type": "other",
-        "text": "Pending Northeast candidate: ad_56 in scope_105 (delivery_203), needs its secondary report (secondary-report_226) to settle and confirm it meets the <= 15.0% no-show rate limit"
+        "type": "audit_floor",
+        "metric": "qualified_demo_no_show_rate",
+        "operator": "<=",
+        "value": 15.0
       }
     ],
     "allocations": [],
@@ -155,19 +141,11 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "scope_60",
-        "detail": "Northeast Instagram Reels scope_60 is ineligible (eligible: 0)"
-      },
-      {
-        "source_id": "scope_25",
-        "detail": "West Coast Facebook Feed scope_25 ads lack confirmed secondary results"
-      },
-      {
-        "source_id": "delivery_203",
-        "detail": "Pending Northeast candidate ad_56 in scope_105 has pending secondary report secondary-report_226 expected to settle on 2026-01-20"
+        "source_id": "secondary-report_226",
+        "detail": "Ad 56 in scope_105 (Northeast) is pending its confirmed secondary metric report expected on 2026-01-20."
       }
     ],
-    "rationale": "Ramp needs a signed media plan before the demo-buy deadline. The Northeast is blocked because scope_60 is ineligible (eligible: 0). The West Coast is blocked because all candidate ads in scope_25 lack confirmed secondary results (all are pending settlement on 2026-01-23). One pending Northeast candidate the buyer could revisit before the deadline is ad_56 in scope_105 (delivery_203), which would need its secondary report (secondary-report_226, expected 2026-01-20) to clear and confirm a qualified demo no-show rate <= 15.0%. Since no eligible scopes have passing, confirmed ads at as_of (2026-01-19), the amount that can be committed today is USD 0.0 (the entire USD 200.0 budget is unallocated)."
+    "rationale": "Ramp needs a signed media plan before the demo-buy deadline. The West Coast eligible scope (scope_25) is blocked because none of its candidate ads (ad_54, ad_55, ad_56, ad_57) have a confirmed secondary metric (qualified demo no-show rate) settled by the cutoff; all are pending until 2023-01-23. The Northeast eligible scope (scope_105) is blocked because its funded candidate ads fail the secondary limit of <=15.0% (ad_54 has 25.0%, ad_55 has 28.57%, ad_57 has 25.0%) or are pending (ad_56 has a pending secondary report expected 2026-01-20). The pending Northeast candidate the buyer could revisit before the deadline is ad_56 in scope_105, which needs its pending secondary report (expected 2026-01-20) to settle and clear the <=15.0% no-show rate limit. Since no eligible scope has a confirmed passing ad today, the amount that can be committed today is USD 0.0, leaving the entire USD 200.0 unallocated."
   },
   "check_result": {
     "ok": true,
@@ -180,27 +158,19 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12105,
+      "input_tokens": 12228,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.003684
+      "cost_usd": 0.003721
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12497,
-      "cached_tokens": 10182,
-      "output_tokens": 595,
+      "input_tokens": 12620,
+      "cached_tokens": 0,
+      "output_tokens": 517,
       "thinking_tokens": 0,
-      "cost_usd": 0.002487
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 13110,
-      "cached_tokens": 10177,
-      "output_tokens": 583,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002643
+      "cost_usd": 0.005078
     }
   ]
 }

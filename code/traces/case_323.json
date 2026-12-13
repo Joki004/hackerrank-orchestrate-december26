@@ -76,7 +76,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"IKEA has $120 left for eligible New York City anchoring kit requests.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.62,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2199\",\n      \"detail\": \"Confirmed eligible kit request count of 17 for ad_05 in New York City scope (scope_490).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1131\",\n      \"detail\": \"Confirmed kit eligibility rejection rate of 9.62% for ad_05 in New York City scope (scope_490).\"\n    },\n    {\n      \"source_id\": \"delivery_1062\",\n      \"detail\": \"Delivery ID for ad_05 in New York City scope with spend of USD 111.83 and cost per outcome of USD 6.58.\"\n    }\n  ],\n  \"rationale\": \"Ad 05 should get the USD 120 allocation for New York City anchoring kit requests (scope_490) as recommended, achieving a lower cost per outcome ($6.58) compared to Ad 01 ($8.60), while meeting the secondary limit with a 9.62% kit eligibility rejection rate. Media description for ad_05 verifies a woman gesturing toward a white chest of drawers. Reported counts supporting the plan include 17 confirmed eligible kit requests from outcome-report_2199 and a rejection rate of 9.62% from secondary-report_1131.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Eligible New York City anchoring kit requests, USD 120 budget limit for scope_490\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_490\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.62,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2199\",\n      \"detail\": \"Confirmed eligible kit request count of 17 for ad_05 in scope_490 (delivery_1062) from the signed seven-day reconciliation\"\n    },\n    {\n      \"source_id\": \"secondary-report_1131\",\n      \"detail\": \"Confirmed kit eligibility rejection rate of 9.62% for ad_05 in scope_490 (delivery_1062), meeting the <=12% limit\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, ad_05 is funded for scope_490 with USD 120.0, as it achieved the lowest cost per outcome ($6.58) and met the secondary rejection rate limit (9.62% <= 12%). Creative verification via describe_media confirms ad_05 shows an adult woman gesturing toward a white chest of drawers in a lifestyle setting. Reported counts from the latest signed seven-day reconciliation (outcome-report_2199) confirm 17 eligible kit requests for delivery_1062.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -87,11 +87,15 @@
     "constraints": [
       {
         "type": "other",
-        "text": "IKEA has $120 left for eligible New York City anchoring kit requests."
+        "text": "Eligible New York City anchoring kit requests, USD 120 budget limit for scope_490"
       },
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "Count each eligible wall-anchoring kit request once, after fulfillment confirms it"
+      },
+      {
+        "type": "other",
+        "text": "For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots"
       }
     ],
     "allocations": [
@@ -132,18 +136,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2199",
-        "detail": "Confirmed eligible kit request count of 17 for ad_05 in New York City scope (scope_490)."
+        "detail": "Confirmed eligible kit request count of 17 for ad_05 in scope_490 (delivery_1062) from the signed seven-day reconciliation"
       },
       {
         "source_id": "secondary-report_1131",
-        "detail": "Confirmed kit eligibility rejection rate of 9.62% for ad_05 in New York City scope (scope_490)."
-      },
-      {
-        "source_id": "delivery_1062",
-        "detail": "Delivery ID for ad_05 in New York City scope with spend of USD 111.83 and cost per outcome of USD 6.58."
+        "detail": "Confirmed kit eligibility rejection rate of 9.62% for ad_05 in scope_490 (delivery_1062), meeting the <=12% limit"
       }
     ],
-    "rationale": "Ad 05 should get the USD 120 allocation for New York City anchoring kit requests (scope_490) as recommended, achieving a lower cost per outcome ($6.58) compared to Ad 01 ($8.60), while meeting the secondary limit with a 9.62% kit eligibility rejection rate. Media description for ad_05 verifies a woman gesturing toward a white chest of drawers. Reported counts supporting the plan include 17 confirmed eligible kit requests from outcome-report_2199 and a rejection rate of 9.62% from secondary-report_1131."
+    "rationale": "Following the recommendation, ad_05 is funded for scope_490 with USD 120.0, as it achieved the lowest cost per outcome ($6.58) and met the secondary rejection rate limit (9.62% <= 12%). Creative verification via describe_media confirms ad_05 shows an adult woman gesturing toward a white chest of drawers in a lifestyle setting. Reported counts from the latest signed seven-day reconciliation (outcome-report_2199) confirm 17 eligible kit requests for delivery_1062."
   },
   "check_result": {
     "ok": true,
@@ -156,27 +156,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6834,
+      "input_tokens": 6957,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002103
+      "cost_usd": 0.00214
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7131,
+      "input_tokens": 7254,
       "cached_tokens": 4056,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001097
+      "cost_usd": 0.001134
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7421,
-      "cached_tokens": 4052,
-      "output_tokens": 695,
+      "input_tokens": 7544,
+      "cached_tokens": 4053,
+      "output_tokens": 697,
       "thinking_tokens": 0,
-      "cost_usd": 0.00287
+      "cost_usd": 0.002911
     }
   ]
 }

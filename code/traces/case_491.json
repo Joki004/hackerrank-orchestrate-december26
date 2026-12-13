@@ -71,7 +71,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_sandbox_publish_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3748\",\n      \"detail\": \"Confirmed verified first sandbox campaign published outcomes for ad_132 in scope_964.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1853\",\n      \"detail\": \"Confirmed first sandbox publish failure rate for ad_132 in scope_964 meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"The eligible scope is scope_964 (Texas, desktop, web), where ad_132 achieved the most efficient cost per outcome of USD 3.56 with a confirmed first sandbox publish failure rate of 7.14% (meeting the <=10.0% limit). Other scopes are not eligible per the case setup. Verified media for ad_132 shows the required image and text. The entire budget of USD 120.0 is allocated to ad_132 in scope_964 following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Only eligible scopes may be funded (eligible: 1 for scope_964; scope_963 and scope_965 are not eligible).\"\n    },\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\"ad_132\"],\n      \"max_usd\": 120.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3748\",\n      \"detail\": \"Confirmed verified first sandbox campaign published outcomes for ad_132 in scope_964.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1853\",\n      \"detail\": \"Confirmed first sandbox publish failure rate for ad_132 in scope_964.\"\n    }\n  ],\n  \"rationale\": \"The next spend is backed by scope_964 (Texas, desktop, web), where ad_132 achieves the most efficient qualified delivery with a cost per outcome of 3.56 USD and a first sandbox publish failure rate of 7.14%, meeting the <= 10.0% limit. Other scopes are ineligible. The breakdown that matters is by region, device, and operating system (scope), as efficiency and eligibility vary significantly across segments (e.g., scope_964 desktop vs. scope_963 mobile). Verified via describe_media for ad_132, showing office workspace with text 'Cut the bull$pend'.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -83,7 +83,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible organization once when its first campaign is verified as published in the sandbox.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"first_sandbox_publish_failure_rate\",\n      \"operator\": \"<=\",\n      \"value\": 10.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3748\",\n      \"detail\": \"Confirmed verified first sandbox campaign published outcomes for ad_132 in scope_964.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1853\",\n      \"detail\": \"Confirmed first sandbox publish failure rate for ad_132 in scope_964 meeting the limit.\"\n    }\n  ],\n  \"rationale\": \"The eligible scope is scope_964 (Texas, desktop, web), where ad_132 achieved the most efficient cost per outcome of USD 3.56 with a confirmed first sandbox publish failure rate of 7.14% (meeting the <=10.0% limit). Other scopes are not eligible per the case setup. Verified media for ad_132 shows the required image and text. The entire budget of USD 120.0 is allocated to ad_132 in scope_964 following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Only eligible scopes may be funded (eligible: 1 for scope_964; scope_963 and scope_965 are not eligible).\"\n    },\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\"ad_132\"],\n      \"max_usd\": 120.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_964\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3748\",\n      \"detail\": \"Confirmed verified first sandbox campaign published outcomes for ad_132 in scope_964.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1853\",\n      \"detail\": \"Confirmed first sandbox publish failure rate for ad_132 in scope_964.\"\n    }\n  ],\n  \"rationale\": \"The next spend is backed by scope_964 (Texas, desktop, web), where ad_132 achieves the most efficient qualified delivery with a cost per outcome of 3.56 USD and a first sandbox publish failure rate of 7.14%, meeting the <= 10.0% limit. Other scopes are ineligible. The breakdown that matters is by region, device, and operating system (scope), as efficiency and eligibility vary significantly across segments (e.g., scope_964 desktop vs. scope_963 mobile). Verified via describe_media for ad_132, showing office workspace with text 'Cut the bull$pend'.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -94,13 +94,14 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Count each eligible organization once when its first campaign is verified as published in the sandbox."
+        "text": "Only eligible scopes may be funded (eligible: 1 for scope_964; scope_963 and scope_965 are not eligible)."
       },
       {
-        "type": "audit_floor",
-        "metric": "first_sandbox_publish_failure_rate",
-        "operator": "<=",
-        "value": 10.0
+        "type": "shared_cap",
+        "ads": [
+          "ad_132"
+        ],
+        "max_usd": 120.0
       }
     ],
     "allocations": [
@@ -145,10 +146,10 @@
       },
       {
         "source_id": "secondary-report_1853",
-        "detail": "Confirmed first sandbox publish failure rate for ad_132 in scope_964 meeting the limit."
+        "detail": "Confirmed first sandbox publish failure rate for ad_132 in scope_964."
       }
     ],
-    "rationale": "The eligible scope is scope_964 (Texas, desktop, web), where ad_132 achieved the most efficient cost per outcome of USD 3.56 with a confirmed first sandbox publish failure rate of 7.14% (meeting the <=10.0% limit). Other scopes are not eligible per the case setup. Verified media for ad_132 shows the required image and text. The entire budget of USD 120.0 is allocated to ad_132 in scope_964 following the recommendation."
+    "rationale": "The next spend is backed by scope_964 (Texas, desktop, web), where ad_132 achieves the most efficient qualified delivery with a cost per outcome of 3.56 USD and a first sandbox publish failure rate of 7.14%, meeting the <= 10.0% limit. Other scopes are ineligible. The breakdown that matters is by region, device, and operating system (scope), as efficiency and eligibility vary significantly across segments (e.g., scope_964 desktop vs. scope_963 mobile). Verified via describe_media for ad_132, showing office workspace with text 'Cut the bull$pend'."
   },
   "check_result": {
     "ok": true,
@@ -161,27 +162,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7568,
+      "input_tokens": 7691,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002325
+      "cost_usd": 0.002362
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7862,
-      "cached_tokens": 4059,
-      "output_tokens": 630,
+      "input_tokens": 7985,
+      "cached_tokens": 4060,
+      "output_tokens": 659,
       "thinking_tokens": 0,
-      "cost_usd": 0.002838
+      "cost_usd": 0.002947
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8510,
-      "cached_tokens": 6086,
-      "output_tokens": 630,
+      "input_tokens": 8662,
+      "cached_tokens": 6087,
+      "output_tokens": 659,
       "thinking_tokens": 0,
-      "cost_usd": 0.002485
+      "cost_usd": 0.002603
     }
   ]
 }

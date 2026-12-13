@@ -93,7 +93,7 @@
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"shared_cap\", \"ads\": [\"ad_23\"], \"max_usd\": 67.0},\n    {\"type\": \"other\", \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"creative test\",\n      \"proposed_change\": \"Do not recommend a follow-up creative test for ad_21 because its current cohort has a settled count of 10, which is not zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_112\",\n      \"detail\": \"Approved ceiling of 67.0 USD for delivery line ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2410\",\n      \"detail\": \"Confirmed outcome report showing 50 outcomes for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1224\",\n      \"detail\": \"Confirmed secondary report showing 6.06% rejected eligible area claim rate for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2414\",\n      \"detail\": \"Confirmed outcome report showing 10 outcomes for ad_21 in scope_553, proving the settled count is not zero.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate 67.0 USD to ad_23 in scope_552, which adheres to the approved ceiling of ad-limit_112. The remaining 68.0 USD is unallocated because scope_553 is ineligible and no other eligible candidate ad has remaining capacity or passing status. Verified via describe_media that ad_23 features the Cadbury Secret Santa branding and offer. Regarding the account note about recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero: delivery_1156 for ad_21 has a confirmed outcome report (outcome-report_2414) with a settled count of 10 confirmed eligible gift claims, which is not zero. Therefore, no follow-up creative test is recommended for ad_21.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2410\",\n      \"detail\": \"Confirmed eligible gift claim count is 50 for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1224\",\n      \"detail\": \"Rejected eligible area claim rate is 6.06% for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"ad-limit_112\",\n      \"detail\": \"Current approved ceiling for ad_23 is 67.0 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2411\",\n      \"detail\": \"Confirmed eligible gift claim outcome report is pending for ad_21 in scope_552.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_23 media via describe_media shows Cadbury Secret Santa branding and correct promotional terms. Funded ad_23 in scope_552 up to its limit of 67.0 USD following the recommendation. Ad_21 in scope_552 has a pending outcome report (outcome-report_2411) with qualification review still open, so its settled count is not zero; hence no follow-up creative test for ad_21 is recommended per the account note. Left 68.0 USD unallocated because scope_553 is not eligible and ad_23 has reached its ad limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -105,7 +105,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"shared_cap\",\n      \"ads\": [\"ad_23\"],\n      \"max_usd\": 67.0\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"creative test\",\n      \"proposed_change\": \"Do not recommend a follow-up creative test for ad_21 because its current cohort has a settled count of 10, which is not zero.\",\n      \"reference\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_112\",\n      \"detail\": \"Approved ceiling of 67.0 USD for delivery line ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2410\",\n      \"detail\": \"Confirmed outcome report showing 50 outcomes for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1224\",\n      \"detail\": \"Confirmed secondary report showing 6.06% rejected eligible area claim rate for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2414\",\n      \"detail\": \"Confirmed outcome report showing 10 outcomes for ad_21 in scope_553, proving the settled count is not zero.\"\n    }\n  ],\n  \"rationale\": \"Following the recommendation, we allocate 67.0 USD to ad_23 in scope_552, which adheres to the approved ceiling of ad-limit_112. The remaining 68.0 USD is unallocated because scope_553 is ineligible and no other eligible candidate ad has remaining capacity or passing status. Verified via describe_media that ad_23 features the Cadbury Secret Santa branding and offer. Regarding the account note about recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero: delivery_1156 for ad_21 has a confirmed outcome report (outcome-report_2414) with a settled count of 10 confirmed eligible gift claims, which is not zero. Therefore, no follow-up creative test is recommended for ad_21.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_552\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_aria_claim_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2410\",\n      \"detail\": \"Confirmed eligible gift claim count is 50 for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1224\",\n      \"detail\": \"Rejected eligible area claim rate is 6.06% for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"ad-limit_112\",\n      \"detail\": \"Current approved ceiling for ad_23 is 67.0 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2411\",\n      \"detail\": \"Confirmed eligible gift claim outcome report is pending for ad_21 in scope_552.\"\n    }\n  ],\n  \"rationale\": \"Verified ad_23 media via describe_media shows Cadbury Secret Santa branding and correct promotional terms. Funded ad_23 in scope_552 up to its limit of 67.0 USD following the recommendation. Ad_21 in scope_552 has a pending outcome report (outcome-report_2411) with qualification review still open, so its settled count is not zero; hence no follow-up creative test for ad_21 is recommended per the account note. Left 68.0 USD unallocated because scope_553 is not eligible and ad_23 has reached its ad limit.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -114,13 +114,6 @@
   ],
   "final_plan": {
     "constraints": [
-      {
-        "type": "shared_cap",
-        "ads": [
-          "ad_23"
-        ],
-        "max_usd": 67.0
-      },
       {
         "type": "other",
         "text": "Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero."
@@ -149,7 +142,7 @@
           "status": "confirmed"
         },
         "secondary": {
-          "name": "rejected_eligible_area_claim_rate",
+          "name": "rejected_eligible_aria_claim_rate",
           "value": 6.06,
           "unit": "percent",
           "status": "confirmed",
@@ -159,34 +152,27 @@
         }
       }
     ],
-    "creative_recommendations": [
-      {
-        "ad_variant_id": "ad_21",
-        "element": "creative test",
-        "proposed_change": "Do not recommend a follow-up creative test for ad_21 because its current cohort has a settled count of 10, which is not zero.",
-        "reference": null
-      }
-    ],
+    "creative_recommendations": [],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "ad-limit_112",
-        "detail": "Approved ceiling of 67.0 USD for delivery line ad_23 in scope_552."
-      },
-      {
         "source_id": "outcome-report_2410",
-        "detail": "Confirmed outcome report showing 50 outcomes for ad_23 in scope_552."
+        "detail": "Confirmed eligible gift claim count is 50 for ad_23 in scope_552."
       },
       {
         "source_id": "secondary-report_1224",
-        "detail": "Confirmed secondary report showing 6.06% rejected eligible area claim rate for ad_23 in scope_552."
+        "detail": "Rejected eligible area claim rate is 6.06% for ad_23 in scope_552."
       },
       {
-        "source_id": "outcome-report_2414",
-        "detail": "Confirmed outcome report showing 10 outcomes for ad_21 in scope_553, proving the settled count is not zero."
+        "source_id": "ad-limit_112",
+        "detail": "Current approved ceiling for ad_23 is 67.0 USD."
+      },
+      {
+        "source_id": "outcome-report_2411",
+        "detail": "Confirmed eligible gift claim outcome report is pending for ad_21 in scope_552."
       }
     ],
-    "rationale": "Following the recommendation, we allocate 67.0 USD to ad_23 in scope_552, which adheres to the approved ceiling of ad-limit_112. The remaining 68.0 USD is unallocated because scope_553 is ineligible and no other eligible candidate ad has remaining capacity or passing status. Verified via describe_media that ad_23 features the Cadbury Secret Santa branding and offer. Regarding the account note about recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero: delivery_1156 for ad_21 has a confirmed outcome report (outcome-report_2414) with a settled count of 10 confirmed eligible gift claims, which is not zero. Therefore, no follow-up creative test is recommended for ad_21."
+    "rationale": "Verified ad_23 media via describe_media shows Cadbury Secret Santa branding and correct promotional terms. Funded ad_23 in scope_552 up to its limit of 67.0 USD following the recommendation. Ad_21 in scope_552 has a pending outcome report (outcome-report_2411) with qualification review still open, so its settled count is not zero; hence no follow-up creative test for ad_21 is recommended per the account note. Left 68.0 USD unallocated because scope_553 is not eligible and ad_23 has reached its ad limit."
   },
   "check_result": {
     "ok": true,
@@ -199,35 +185,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8497,
-      "cached_tokens": 2033,
+      "input_tokens": 8620,
+      "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002053
+      "cost_usd": 0.002638
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9202,
-      "cached_tokens": 6097,
+      "input_tokens": 9325,
+      "cached_tokens": 6098,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001167
+      "cost_usd": 0.001204
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9889,
-      "cached_tokens": 6094,
-      "output_tokens": 864,
+      "input_tokens": 10012,
+      "cached_tokens": 6095,
+      "output_tokens": 699,
       "thinking_tokens": 0,
-      "cost_usd": 0.003481
+      "cost_usd": 0.003105
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10771,
-      "cached_tokens": 8124,
-      "output_tokens": 880,
+      "input_tokens": 10729,
+      "cached_tokens": 8123,
+      "output_tokens": 699,
       "thinking_tokens": 0,
-      "cost_usd": 0.003238
+      "cost_usd": 0.002773
     }
   ]
 }

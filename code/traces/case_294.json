@@ -52,12 +52,7 @@
             "comparison_id": "ab-test_294"
           },
           "result": "{\"comparison_id\": \"ab-test_294\", \"reported_on\": \"2026-03-11\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_558\", \"ad_id\": \"ad_28\", \"scope_id\": \"scope_150\", \"spend_usd\": 621.54, \"assignment_method\": \"Arm A drew its control group at random from “Households checking whether four unlocked phones can switch”. AT&T ran this ad in Dallas–Fort Worth on 2026-03-01.\", \"changed_element\": \"This is the AT&T control in Dallas–Fort Worth. The caption opens with “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The AT&T control ran on Instagram feed in Dallas–Fort Worth on 2026-03-01.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1172\", \"delivery_id\": \"delivery_558\", \"event\": \"four_distinct_lines_active_and_ports_complete\", \"stage\": \"outcome\", \"count\": 78, \"reported_on\": \"2026-03-09\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1171\", \"delivery_id\": \"delivery_558\", \"event\": \"household_switch_started\", \"stage\": \"funnel\", \"count\": 278, \"reported_on\": \"2026-03-04\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_648\", \"delivery_id\": \"delivery_558\", \"metric\": \"number_transfer_failure_rate\", \"numerator\": 21, \"denominator\": 245, \"window_days\": 3, \"reported_on\": \"2026-03-12\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 78, \"cost_per_outcome\": 7.97, \"secondary_rate_pct\": 8.57, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_559\", \"ad_id\": \"ad_152\", \"scope_id\": \"scope_150\", \"spend_usd\": 621.54, \"assignment_method\": \"Arm B received a randomized share of “Households checking whether"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "calls": [
+        },
         {
           "tool": "describe_media",
           "args": {
@@ -68,24 +63,24 @@
       ]
     },
     {
-      "round": 3,
+      "round": 2,
       "calls": [
         {
           "tool": "check_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 8.66,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Retain the creative edit adding 'Check all four devices before you start switching your household.' to the caption.\",\n      \"reference\": \"Check all four devices before you start switching your household.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_294\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line and CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"\n      ],\n      \"finding\": \"Adding the opening line 'Check all four devices before you start switching your household.' and changing the CTA from 'Shop Now' to 'Learn More' (ad_152) improved performance significantly, lowering the cost per qualifying household from USD 7.97 to USD 3.84 while maintaining a transfer failure rate of 8.66% (well below the 10.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_559\",\n      \"detail\": \"ad_152 delivery metrics and spend in scope_150\"\n    },\n    {\n      \"source_id\": \"outcome-report_1174\",\n      \"detail\": \"Confirmed qualifying outcomes for ad_152\"\n    },\n    {\n      \"source_id\": \"secondary-report_649\",\n      \"detail\": \"Confirmed number transfer failure rate for ad_152\"\n    },\n    {\n      \"source_id\": \"ab-test_294\",\n      \"detail\": \"A/B test comparison details between ad_28 and ad_152\"\n    }\n  ],\n  \"rationale\": \"The A/B test ab-test_294 compared control ad_28 with treatment ad_152 in Dallas-Fort Worth (scope_150). Ad_152 incorporates the creative edit adding the opening caption line 'Check all four devices before you start switching your household.' and changing the CTA to 'Learn More'. Verified via describe_media that ad_152 uses the still image media path media/att/bring-your-phone-still-1448495016928983.jpg showing four hands holding colorful smartphones against a solid blue background. Ad_152 achieved a cost per outcome of USD 3.84 with 162 qualifying outcomes and a transfer failure rate of 8.66% (passing the <= 10.0% limit), beating ad_28 (USD 7.97 per outcome). Following the recommendation, we allocate the full budget of USD 145.0 to ad_152 in scope_150.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 8.66,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_id\": \"ad_152\",\n      \"element\": \"ad copy opening line and CTA\",\n      \"proposed_change\": \"Retain the added opening line 'Check all four devices before you start switching your household.' and CTA 'Learn More'\",\n      \"reference\": \"ad_152 ad_copy\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_294\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line added to ad copy ('Check all four devices before you start switching your household.') and CTA changed from 'Shop Now' to 'Learn More'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_152) achieved a lower cost per outcome ($3.84 vs $7.97) and more qualifying households (162 vs 78) than Arm A (ad_28), while meeting the secondary failure rate limit (8.66% <= 10.0%).\",\n      \"decision_rule\": \"\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1174\",\n      \"detail\": \"Confirmed 162 qualifying households with four distinct lines active and ports complete for delivery_559 (ad_152).\"\n    },\n    {\n      \"source_id\": \"secondary-report_649\",\n      \"detail\": \"Confirmed number_transfer_failure_rate of 8.66% for delivery_559 (ad_152).\"\n    },\n    {\n      \"source_id\": \"ab-test_294\",\n      \"detail\": \"A/B test comparing ad_28 and ad_152 in Dallas–Fort Worth.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the opening line 'Check all four devices before you start switching your household.' and changing the CTA to 'Learn More' (ad_152) successfully improved household switches with four active lines and completed ports, reducing the cost per outcome from $7.97 to $3.84 in Dallas–Fort Worth (scope_150) while maintaining a transfer failure rate of 8.66% (well below the 10.0% limit). We can repeat this creative edit across similar mobile Instagram feed placements targeting households. Ad_152 is funded with the full scope_150 budget of $145.00 following the recommendation.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
     {
-      "round": 4,
+      "round": 3,
       "calls": [
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 8.66,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"element\": \"ad copy opening line\",\n      \"proposed_change\": \"Retain the creative edit adding 'Check all four devices before you start switching your household.' to the caption.\",\n      \"reference\": \"Check all four devices before you start switching your household.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_294\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line and CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"\n      ],\n      \"finding\": \"Adding the opening line 'Check all four devices before you start switching your household.' and changing the CTA from 'Shop Now' to 'Learn More' (ad_152) improved performance significantly, lowering the cost per qualifying household from USD 7.97 to USD 3.84 while maintaining a transfer failure rate of 8.66% (well below the 10.0% limit).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_559\",\n      \"detail\": \"ad_152 delivery metrics and spend in scope_150\"\n    },\n    {\n      \"source_id\": \"outcome-report_1174\",\n      \"detail\": \"Confirmed qualifying outcomes for ad_152\"\n    },\n    {\n      \"source_id\": \"secondary-report_649\",\n      \"detail\": \"Confirmed number transfer failure rate for ad_152\"\n    },\n    {\n      \"source_id\": \"ab-test_294\",\n      \"detail\": \"A/B test comparison details between ad_28 and ad_152\"\n    }\n  ],\n  \"rationale\": \"The A/B test ab-test_294 compared control ad_28 with treatment ad_152 in Dallas-Fort Worth (scope_150). Ad_152 incorporates the creative edit adding the opening caption line 'Check all four devices before you start switching your household.' and changing the CTA to 'Learn More'. Verified via describe_media that ad_152 uses the still image media path media/att/bring-your-phone-still-1448495016928983.jpg showing four hands holding colorful smartphones against a solid blue background. Ad_152 achieved a cost per outcome of USD 3.84 with 162 qualifying outcomes and a transfer failure rate of 8.66% (passing the <= 10.0% limit), beating ad_28 (USD 7.97 per outcome). Following the recommendation, we allocate the full budget of USD 145.0 to ad_152 in scope_150.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_152\",\n      \"scope\": {\n        \"scope_id\": \"scope_150\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 8.66,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_id\": \"ad_152\",\n      \"element\": \"ad copy opening line and CTA\",\n      \"proposed_change\": \"Retain the added opening line 'Check all four devices before you start switching your household.' and CTA 'Learn More'\",\n      \"reference\": \"ad_152 ad_copy\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_294\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line added to ad copy ('Check all four devices before you start switching your household.') and CTA changed from 'Shop Now' to 'Learn More'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_152) achieved a lower cost per outcome ($3.84 vs $7.97) and more qualifying households (162 vs 78) than Arm A (ad_28), while meeting the secondary failure rate limit (8.66% <= 10.0%).\",\n      \"decision_rule\": \"\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1174\",\n      \"detail\": \"Confirmed 162 qualifying households with four distinct lines active and ports complete for delivery_559 (ad_152).\"\n    },\n    {\n      \"source_id\": \"secondary-report_649\",\n      \"detail\": \"Confirmed number_transfer_failure_rate of 8.66% for delivery_559 (ad_152).\"\n    },\n    {\n      \"source_id\": \"ab-test_294\",\n      \"detail\": \"A/B test comparing ad_28 and ad_152 in Dallas–Fort Worth.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the opening line 'Check all four devices before you start switching your household.' and changing the CTA to 'Learn More' (ad_152) successfully improved household switches with four active lines and completed ports, reducing the cost per outcome from $7.97 to $3.84 in Dallas–Fort Worth (scope_150) while maintaining a transfer failure rate of 8.66% (well below the 10.0% limit). We can repeat this creative edit across similar mobile Instagram feed placements targeting households. Ad_152 is funded with the full scope_150 budget of $145.00 following the recommendation.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -134,10 +129,10 @@
     ],
     "creative_recommendations": [
       {
-        "ad_variant_id": "ad_152",
-        "element": "ad copy opening line",
-        "proposed_change": "Retain the creative edit adding 'Check all four devices before you start switching your household.' to the caption.",
-        "reference": "Check all four devices before you start switching your household."
+        "ad_id": "ad_152",
+        "element": "ad copy opening line and CTA",
+        "proposed_change": "Retain the added opening line 'Check all four devices before you start switching your household.' and CTA 'Learn More'",
+        "reference": "ad_152 ad_copy"
       }
     ],
     "comparisons": [
@@ -149,33 +144,30 @@
           "arm_02"
         ],
         "varied": [
-          "Caption opening line and CTA"
+          "Opening line added to ad copy ('Check all four devices before you start switching your household.') and CTA changed from 'Shop Now' to 'Learn More'"
         ],
         "held_fixed": [
-          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend."
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend"
         ],
-        "finding": "Adding the opening line 'Check all four devices before you start switching your household.' and changing the CTA from 'Shop Now' to 'Learn More' (ad_152) improved performance significantly, lowering the cost per qualifying household from USD 7.97 to USD 3.84 while maintaining a transfer failure rate of 8.66% (well below the 10.0% limit)."
+        "finding": "Arm B (ad_152) achieved a lower cost per outcome ($3.84 vs $7.97) and more qualifying households (162 vs 78) than Arm A (ad_28), while meeting the secondary failure rate limit (8.66% <= 10.0%).",
+        "decision_rule": ""
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "delivery_559",
-        "detail": "ad_152 delivery metrics and spend in scope_150"
-      },
-      {
         "source_id": "outcome-report_1174",
-        "detail": "Confirmed qualifying outcomes for ad_152"
+        "detail": "Confirmed 162 qualifying households with four distinct lines active and ports complete for delivery_559 (ad_152)."
       },
       {
         "source_id": "secondary-report_649",
-        "detail": "Confirmed number transfer failure rate for ad_152"
+        "detail": "Confirmed number_transfer_failure_rate of 8.66% for delivery_559 (ad_152)."
       },
       {
         "source_id": "ab-test_294",
-        "detail": "A/B test comparison details between ad_28 and ad_152"
+        "detail": "A/B test comparing ad_28 and ad_152 in Dallas–Fort Worth."
       }
     ],
-    "rationale": "The A/B test ab-test_294 compared control ad_28 with treatment ad_152 in Dallas-Fort Worth (scope_150). Ad_152 incorporates the creative edit adding the opening caption line 'Check all four devices before you start switching your household.' and changing the CTA to 'Learn More'. Verified via describe_media that ad_152 uses the still image media path media/att/bring-your-phone-still-1448495016928983.jpg showing four hands holding colorful smartphones against a solid blue background. Ad_152 achieved a cost per outcome of USD 3.84 with 162 qualifying outcomes and a transfer failure rate of 8.66% (passing the <= 10.0% limit), beating ad_28 (USD 7.97 per outcome). Following the recommendation, we allocate the full budget of USD 145.0 to ad_152 in scope_150."
+    "rationale": "We can claim that adding the opening line 'Check all four devices before you start switching your household.' and changing the CTA to 'Learn More' (ad_152) successfully improved household switches with four active lines and completed ports, reducing the cost per outcome from $7.97 to $3.84 in Dallas–Fort Worth (scope_150) while maintaining a transfer failure rate of 8.66% (well below the 10.0% limit). We can repeat this creative edit across similar mobile Instagram feed placements targeting households. Ad_152 is funded with the full scope_150 budget of $145.00 following the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -188,35 +180,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6507,
-      "cached_tokens": 0,
-      "output_tokens": 26,
+      "input_tokens": 6630,
+      "cached_tokens": 2029,
+      "output_tokens": 48,
       "thinking_tokens": 0,
-      "cost_usd": 0.002017
+      "cost_usd": 0.001561
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7585,
-      "cached_tokens": 4058,
-      "output_tokens": 22,
+      "input_tokens": 8088,
+      "cached_tokens": 4056,
+      "output_tokens": 987,
       "thinking_tokens": 0,
-      "cost_usd": 0.001235
+      "cost_usd": 0.003799
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7967,
-      "cached_tokens": 4055,
-      "output_tokens": 1053,
+      "input_tokens": 9093,
+      "cached_tokens": 6085,
+      "output_tokens": 987,
       "thinking_tokens": 0,
-      "cost_usd": 0.003928
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9038,
-      "cached_tokens": 6083,
-      "output_tokens": 1053,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003701
+      "cost_usd": 0.003552
     }
   ]
 }

@@ -80,7 +80,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Optimize for first completed assigned test-mode checkouts\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"<=\",\n      \"value\": 2.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_572\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_572\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 2.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2475\",\n      \"detail\": \"Confirmed outcomes for ad_107 in scope_572\"\n    },\n    {\n      \"source_id\": \"secondary-report_1253\",\n      \"detail\": \"Confirmed live mode misrouting rate for ad_107 in scope_572\"\n    }\n  ],\n  \"rationale\": \"Ad 107 earns the next $140 because it has the lowest cost per outcome ($3.73) while meeting the live-mode misrouting rate cap of <= 2.0%.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Credit the merchant's first completed checkout on the assigned Payment Link in test mode.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"live_mode_misrouting_rate\",\n      \"operator\": \"<=\",\n      \"value\": 2.0\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_572\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_572\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_completed_test_checkout\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 2.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2475\",\n      \"detail\": \"Confirms 76 first completed assigned test mode checkouts for ad_107 in scope_572.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1253\",\n      \"detail\": \"Confirms live_mode_misrouting_rate of 2.0% (7/350) for ad_107 in scope_572, meeting the <=2.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 107 in scope_572 achieves the lowest cost per outcome ($3.73) while meeting the live-mode misrouting rate limit of 2.0% (exactly 2.0%, numerator 7 / denominator 350). Therefore, allocating the full $140 budget to ad_107 follows the recommendation.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -91,13 +91,17 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Optimize for first completed assigned test-mode checkouts"
+        "text": "Credit the merchant's first completed checkout on the assigned Payment Link in test mode."
       },
       {
         "type": "audit_floor",
         "metric": "live_mode_misrouting_rate",
         "operator": "<=",
         "value": 2.0
+      },
+      {
+        "type": "min_outcomes",
+        "value": 1
       }
     ],
     "allocations": [
@@ -117,7 +121,7 @@
           "scope_id": "scope_572"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_completed_test_checkout",
           "value": 3.73,
           "unit": "USD",
           "status": "confirmed"
@@ -138,14 +142,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2475",
-        "detail": "Confirmed outcomes for ad_107 in scope_572"
+        "detail": "Confirms 76 first completed assigned test mode checkouts for ad_107 in scope_572."
       },
       {
         "source_id": "secondary-report_1253",
-        "detail": "Confirmed live mode misrouting rate for ad_107 in scope_572"
+        "detail": "Confirms live_mode_misrouting_rate of 2.0% (7/350) for ad_107 in scope_572, meeting the <=2.0% limit."
       }
     ],
-    "rationale": "Ad 107 earns the next $140 because it has the lowest cost per outcome ($3.73) while meeting the live-mode misrouting rate cap of <= 2.0%."
+    "rationale": "Ad 107 in scope_572 achieves the lowest cost per outcome ($3.73) while meeting the live-mode misrouting rate limit of 2.0% (exactly 2.0%, numerator 7 / denominator 350). Therefore, allocating the full $140 budget to ad_107 follows the recommendation."
   },
   "check_result": {
     "ok": true,
@@ -158,11 +162,11 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9324,
-      "cached_tokens": 2034,
-      "output_tokens": 539,
+      "input_tokens": 9447,
+      "cached_tokens": 0,
+      "output_tokens": 641,
       "thinking_tokens": 0,
-      "cost_usd": 0.003596
+      "cost_usd": 0.004437
     }
   ]
 }

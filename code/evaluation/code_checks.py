@@ -6,7 +6,7 @@ from agent.booking import question_defines_options
 from agent.checks import TOLERANCE, check_plan, collect_ids, known_ids
 from agent.evidence import build_pack
 from agent.recommend import departures
-from agent.config import DEPARTURE
+from agent.departure import unbacked_reason
 from agent.tools.ab_tests import get_ab_test
 from agent.tools.calculate import meets_limit, rate_pct
 from agent.tools.video import get_video_segments
@@ -49,8 +49,9 @@ def check(case_id, row, trace):
     if trace["fallback"]:
         notes.append(f"Fallback plan ({trace.get('fallback_kind') or 'empty'}): no agent plan was accepted.")
     differs = departures(plan, pack)
-    if differs and DEPARTURE.lower() not in plan["rationale"].lower():
-        notes.append("Departs from the ranking without a reason sentence: " + "; ".join(differs))
+    unbacked = unbacked_reason(plan) if differs else None
+    if unbacked:  # counts toward FAIL
+        errors.append(f"Departs from the ranking without a listed constraint ({unbacked}): " + "; ".join(differs))
     _check_tool_use(plan, pack, calls, notes)
 
     result["checks"] = [

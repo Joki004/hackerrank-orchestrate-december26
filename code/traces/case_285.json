@@ -60,9 +60,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2147 as the reference extract for this review.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2147\",\n      \"delivery_id\": \"delivery_2147\",\n      \"detail\": \"Past campaign report delivery_2147 has unavailable outcomes and return rate for retained orders, making it not a usable benchmark for net contribution from retained orders.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4503\",\n      \"report_id\": \"outcome-report_4503\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for delivery_2144.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2188\",\n      \"report_id\": \"secondary-report_2188\",\n      \"detail\": \"Confirmed coastal collection return rate for delivery_2144.\"\n    }\n  ],\n  \"rationale\": \"delivery_2147 does not provide a usable benchmark for this client because its primary outcome (retained orders) and secondary metric (return rate) are unavailable (it only tracked outbound clicks). For spending, we allocate the full USD 155.0 budget to scope_1213 with ad_123, which is the top-ranked eligible ad meeting the return rate limit (< 8.0%). The ad creative for ad_123 features Bose Sport Open Earbuds against a solid light blue studio background with a young man wearing the blue open earbuds and text 'Flex a cool hue BOSE Sport Open Earbuds'.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"coastal_collection_return_rate\",\n      \"operator\": \"<=\",\n      \"value\": 8.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1357.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4503\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for delivery_2144 (ad_123).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2188\",\n      \"detail\": \"Confirmed return rate for delivery_2144 (ad_123) is 4.55%.\"\n    },\n    {\n      \"source_id\": \"delivery_2147\",\n      \"detail\": \"Reference extract delivery_2147 shows outbound clicks only, not retained orders or returns, making it an incomplete benchmark for net contribution.\"\n    }\n  ],\n  \"rationale\": \"The past campaign delivery delivery_2147 reports outbound clicks only without settled orders or return rates, so it does not give a usable benchmark for net contribution. We fund ad_123 in scope_1213 with the full available budget of 155.0 USD, matching the recommendation. Verified via describe_media that ad_123 shows Bose Sport Open Earbuds corresponding to the campaign brief. Secondary return rate is 4.55%, meeting the <= 8.0% limit.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Use delivery_2147 as the reference extract for this review.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1213\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2147\",\n      \"detail\": \"Past campaign report delivery_2147 has unavailable outcomes and return rate for retained orders, making it not a usable benchmark for net contribution from retained orders.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4503\",\n      \"detail\": \"Confirmed retained eligible coastal collection orders for delivery_2144.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2188\",\n      \"detail\": \"Confirmed coastal collection return rate for delivery_2144.\"\n    }\n  ],\n  \"rationale\": \"delivery_2147 does not provide a usable benchmark for this client because its primary outcome (retained orders) and secondary metric (return rate) are unavailable (it only tracked outbound clicks). For spending, we allocate the full USD 155.0 budget to scope_1213 with ad_123, which is the top-ranked eligible ad meeting the return rate limit (< 8.0%). The ad creative for ad_123 features Bose Sport Open Earbuds against a solid light blue studio background with a young man wearing the blue open earbuds and text 'Flex a cool hue BOSE Sport Open Earbuds'.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -73,13 +85,11 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+        "text": "Use delivery_2147 as the reference extract for this review."
       },
       {
-        "type": "audit_floor",
-        "metric": "coastal_collection_return_rate",
-        "operator": "<=",
-        "value": 8.0
+        "type": "other",
+        "text": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
       }
     ],
     "allocations": [
@@ -100,9 +110,9 @@
         },
         "primary": {
           "name": "net_value",
-          "value": 1357.0,
+          "value": null,
           "unit": "USD",
-          "status": "projected"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "coastal_collection_return_rate",
@@ -119,19 +129,19 @@
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_2147",
+        "detail": "Past campaign report delivery_2147 has unavailable outcomes and return rate for retained orders, making it not a usable benchmark for net contribution from retained orders."
+      },
+      {
         "source_id": "outcome-report_4503",
-        "detail": "Confirmed retained eligible coastal collection orders for delivery_2144 (ad_123)."
+        "detail": "Confirmed retained eligible coastal collection orders for delivery_2144."
       },
       {
         "source_id": "secondary-report_2188",
-        "detail": "Confirmed return rate for delivery_2144 (ad_123) is 4.55%."
-      },
-      {
-        "source_id": "delivery_2147",
-        "detail": "Reference extract delivery_2147 shows outbound clicks only, not retained orders or returns, making it an incomplete benchmark for net contribution."
+        "detail": "Confirmed coastal collection return rate for delivery_2144."
       }
     ],
-    "rationale": "The past campaign delivery delivery_2147 reports outbound clicks only without settled orders or return rates, so it does not give a usable benchmark for net contribution. We fund ad_123 in scope_1213 with the full available budget of 155.0 USD, matching the recommendation. Verified via describe_media that ad_123 shows Bose Sport Open Earbuds corresponding to the campaign brief. Secondary return rate is 4.55%, meeting the <= 8.0% limit."
+    "rationale": "delivery_2147 does not provide a usable benchmark for this client because its primary outcome (retained orders) and secondary metric (return rate) are unavailable (it only tracked outbound clicks). For spending, we allocate the full USD 155.0 budget to scope_1213 with ad_123, which is the top-ranked eligible ad meeting the return rate limit (< 8.0%). The ad creative for ad_123 features Bose Sport Open Earbuds against a solid light blue studio background with a young man wearing the blue open earbuds and text 'Flex a cool hue BOSE Sport Open Earbuds'."
   },
   "check_result": {
     "ok": true,
@@ -144,19 +154,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6661,
+      "input_tokens": 6784,
       "cached_tokens": 0,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002053
+      "cost_usd": 0.00209
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6996,
-      "cached_tokens": 4055,
-      "output_tokens": 678,
+      "input_tokens": 7119,
+      "cached_tokens": 4056,
+      "output_tokens": 719,
       "thinking_tokens": 0,
-      "cost_usd": 0.002699
+      "cost_usd": 0.002838
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7856,
+      "cached_tokens": 4054,
+      "output_tokens": 670,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002937
     }
   ]
 }

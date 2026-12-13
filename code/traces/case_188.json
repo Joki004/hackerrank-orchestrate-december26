@@ -68,11 +68,11 @@
       "round": 2,
       "calls": [
         {
-          "tool": "describe_media",
+          "tool": "submit_plan",
           "args": {
-            "ad_id": "ad_36"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"allocation_usd\": 118.0\n    }\n  ],\n  \"unallocated_budget_usd\": 32.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"image media\",\n      \"proposed_change\": \"Keep a single still showing a real hand holding the dark-red case with the visible camera cutout, matching the signed render (image 03).\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4342\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_34 in scope_1156\"\n    },\n    {\n      \"source_id\": \"secondary-report_2120\",\n      \"detail\": \"Confirmed secondary metric rate (eligible_case_return_rate) for ad_34 in scope_1156\"\n    },\n    {\n      \"source_id\": \"ad-limit_662\",\n      \"detail\": \"Ad limit max spend 118.0 USD and creative requirement for ad_34\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_34 has an ad limit of USD 118.0 (ad-limit_662) restricting its max spend, and requires showing exactly one image of a real hand holding the dark-red case with the visible camera cutout (verified via describe_media on ad_34's single image path media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg). Allocating USD 118.0 to ad_34 leaves USD 32.0 unallocated out of the USD 150.0 budget because ad_33 uses multiple colorways which violates the signed render constraint, and no other eligible ads remain with available capacity.\"\n}"
           },
-          "result": "{\"error\": \"no media file at 'media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg'\", \"hint\": \"Pass the ad's media path, e.g. media/<brand>/<file name>.\"}"
+          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_33 in scope_1156: recommended USD 150, your plan USD 0; ad_34 in scope_1156: recommended USD 0, your plan USD 118\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
         }
       ]
     },
@@ -80,45 +80,9 @@
       "round": 3,
       "calls": [
         {
-          "tool": "describe_media",
-          "args": {
-            "ad_id": "ad_153"
-          },
-          "result": "{\"error\": \"no media file at 'media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\\\\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg'\", \"hint\": \"Pass the ad's media path, e.g. media/<brand>/<file name>.\"}"
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "calls": [
-        {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking.\"},\n    {\"type\": \"other\", \"text\": \"Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_34\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1156\"}, \"allocation_usd\": 118.0}\n  ],\n  \"unallocated_budget_usd\": 32.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\"scope_id\": \"scope_1156\"},\n      \"primary\": {\"name\": \"cost_per_retained_eligible_case_order\", \"value\": 4.21, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"media_path\",\n      \"proposed_change\": \"Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2066\", \"detail\": \"Delivery data for ad_34 in scope_1156\"},\n    {\"source_id\": \"outcome-report_4342\", \"detail\": \"Confirmed outcome report for ad_34\"},\n    {\"source_id\": \"secondary-report_2120\", \"detail\": \"Confirmed secondary report for ad_34\"},\n    {\"source_id\": \"ad-limit_662\", \"detail\": \"Ad limit for ad_34 restricting max spend to 118.0 USD and specifying media requirements\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_34 has a stricter ad limit of 118.0 USD due to creative requirements specifying to show a real hand holding the dark-red case and keeping the visible camera cutout (as seen in media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg), and ad_33 uses a swipe gallery with multiple colorways which is not the accepted render. The remaining budget of 32.0 USD is left unallocated because no other eligible capacity or supported ad remains under the cap.\"\n}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking.\"},\n    {\"type\": \"other\", \"text\": \"Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_34\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1156\"}, \"allocation_usd\": 118.0}\n  ],\n  \"unallocated_budget_usd\": 32.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\"scope_id\": \"scope_1156\"},\n      \"primary\": {\"name\": \"cost_per_retained_eligible_case_order\", \"value\": 4.21, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"media_path\",\n      \"proposed_change\": \"Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2066\", \"detail\": \"Delivery data for ad_34 in scope_1156\"},\n    {\"source_id\": \"outcome-report_4342\", \"detail\": \"Confirmed outcome report for ad_34\"},\n    {\"source_id\": \"secondary-report_2120\", \"detail\": \"Confirmed secondary report for ad_34\"},\n    {\"source_id\": \"ad-limit_662\", \"detail\": \"Ad limit for ad_34 restricting max spend to 118.0 USD and specifying media requirements\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_34 has a stricter ad limit of 118.0 USD due to creative requirements specifying to show a real hand holding the dark-red case and keeping the visible camera cutout (as seen in media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg), and ad_33 uses a swipe gallery with multiple colorways which is not the accepted render. The remaining budget of 32.0 USD is left unallocated because no other eligible capacity or supported ad remains under the cap.\"\n}"
-          },
-          "result": "{\"error\": \"Your allocations differ from the recommendation: ad_33 in scope_1156: recommended USD 150, your plan USD 0; ad_34 in scope_1156: recommended USD 0, your plan USD 118\", \"hint\": \"Either submit the recommended amounts, or keep yours and add to the rationale a sentence starting 'Departs from the recommendation because' that cites the reason from the question or evidence.\"}"
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "calls": [
-        {
-          "tool": "submit_plan",
-          "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking.\"},\n    {\"type\": \"other\", \"text\": \"Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.\"},\n    {\"type\": \"approved_creative\", \"ad_id\": \"ad_34\"}\n  ],\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1156\"}, \"allocation_usd\": 118.0}\n  ],\n  \"unallocated_budget_usd\": 32.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\"scope_id\": \"scope_1156\"},\n      \"primary\": {\"name\": \"cost_per_retained_eligible_case_order\", \"value\": 4.21, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"media_path\",\n      \"proposed_change\": \"Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"delivery_2066\", \"detail\": \"Delivery data for ad_34 in scope_1156\"},\n    {\"source_id\": \"outcome-report_4342\", \"detail\": \"Confirmed outcome report for ad_34\"},\n    {\"source_id\": \"secondary-report_2120\", \"detail\": \"Confirmed secondary report for ad_34\"},\n    {\"source_id\": \"ad-limit_662\", \"detail\": \"Ad limit for ad_34 restricting max spend to 118.0 USD and specifying media requirements\"}\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_34 has a stricter ad limit of 118.0 USD due to creative requirements specifying to show a real hand holding the dark-red case and keeping the visible camera cutout (as seen in media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg), and ad_33 uses a swipe gallery with multiple colorways which is not the accepted render. The remaining budget of 32.0 USD is left unallocated because no other eligible capacity or supported ad remains under the cap.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"allocation_usd\": 118.0\n    }\n  ],\n  \"unallocated_budget_usd\": 32.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"image media\",\n      \"proposed_change\": \"Keep a single still showing a real hand holding the dark-red case with the visible camera cutout, matching the signed render (image 03).\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4342\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_34 in scope_1156\"\n    },\n    {\n      \"source_id\": \"secondary-report_2120\",\n      \"detail\": \"Confirmed secondary metric rate (eligible_case_return_rate) for ad_34 in scope_1156\"\n    },\n    {\n      \"source_id\": \"ad-limit_662\",\n      \"detail\": \"Ad limit max spend 118.0 USD and creative requirement for ad_34\"\n    }\n  ],\n  \"rationale\": \"Departs from the recommendation because ad_34 has an ad limit of USD 118.0 (ad-limit_662) restricting its max spend, and requires showing exactly one image of a real hand holding the dark-red case with the visible camera cutout (verified via describe_media on ad_34's single image path media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg). Allocating USD 118.0 to ad_34 leaves USD 32.0 unallocated out of the USD 150.0 budget because ad_33 uses multiple colorways which violates the signed render constraint, and no other eligible ads remain with available capacity.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -129,15 +93,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking."
-      },
-      {
-        "type": "other",
-        "text": "Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close."
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_34"
+        "text": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
       }
     ],
     "allocations": [
@@ -157,7 +113,7 @@
           "scope_id": "scope_1156"
         },
         "primary": {
-          "name": "cost_per_retained_eligible_case_order",
+          "name": "cost_per_outcome",
           "value": 4.21,
           "unit": "USD",
           "status": "confirmed"
@@ -176,31 +132,27 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_34",
-        "element": "media_path",
-        "proposed_change": "Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+        "element": "image media",
+        "proposed_change": "Keep a single still showing a real hand holding the dark-red case with the visible camera cutout, matching the signed render (image 03).",
         "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg"
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_2066",
-        "detail": "Delivery data for ad_34 in scope_1156"
-      },
-      {
         "source_id": "outcome-report_4342",
-        "detail": "Confirmed outcome report for ad_34"
+        "detail": "Confirmed outcomes and cost per outcome for ad_34 in scope_1156"
       },
       {
         "source_id": "secondary-report_2120",
-        "detail": "Confirmed secondary report for ad_34"
+        "detail": "Confirmed secondary metric rate (eligible_case_return_rate) for ad_34 in scope_1156"
       },
       {
         "source_id": "ad-limit_662",
-        "detail": "Ad limit for ad_34 restricting max spend to 118.0 USD and specifying media requirements"
+        "detail": "Ad limit max spend 118.0 USD and creative requirement for ad_34"
       }
     ],
-    "rationale": "Departs from the recommendation because ad_34 has a stricter ad limit of 118.0 USD due to creative requirements specifying to show a real hand holding the dark-red case and keeping the visible camera cutout (as seen in media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg), and ad_33 uses a swipe gallery with multiple colorways which is not the accepted render. The remaining budget of 32.0 USD is left unallocated because no other eligible capacity or supported ad remains under the cap."
+    "rationale": "Departs from the recommendation because ad_34 has an ad limit of USD 118.0 (ad-limit_662) restricting its max spend, and requires showing exactly one image of a real hand holding the dark-red case with the visible camera cutout (verified via describe_media on ad_34's single image path media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg). Allocating USD 118.0 to ad_34 leaves USD 32.0 unallocated out of the USD 150.0 budget because ad_33 uses multiple colorways which violates the signed render constraint, and no other eligible ads remain with available capacity."
   },
   "check_result": {
     "ok": true,
@@ -213,51 +165,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7478,
-      "cached_tokens": 0,
+      "input_tokens": 7601,
+      "cached_tokens": 2031,
       "output_tokens": 42,
       "thinking_tokens": 0,
-      "cost_usd": 0.002348
+      "cost_usd": 0.001837
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8122,
+      "input_tokens": 8245,
+      "cached_tokens": 6086,
+      "output_tokens": 822,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002885
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 9176,
       "cached_tokens": 6085,
-      "output_tokens": 21,
+      "output_tokens": 822,
       "thinking_tokens": 0,
-      "cost_usd": 0.000846
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8497,
-      "cached_tokens": 6081,
-      "output_tokens": 22,
-      "thinking_tokens": 0,
-      "cost_usd": 0.000962
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8873,
-      "cached_tokens": 6076,
-      "output_tokens": 747,
-      "thinking_tokens": 0,
-      "cost_usd": 0.002889
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9638,
-      "cached_tokens": 6075,
-      "output_tokens": 747,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003119
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10494,
-      "cached_tokens": 0,
-      "output_tokens": 747,
-      "thinking_tokens": 0,
-      "cost_usd": 0.005016
+      "cost_usd": 0.003165
     }
   ]
 }

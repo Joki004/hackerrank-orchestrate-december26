@@ -56,9 +56,21 @@
       "round": 2,
       "calls": [
         {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 9 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad_05 ad-limit_114 max spend USD 60.0).\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2490\",\n      \"detail\": \"Confirmed 11 eligible kit requests for ad_05.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1260\",\n      \"detail\": \"Confirmed kit eligibility rejection rate for ad_05 is 9.88%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_114\",\n      \"scope_id\": \"scope_576\",\n      \"detail\": \"Current approved ceiling for ad_05 is USD 60.0.\"\n    }\n  ],\n  \"rationale\": \"We can commit USD 60.0 of the requested USD 120.0 today to ad_05, adhering to its ad limit of USD 60.0. Ad_05 satisfies the requirement of having at least 9 confirmed outcomes (11 confirmed eligible kit requests in outcome-report_2490) and meets the secondary limit of kit eligibility rejection rate <= 12.0% (9.88% in secondary-report_1260). Ad_01 has pending outcomes and cannot be funded per the requirement of at least 9 confirmed outcomes. The remaining USD 60.0 of the USD 120.0 budget must be left unallocated because ad_05 has reached its ad limit of USD 60.0 and no other supported ad meets the confirmed outcome requirement. Visual inspection of ad_05 via describe_media shows an adult woman gesturing toward a white chest of drawers, matching the campaign's focus on chest of drawers and dressers.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 9\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"\n    },\n    {\n      \"type\": \"audit_floor\",\n      \"metric\": \"kit_eligibility_rejection_rate\",\n      \"operator\": \"<=\",\n      \"value\": 12.0\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2490\",\n      \"detail\": \"Confirmed 11 eligible kit requests for ad_05, satisfying the 9 confirmed outcomes requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1260\",\n      \"detail\": \"Confirmed kit eligibility rejection rate of 9.88% for ad_05, meeting the <= 12% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_114\",\n      \"detail\": \"Ad limit of 60 USD for ad_05 in scope_576.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_05 with $60.00 (the maximum allowed by its ad limit cap ad-limit_114) because it has 11 confirmed outcomes, exceeding the 9 confirmed outcomes requirement, and a confirmed secondary rate of 9.88% which meets the limit of <= 12%. Ad_01 is unproven due to pending outcomes and cannot be funded per the min outcomes constraint. The remaining $60.00 is left unallocated because ad_05 has reached its ad limit cap and no other passing ad is available.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"Require at least 9 confirmed outcomes before funding an unproven option.\"},\n    {\"type\": \"other\", \"text\": \"Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\"},\n    {\"type\": \"other\", \"text\": \"Current approved ceiling for this delivery line (ad_05 ad-limit_114 max spend USD 60.0).\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2490\",\n      \"detail\": \"Confirmed 11 eligible kit requests for ad_05.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1260\",\n      \"detail\": \"Confirmed kit eligibility rejection rate for ad_05 is 9.88%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_114\",\n      \"detail\": \"Current approved ceiling for ad_05 is USD 60.0.\"\n    }\n  ],\n  \"rationale\": \"We can commit USD 60.0 of the requested USD 120.0 today to ad_05, adhering to its ad limit of USD 60.0. Ad_05 satisfies the requirement of having at least 9 confirmed outcomes (11 confirmed eligible kit requests in outcome-report_2490) and meets the secondary limit of kit eligibility rejection rate <= 12.0% (9.88% in secondary-report_1260). Ad_01 has pending outcomes and cannot be funded per the requirement of at least 9 confirmed outcomes. The remaining USD 60.0 of the USD 120.0 budget must be left unallocated because ad_05 has reached its ad limit of USD 60.0 and no other supported ad meets the confirmed outcome requirement. Visual inspection of ad_05 via describe_media confirms it shows an adult woman gesturing toward a white chest of drawers in a studio setting, aligning with the campaign requirements.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -68,18 +80,16 @@
   "final_plan": {
     "constraints": [
       {
-        "type": "min_outcomes",
-        "value": 9
+        "type": "other",
+        "text": "Require at least 9 confirmed outcomes before funding an unproven option."
       },
       {
         "type": "other",
         "text": "Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
       },
       {
-        "type": "audit_floor",
-        "metric": "kit_eligibility_rejection_rate",
-        "operator": "<=",
-        "value": 12.0
+        "type": "other",
+        "text": "Current approved ceiling for this delivery line (ad_05 ad-limit_114 max spend USD 60.0)."
       }
     ],
     "allocations": [
@@ -120,18 +130,18 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_2490",
-        "detail": "Confirmed 11 eligible kit requests for ad_05, satisfying the 9 confirmed outcomes requirement."
+        "detail": "Confirmed 11 eligible kit requests for ad_05."
       },
       {
         "source_id": "secondary-report_1260",
-        "detail": "Confirmed kit eligibility rejection rate of 9.88% for ad_05, meeting the <= 12% limit."
+        "detail": "Confirmed kit eligibility rejection rate for ad_05 is 9.88%."
       },
       {
         "source_id": "ad-limit_114",
-        "detail": "Ad limit of 60 USD for ad_05 in scope_576."
+        "detail": "Current approved ceiling for ad_05 is USD 60.0."
       }
     ],
-    "rationale": "We fund ad_05 with $60.00 (the maximum allowed by its ad limit cap ad-limit_114) because it has 11 confirmed outcomes, exceeding the 9 confirmed outcomes requirement, and a confirmed secondary rate of 9.88% which meets the limit of <= 12%. Ad_01 is unproven due to pending outcomes and cannot be funded per the min outcomes constraint. The remaining $60.00 is left unallocated because ad_05 has reached its ad limit cap and no other passing ad is available."
+    "rationale": "We can commit USD 60.0 of the requested USD 120.0 today to ad_05, adhering to its ad limit of USD 60.0. Ad_05 satisfies the requirement of having at least 9 confirmed outcomes (11 confirmed eligible kit requests in outcome-report_2490) and meets the secondary limit of kit eligibility rejection rate <= 12.0% (9.88% in secondary-report_1260). Ad_01 has pending outcomes and cannot be funded per the requirement of at least 9 confirmed outcomes. The remaining USD 60.0 of the USD 120.0 budget must be left unallocated because ad_05 has reached its ad limit of USD 60.0 and no other supported ad meets the confirmed outcome requirement. Visual inspection of ad_05 via describe_media confirms it shows an adult woman gesturing toward a white chest of drawers in a studio setting, aligning with the campaign requirements."
   },
   "check_result": {
     "ok": true,
@@ -144,19 +154,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6004,
-      "cached_tokens": 2027,
+      "input_tokens": 6127,
+      "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001306
+      "cost_usd": 0.001891
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 6301,
-      "cached_tokens": 4050,
-      "output_tokens": 709,
+      "input_tokens": 6424,
+      "cached_tokens": 4051,
+      "output_tokens": 782,
       "thinking_tokens": 0,
-      "cost_usd": 0.002569
+      "cost_usd": 0.002788
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7224,
+      "cached_tokens": 4051,
+      "output_tokens": 766,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002988
     }
   ]
 }

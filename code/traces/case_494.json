@@ -103,14 +103,14 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "project_outcomes",
             "args": {
+              "budget": 125,
               "hist_outcomes": 320,
-              "spend": 125,
               "hist_spend": 1195.36
-            }
+            },
+            "operation": "project_outcomes"
           },
-          "result": "{\"error\": \"wrong arguments for project_outcomes: got ['hist_outcomes', 'hist_spend', 'spend']\", \"hint\": \"project_outcomes takes exactly: budget, hist_spend, hist_outcomes.\"}"
+          "result": "{\"result\": 33}"
         }
       ]
     },
@@ -120,14 +120,14 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "project_outcomes",
+            "operation": "net_value",
             "args": {
-              "hist_spend": 1195.36,
-              "budget": 125,
-              "hist_outcomes": 320
+              "value_per_outcome": 3.735515622116041,
+              "spend": 125,
+              "outcomes": 33
             }
           },
-          "result": "{\"result\": 33}"
+          "result": "{\"error\": \"wrong arguments for net_value: got ['outcomes', 'spend', 'value_per_outcome']\", \"hint\": \"net_value takes exactly: outcomes, value_per_outcome, incentive, spend.\"}"
         }
       ]
     },
@@ -137,13 +137,13 @@
         {
           "tool": "calculate",
           "args": {
-            "operation": "net_value",
             "args": {
+              "value_per_outcome": 3.73551562211604,
+              "incentive": 0,
               "outcomes": 33,
-              "value_per_outcome": 3.7355625,
-              "spend": 125,
-              "incentive": 0
-            }
+              "spend": 125
+            },
+            "operation": "net_value"
           },
           "result": "{\"result\": -1.73}"
         }
@@ -155,7 +155,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"audit_floor\", \"metric\": \"late_gift_fulfillment_rate\", \"operator\": \"<=\", \"value\": 6.0}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1318\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1318\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 33,\n        \"unit\": \"units\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 2.7,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_level\": null,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"overlay text or graphic badge\",\n      \"proposed_change\": \"Add a prominent promotional discount badge or callout similar to the 'Save $250' price-tag element on the Best Buy peer creative.\",\n      \"reference\": \"Save $250\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4803\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units for delivery_2287 (ad_09).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2308\",\n      \"detail\": \"Confirmed late gift fulfillment rate of 2.7% for delivery_2287 (ad_09).\"\n    },\n    {\n      \"source_id\": \"delivery_2290\",\n      \"detail\": \"Best Buy reference delivery with 3,072 engagement interactions.\"\n    }\n  ],\n  \"rationale\": \"We can use Best Buy's delivery_2290 as a reference point for engagement: delivery_2290 achieved 3,072 engagement interactions (impressions: 90,480, clicks: 1,740, interactions: 3,072) with a spend of USD 908.16, establishing an engagement rate of approximately 3.40% relative to impressions (or 54.02% relative to clicks). For net fulfilled featured Apple units, funding ad_09 in scope_1318 with the full client budget of USD 125.0 yields a projected 33 net fulfilled units (based on historical spend of USD 1,195.36 and 320 outcomes, giving a cost per outcome of USD 3.74). The net value at USD 125.0 spend is USD -1.73. Ad_09's secondary metric (late_gift_fulfillment_rate) is 2.7%, which satisfies the <= 6.0% limit. Inspired by the Best Buy peer creative (ad_10) featuring a 'Save $250' badge on a yellow price tag, we recommend adding a promotional discount badge to ad_09.\"\n}"
+            "plan_json": "{\n  \"constraints\": [],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1318\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1318\"\n      },\n      \"primary\": {\n        \"name\": \"net_fulfilled_featured_apple_unit\",\n        \"value\": 33,\n        \"unit\": \"units\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 2.7,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"on_screen_text\",\n      \"proposed_change\": \"Incorporate a clear engagement or interaction metric target (e.g. tracking interactions per impression based on Best Buy's delivery reference) into the ad creative or text copy.\",\n      \"reference\": \"delivery_2290\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2287\",\n      \"detail\": \"ad_09 historical cost per outcome is USD 3.74 and secondary rate is 2.7%\"\n    },\n    {\n      \"source_id\": \"outcome-report_4803\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units for delivery_2287\"\n    },\n    {\n      \"source_id\": \"secondary-report_2308\",\n      \"detail\": \"Confirmed late gift fulfillment rate for delivery_2287\"\n    },\n    {\n      \"source_id\": \"delivery_2290\",\n      \"detail\": \"Best Buy reference extract showing engagement_interaction count of 3072\"\n    }\n  ],\n  \"rationale\": \"Yes, we can use Best Buy's delivery_2290 reference extract (which recorded engagement interactions such as clicks and reactions totaling 3072) to set an engagement interaction target for the next creative test. For net fulfilled featured Apple units, allocating the client's USD 125.0 budget to ad_09 in scope_1318 makes sense as it projects 33 net fulfilled units at a confirmed cost per outcome of USD 3.74 and a late gift fulfillment rate of 2.7% (meeting the <6.0% limit). Net value for this spend is -1.73 USD.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -163,14 +163,7 @@
     }
   ],
   "final_plan": {
-    "constraints": [
-      {
-        "type": "audit_floor",
-        "metric": "late_gift_fulfillment_rate",
-        "operator": "<=",
-        "value": 6.0
-      }
-    ],
+    "constraints": [],
     "allocations": [
       {
         "ad_variant_id": "ad_09",
@@ -200,7 +193,6 @@
           "status": "confirmed",
           "operator": "<=",
           "limit": 6.0,
-          "meets_level": null,
           "meets_limit": true
         }
       }
@@ -208,27 +200,31 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_09",
-        "element": "overlay text or graphic badge",
-        "proposed_change": "Add a prominent promotional discount badge or callout similar to the 'Save $250' price-tag element on the Best Buy peer creative.",
-        "reference": "Save $250"
+        "element": "on_screen_text",
+        "proposed_change": "Incorporate a clear engagement or interaction metric target (e.g. tracking interactions per impression based on Best Buy's delivery reference) into the ad creative or text copy.",
+        "reference": "delivery_2290"
       }
     ],
     "comparisons": [],
     "evidence_refs": [
       {
+        "source_id": "delivery_2287",
+        "detail": "ad_09 historical cost per outcome is USD 3.74 and secondary rate is 2.7%"
+      },
+      {
         "source_id": "outcome-report_4803",
-        "detail": "Confirmed net fulfilled featured Apple units for delivery_2287 (ad_09)."
+        "detail": "Confirmed net fulfilled featured Apple units for delivery_2287"
       },
       {
         "source_id": "secondary-report_2308",
-        "detail": "Confirmed late gift fulfillment rate of 2.7% for delivery_2287 (ad_09)."
+        "detail": "Confirmed late gift fulfillment rate for delivery_2287"
       },
       {
         "source_id": "delivery_2290",
-        "detail": "Best Buy reference delivery with 3,072 engagement interactions."
+        "detail": "Best Buy reference extract showing engagement_interaction count of 3072"
       }
     ],
-    "rationale": "We can use Best Buy's delivery_2290 as a reference point for engagement: delivery_2290 achieved 3,072 engagement interactions (impressions: 90,480, clicks: 1,740, interactions: 3,072) with a spend of USD 908.16, establishing an engagement rate of approximately 3.40% relative to impressions (or 54.02% relative to clicks). For net fulfilled featured Apple units, funding ad_09 in scope_1318 with the full client budget of USD 125.0 yields a projected 33 net fulfilled units (based on historical spend of USD 1,195.36 and 320 outcomes, giving a cost per outcome of USD 3.74). The net value at USD 125.0 spend is USD -1.73. Ad_09's secondary metric (late_gift_fulfillment_rate) is 2.7%, which satisfies the <= 6.0% limit. Inspired by the Best Buy peer creative (ad_10) featuring a 'Save $250' badge on a yellow price tag, we recommend adding a promotional discount badge to ad_09."
+    "rationale": "Yes, we can use Best Buy's delivery_2290 reference extract (which recorded engagement interactions such as clicks and reactions totaling 3072) to set an engagement interaction target for the next creative test. For net fulfilled featured Apple units, allocating the client's USD 125.0 budget to ad_09 in scope_1318 makes sense as it projects 33 net fulfilled units at a confirmed cost per outcome of USD 3.74 and a late gift fulfillment rate of 2.7% (meeting the <6.0% limit). Net value for this spend is -1.73 USD."
   },
   "check_result": {
     "ok": true,
@@ -241,59 +237,59 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8273,
+      "input_tokens": 8396,
       "cached_tokens": 0,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.002534
+      "cost_usd": 0.002571
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8638,
-      "cached_tokens": 6094,
+      "input_tokens": 8761,
+      "cached_tokens": 6095,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.000999
+      "cost_usd": 0.001035
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8875,
+      "input_tokens": 8998,
       "cached_tokens": 6089,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001071
+      "cost_usd": 0.001108
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9088,
-      "cached_tokens": 6083,
+      "input_tokens": 9211,
+      "cached_tokens": 6084,
       "output_tokens": 46,
       "thinking_tokens": 0,
-      "cost_usd": 0.001199
+      "cost_usd": 0.001236
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9191,
-      "cached_tokens": 6077,
-      "output_tokens": 46,
+      "input_tokens": 9268,
+      "cached_tokens": 6078,
+      "output_tokens": 55,
       "thinking_tokens": 0,
-      "cost_usd": 0.001232
+      "cost_usd": 0.001277
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9248,
+      "input_tokens": 9377,
       "cached_tokens": 0,
-      "output_tokens": 51,
+      "output_tokens": 58,
       "thinking_tokens": 0,
-      "cost_usd": 0.002902
+      "cost_usd": 0.002958
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9312,
-      "cached_tokens": 6210,
-      "output_tokens": 878,
+      "input_tokens": 9448,
+      "cached_tokens": 6209,
+      "output_tokens": 733,
       "thinking_tokens": 0,
-      "cost_usd": 0.003312
+      "cost_usd": 0.00299
     }
   ]
 }

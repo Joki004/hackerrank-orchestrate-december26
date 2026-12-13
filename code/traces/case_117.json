@@ -78,9 +78,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_21"
+          },
+          "result": "{\"media_path\": \"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"description\": {\"duration\": \"00:06\", \"timeline\": [{\"start\": \"00:00\", \"end\": \"00:01\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"a postal service counter opens up with a roller shutter\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"mechanical sound of a rolling shutter\"}}, {\"start\": \"00:01\", \"end\": \"00:04\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"a postal worker smiling and holding a purple sign with text\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"Send a free gift secretly\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": \"Send a free gift secretly to someone special.\", \"other\": null}}, {\"start\": \"00:04\", \"end\": \"00:06\", \"framing\": \"medium shot, frontal view\", \"on_screen\": \"the purple shutter rolls back down covering the counter\", \"on_screen_text\": [\"Cadbury\", \"Secret\", \"Santa\", \"Postal Service\", \"Cadbury\", \"Secret\", \"Santa\", \"UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs • privacy notice.\"], \"audio\": {\"voiceover\": null, \"other\": \"mechanical sound of a rolling shutter\"}}], \"understandable_without_sound\": {\"answer\": true, \"reason\": \"the text on screen clearly communicates the campaign name and offer to send a free gift\"}, \"product_first_appears\": {\"time\": \"00:00\", \"what\": \"Cadbury Secret Santa Postal Service branding\"}, \"offer_first_appears\": {\"time\": \"00:01\", \"what\": \"Send a free gift secretly\"}, \"cta_first"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_706 max_spend_usd is 135.0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_707 max_spend_usd is 0.0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_708 is not eligible\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 4.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2934\",\n      \"detail\": \"Confirmed eligible gift claims for ad_21 in scope_706\"\n    },\n    {\n      \"source_id\": \"secondary-report_1462\",\n      \"detail\": \"Rejected eligible area claim rate for ad_21 in scope_706\"\n    }\n  ],\n  \"rationale\": \"Verified via describe_media that ad_21 shows the Cadbury Secret Santa Postal Service branding, poster, and postal worker. Funding scope_706 with ad_21 up to its max_spend_usd of 135.0 USD follows the recommendation as it provides the most efficient qualified delivery for confirmed free-gift claims (USD 4.10 per outcome) while meeting the secondary metric limit (4.92% <= 8.0%).\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 4.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1393\",\n      \"detail\": \"Delivery for ad_21 in scope_706 with cost per confirmed free-gift claim of USD 4.10 and secondary rate of 4.92%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2934\",\n      \"detail\": \"Confirmed outcomes for delivery_1393.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1462\",\n      \"detail\": \"Confirmed secondary report for delivery_1393.\"\n    }\n  ],\n  \"rationale\": \"The question asks where the next spend would be backed by the most efficient qualified delivery for confirmed free-gift claims and which breakdown matters. Based on scope eligibility and the recommendation, scope_706 is the eligible scope with a spending cap of USD 135.00. Within scope_706, ad_21 achieved a cost per confirmed free-gift claim of USD 4.10 (with a rejected eligible area claim rate of 4.92%, meeting the <=8.0% limit), whereas ad_23 had a cost per outcome of USD 7.75. Therefore, the next spend should be allocated to ad_21 in scope_706 up to the USD 135.00 cap. The breakdown by geographic region and device/platform matters because eligibility and efficiency vary significantly across scopes (e.g., Greater London mobile vs desktop, and West Midlands).\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_706 max_spend_usd is 135.0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_707 max_spend_usd is 0.0\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Scope scope_708 is not eligible\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_706\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 4.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2934\",\n      \"detail\": \"Confirmed eligible gift claims for ad_21 in scope_706\"\n    },\n    {\n      \"source_id\": \"secondary-report_1462\",\n      \"detail\": \"Rejected eligible area claim rate for ad_21 in scope_706\"\n    }\n  ],\n  \"rationale\": \"Verified via describe_media that ad_21 shows the Cadbury Secret Santa Postal Service branding, poster, and postal worker. Funding scope_706 with ad_21 up to its max_spend_usd of 135.0 USD follows the recommendation as it provides the most efficient qualified delivery for confirmed free-gift claims (USD 4.10 per outcome) while meeting the secondary metric limit (4.92% <= 8.0%).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -91,11 +115,15 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
+        "text": "Scope scope_706 max_spend_usd is 135.0"
       },
       {
-        "type": "min_outcomes",
-        "value": 1
+        "type": "other",
+        "text": "Scope scope_707 max_spend_usd is 0.0"
+      },
+      {
+        "type": "other",
+        "text": "Scope scope_708 is not eligible"
       }
     ],
     "allocations": [
@@ -135,19 +163,15 @@
     "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "delivery_1393",
-        "detail": "Delivery for ad_21 in scope_706 with cost per confirmed free-gift claim of USD 4.10 and secondary rate of 4.92%."
-      },
-      {
         "source_id": "outcome-report_2934",
-        "detail": "Confirmed outcomes for delivery_1393."
+        "detail": "Confirmed eligible gift claims for ad_21 in scope_706"
       },
       {
         "source_id": "secondary-report_1462",
-        "detail": "Confirmed secondary report for delivery_1393."
+        "detail": "Rejected eligible area claim rate for ad_21 in scope_706"
       }
     ],
-    "rationale": "The question asks where the next spend would be backed by the most efficient qualified delivery for confirmed free-gift claims and which breakdown matters. Based on scope eligibility and the recommendation, scope_706 is the eligible scope with a spending cap of USD 135.00. Within scope_706, ad_21 achieved a cost per confirmed free-gift claim of USD 4.10 (with a rejected eligible area claim rate of 4.92%, meeting the <=8.0% limit), whereas ad_23 had a cost per outcome of USD 7.75. Therefore, the next spend should be allocated to ad_21 in scope_706 up to the USD 135.00 cap. The breakdown by geographic region and device/platform matters because eligibility and efficiency vary significantly across scopes (e.g., Greater London mobile vs desktop, and West Midlands)."
+    "rationale": "Verified via describe_media that ad_21 shows the Cadbury Secret Santa Postal Service branding, poster, and postal worker. Funding scope_706 with ad_21 up to its max_spend_usd of 135.0 USD follows the recommendation as it provides the most efficient qualified delivery for confirmed free-gift claims (USD 4.10 per outcome) while meeting the secondary metric limit (4.92% <= 8.0%)."
   },
   "check_result": {
     "ok": true,
@@ -160,11 +184,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9748,
+      "input_tokens": 9871,
       "cached_tokens": 0,
-      "output_tokens": 719,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.004722
+      "cost_usd": 0.003014
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 10558,
+      "cached_tokens": 8138,
+      "output_tokens": 620,
+      "thinking_tokens": 0,
+      "cost_usd": 0.00252
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 11196,
+      "cached_tokens": 8133,
+      "output_tokens": 620,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002713
     }
   ]
 }

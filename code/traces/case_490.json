@@ -108,17 +108,14 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "test_budget",
             "args": {
-              "values": [
-                85,
-                78
-              ],
-              "budget": 204,
-              "available_usd": 204
-            },
-            "operation": "total"
+              "one_time_fees_usd": 0,
+              "per_arm_usd": 28,
+              "available_usd": 41
+            }
           },
-          "result": "{\"error\": \"wrong arguments for total: got ['available_usd', 'budget', 'values']\", \"hint\": \"total takes exactly: values.\"}"
+          "result": "{\"error\": \"wrong arguments for test_budget: got ['available_usd', 'one_time_fees_usd', 'per_arm_usd']\", \"hint\": \"test_budget takes exactly: per_arm_usd, arms, one_time_fees_usd, available_usd.\"}"
         }
       ]
     },
@@ -128,15 +125,15 @@
         {
           "tool": "calculate",
           "args": {
+            "operation": "test_budget",
             "args": {
-              "values": [
-                85,
-                78
-              ]
-            },
-            "operation": "total"
+              "one_time_fees_usd": 0,
+              "arms": 2,
+              "per_arm_usd": 28,
+              "available_usd": 41
+            }
           },
-          "result": "{\"result\": 163.0}"
+          "result": "{\"result\": {\"estimated_cost_usd\": 56.0, \"available_for_test_usd\": 41.0, \"room_usd\": 0, \"shortfall_usd\": 15.0, \"fits_budget\": false}}"
         }
       ]
     },
@@ -144,15 +141,11 @@
       "round": 4,
       "calls": [
         {
-          "tool": "calculate",
+          "tool": "check_plan",
           "args": {
-            "operation": "difference",
-            "args": {
-              "b": 163,
-              "a": 204
-            }
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"A useful comparison requires at least $28 of media per arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_317\"\n      },\n      \"allocation_usd\": 85.0\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_318\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 41.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_317\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 4.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 16.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_318\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 6.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad_copy and cta\",\n      \"proposed_change\": \"Incorporate a clearer booking cue into ad_75 to improve booking conversion while maintaining its low dealer no-show rate.\",\n      \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_168\",\n        \"ad_169\"\n      ],\n      \"varied\": [\n        \"Call to Action (Learn More vs See Details) combined with booking cue copy\"\n      ],\n      \"held_fixed\": [\n        \"Greater London audience\",\n        \"Media spend per arm\",\n        \"Studio image of white Renault Kangoo van (media/renault/discover-kangoo-28046608111677272.jpg)\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Switch rollout to the winning arm if it achieves a lower cost per outcome and meets the dealer no-show rate limit of <=18.0%.\",\n      \"estimated_cost_usd\": 56.0,\n      \"available_for_test_usd\": 41.0,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_795\",\n      \"detail\": \"Confirmed delivery results for ad_75 in Greater London (scope_317) showing a cost per outcome of $4.52 and a dealer no-show rate of 16.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_796\",\n      \"detail\": \"Confirmed delivery results for ad_76 in West Midlands (scope_318) showing a cost per outcome of $6.50 and a dealer no-show rate of 15.22%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_55\",\n      \"detail\": \"Signed placement clearance for ad_75 in Greater London capping spend at $85.0.\"\n    }\n  ],\n  \"rationale\": \"We fund the approved rollout placements in Greater London (ad_75 in scope_317) up to its ad limit of $85.0 and West Midlands (ad_76 in scope_318) up to its scope cap of $78.0, following the recommendation. Media descriptions were verified for ad_75 (white Renault Kangoo van in studio) and ad_76 (white Renault Kangoo E-Tech Electric van in street setting). This leaves an unallocated balance of $41.0 from the total $204.0 budget after rollout allocations totaling $163.0. Assessing a separate test slot in Greater London requires at least $28 of media per arm across 2 arms ($56.0 total), which exceeds the available balance of $41.0 ($15.0 shortfall), so the test slot does not fit the remaining budget.\"\n}\n"
           },
-          "result": "{\"result\": 41.0}"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -162,7 +155,7 @@
         {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer.\"\n    },\n    {\n      \"type\": \"min_outcomes\",\n      \"value\": 1\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_75\"\n    },\n    {\n      \"type\": \"approved_creative\",\n      \"ad_id\": \"ad_76\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"A useful comparison requires at least $28 of media per arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_317\"\n      },\n      \"allocation_usd\": 85.0\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_318\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 41.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_317\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 16.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_318\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Incorporate a clearer booking cue such as 'Ask a participating dealer to book a Kangoo E-Tech electric test drive' to improve intent and conversion.\",\n      \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Ad 75 baseline copy\",\n        \"Ad 168 clearer booking cue copy\"\n      ],\n      \"varied\": [\n        \"Ad copy text\"\n      ],\n      \"held_fixed\": [\n        \"Media creative image (discover-kangoo-28046608111677272.jpg)\",\n        \"Greater London audience\",\n        \"Platform Facebook feed\",\n        \"Budget per arm ($41.00)\"\n      ],\n      \"decision_rule\": \"Switch to the clearer booking cue arm if it achieves a lower cost per attended eligible Kangoo E-Tech test drive while keeping the dealer no-show rate at or below 18.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1589\",\n      \"detail\": \"Confirmed outcomes for ad_75 in scope_317.\"\n    },\n    {\n      \"source_id\": \"secondary-report_864\",\n      \"detail\": \"Confirmed secondary dealer no-show rate for ad_75 in scope_317.\"\n    },\n    {\n      \"source_id\": \"ad-limit_55\",\n      \"detail\": \"Signed placement clearance cap for ad_75 in scope_317.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1591\",\n      \"detail\": \"Confirmed outcomes for ad_76 in scope_318.\"\n    },\n    {\n      \"source_id\": \"secondary-report_865\",\n      \"detail\": \"Confirmed secondary dealer no-show rate for ad_76 in scope_318.\"\n    }\n  ],\n  \"rationale\": \"We fund the approved rollout placements in Greater London (scope_317) using ad_75 up to its signed cap of $85.00, and in West Midlands (scope_318) using ad_76 up to its cap of $78.00. Both ads meet the secondary limit for dealer no-show rate (<=18.0%). Media description for ad_75 was verified via describe_media showing the white Renault Kangoo van studio shot and matching the approved creative condition. The remaining budget of $41.00 in Greater London is allocated to a proposed A/B test slot comparing ad_75 against ad_168 (which features a clearer booking cue 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'), satisfying the minimum of $28 per arm ($41.00 is unallocated rollout budget used for testing).\"\n}\n"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"A useful comparison requires at least $28 of media per arm.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_317\"\n      },\n      \"allocation_usd\": 85.0\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_318\"\n      },\n      \"allocation_usd\": 78.0\n    }\n  ],\n  \"unallocated_budget_usd\": 41.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_317\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 4.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 16.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_318\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_attended_eligible_kangoo_e_tech_test_drive\",\n        \"value\": 6.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad_copy and cta\",\n      \"proposed_change\": \"Incorporate a clearer booking cue into ad_75 to improve booking conversion while maintaining its low dealer no-show rate.\",\n      \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_168\",\n        \"ad_169\"\n      ],\n      \"varied\": [\n        \"Call to Action (Learn More vs See Details) combined with booking cue copy\"\n      ],\n      \"held_fixed\": [\n        \"Greater London audience\",\n        \"Media spend per arm\",\n        \"Studio image of white Renault Kangoo van (media/renault/discover-kangoo-28046608111677272.jpg)\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Switch rollout to the winning arm if it achieves a lower cost per outcome and meets the dealer no-show rate limit of <=18.0%.\",\n      \"estimated_cost_usd\": 56.0,\n      \"available_for_test_usd\": 41.0,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_795\",\n      \"detail\": \"Confirmed delivery results for ad_75 in Greater London (scope_317) showing a cost per outcome of $4.52 and a dealer no-show rate of 16.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_796\",\n      \"detail\": \"Confirmed delivery results for ad_76 in West Midlands (scope_318) showing a cost per outcome of $6.50 and a dealer no-show rate of 15.22%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_55\",\n      \"detail\": \"Signed placement clearance for ad_75 in Greater London capping spend at $85.0.\"\n    }\n  ],\n  \"rationale\": \"We fund the approved rollout placements in Greater London (ad_75 in scope_317) up to its ad limit of $85.0 and West Midlands (ad_76 in scope_318) up to its scope cap of $78.0, following the recommendation. Media descriptions were verified for ad_75 (white Renault Kangoo van in studio) and ad_76 (white Renault Kangoo E-Tech Electric van in street setting). This leaves an unallocated balance of $41.0 from the total $204.0 budget after rollout allocations totaling $163.0. Assessing a separate test slot in Greater London requires at least $28 of media per arm across 2 arms ($56.0 total), which exceeds the available balance of $41.0 ($15.0 shortfall), so the test slot does not fit the remaining budget.\"\n}\n"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -173,19 +166,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer."
-      },
-      {
-        "type": "min_outcomes",
-        "value": 1
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_75"
-      },
-      {
-        "type": "approved_creative",
-        "ad_id": "ad_76"
+        "text": "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
       },
       {
         "type": "other",
@@ -216,7 +197,7 @@
           "scope_id": "scope_317"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
           "value": 4.52,
           "unit": "USD",
           "status": "confirmed"
@@ -237,7 +218,7 @@
           "scope_id": "scope_318"
         },
         "primary": {
-          "name": "cost_per_outcome",
+          "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
           "value": 6.5,
           "unit": "USD",
           "status": "confirmed"
@@ -256,8 +237,8 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_75",
-        "element": "ad copy",
-        "proposed_change": "Incorporate a clearer booking cue such as 'Ask a participating dealer to book a Kangoo E-Tech electric test drive' to improve intent and conversion.",
+        "element": "ad_copy and cta",
+        "proposed_change": "Incorporate a clearer booking cue into ad_75 to improve booking conversion while maintaining its low dealer no-show rate.",
         "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive."
       }
     ],
@@ -266,44 +247,40 @@
         "status": "proposed",
         "comparison_id": null,
         "arms": [
-          "Ad 75 baseline copy",
-          "Ad 168 clearer booking cue copy"
+          "ad_168",
+          "ad_169"
         ],
         "varied": [
-          "Ad copy text"
+          "Call to Action (Learn More vs See Details) combined with booking cue copy"
         ],
         "held_fixed": [
-          "Media creative image (discover-kangoo-28046608111677272.jpg)",
           "Greater London audience",
-          "Platform Facebook feed",
-          "Budget per arm ($41.00)"
+          "Media spend per arm",
+          "Studio image of white Renault Kangoo van (media/renault/discover-kangoo-28046608111677272.jpg)"
         ],
-        "decision_rule": "Switch to the clearer booking cue arm if it achieves a lower cost per attended eligible Kangoo E-Tech test drive while keeping the dealer no-show rate at or below 18.0%."
+        "finding": "",
+        "decision_rule": "Switch rollout to the winning arm if it achieves a lower cost per outcome and meets the dealer no-show rate limit of <=18.0%.",
+        "estimated_cost_usd": 56.0,
+        "available_for_test_usd": 41.0,
+        "fits_budget": false,
+        "fits_deadline": true
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_1589",
-        "detail": "Confirmed outcomes for ad_75 in scope_317."
+        "source_id": "delivery_795",
+        "detail": "Confirmed delivery results for ad_75 in Greater London (scope_317) showing a cost per outcome of $4.52 and a dealer no-show rate of 16.0%."
       },
       {
-        "source_id": "secondary-report_864",
-        "detail": "Confirmed secondary dealer no-show rate for ad_75 in scope_317."
+        "source_id": "delivery_796",
+        "detail": "Confirmed delivery results for ad_76 in West Midlands (scope_318) showing a cost per outcome of $6.50 and a dealer no-show rate of 15.22%."
       },
       {
         "source_id": "ad-limit_55",
-        "detail": "Signed placement clearance cap for ad_75 in scope_317."
-      },
-      {
-        "source_id": "outcome-report_1591",
-        "detail": "Confirmed outcomes for ad_76 in scope_318."
-      },
-      {
-        "source_id": "secondary-report_865",
-        "detail": "Confirmed secondary dealer no-show rate for ad_76 in scope_318."
+        "detail": "Signed placement clearance for ad_75 in Greater London capping spend at $85.0."
       }
     ],
-    "rationale": "We fund the approved rollout placements in Greater London (scope_317) using ad_75 up to its signed cap of $85.00, and in West Midlands (scope_318) using ad_76 up to its cap of $78.00. Both ads meet the secondary limit for dealer no-show rate (<=18.0%). Media description for ad_75 was verified via describe_media showing the white Renault Kangoo van studio shot and matching the approved creative condition. The remaining budget of $41.00 in Greater London is allocated to a proposed A/B test slot comparing ad_75 against ad_168 (which features a clearer booking cue 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'), satisfying the minimum of $28 per arm ($41.00 is unallocated rollout budget used for testing)."
+    "rationale": "We fund the approved rollout placements in Greater London (ad_75 in scope_317) up to its ad limit of $85.0 and West Midlands (ad_76 in scope_318) up to its scope cap of $78.0, following the recommendation. Media descriptions were verified for ad_75 (white Renault Kangoo van in studio) and ad_76 (white Renault Kangoo E-Tech Electric van in street setting). This leaves an unallocated balance of $41.0 from the total $204.0 budget after rollout allocations totaling $163.0. Assessing a separate test slot in Greater London requires at least $28 of media per arm across 2 arms ($56.0 total), which exceeds the available balance of $41.0 ($15.0 shortfall), so the test slot does not fit the remaining budget."
   },
   "check_result": {
     "ok": true,
@@ -316,43 +293,43 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8967,
+      "input_tokens": 9090,
       "cached_tokens": 0,
       "output_tokens": 86,
       "thinking_tokens": 0,
-      "cost_usd": 0.002905
+      "cost_usd": 0.002942
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10001,
-      "cached_tokens": 6086,
-      "output_tokens": 42,
+      "input_tokens": 10124,
+      "cached_tokens": 6087,
+      "output_tokens": 44,
       "thinking_tokens": 0,
-      "cost_usd": 0.001462
+      "cost_usd": 0.001504
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10078,
-      "cached_tokens": 6081,
-      "output_tokens": 24,
+      "input_tokens": 10239,
+      "cached_tokens": 8109,
+      "output_tokens": 48,
       "thinking_tokens": 0,
-      "cost_usd": 0.001442
+      "cost_usd": 0.001002
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10114,
-      "cached_tokens": 6075,
-      "output_tokens": 28,
+      "input_tokens": 10335,
+      "cached_tokens": 8102,
+      "output_tokens": 1362,
       "thinking_tokens": 0,
-      "cost_usd": 0.001464
+      "cost_usd": 0.004318
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10153,
-      "cached_tokens": 8093,
-      "output_tokens": 1406,
+      "input_tokens": 11715,
+      "cached_tokens": 8106,
+      "output_tokens": 1362,
       "thinking_tokens": 0,
-      "cost_usd": 0.004376
+      "cost_usd": 0.004731
     }
   ]
 }

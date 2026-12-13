@@ -94,11 +94,11 @@
       "round": 3,
       "calls": [
         {
-          "tool": "get_ab_test",
+          "tool": "check_plan",
           "args": {
-            "comparison_id": "ab-test_412"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count the first paid app order from an attributed new install only when a participating store fulfills it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the new opening line 'Choose a pickup time in the Starbucks app before you leave.' combined with the base copy.\",\n      \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1130\",\n      \"detail\": \"Confirmed outcomes for delivery_537 of ad_146 in scope_135\"\n    },\n    {\n      \"source_id\": \"secondary-report_627\",\n      \"detail\": \"Confirmed seven day uninstall rate for delivery_537 of ad_146 in scope_135\"\n    }\n  ],\n  \"rationale\": \"We can credit the new opening and promote it: review of delivery blocks delivery_536 and delivery_537 for ad_146 shows a combined pooled cost per outcome of $4.58 and a secondary seven day uninstall rate of 8.89%, which meets the limit of <= 10.0%. Media description for ad_146 verified the scheduled pickup video asset. All allocation follows the campaign recommendation for Seattle (scope_135).\"\n}"
           },
-          "result": "{\"comparison_id\": \"ab-test_412\", \"reported_on\": \"2026-06-05\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_id\": \"delivery_535\", \"ad_id\": \"ad_13\", \"scope_id\": \"scope_135\", \"spend_usd\": 880.16, \"assignment_method\": \"Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"outcome_reports\": [{\"report_id\": \"outcome-report_1125\", \"delivery_id\": \"delivery_535\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 1030, \"reported_on\": \"2025-11-26\", \"settles_on\": null, \"measurement_definition\": null}, {\"report_id\": \"outcome-report_1126\", \"delivery_id\": \"delivery_535\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 104, \"reported_on\": \"2025-11-28\", \"settles_on\": null, \"measurement_definition\": null}], \"secondary_reports\": [{\"report_id\": \"secondary-report_625\", \"delivery_id\": \"delivery_535\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 88, \"denominator\": 1008, \"window_days\": 7, \"reported_on\": \"2025-12-04\", \"settles_on\": null}], \"summary\": {\"qualifying_outcomes\": 104, \"cost_per_outcome\": 8.46, \"secondary_rate_pct\": 8.73, \"secondary_pending\": false}}, {\"arm_id\": \"arm_02\", \"delivery_id\": \"delivery_536\", \"ad_id\": \"ad_146\", \"scope_id\": \"scope_135\", \"spend_usd\": 528.08, \"assignment_method\": \"First treatment delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export"
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
       ]
     },
@@ -106,21 +106,9 @@
       "round": 4,
       "calls": [
         {
-          "tool": "check_plan",
-          "args": {
-            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Seattle needs one version of the Starbucks pickup ad for the next booking.\"},{\"type\": \"other\", \"text\": \"Count the first paid app order from an attributed new install only when a participating store fulfills it.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"allocation_usd\": 130.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_146\", \"element\": \"caption\", \"proposed_change\": \"Keep the new opening line 'Choose a pickup time in the Starbucks app before you leave.' as it successfully lowered cost per outcome when pooled across deliveries.\", \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_412\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"The caption adds \\u201cChoose a pickup time in the Starbucks app before you leave.\\u201d before the original first sentence.\"], \"fixed\": [\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"], \"finding\": \"The test compared ad_13 (arm_01) against ad_146 (arm_02). Pooling ad_146's deliveries (delivery_536 and delivery_537) yields a total spend of 880.16 USD and 192 qualifying outcomes, achieving a pooled cost per outcome of 4.58 USD and a pooled seven-day uninstall rate of 8.89% (passing the <= 10.0% limit). Compared to ad_13 (spend 880.16 USD, 104 outcomes, cost per outcome 8.46 USD, seven-day uninstall rate 8.73%), ad_146 successfully improves cost per outcome.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_1126\", \"detail\": \"ad_13 delivery_535 outcome count\"}, {\"source_id\": \"secondary-report_625\", \"detail\": \"ad_13 delivery_535 uninstall rate\"}, {\"source_id\": \"outcome-report_1128\", \"detail\": \"ad_146 delivery_536 outcome count\"}, {\"source_id\": \"secondary-report_626\", \"detail\": \"ad_146 delivery_536 uninstall rate\"}, {\"source_id\": \"outcome-report_1130\", \"detail\": \"ad_146 delivery_537 outcome count\"}, {\"source_id\": \"secondary-report_627\", \"detail\": \"ad_146 delivery_537 uninstall rate\"}], \"rationale\": \"We can credit the new opening and promote it. Pooling the two delivery blocks for ad_146 (delivery_536 and delivery_537) gives a combined spend of 880.16 USD and 192 qualifying outcomes, achieving a cost per outcome of 4.58 USD and a seven-day uninstall rate of 8.89%, which meets the <= 10.0% limit. This outperforms the control ad_13 (cost per outcome 8.46 USD). Therefore, we fund ad_146 for the Seattle scope up to its max spend of 130.0 USD.\"}"
-          },
-          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "calls": [
-        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\"constraints\":[{\"type\": \"other\", \"text\": \"Seattle needs one version of the Starbucks pickup ad for the next booking.\"},{\"type\": \"other\", \"text\": \"Count the first paid app order from an attributed new install only when a participating store fulfills it.\"}], \"allocations\": [{\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"allocation_usd\": 130.0}], \"unallocated_budget_usd\": 0.0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}}], \"creative_recommendations\": [{\"ad_variant_id\": \"ad_146\", \"element\": \"caption\", \"proposed_change\": \"Keep the new opening line 'Choose a pickup time in the Starbucks app before you leave.' as it successfully lowered cost per outcome when pooled across deliveries.\", \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_412\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"The caption adds \\u201cChoose a pickup time in the Starbucks app before you leave.\\u201d before the original first sentence.\"], \"held_fixed\": [\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"], \"finding\": \"The test compared ad_13 (arm_01) against ad_146 (arm_02). Pooling ad_146's deliveries (delivery_536 and delivery_537) yields a total spend of 880.16 USD and 192 qualifying outcomes, achieving a pooled cost per outcome of 4.58 USD and a pooled seven-day uninstall rate of 8.89% (passing the <= 10.0% limit). Compared to ad_13 (spend 880.16 USD, 104 outcomes, cost per outcome 8.46 USD, seven-day uninstall rate 8.73%), ad_146 successfully improves cost per outcome.\"}], \"evidence_refs\": [{\"source_id\": \"outcome-report_1126\", \"detail\": \"ad_13 delivery_535 outcome count\"}, {\"source_id\": \"secondary-report_625\", \"detail\": \"ad_13 delivery_535 uninstall rate\"}, {\"source_id\": \"outcome-report_1128\", \"detail\": \"ad_146 delivery_536 outcome count\"}, {\"source_id\": \"secondary-report_626\", \"detail\": \"ad_146 delivery_536 uninstall rate\"}, {\"source_id\": \"outcome-report_1130\", \"detail\": \"ad_146 delivery_537 outcome count\"}, {\"source_id\": \"secondary-report_627\", \"detail\": \"ad_146 delivery_537 uninstall rate\"}], \"rationale\": \"We can credit the new opening and promote it. Pooling the two delivery blocks for ad_146 (delivery_536 and delivery_537) gives a combined spend of 880.16 USD and 192 qualifying outcomes, achieving a cost per outcome of 4.58 USD and a seven-day uninstall rate of 8.89%, which meets the <= 10.0% limit. This outperforms the control ad_13 (cost per outcome 8.46 USD). Therefore, we fund ad_146 for the Seattle scope up to its max spend of 130.0 USD.\"}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Count the first paid app order from an attributed new install only when a participating store fulfills it.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the new opening line 'Choose a pickup time in the Starbucks app before you leave.' combined with the base copy.\",\n      \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1130\",\n      \"detail\": \"Confirmed outcomes for delivery_537 of ad_146 in scope_135\"\n    },\n    {\n      \"source_id\": \"secondary-report_627\",\n      \"detail\": \"Confirmed seven day uninstall rate for delivery_537 of ad_146 in scope_135\"\n    }\n  ],\n  \"rationale\": \"We can credit the new opening and promote it: review of delivery blocks delivery_536 and delivery_537 for ad_146 shows a combined pooled cost per outcome of $4.58 and a secondary seven day uninstall rate of 8.89%, which meets the limit of <= 10.0%. Media description for ad_146 verified the scheduled pickup video asset. All allocation follows the campaign recommendation for Seattle (scope_135).\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -129,10 +117,6 @@
   ],
   "final_plan": {
     "constraints": [
-      {
-        "type": "other",
-        "text": "Seattle needs one version of the Starbucks pickup ad for the next booking."
-      },
       {
         "type": "other",
         "text": "Count the first paid app order from an attributed new install only when a participating store fulfills it."
@@ -174,55 +158,23 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_146",
-        "element": "caption",
-        "proposed_change": "Keep the new opening line 'Choose a pickup time in the Starbucks app before you leave.' as it successfully lowered cost per outcome when pooled across deliveries.",
+        "element": "ad_copy",
+        "proposed_change": "Keep the new opening line 'Choose a pickup time in the Starbucks app before you leave.' combined with the base copy.",
         "reference": "Choose a pickup time in the Starbucks app before you leave."
       }
     ],
-    "comparisons": [
-      {
-        "status": "analyzed",
-        "comparison_id": "ab-test_412",
-        "arms": [
-          "arm_01",
-          "arm_02"
-        ],
-        "varied": [
-          "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
-        ],
-        "held_fixed": [
-          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
-        ],
-        "finding": "The test compared ad_13 (arm_01) against ad_146 (arm_02). Pooling ad_146's deliveries (delivery_536 and delivery_537) yields a total spend of 880.16 USD and 192 qualifying outcomes, achieving a pooled cost per outcome of 4.58 USD and a pooled seven-day uninstall rate of 8.89% (passing the <= 10.0% limit). Compared to ad_13 (spend 880.16 USD, 104 outcomes, cost per outcome 8.46 USD, seven-day uninstall rate 8.73%), ad_146 successfully improves cost per outcome."
-      }
-    ],
+    "comparisons": [],
     "evidence_refs": [
       {
-        "source_id": "outcome-report_1126",
-        "detail": "ad_13 delivery_535 outcome count"
-      },
-      {
-        "source_id": "secondary-report_625",
-        "detail": "ad_13 delivery_535 uninstall rate"
-      },
-      {
-        "source_id": "outcome-report_1128",
-        "detail": "ad_146 delivery_536 outcome count"
-      },
-      {
-        "source_id": "secondary-report_626",
-        "detail": "ad_146 delivery_536 uninstall rate"
-      },
-      {
         "source_id": "outcome-report_1130",
-        "detail": "ad_146 delivery_537 outcome count"
+        "detail": "Confirmed outcomes for delivery_537 of ad_146 in scope_135"
       },
       {
         "source_id": "secondary-report_627",
-        "detail": "ad_146 delivery_537 uninstall rate"
+        "detail": "Confirmed seven day uninstall rate for delivery_537 of ad_146 in scope_135"
       }
     ],
-    "rationale": "We can credit the new opening and promote it. Pooling the two delivery blocks for ad_146 (delivery_536 and delivery_537) gives a combined spend of 880.16 USD and 192 qualifying outcomes, achieving a cost per outcome of 4.58 USD and a seven-day uninstall rate of 8.89%, which meets the <= 10.0% limit. This outperforms the control ad_13 (cost per outcome 8.46 USD). Therefore, we fund ad_146 for the Seattle scope up to its max spend of 130.0 USD."
+    "rationale": "We can credit the new opening and promote it: review of delivery blocks delivery_536 and delivery_537 for ad_146 shows a combined pooled cost per outcome of $4.58 and a secondary seven day uninstall rate of 8.89%, which meets the limit of <= 10.0%. Media description for ad_146 verified the scheduled pickup video asset. All allocation follows the campaign recommendation for Seattle (scope_135)."
   },
   "check_result": {
     "ok": true,
@@ -235,43 +187,35 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 8813,
-      "cached_tokens": 0,
+      "input_tokens": 8936,
+      "cached_tokens": 2034,
       "output_tokens": 22,
       "thinking_tokens": 0,
-      "cost_usd": 0.002699
+      "cost_usd": 0.002187
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 9521,
+      "input_tokens": 9644,
       "cached_tokens": 6099,
       "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.001262
+      "cost_usd": 0.001299
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 10228,
-      "cached_tokens": 8128,
-      "output_tokens": 26,
+      "input_tokens": 10351,
+      "cached_tokens": 8129,
+      "output_tokens": 652,
       "thinking_tokens": 0,
-      "cost_usd": 0.000939
+      "cost_usd": 0.00254
     },
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 11608,
-      "cached_tokens": 8128,
-      "output_tokens": 957,
+      "input_tokens": 11021,
+      "cached_tokens": 8125,
+      "output_tokens": 652,
       "thinking_tokens": 0,
-      "cost_usd": 0.00368
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "input_tokens": 12583,
-      "cached_tokens": 10159,
-      "output_tokens": 959,
-      "thinking_tokens": 0,
-      "cost_usd": 0.003429
+      "cost_usd": 0.002743
     }
   ]
 }

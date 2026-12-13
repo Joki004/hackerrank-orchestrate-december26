@@ -59,9 +59,33 @@
       "round": 1,
       "calls": [
         {
+          "tool": "describe_media",
+          "args": {
+            "ad_id": "ad_61"
+          },
+          "result": "{\"error\": \"ad_61 has no image or video\", \"hint\": \"It is a text-only ad; use ad_copy and cta.\"}"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "tool": "check_plan",
+          "args": {
+            "plan_json": "{\n  \"constraints\": [\n    {\"type\": \"other\", \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"}\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3242\",\n      \"detail\": \"Confirmed first confirmed two channel cross post outcomes for ad_61 in scope_798\"\n    },\n    {\n      \"source_id\": \"secondary-report_1611\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate for ad_61 in scope_798\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope_798 using ad_61, which achieved the lowest cost per outcome ($2.79) and met the secondary failure rate limit (9.88% <= 12.0%). The breakdown by channel connection placement (dashboard_before_channel_connection vs onboarding_after_channel_connection vs workspace_prompt) and region matters because performance varies significantly across placements and channels, making scope_798 the only eligible scope with the highest efficiency for ad_61.\"\n}"
+          },
+          "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
           "tool": "submit_plan",
           "args": {
-            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"Fund only eligible scopes of this case and ads with ad_source campaign.\"\n    },\n    {\n      \"type\": \"other\",\n      \"text\": \"Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3242\",\n      \"detail\": \"Confirmed first confirmed two channel cross post count for ad_61 in scope_798.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1611\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate for ad_61 in scope_798.\"\n    }\n  ],\n  \"rationale\": \"Scope scope_798 is the only eligible scope for funding with an eligible max spend of 135.0 USD. Within scope_798, ad_61 achieved the lowest cost per outcome (2.79 USD) while meeting the secondary publication failure rate limit (9.88% <= 12.0%). Therefore, the entire 135.0 USD budget is allocated to ad_61 in scope_798, following the recommendation.\"\n}"
+            "plan_json": "{\n  \"constraints\": [\n    {\n      \"type\": \"other\",\n      \"text\": \"A workspace counts once its first announcement is confirmed live on both assigned channels.\"\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_798\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3242\",\n      \"detail\": \"Confirmed first confirmed two channel cross post outcomes for ad_61 in scope_798\"\n    },\n    {\n      \"source_id\": \"secondary-report_1611\",\n      \"detail\": \"Confirmed two_channel_publication_failure_rate for ad_61 in scope_798\"\n    }\n  ],\n  \"rationale\": \"The next spend should be backed by scope_798 using ad_61, which achieved the lowest cost per outcome ($2.79) and met the secondary failure rate limit (9.88% <= 12.0%). The breakdown by channel connection placement (dashboard_before_channel_connection vs onboarding_after_channel_connection vs workspace_prompt) and region matters because performance varies significantly across placements and channels, making scope_798 the only eligible scope with the highest efficiency for ad_61.\"\n}"
           },
           "result": "{\"ok\": true, \"errors\": [], \"warnings\": []}"
         }
@@ -72,11 +96,7 @@
     "constraints": [
       {
         "type": "other",
-        "text": "Fund only eligible scopes of this case and ads with ad_source campaign."
-      },
-      {
-        "type": "other",
-        "text": "Respect each scope's max_spend_usd (shared by all ads in it) and the latest ad limit per ad."
+        "text": "A workspace counts once its first announcement is confirmed live on both assigned channels."
       }
     ],
     "allocations": [
@@ -117,14 +137,14 @@
     "evidence_refs": [
       {
         "source_id": "outcome-report_3242",
-        "detail": "Confirmed first confirmed two channel cross post count for ad_61 in scope_798."
+        "detail": "Confirmed first confirmed two channel cross post outcomes for ad_61 in scope_798"
       },
       {
         "source_id": "secondary-report_1611",
-        "detail": "Confirmed two_channel_publication_failure_rate for ad_61 in scope_798."
+        "detail": "Confirmed two_channel_publication_failure_rate for ad_61 in scope_798"
       }
     ],
-    "rationale": "Scope scope_798 is the only eligible scope for funding with an eligible max spend of 135.0 USD. Within scope_798, ad_61 achieved the lowest cost per outcome (2.79 USD) while meeting the secondary publication failure rate limit (9.88% <= 12.0%). Therefore, the entire 135.0 USD budget is allocated to ad_61 in scope_798, following the recommendation."
+    "rationale": "The next spend should be backed by scope_798 using ad_61, which achieved the lowest cost per outcome ($2.79) and met the secondary failure rate limit (9.88% <= 12.0%). The breakdown by channel connection placement (dashboard_before_channel_connection vs onboarding_after_channel_connection vs workspace_prompt) and region matters because performance varies significantly across placements and channels, making scope_798 the only eligible scope with the highest efficiency for ad_61."
   },
   "check_result": {
     "ok": true,
@@ -137,11 +157,27 @@
   "usage": [
     {
       "model": "gemini-3.5-flash-lite",
-      "input_tokens": 7490,
+      "input_tokens": 7613,
       "cached_tokens": 0,
-      "output_tokens": 609,
+      "output_tokens": 21,
       "thinking_tokens": 0,
-      "cost_usd": 0.003769
+      "cost_usd": 0.002336
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 7677,
+      "cached_tokens": 4058,
+      "output_tokens": 564,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002617
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 8259,
+      "cached_tokens": 6085,
+      "output_tokens": 571,
+      "thinking_tokens": 0,
+      "cost_usd": 0.002262
     }
   ]
 }
